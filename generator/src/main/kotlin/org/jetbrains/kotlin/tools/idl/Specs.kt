@@ -101,3 +101,33 @@ val EXCLUDED_TYPES: List<ExcludedType> = listOf(
         "Not provided by the hand-written typed arrays yet; ImageData.data stays Uint8ClampedArray as in the legacy API."
     ),
 )
+
+/**
+ * A member whose IDL type browsers do not follow: the attribute or dictionary field [member] of [owner] is generated
+ * with the IDL type [type] instead. Each entry must change exactly one member, or the build fails.
+ */
+data class TypeCorrection(
+    val owner: String,
+    val member: String,
+    val type: String,
+    val reason: String,
+)
+
+/**
+ * CSSOM View defines these as `double` (its `partial interface MouseEvent` and `partial dictionary MouseEventInit`),
+ * UI Events as `long`. Webref's curated IDL drops the CSSOM View versions as duplicates
+ * (`ed/idlpatches/cssom-view.idl.patch`, csswg-drafts#4084); browsers follow CSSOM View for pointer events.
+ */
+private const val FRACTIONAL_COORDINATES =
+    "CSSOM View defines it as double; webref's curated IDL drops that as a duplicate of UI Events' long " +
+            "(idlpatches/cssom-view.idl.patch, csswg-drafts#4084). Pointer events report sub-pixel values " +
+            "(Chromium: clientX = 10.5), which an Int holds wrongly on JS and truncates on Wasm."
+
+/** See [TypeCorrection]. Applied by `correctTypes`, right after partials are merged. */
+val TYPE_CORRECTIONS: List<TypeCorrection> = listOf("screenX", "screenY", "clientX", "clientY")
+    .flatMap {
+        listOf(
+            TypeCorrection("MouseEvent", it, "double", FRACTIONAL_COORDINATES),
+            TypeCorrection("MouseEventInit", it, "double", FRACTIONAL_COORDINATES),
+        )
+    }
