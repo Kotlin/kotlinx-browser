@@ -174,14 +174,14 @@ class RealLoweringTest {
         // gained the legacy `boolean returnValue`: an API loss.
         assertEquals(
             mapOf(
-                "HTMLFormControlsCollection" to listOf("getter namedItem(DOMString)"),
-                "VisibilityStateEntry" to listOf("attribute duration"),
-                "BeforeUnloadEvent" to listOf("attribute returnValue"),
-                "SVGElement" to listOf("attribute className"),
+                "HTMLFormControlsCollection" to listOf("getter namedItem(DOMString) (HTMLCollection)"),
+                "VisibilityStateEntry" to listOf("attribute duration (PerformanceEntry)"),
+                "BeforeUnloadEvent" to listOf("attribute returnValue (Event)"),
+                "SVGElement" to listOf("attribute className (Element)"),
             ),
             overrides.byName
                 .filterValues { it.dropped.isNotEmpty() }
-                .mapValues { [_, o] -> o.dropped.map { memberKey(it) } },
+                .mapValues { [_, o] -> o.dropped.map { [own, inherited] -> "${memberKey(own)} (${inherited.declaredIn})" } },
         )
         fun added(name: String) = overrides[name].added.map { "${it.declaredIn}.${memberKey(it.member)}" }
         assertTrue("GlobalEventHandlers.attribute onclick" in added("Document"))

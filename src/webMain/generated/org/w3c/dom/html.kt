@@ -115,7 +115,13 @@ public operator fun HTMLAllCollection.get(name: String): UnionElementOrHTMLColle
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public abstract external class HTMLFormControlsCollection : HTMLCollection
+public abstract external class HTMLFormControlsCollection : HTMLCollection {
+    @Deprecated(
+        "On HTMLFormControlsCollection, Web IDL types namedItem as `(RadioNodeList or Element)?`, which this inherited member does not match.",
+        level = DeprecationLevel.ERROR,
+    )
+    override fun namedItem(name: String): Element?
+}
 
 public operator fun HTMLFormControlsCollection.get(name: String): UnionElementOrRadioNodeList? = getProperty(this, name)
 
@@ -15824,6 +15830,11 @@ public abstract external class VisibilityStateEntry : PerformanceEntry {
     override val name: String
     override val entryType: String
     override val startTime: Double
+    @Deprecated(
+        "On VisibilityStateEntry, Web IDL types duration as `unsigned long`, which this inherited member does not match.",
+        level = DeprecationLevel.ERROR,
+    )
+    override val duration: Double
 }
 
 /**
@@ -18514,6 +18525,11 @@ public fun PageTransitionEventInit(bubbles: Boolean? = null, cancelable: Boolean
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
 public abstract external class BeforeUnloadEvent : Event {
+    @Deprecated(
+        "On BeforeUnloadEvent, Web IDL types returnValue as `DOMString`, which this inherited member does not match.",
+        level = DeprecationLevel.ERROR,
+    )
+    override var returnValue: Boolean
 
     public companion object {
         public val NONE: Short

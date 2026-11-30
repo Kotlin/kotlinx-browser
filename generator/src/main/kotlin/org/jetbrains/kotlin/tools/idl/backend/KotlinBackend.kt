@@ -174,6 +174,7 @@ private class SpecFile(
     private val spec: IdlSpec
 ) {
     private val imports = sortedSetOf<String>()
+
     /** Callback interfaces whose private lambda converter is already printed in this file. */
     private val converters = mutableSetOf<String>()
     private val out = StringBuilder()
@@ -255,7 +256,12 @@ private class SpecFile(
             }
 
             for (m in i.members) {
-                if (m is IdlConstructor || m is IdlConstant || m.isStatic() || overrides.isDropped(m)) continue
+                if (m is IdlConstructor || m is IdlConstant || m.isStatic()) continue
+                val conflict = overrides.dropped[m]
+                if (conflict != null) {
+                    deprecatedConflict(i.name, m, conflict, shape)
+                    continue
+                }
                 member(
                     InheritedMember(m, i.name),
                     owner = i.name,
@@ -305,7 +311,8 @@ private class SpecFile(
         for (c in constants) {
             kdoc(docs.ofMember(i.name, c), c.extAttrs)
             val type = map(c.type, TypePosition.VALUE)
-            val literal = constantLiteral(c, type) ?: error("${i.name}.${c.name}: no Kotlin literal for ${c.value} as $type")
+            val literal =
+                constantLiteral(c, type) ?: error("${i.name}.${c.name}: no Kotlin literal for ${c.value} as $type")
             line("public inline val ${i.name}.Companion.${name(c.name)}: ${type(type)} get() = $literal")
         }
         line()
@@ -320,18 +327,22 @@ private class SpecFile(
                 else -> digits.toBigIntegerOrNull()
             }
         }?.let { if (literal.startsWith("-")) it.negate() else it }
-        fun fits(min: Long, max: Long) = integer != null && integer >= min.toBigInteger() && integer <= max.toBigInteger()
+
+        fun fits(min: Long, max: Long) =
+            integer != null && integer >= min.toBigInteger() && integer <= max.toBigInteger()
         return when ((type as? KotlinType.Named)?.fqName) {
             "kotlin.Int" -> when {
                 fits(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()) -> literal
                 fits(0, 0xFFFFFFFFL) -> "$literal.toInt()"
                 else -> null
             }
+
             "kotlin.Short" -> when {
                 fits(Short.MIN_VALUE.toLong(), Short.MAX_VALUE.toLong()) -> literal
                 fits(0, 0xFFFFL) -> "$literal.toShort()"
                 else -> null
             }
+
             "kotlin.Double" -> integer?.let { "$it.0" } ?: literal
             else -> null
         }
@@ -491,7 +502,15 @@ private class SpecFile(
 
             val arguments = op.arguments.joinToString(", ") { if (it == callback) "listener" else name(it.name) }
             kdoc(docs.ofMember(i.name, op), op.extAttrs)
-            block("public fun ${i.name}.${op.name}(${parameters(op.arguments, defaults = false, lambdas = true)}): () -> Unit") {
+            block(
+                "public fun ${i.name}.${op.name}(${
+                    parameters(
+                        op.arguments,
+                        defaults = false,
+                        lambdas = true
+                    )
+                }): () -> Unit"
+            ) {
                 line("val listener = $converter(${name(callback.name)})")
                 line("${op.name}($arguments)")
                 line("return { $remove($arguments) }")
@@ -531,24 +550,54 @@ private class SpecFile(
 
     // -------------------------------------------------------------------------------------------------------------
     // Members
+    /**
+     * [own] cannot override the inherited [conflict], so it is not generated, and [conflict] is re-declared on [owner]
+     * as a deprecated override: on [owner] it has the wrong type (KT-16008), e.g. `svg.className` is an
+     * `SVGAnimatedString` at runtime, which traps on Wasm when read as a `String`.
+     */
+    private fun deprecatedConflict(owner: String, own: IdlMember, conflict: InheritedMember, shape: Shape) {
+        val [name, type] = when (own) {
+            is IdlAttribute -> own.name to own.type
+            is IdlOperation -> own.name to own.returnType!!
+            else -> error("$owner: ${memberKey(own)} is not a property or function")
+        }
+        val message =
+            "On $owner, Web IDL types $name as `${type.render()}`, which this inherited member does not match."
+        member(
+            conflict, owner, "override ", shape,
+            annotations = listOf("@Deprecated(", "    \"$message\",", "    level = DeprecationLevel.ERROR,", ")"),
+            withDoc = false,
+        )
+    }
 
     /**
      * [m] as a member of the declaration being printed. An inherited member is printed as [m]'s declaring
      * interface prints it: its event handler type is the one narrowed for that interface. Its KDoc is the one of
      * [owner], the declaration being printed, if MDN documents it there, else the one of the declaring interface.
      */
-    private fun member(m: InheritedMember, owner: String, modifier: String, shape: Shape?) {
+    private fun member(
+        m: InheritedMember,
+        owner: String,
+        modifier: String,
+        shape: Shape?,
+        annotations: List<String> = emptyList(),
+        withDoc: Boolean = true,
+    ) {
         // Explicit API mode: every member is `public`, except an override, which keeps the overridden visibility.
         val visibility = if (modifier == "override ") "" else "public "
         // CSS property attributes have a dashed twin of each camel-case name (`margin-top` of `marginTop`), which
         // is not a Kotlin identifier; the camel-case one is enough.
         if (m.member is IdlAttribute && '-' in m.member.name) return
-        val doc = docs.ofMember(owner, m.member) ?: docs.ofMember(m.declaredIn, m.member)
+        val doc = if (withDoc) docs.ofMember(owner, m.member) ?: docs.ofMember(m.declaredIn, m.member) else null
+        fun header(extAttrs: List<IdlExtendedAttribute>) {
+            kdoc(doc, extAttrs)
+            annotations.forEach { line(it) }
+        }
 
         when (val member = m.member) {
             is IdlAttribute -> {
                 val keyword = if (member.readonly) "val" else "var"
-                kdoc(doc, member.extAttrs)
+                header(member.extAttrs)
                 line("$visibility$modifier$keyword ${name(member.name)}: ${attributeType(member, m.declaredIn)}")
             }
 
@@ -567,12 +616,12 @@ private class SpecFile(
                     }
                     val defaults = modifier != "override "
                     val signature = "$visibility${modifier}fun ${name(member.name)}"
-                    kdoc(doc, member.extAttrs)
+                    header(member.extAttrs)
                     line("$signature(${parameters(member.arguments, defaults)})$returnType")
                     if (member.arguments.any { callbackInterface(it.type) != null } &&
                         "${m.declaredIn}.${member.name}" !in LISTENER_REGISTRATIONS
                     ) {
-                        kdoc(doc, member.extAttrs)
+                        header(member.extAttrs)
                         line("$signature(${parameters(member.arguments, defaults, lambdas = true)})$returnType")
                     }
                 }
@@ -623,7 +672,11 @@ private class SpecFile(
     private fun lambdaType(i: IdlInterface): String {
         val op = i.members.filterIsInstance<IdlOperation>().singleOrNull { it.special == null }
             ?: error("${i.name}: a callback interface without exactly one operation")
-        return functionType(IdlCallback(i.name, op.returnType!!, op.arguments, emptyList()), nullable = false, eventType = null)
+        return functionType(
+            IdlCallback(i.name, op.returnType!!, op.arguments, emptyList()),
+            nullable = false,
+            eventType = null
+        )
     }
 
     private fun returnType(t: IdlType): String {

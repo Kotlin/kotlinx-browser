@@ -25,6 +25,12 @@ import org.w3c.dom.css.*
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
 public abstract external class SVGElement : Element, ElementCSSInlineStyle, GlobalEventHandlers, HTMLOrSVGOrMathMLElement {
+    @Deprecated(
+        "On SVGElement, Web IDL types className as `SVGAnimatedString`, which this inherited member does not match.",
+        level = DeprecationLevel.ERROR,
+    )
+    override var className: String
+
     /**
      * The ownerSVGElement read-only property of the SVGElement interface reflects the nearest ancestor &lt;svg&gt;
      * element. null if the given element is the outermost &lt;svg&gt; element.

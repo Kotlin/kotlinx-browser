@@ -6584,6 +6584,10 @@ abstract class org.w3c.dom.svg/SVGElement : org.w3c.dom.css/ElementCSSInlineStyl
     open val viewportElement // org.w3c.dom.svg/SVGElement.viewportElement|{}viewportElement[0]
         open fun <get-viewportElement>(): org.w3c.dom.svg/SVGElement? // org.w3c.dom.svg/SVGElement.viewportElement.<get-viewportElement>|<get-viewportElement>(){}[0]
 
+    open var className // org.w3c.dom.svg/SVGElement.className|{}className[0]
+        open fun <get-className>(): kotlin/String // org.w3c.dom.svg/SVGElement.className.<get-className>|<get-className>(){}[0]
+        open fun <set-className>(kotlin/String) // org.w3c.dom.svg/SVGElement.className.<set-className>|<set-className>(kotlin.String){}[0]
+
     final object Companion { // org.w3c.dom.svg/SVGElement.Companion|null[0]
         final val ATTRIBUTE_NODE // org.w3c.dom.svg/SVGElement.Companion.ATTRIBUTE_NODE|{}ATTRIBUTE_NODE[0]
             final fun <get-ATTRIBUTE_NODE>(): kotlin/Short // org.w3c.dom.svg/SVGElement.Companion.ATTRIBUTE_NODE.<get-ATTRIBUTE_NODE>|<get-ATTRIBUTE_NODE>(){}[0]
@@ -8429,6 +8433,10 @@ abstract class org.w3c.dom/AudioTrackList : org.w3c.dom/EventTarget { // org.w3c
 abstract class org.w3c.dom/BeforeUnloadEvent : org.w3c.dom/Event { // org.w3c.dom/BeforeUnloadEvent|null[0]
     constructor <init>() // org.w3c.dom/BeforeUnloadEvent.<init>|<init>(){}[0]
 
+    open var returnValue // org.w3c.dom/BeforeUnloadEvent.returnValue|{}returnValue[0]
+        open fun <get-returnValue>(): kotlin/Boolean // org.w3c.dom/BeforeUnloadEvent.returnValue.<get-returnValue>|<get-returnValue>(){}[0]
+        open fun <set-returnValue>(kotlin/Boolean) // org.w3c.dom/BeforeUnloadEvent.returnValue.<set-returnValue>|<set-returnValue>(kotlin.Boolean){}[0]
+
     final object Companion { // org.w3c.dom/BeforeUnloadEvent.Companion|null[0]
         final val AT_TARGET // org.w3c.dom/BeforeUnloadEvent.Companion.AT_TARGET|{}AT_TARGET[0]
             final fun <get-AT_TARGET>(): kotlin/Short // org.w3c.dom/BeforeUnloadEvent.Companion.AT_TARGET.<get-AT_TARGET>|<get-AT_TARGET>(){}[0]
@@ -10019,6 +10027,8 @@ abstract class org.w3c.dom/HTMLFontElement : org.w3c.dom/HTMLElement { // org.w3
 
 abstract class org.w3c.dom/HTMLFormControlsCollection : org.w3c.dom/HTMLCollection { // org.w3c.dom/HTMLFormControlsCollection|null[0]
     constructor <init>() // org.w3c.dom/HTMLFormControlsCollection.<init>|<init>(){}[0]
+
+    open fun namedItem(kotlin/String): org.w3c.dom/Element? // org.w3c.dom/HTMLFormControlsCollection.namedItem|namedItem(kotlin.String){}[0]
 }
 
 abstract class org.w3c.dom/HTMLFormElement : org.w3c.dom/HTMLElement { // org.w3c.dom/HTMLFormElement|null[0]
@@ -14239,6 +14249,8 @@ abstract class org.w3c.dom/VideoTrackList : org.w3c.dom/EventTarget { // org.w3c
 abstract class org.w3c.dom/VisibilityStateEntry : org.w3c.performance/PerformanceEntry { // org.w3c.dom/VisibilityStateEntry|null[0]
     constructor <init>() // org.w3c.dom/VisibilityStateEntry.<init>|<init>(){}[0]
 
+    open val duration // org.w3c.dom/VisibilityStateEntry.duration|{}duration[0]
+        open fun <get-duration>(): kotlin/Double // org.w3c.dom/VisibilityStateEntry.duration.<get-duration>|<get-duration>(){}[0]
     open val entryType // org.w3c.dom/VisibilityStateEntry.entryType|{}entryType[0]
         open fun <get-entryType>(): kotlin/String // org.w3c.dom/VisibilityStateEntry.entryType.<get-entryType>|<get-entryType>(){}[0]
     open val name // org.w3c.dom/VisibilityStateEntry.name|{}name[0]

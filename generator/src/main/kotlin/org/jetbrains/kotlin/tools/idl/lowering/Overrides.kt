@@ -15,9 +15,10 @@ import org.jetbrains.kotlin.tools.idl.mapping.WasmTypeMapping
  *
  * @property overriding own members printed with `override` (`DOMPoint.x` over `DOMPointReadOnly.x`, `NodeList.length`
  *   over `ItemArrayLike.length`).
- * @property dropped own members that cannot override an inherited member, so they are not generated, as dukat
- *   did: a different type for a `var`, a type that is not a subtype for a `val` or a return type,
- *   or a `val` over a `var` (`SVGElement.className` is an `SVGAnimatedString`, `Element.className` a `String`).
+ * @property dropped own members that cannot override an inherited member, each with the inherited member it conflicts
+ *   with: a different type for a `var`, a type that is not a subtype for a `val` or a return type, or a `val` over a
+ *   `var` (`SVGElement.className` is an `SVGAnimatedString`, `Element.className` a `String`). They are not generated,
+ *   as dukat did; the backend re-declares the inherited member as deprecated instead (KT-16008).
  * @property added members an open class must implement because it inherits them abstract: each member of an interface
  *   ancestor (mixin) that no class above it implements (`Document.onclick` from `GlobalEventHandlers`). Re-declared
  *   with `override`, printed as the declaring interface prints it, e.g. with that interface's narrowed event handler
@@ -25,7 +26,7 @@ import org.jetbrains.kotlin.tools.idl.mapping.WasmTypeMapping
  */
 data class InterfaceOverrides(
     val overriding: Set<IdlMember> = emptySet(),
-    val dropped: Set<IdlMember> = emptySet(),
+    val dropped: Map<IdlMember, InheritedMember> = emptyMap(),
     val added: List<InheritedMember> = emptyList(),
 ) {
     fun isOverride(member: IdlMember): Boolean = member in overriding
@@ -105,10 +106,10 @@ private class OverrideAnalysis(
      * The own members of [name] that redeclare an inherited member: those that can override it, and those that
      * cannot.
      */
-    private fun ownOverrides(name: String): Pair<Set<IdlMember>, Set<IdlMember>> {
+    private fun ownOverrides(name: String): Pair<Set<IdlMember>, Map<IdlMember, InheritedMember>> {
         val inheritedByKey = inheritedByKey(name)
         val overriding = mutableSetOf<IdlMember>()
-        val conflicting = mutableSetOf<IdlMember>()
+        val conflicting = mutableMapOf<IdlMember, InheritedMember>()
 
         declared(name)
             .filter { !it.member.isStatic() }
@@ -119,10 +120,9 @@ private class OverrideAnalysis(
 
                 if (parents.isEmpty()) return@forEach
 
-                if (parents.all { canOverride(m.member, it.member) }) {
-                    overriding += m.member
-                } else {
-                    conflicting += m.member
+                when (val conflict = parents.firstOrNull { !canOverride(m.member, it.member) }) {
+                    null -> overriding += m.member
+                    else -> conflicting[m.member] = conflict
                 }
             }
 

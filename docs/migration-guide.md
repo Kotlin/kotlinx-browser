@@ -115,6 +115,7 @@ declared; use the standard name. `wordWrap`, `fontStretch` and `gridGap` are kep
 | `Promise<Unit>` (JS), `Promise<Nothing?>` (Wasm) for `Promise<undefined>` | `Promise<JsAny?>` | One declaration for both targets |
 | `Int` for IDL `long long` (`Blob.slice`, the offset of `drawElements`, `vertexAttribPointer`) | `Double` | A JS number; exact up to 2^53 |
 | `MouseEvent.clientX`, `clientY`, `screenX`, `screenY`: `Int` (also in `MouseEventInit` and the inits extending it) | `Double` | Pointer events report sub-pixel positions; use `.toInt()` where an integer is needed |
+| `svg.className` (`SVGElement`), `BeforeUnloadEvent.returnValue`, `HTMLFormControlsCollection.namedItem`, `VisibilityStateEntry.duration`: the inherited member | Deprecated with level `ERROR` on these types | The specs give these members another type than the inherited one (`className` is an `SVGAnimatedString`), so the inherited type was wrong at runtime and reading it could fail on Wasm. Use `classList` or `getAttribute("class")`, `preventDefault()`, and the indexer `elements[name]` |
 | `getClientRects(): Array<DOMRect>` | `getClientRects(): DOMRectList` | As specified; `asList()` gives a `List` |
 | `WebGLRenderingContextBase.createBuffer(): WebGLBuffer?` and the other `create*` | Not nullable | WebGL spec change |
 | `Element.scroll*`, `Window.scroll*` returning `Unit` | Return `Promise<ScrollResult>` | CSSOM View change; ignoring the result is fine |
