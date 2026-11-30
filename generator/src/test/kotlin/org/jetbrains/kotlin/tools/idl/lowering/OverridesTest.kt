@@ -40,7 +40,7 @@ class OverridesTest {
         assertTrue(o["DOMPoint"].isOverride(x), "a var over a val of the same type")
         assertTrue(o["DOMPoint"].isOverride(op("f", t("Element"), arg("a", t("USVString")))), "same Kotlin parameters, narrower return type")
         assertFalse(o["DOMPoint"].isOverride(op("f", t("Node"), arg("a", t("long")))), "other parameters: an overload")
-        assertEquals(emptySet(), o["DOMPoint"].dropped)
+        assertEquals(emptyMap(), o["DOMPoint"].dropped)
     }
 
     @Test
@@ -54,9 +54,10 @@ class OverridesTest {
         )
         assertEquals(
             listOf("attribute className", "attribute returnValue", "attribute v"),
-            o["SVGElement"].dropped.map { memberKey(it) },
+            o["SVGElement"].dropped.keys.map { memberKey(it) },
             "another type; another type for a var; a val over a var",
         )
+        assertEquals(setOf("Element"), o["SVGElement"].dropped.values.map { it.declaredIn }.toSet(), "the conflicting member")
         assertFalse(o["SVGElement"].isOverride(className))
         assertTrue(o["SVGElement"].isDropped(className))
     }

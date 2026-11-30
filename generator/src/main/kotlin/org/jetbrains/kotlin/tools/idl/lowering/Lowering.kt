@@ -6,12 +6,7 @@
 package org.jetbrains.kotlin.tools.idl.lowering
 
 import org.jetbrains.kotlin.tools.idl.frontend.WebrefEvent
-import org.jetbrains.kotlin.tools.idl.ir.IdlIR
-import org.jetbrains.kotlin.tools.idl.ir.IdlInterface
-import org.jetbrains.kotlin.tools.idl.ir.IdlNamedDefinition
-import org.jetbrains.kotlin.tools.idl.ir.IdlUnionType
-import org.jetbrains.kotlin.tools.idl.ir.allTypes
-import org.jetbrains.kotlin.tools.idl.ir.render
+import org.jetbrains.kotlin.tools.idl.ir.*
 
 /**
  * The input of the backend: the IR after all IR-to-IR lowerings, plus the analyses computed from it.
@@ -125,7 +120,11 @@ private fun StringBuilder.renderOverrides(overrides: InterfaceOverrides) {
     }
     if (dropped.isNotEmpty()) {
         append("//   dropped: ")
-        append(dropped.joinToString(", ") { memberKey(it) })
+        append(
+            dropped.entries.joinToString(", ") { [own, inherited] ->
+                "${memberKey(own)} (${inherited.declaredIn})"
+            }
+        )
         append('\n')
     }
 }
