@@ -10,6 +10,12 @@ afterEvaluate {
     publishing {
         repositories {
             configureMavenPublication(this, project)
+            // The release build on TeamCity publishes to this repository, validates the content
+            // with `validateLocalMavenRepo`, and uploads it to Maven Central.
+            maven {
+                name = "local"
+                url = uri(layout.buildDirectory.dir("repo"))
+            }
         }
 
         publications.forEach {
@@ -70,4 +76,5 @@ kotlin {
 
 tasks.check.configure {
     dependsOn(tasks.checkLegacyAbi)
+    dependsOn("checkArtifacts")
 }
