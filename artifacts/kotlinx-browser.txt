@@ -1,0 +1,3 @@
+org.jetbrains.kotlinx:kotlinx-browser-js/.klib,.module,.pom,sources.jar
+org.jetbrains.kotlinx:kotlinx-browser-wasm-js/.klib,.module,.pom,sources.jar
+org.jetbrains.kotlinx:kotlinx-browser/.jar,.module,.pom,kotlin-tooling-metadata.json,sources.jar
