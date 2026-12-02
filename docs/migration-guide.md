@@ -13,7 +13,9 @@ common.
 ## Kotlin/JS: turn off the bundled DOM declarations
 
 The Kotlin Gradle plugin adds `kotlin-dom-api-compat` to every JS compilation. It declares the same `org.w3c.*` and
-`kotlinx.browser` names, so with both on the classpath the names are ambiguous. In `gradle.properties`:
+`kotlinx.browser` names. With both on the classpath, the compiler takes the bundled declaration for every name both
+declare, without a warning: you silently get the old signatures (`MouseEvent.clientX: Int`, `svg.className` that
+compiles) and errors that look like bugs in this library. In `gradle.properties`:
 
 ```properties
 kotlin.js.stdlib.dom.api.included=false

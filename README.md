@@ -81,7 +81,8 @@ kotlin {
 ```
 
 - For Kotlin/JS, turn off `kotlin-dom-api-compat`, which the Kotlin Gradle plugin adds to every JS compilation and
-  which declares the same `org.w3c.*` names. In `gradle.properties`:
+  which declares the same `org.w3c.*` names. Without this, its declarations silently take precedence for every name
+  both declare. In `gradle.properties`:
 
 ```properties
 kotlin.js.stdlib.dom.api.included=false

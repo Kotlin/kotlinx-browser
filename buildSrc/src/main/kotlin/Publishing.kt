@@ -19,7 +19,7 @@ infix fun <T> Property<T>.by(value: T) {
 
 fun MavenPom.configureMavenCentralMetadata(project: Project) {
     name by project.name
-    description by "Kotlinx Browser"
+    description by "Kotlin external declarations for browser APIs, generated from Web IDL, for Kotlin/JS and Kotlin/Wasm"
     url by "https://github.com/Kotlin/kotlinx-browser"
 
     licenses {
@@ -27,6 +27,13 @@ fun MavenPom.configureMavenCentralMetadata(project: Project) {
             name by "The Apache Software License, Version 2.0"
             url by "https://www.apache.org/licenses/LICENSE-2.0.txt"
             distribution by "repo"
+        }
+        // The KDoc adapted from MDN Web Docs (in the sources jars); see NOTICE.
+        license {
+            name by "Creative Commons Attribution-ShareAlike 2.5 Generic"
+            url by "https://creativecommons.org/licenses/by-sa/2.5/"
+            distribution by "repo"
+            comments by "Documentation comments adapted from MDN Web Docs by Mozilla Contributors; see NOTICE"
         }
     }
 
