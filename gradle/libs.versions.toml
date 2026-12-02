@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.5.0-RC"
+kotlin = "2.5.0"
 node-gradle = "7.1.0"
 nodejs = "26.13.1"
 kotlinx-serialization = "1.13.0"
