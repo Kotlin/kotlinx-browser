@@ -13,7 +13,7 @@ import java.net.*
 
 // Pom configuration
 
-infix fun <T> Property<T>.by(value: T) {
+infix fun <T : Any> Property<T>.by(value: T) {
     set(value)
 }
 
