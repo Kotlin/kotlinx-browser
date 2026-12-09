@@ -111,6 +111,7 @@ public open external class ReadableStream : JsAny {
     }
 }
 
+@JsName("Object")
 public external interface ReadableStreamReaderMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -184,6 +185,7 @@ public fun UnderlyingSource(start: ((ReadableStreamController) -> JsAny?)? = nul
     return dictionary
 }
 
+@JsName("Object")
 public external interface ReadableStreamType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

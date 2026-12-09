@@ -15,6 +15,7 @@ import kotlin.js.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.files.*
 
+@JsName("Object")
 public external interface BinaryType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

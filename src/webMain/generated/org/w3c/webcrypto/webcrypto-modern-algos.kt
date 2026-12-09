@@ -12,6 +12,7 @@ import kotlin.js.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 
+@JsName("Object")
 public external interface KeyFormat : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -26,6 +27,7 @@ public inline val KeyFormat.Companion.SPKI: KeyFormat get() = "spki".toJsString(
 public inline val KeyFormat.Companion.PKCS8: KeyFormat get() = "pkcs8".toJsString().unsafeCast<KeyFormat>()
 public inline val KeyFormat.Companion.JWK: KeyFormat get() = "jwk".toJsString().unsafeCast<KeyFormat>()
 
+@JsName("Object")
 public external interface KeyUsage : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

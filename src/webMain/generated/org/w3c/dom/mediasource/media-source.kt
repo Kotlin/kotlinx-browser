@@ -16,6 +16,7 @@ import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 import org.w3c.dom.url.*
 
+@JsName("Object")
 public external interface ReadyState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -25,6 +26,7 @@ public inline val ReadyState.Companion.CLOSED: ReadyState get() = "closed".toJsS
 public inline val ReadyState.Companion.OPEN: ReadyState get() = "open".toJsString().unsafeCast<ReadyState>()
 public inline val ReadyState.Companion.ENDED: ReadyState get() = "ended".toJsString().unsafeCast<ReadyState>()
 
+@JsName("Object")
 public external interface EndOfStreamError : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -221,6 +223,7 @@ public open external class MediaSource : EventTarget, UnionBlobOrMediaSource {
  */
 public abstract external class MediaSourceHandle : JsAny
 
+@JsName("Object")
 public external interface AppendMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

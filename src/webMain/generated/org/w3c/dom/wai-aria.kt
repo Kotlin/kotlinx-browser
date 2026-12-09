@@ -557,6 +557,7 @@ public external interface ARIAMixin : JsAny {
     public var ariaValueText: String?
 }
 
+@JsName("Object")
 public external interface AriaNotifyPriority : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

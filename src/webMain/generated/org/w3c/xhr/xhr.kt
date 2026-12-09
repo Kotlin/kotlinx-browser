@@ -46,6 +46,7 @@ public abstract external class XMLHttpRequestEventTarget : EventTarget {
  */
 public abstract external class XMLHttpRequestUpload : XMLHttpRequestEventTarget
 
+@JsName("Object")
 public external interface XMLHttpRequestResponseType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

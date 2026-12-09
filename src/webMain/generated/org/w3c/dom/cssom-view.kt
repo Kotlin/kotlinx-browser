@@ -15,6 +15,7 @@ import kotlin.js.*
 
 public external interface GeometryNode : JsAny
 
+@JsName("Object")
 public external interface ScrollBehavior : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -327,6 +328,7 @@ public abstract external class CaretPosition : JsAny {
     public open fun getClientRect(): DOMRect?
 }
 
+@JsName("Object")
 public external interface ScrollLogicalPosition : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -352,6 +354,7 @@ public fun ScrollIntoViewOptions(behavior: ScrollBehavior? = null, block: Scroll
     return dictionary
 }
 
+@JsName("Object")
 public external interface ScrollIntoViewContainer : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -378,6 +381,7 @@ public fun CheckVisibilityOptions(checkOpacity: Boolean? = null, checkVisibility
     return dictionary
 }
 
+@JsName("Object")
 public external interface CSSBoxType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

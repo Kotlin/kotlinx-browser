@@ -66,6 +66,7 @@ public abstract external class WebGLTransformFeedback : WebGLObject
  */
 public abstract external class WebGLVertexArrayObject : WebGLObject
 
+@JsName("Object")
 public external interface WebGL2RenderingContextBase : JsAny {
     /**
      * The WebGL2RenderingContext.copyBufferSubData() method of the WebGL 2 API copies part of the data of a buffer to

@@ -43,6 +43,7 @@ public fun FontFaceDescriptors(style: String? = null, weight: String? = null, st
     return dictionary
 }
 
+@JsName("Object")
 public external interface FontFaceLoadStatus : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -301,6 +302,7 @@ public open external class FontFaceSetLoadEvent : Event {
     }
 }
 
+@JsName("Object")
 public external interface FontFaceSetLoadStatus : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

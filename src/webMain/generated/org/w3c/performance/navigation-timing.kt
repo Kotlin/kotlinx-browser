@@ -170,6 +170,7 @@ public abstract external class PerformanceNavigationTiming : PerformanceResource
     override fun toJSON(): JsAny
 }
 
+@JsName("Object")
 public external interface NavigationTimingType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -219,6 +220,7 @@ public abstract external class PerformanceTimingConfidence : JsAny {
     public open fun toJSON(): JsAny
 }
 
+@JsName("Object")
 public external interface PerformanceTimingConfidenceValue : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

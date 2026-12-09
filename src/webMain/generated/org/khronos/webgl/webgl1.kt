@@ -17,6 +17,7 @@ import org.w3c.dom.*
 
 public external interface TexImageSource : ImageBitmapSource
 
+@JsName("Object")
 public external interface WebGLPowerPreference : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -213,6 +214,7 @@ public abstract external class WebGLShaderPrecisionFormat : JsAny {
     public open val precision: Int
 }
 
+@JsName("Object")
 public external interface WebGLRenderingContextBase : JsAny {
     /**
      * The WebGLRenderingContext.canvas property is a read-only reference to the HTMLCanvasElement or OffscreenCanvas

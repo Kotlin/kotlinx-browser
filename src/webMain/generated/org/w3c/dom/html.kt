@@ -263,6 +263,7 @@ public abstract external class DOMStringList : ItemArrayLike<JsString> {
 
 public operator fun DOMStringList.get(index: Int): String? = getStringProperty(this, index)
 
+@JsName("Object")
 public external interface DocumentReadyState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -272,6 +273,7 @@ public inline val DocumentReadyState.Companion.LOADING: DocumentReadyState get()
 public inline val DocumentReadyState.Companion.INTERACTIVE: DocumentReadyState get() = "interactive".toJsString().unsafeCast<DocumentReadyState>()
 public inline val DocumentReadyState.Companion.COMPLETE: DocumentReadyState get() = "complete".toJsString().unsafeCast<DocumentReadyState>()
 
+@JsName("Object")
 public external interface DocumentVisibilityState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -6623,6 +6625,7 @@ public abstract external class HTMLTrackElement : HTMLElement {
     }
 }
 
+@JsName("Object")
 public external interface CanPlayTypeResult : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -7444,6 +7447,7 @@ public abstract external class TextTrackList : EventTarget {
 
 public operator fun TextTrackList.get(index: Int): TextTrack? = getProperty(this, index)
 
+@JsName("Object")
 public external interface TextTrackMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -7453,6 +7457,7 @@ public inline val TextTrackMode.Companion.DISABLED: TextTrackMode get() = "disab
 public inline val TextTrackMode.Companion.HIDDEN: TextTrackMode get() = "hidden".toJsString().unsafeCast<TextTrackMode>()
 public inline val TextTrackMode.Companion.SHOWING: TextTrackMode get() = "showing".toJsString().unsafeCast<TextTrackMode>()
 
+@JsName("Object")
 public external interface TextTrackKind : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -12985,6 +12990,7 @@ public abstract external class HTMLSelectedContentElement : HTMLElement {
     }
 }
 
+@JsName("Object")
 public external interface SelectionMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -13843,6 +13849,7 @@ public abstract external class HTMLCanvasElement : HTMLElement, UnionHTMLCanvasE
     }
 }
 
+@JsName("Object")
 public external interface CanvasColorType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -13851,6 +13858,7 @@ public external interface CanvasColorType : JsAny {
 public inline val CanvasColorType.Companion.UNORM8: CanvasColorType get() = "unorm8".toJsString().unsafeCast<CanvasColorType>()
 public inline val CanvasColorType.Companion.FLOAT16: CanvasColorType get() = "float16".toJsString().unsafeCast<CanvasColorType>()
 
+@JsName("Object")
 public external interface CanvasFillRule : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -13877,6 +13885,7 @@ public fun CanvasRenderingContext2DSettings(alpha: Boolean? = null, desynchroniz
     return dictionary
 }
 
+@JsName("Object")
 public external interface ImageSmoothingQuality : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14494,6 +14503,7 @@ public external interface CanvasImageData : JsAny {
     public fun putImageData(imageData: ImageData, dx: Int, dy: Int, dirtyX: Int, dirtyY: Int, dirtyWidth: Int, dirtyHeight: Int)
 }
 
+@JsName("Object")
 public external interface CanvasLineCap : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14503,6 +14513,7 @@ public inline val CanvasLineCap.Companion.BUTT: CanvasLineCap get() = "butt".toJ
 public inline val CanvasLineCap.Companion.ROUND: CanvasLineCap get() = "round".toJsString().unsafeCast<CanvasLineCap>()
 public inline val CanvasLineCap.Companion.SQUARE: CanvasLineCap get() = "square".toJsString().unsafeCast<CanvasLineCap>()
 
+@JsName("Object")
 public external interface CanvasLineJoin : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14512,6 +14523,7 @@ public inline val CanvasLineJoin.Companion.ROUND: CanvasLineJoin get() = "round"
 public inline val CanvasLineJoin.Companion.BEVEL: CanvasLineJoin get() = "bevel".toJsString().unsafeCast<CanvasLineJoin>()
 public inline val CanvasLineJoin.Companion.MITER: CanvasLineJoin get() = "miter".toJsString().unsafeCast<CanvasLineJoin>()
 
+@JsName("Object")
 public external interface CanvasTextAlign : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14523,6 +14535,7 @@ public inline val CanvasTextAlign.Companion.LEFT: CanvasTextAlign get() = "left"
 public inline val CanvasTextAlign.Companion.RIGHT: CanvasTextAlign get() = "right".toJsString().unsafeCast<CanvasTextAlign>()
 public inline val CanvasTextAlign.Companion.CENTER: CanvasTextAlign get() = "center".toJsString().unsafeCast<CanvasTextAlign>()
 
+@JsName("Object")
 public external interface CanvasTextBaseline : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14535,6 +14548,7 @@ public inline val CanvasTextBaseline.Companion.ALPHABETIC: CanvasTextBaseline ge
 public inline val CanvasTextBaseline.Companion.IDEOGRAPHIC: CanvasTextBaseline get() = "ideographic".toJsString().unsafeCast<CanvasTextBaseline>()
 public inline val CanvasTextBaseline.Companion.BOTTOM: CanvasTextBaseline get() = "bottom".toJsString().unsafeCast<CanvasTextBaseline>()
 
+@JsName("Object")
 public external interface CanvasDirection : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14544,6 +14558,7 @@ public inline val CanvasDirection.Companion.LTR: CanvasDirection get() = "ltr".t
 public inline val CanvasDirection.Companion.RTL: CanvasDirection get() = "rtl".toJsString().unsafeCast<CanvasDirection>()
 public inline val CanvasDirection.Companion.INHERIT: CanvasDirection get() = "inherit".toJsString().unsafeCast<CanvasDirection>()
 
+@JsName("Object")
 public external interface CanvasFontKerning : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14553,6 +14568,7 @@ public inline val CanvasFontKerning.Companion.AUTO: CanvasFontKerning get() = "a
 public inline val CanvasFontKerning.Companion.NORMAL: CanvasFontKerning get() = "normal".toJsString().unsafeCast<CanvasFontKerning>()
 public inline val CanvasFontKerning.Companion.NONE: CanvasFontKerning get() = "none".toJsString().unsafeCast<CanvasFontKerning>()
 
+@JsName("Object")
 public external interface CanvasFontStretch : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14568,6 +14584,7 @@ public inline val CanvasFontStretch.Companion.EXPANDED: CanvasFontStretch get() 
 public inline val CanvasFontStretch.Companion.EXTRA_EXPANDED: CanvasFontStretch get() = "extra-expanded".toJsString().unsafeCast<CanvasFontStretch>()
 public inline val CanvasFontStretch.Companion.ULTRA_EXPANDED: CanvasFontStretch get() = "ultra-expanded".toJsString().unsafeCast<CanvasFontStretch>()
 
+@JsName("Object")
 public external interface CanvasFontVariantCaps : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -14581,6 +14598,7 @@ public inline val CanvasFontVariantCaps.Companion.ALL_PETITE_CAPS: CanvasFontVar
 public inline val CanvasFontVariantCaps.Companion.UNICASE: CanvasFontVariantCaps get() = "unicase".toJsString().unsafeCast<CanvasFontVariantCaps>()
 public inline val CanvasFontVariantCaps.Companion.TITLING_CAPS: CanvasFontVariantCaps get() = "titling-caps".toJsString().unsafeCast<CanvasFontVariantCaps>()
 
+@JsName("Object")
 public external interface CanvasTextRendering : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -15329,6 +15347,7 @@ public fun ImageEncodeOptions(type: String? = null, quality: Double? = null): Im
     return dictionary
 }
 
+@JsName("Object")
 public external interface OffscreenRenderingContextId : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -15449,6 +15468,7 @@ public abstract external class OffscreenCanvasRenderingContext2D : CanvasSetting
     public open val canvas: OffscreenCanvas
 }
 
+@JsName("Object")
 public external interface PredefinedColorSpace : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -17343,6 +17363,7 @@ public abstract external class Location : JsAny {
     public open val ancestorOrigins: DOMStringList
 }
 
+@JsName("Object")
 public external interface ScrollRestoration : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -17665,6 +17686,7 @@ public fun NavigationResult(committed: Promise<NavigationHistoryEntry>? = null, 
     return dictionary
 }
 
+@JsName("Object")
 public external interface NavigationHistoryBehavior : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -17674,6 +17696,7 @@ public inline val NavigationHistoryBehavior.Companion.AUTO: NavigationHistoryBeh
 public inline val NavigationHistoryBehavior.Companion.PUSH: NavigationHistoryBehavior get() = "push".toJsString().unsafeCast<NavigationHistoryBehavior>()
 public inline val NavigationHistoryBehavior.Companion.REPLACE: NavigationHistoryBehavior get() = "replace".toJsString().unsafeCast<NavigationHistoryBehavior>()
 
+@JsName("Object")
 public external interface NavigationType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -18084,6 +18107,7 @@ public fun NavigationInterceptOptions(precommitHandler: ((NavigationPrecommitCon
     return dictionary
 }
 
+@JsName("Object")
 public external interface NavigationFocusReset : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -18092,6 +18116,7 @@ public external interface NavigationFocusReset : JsAny {
 public inline val NavigationFocusReset.Companion.AFTER_TRANSITION: NavigationFocusReset get() = "after-transition".toJsString().unsafeCast<NavigationFocusReset>()
 public inline val NavigationFocusReset.Companion.MANUAL: NavigationFocusReset get() = "manual".toJsString().unsafeCast<NavigationFocusReset>()
 
+@JsName("Object")
 public external interface NavigationScrollBehavior : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -19634,6 +19659,7 @@ public external interface WindowOrWorkerGlobalScope : JsAny {
     public val indexedDB: IDBFactory
 }
 
+@JsName("Object")
 public external interface SanitizerPresets : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -19714,6 +19740,7 @@ public open external class DOMParser : JsAny {
     public open fun parseFromString(string: String, type: DOMParserSupportedType): Document
 }
 
+@JsName("Object")
 public external interface DOMParserSupportedType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -20435,6 +20462,7 @@ public abstract external class MimeType : JsAny {
     public open val enabledPlugin: Plugin
 }
 
+@JsName("Object")
 public external interface ImageDataPixelFormat : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -20569,6 +20597,7 @@ public abstract external class ImageBitmap : CanvasImageSource, TexImageSource {
     public open fun close()
 }
 
+@JsName("Object")
 public external interface ImageOrientation : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -20577,6 +20606,7 @@ public external interface ImageOrientation : JsAny {
 public inline val ImageOrientation.Companion.FROM_IMAGE: ImageOrientation get() = "from-image".toJsString().unsafeCast<ImageOrientation>()
 public inline val ImageOrientation.Companion.FLIP_Y: ImageOrientation get() = "flipY".toJsString().unsafeCast<ImageOrientation>()
 
+@JsName("Object")
 public external interface PremultiplyAlpha : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -20586,6 +20616,7 @@ public inline val PremultiplyAlpha.Companion.NONE: PremultiplyAlpha get() = "non
 public inline val PremultiplyAlpha.Companion.PREMULTIPLY: PremultiplyAlpha get() = "premultiply".toJsString().unsafeCast<PremultiplyAlpha>()
 public inline val PremultiplyAlpha.Companion.DEFAULT: PremultiplyAlpha get() = "default".toJsString().unsafeCast<PremultiplyAlpha>()
 
+@JsName("Object")
 public external interface ColorSpaceConversion : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -20594,6 +20625,7 @@ public external interface ColorSpaceConversion : JsAny {
 public inline val ColorSpaceConversion.Companion.NONE: ColorSpaceConversion get() = "none".toJsString().unsafeCast<ColorSpaceConversion>()
 public inline val ColorSpaceConversion.Companion.DEFAULT: ColorSpaceConversion get() = "default".toJsString().unsafeCast<ColorSpaceConversion>()
 
+@JsName("Object")
 public external interface ResizeQuality : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -21344,6 +21376,7 @@ public fun WorkerOptions(name: String? = null, type: WorkerType? = null, credent
     return dictionary
 }
 
+@JsName("Object")
 public external interface WorkerType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

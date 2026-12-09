@@ -161,6 +161,7 @@ public fun GamepadTouch(touchId: Int? = null, surfaceId: Byte? = null, position:
     return dictionary
 }
 
+@JsName("Object")
 public external interface GamepadMappingType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -210,6 +211,7 @@ public abstract external class GamepadHapticActuator : JsAny {
     public open fun reset(): Promise<GamepadHapticsResult>
 }
 
+@JsName("Object")
 public external interface GamepadHapticsResult : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -218,6 +220,7 @@ public external interface GamepadHapticsResult : JsAny {
 public inline val GamepadHapticsResult.Companion.COMPLETE: GamepadHapticsResult get() = "complete".toJsString().unsafeCast<GamepadHapticsResult>()
 public inline val GamepadHapticsResult.Companion.PREEMPTED: GamepadHapticsResult get() = "preempted".toJsString().unsafeCast<GamepadHapticsResult>()
 
+@JsName("Object")
 public external interface GamepadHapticEffectType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

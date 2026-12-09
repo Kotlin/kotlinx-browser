@@ -81,7 +81,9 @@ built-ins (`kotlinx.browser.typedarrays`), `ItemArrayLike` and `JsObjects.kt`.
 ## Runtime facts that shaped the generator
 
 - An `external interface`'s companion is **not read on Wasm** (values are `0`) and on JS needs a global named after
-  the interface. Interface constants are therefore `inline` extensions holding the IDL value.
+  the interface. Interface constants are therefore `inline` extensions holding the IDL value, and every interface
+  with a companion (enums included) has `@JsName("Object")`, so a companion used as a value (a user's non-inline
+  extension on it, `with(RequestMode)`) is not a `ReferenceError` on JS.
 - On Wasm, casting to an external class is an `instanceof` check against its JS global, which may not exist. Use
   `unsafeCast` in tests and helpers.
 - On Wasm, the declared types of a `js()` function decide the conversion at the boundary, so `JsObjects.kt` has one

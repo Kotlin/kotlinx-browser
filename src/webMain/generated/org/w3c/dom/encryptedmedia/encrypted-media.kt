@@ -15,6 +15,7 @@ import kotlin.js.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 
+@JsName("Object")
 public external interface MediaKeysRequirement : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -99,6 +100,7 @@ public abstract external class MediaKeySystemAccess : JsAny {
     public open fun createMediaKeys(): Promise<MediaKeys>
 }
 
+@JsName("Object")
 public external interface MediaKeySessionType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -160,6 +162,7 @@ public fun MediaKeysPolicy(minHdcpVersion: String? = null): MediaKeysPolicy {
     return dictionary
 }
 
+@JsName("Object")
 public external interface MediaKeySessionClosedReason : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -339,6 +342,7 @@ public abstract external class MediaKeyStatusMap : JsAny {
     public open fun get(keyId: BufferDataSource): MediaKeyStatus?
 }
 
+@JsName("Object")
 public external interface MediaKeyStatus : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -353,6 +357,7 @@ public inline val MediaKeyStatus.Companion.USABLE_IN_FUTURE: MediaKeyStatus get(
 public inline val MediaKeyStatus.Companion.STATUS_PENDING: MediaKeyStatus get() = "status-pending".toJsString().unsafeCast<MediaKeyStatus>()
 public inline val MediaKeyStatus.Companion.INTERNAL_ERROR: MediaKeyStatus get() = "internal-error".toJsString().unsafeCast<MediaKeyStatus>()
 
+@JsName("Object")
 public external interface MediaKeyMessageType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

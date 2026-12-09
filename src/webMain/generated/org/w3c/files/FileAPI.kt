@@ -116,6 +116,7 @@ public open external class Blob : ImageBitmapSource, UnionBlobOrMediaSource {
     public open fun bytes(): Promise<Uint8Array>
 }
 
+@JsName("Object")
 public external interface EndingType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

@@ -84,6 +84,7 @@ public abstract external class ServiceWorker : EventTarget, AbstractWorker, Mess
     public open var onstatechange: ((Event) -> Unit)?
 }
 
+@JsName("Object")
 public external interface ServiceWorkerState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -228,6 +229,7 @@ public abstract external class ServiceWorkerRegistration : EventTarget {
     public open fun getNotifications(filter: GetNotificationOptions = definedExternally): Promise<JsArray<Notification>>
 }
 
+@JsName("Object")
 public external interface ServiceWorkerUpdateViaCache : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -678,6 +680,7 @@ public abstract external class WindowClient : Client {
     public open fun navigate(url: String): Promise<WindowClient?>
 }
 
+@JsName("Object")
 public external interface FrameType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -752,6 +755,7 @@ public fun ClientQueryOptions(includeUncontrolled: Boolean? = null, type: Client
     return dictionary
 }
 
+@JsName("Object")
 public external interface ClientType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -903,6 +907,7 @@ public fun RouterSourceDict(cacheName: String? = null): RouterSourceDict {
     return dictionary
 }
 
+@JsName("Object")
 public external interface RunningStatus : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -911,6 +916,7 @@ public external interface RunningStatus : JsAny {
 public inline val RunningStatus.Companion.RUNNING: RunningStatus get() = "running".toJsString().unsafeCast<RunningStatus>()
 public inline val RunningStatus.Companion.NOT_RUNNING: RunningStatus get() = "not-running".toJsString().unsafeCast<RunningStatus>()
 
+@JsName("Object")
 public external interface RouterSourceEnum : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

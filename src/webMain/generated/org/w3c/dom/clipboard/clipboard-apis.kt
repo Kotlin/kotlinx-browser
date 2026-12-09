@@ -190,6 +190,7 @@ public open external class ClipboardItem : JsAny {
     }
 }
 
+@JsName("Object")
 public external interface PresentationStyle : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

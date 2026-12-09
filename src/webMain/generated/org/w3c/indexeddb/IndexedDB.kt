@@ -96,6 +96,7 @@ public abstract external class IDBRequest : EventTarget {
     public open var onerror: ((Event) -> Unit)?
 }
 
+@JsName("Object")
 public external interface IDBRequestReadyState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -380,6 +381,7 @@ public abstract external class IDBDatabase : EventTarget {
     public open var onversionchange: ((IDBVersionChangeEvent) -> Unit)?
 }
 
+@JsName("Object")
 public external interface IDBTransactionDurability : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -1028,6 +1030,7 @@ public abstract external class IDBCursor : UnionIDBCursorOrIDBIndexOrIDBObjectSt
     public open fun delete(): IDBRequest
 }
 
+@JsName("Object")
 public external interface IDBCursorDirection : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -1182,6 +1185,7 @@ public abstract external class IDBTransaction : EventTarget {
     public open var onerror: ((Event) -> Unit)?
 }
 
+@JsName("Object")
 public external interface IDBTransactionMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

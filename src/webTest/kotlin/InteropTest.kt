@@ -98,6 +98,18 @@ class InteropTest {
         assertEquals(-1.0, WebGL2RenderingContextBase.TIMEOUT_IGNORED)
     }
 
+    /**
+     * The companion of an enum or of an interface with constants can be used as a value: on JS it would otherwise be
+     * a reference to a missing global (`ReferenceError: RequestMode is not defined`), which `@JsName("Object")` avoids.
+     * Node has none of these globals.
+     */
+    @Test
+    fun companionsAreValues() {
+        assertEquals("cors", RequestMode.describe(RequestMode.CORS))
+        assertEquals(1, with(NodeFilter) { FILTER_ACCEPT.toInt() })
+        assertEquals(0x4000, WebGLRenderingContextBase.describe())
+    }
+
     /** A timer handler is a `() -> Unit` (KT-60392): JS may call it with arguments and ignores what it returns. */
     @Test
     fun timerHandlerIgnoresArguments() {
@@ -107,3 +119,7 @@ class InteropTest {
         assertEquals(1, calls)
     }
 }
+
+// Not inline, so the companion is passed as a value.
+private fun RequestMode.Companion.describe(mode: RequestMode): String = mode.toString()
+private fun WebGLRenderingContextBase.Companion.describe(): Int = COLOR_BUFFER_BIT

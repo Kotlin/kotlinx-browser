@@ -10,6 +10,7 @@ package org.w3c.fetch
 
 import kotlin.js.*
 
+@JsName("Object")
 public external interface ReferrerPolicy : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

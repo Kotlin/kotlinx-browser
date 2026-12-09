@@ -533,6 +533,7 @@ public fun RequestInit(method: String? = null, headers: JsAny? = null, body: JsA
     return dictionary
 }
 
+@JsName("Object")
 public external interface RequestDestination : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -561,6 +562,7 @@ public inline val RequestDestination.Companion.VIDEO: RequestDestination get() =
 public inline val RequestDestination.Companion.WORKER: RequestDestination get() = "worker".toJsString().unsafeCast<RequestDestination>()
 public inline val RequestDestination.Companion.XSLT: RequestDestination get() = "xslt".toJsString().unsafeCast<RequestDestination>()
 
+@JsName("Object")
 public external interface RequestMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -571,6 +573,7 @@ public inline val RequestMode.Companion.SAME_ORIGIN: RequestMode get() = "same-o
 public inline val RequestMode.Companion.NO_CORS: RequestMode get() = "no-cors".toJsString().unsafeCast<RequestMode>()
 public inline val RequestMode.Companion.CORS: RequestMode get() = "cors".toJsString().unsafeCast<RequestMode>()
 
+@JsName("Object")
 public external interface RequestCredentials : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -580,6 +583,7 @@ public inline val RequestCredentials.Companion.OMIT: RequestCredentials get() = 
 public inline val RequestCredentials.Companion.SAME_ORIGIN: RequestCredentials get() = "same-origin".toJsString().unsafeCast<RequestCredentials>()
 public inline val RequestCredentials.Companion.INCLUDE: RequestCredentials get() = "include".toJsString().unsafeCast<RequestCredentials>()
 
+@JsName("Object")
 public external interface RequestCache : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -592,6 +596,7 @@ public inline val RequestCache.Companion.NO_CACHE: RequestCache get() = "no-cach
 public inline val RequestCache.Companion.FORCE_CACHE: RequestCache get() = "force-cache".toJsString().unsafeCast<RequestCache>()
 public inline val RequestCache.Companion.ONLY_IF_CACHED: RequestCache get() = "only-if-cached".toJsString().unsafeCast<RequestCache>()
 
+@JsName("Object")
 public external interface RequestRedirect : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -601,6 +606,7 @@ public inline val RequestRedirect.Companion.FOLLOW: RequestRedirect get() = "fol
 public inline val RequestRedirect.Companion.ERROR: RequestRedirect get() = "error".toJsString().unsafeCast<RequestRedirect>()
 public inline val RequestRedirect.Companion.MANUAL: RequestRedirect get() = "manual".toJsString().unsafeCast<RequestRedirect>()
 
+@JsName("Object")
 public external interface RequestDuplex : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -608,6 +614,7 @@ public external interface RequestDuplex : JsAny {
 
 public inline val RequestDuplex.Companion.HALF: RequestDuplex get() = "half".toJsString().unsafeCast<RequestDuplex>()
 
+@JsName("Object")
 public external interface RequestPriority : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -904,6 +911,7 @@ public fun ResponseInit(status: Short? = null, statusText: String? = null, heade
     return dictionary
 }
 
+@JsName("Object")
 public external interface ResponseType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

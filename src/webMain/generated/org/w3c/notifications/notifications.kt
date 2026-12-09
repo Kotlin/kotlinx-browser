@@ -303,6 +303,7 @@ public fun NotificationOptions(dir: NotificationDirection? = null, lang: String?
     return dictionary
 }
 
+@JsName("Object")
 public external interface NotificationPermission : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -312,6 +313,7 @@ public inline val NotificationPermission.Companion.DEFAULT: NotificationPermissi
 public inline val NotificationPermission.Companion.DENIED: NotificationPermission get() = "denied".toJsString().unsafeCast<NotificationPermission>()
 public inline val NotificationPermission.Companion.GRANTED: NotificationPermission get() = "granted".toJsString().unsafeCast<NotificationPermission>()
 
+@JsName("Object")
 public external interface NotificationDirection : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

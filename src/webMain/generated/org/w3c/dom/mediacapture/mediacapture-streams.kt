@@ -328,6 +328,7 @@ public abstract external class MediaStreamTrack : EventTarget {
     public open fun applyConstraints(constraints: MediaTrackConstraints = definedExternally): Promise<JsAny?>
 }
 
+@JsName("Object")
 public external interface MediaStreamTrackState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -522,6 +523,7 @@ public fun MediaTrackSettings(width: Int? = null, height: Int? = null, aspectRat
     return dictionary
 }
 
+@JsName("Object")
 public external interface VideoFacingModeEnum : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -532,6 +534,7 @@ public inline val VideoFacingModeEnum.Companion.ENVIRONMENT: VideoFacingModeEnum
 public inline val VideoFacingModeEnum.Companion.LEFT: VideoFacingModeEnum get() = "left".toJsString().unsafeCast<VideoFacingModeEnum>()
 public inline val VideoFacingModeEnum.Companion.RIGHT: VideoFacingModeEnum get() = "right".toJsString().unsafeCast<VideoFacingModeEnum>()
 
+@JsName("Object")
 public external interface VideoResizeModeEnum : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -540,6 +543,7 @@ public external interface VideoResizeModeEnum : JsAny {
 public inline val VideoResizeModeEnum.Companion.NONE: VideoResizeModeEnum get() = "none".toJsString().unsafeCast<VideoResizeModeEnum>()
 public inline val VideoResizeModeEnum.Companion.CROP_AND_SCALE: VideoResizeModeEnum get() = "crop-and-scale".toJsString().unsafeCast<VideoResizeModeEnum>()
 
+@JsName("Object")
 public external interface EchoCancellationModeEnum : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -776,6 +780,7 @@ public abstract external class MediaDeviceInfo : JsAny {
     public open fun toJSON(): JsAny
 }
 
+@JsName("Object")
 public external interface MediaDeviceKind : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

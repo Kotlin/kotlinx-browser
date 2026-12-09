@@ -244,6 +244,7 @@ private class SpecFile(
         val isClass = shape.kind != ShapeKind.INTERFACE
 
         kdoc(docs.ofDefinition(i.name), i.extAttrs)
+        if (!isClass && i.members.any { it is IdlConstant }) line(JS_NAME_FOR_COMPANION)
         block("public ${modifier}external $keyword ${i.name} : ${supertypes(shape)}") {
             if (shape.kind == ShapeKind.OPEN_CLASS) {
                 i.members
@@ -420,10 +421,11 @@ private class SpecFile(
     /**
      * An enum: an `external interface` whose values are `JsString`s, each an extension `val` on its companion
      * (`RequestMode.CORS`). The companion of an external interface needs `COMPANION_OBJECT_IN_EXTERNAL_INTERFACE`
-     * suppressed (Key Decision 13).
+     * suppressed (Key Decision 13), and [JS_NAME_FOR_COMPANION].
      */
     private fun printEnum(e: IdlEnum) {
         kdoc(docs.ofDefinition(e.name), e.extAttrs)
+        line(JS_NAME_FOR_COMPANION)
         block("public external interface ${e.name} : ${type(KotlinType.Named(JS_ANY))}") {
             line("@Suppress(\"COMPANION_OBJECT_IN_EXTERNAL_INTERFACE\")")
             line("public companion object")
@@ -840,3 +842,12 @@ private class SpecFile(
         line()
     }
 }
+
+/**
+ * Printed on every external interface with a companion (enums, and interfaces with constants). On JS such a companion
+ * is a reference to a JS global named after the interface, which enums and mixins do not have, so code that uses the
+ * companion as a value (a user's own non-inline `fun RequestMode.Companion.parse(...)`, `with(RequestMode) { … }`)
+ * throws `ReferenceError`. Renaming the interface for JS makes the companion `Object`, which always exists; nothing
+ * reads members from it, since every value is an inline extension. Wasm ignores it. Verified by `InteropTest`.
+ */
+private const val JS_NAME_FOR_COMPANION = "@JsName(\"Object\")"

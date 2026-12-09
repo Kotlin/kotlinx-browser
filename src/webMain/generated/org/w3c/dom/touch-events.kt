@@ -14,6 +14,7 @@ package org.w3c.dom
 import kotlin.js.*
 import org.w3c.dom.events.*
 
+@JsName("Object")
 public external interface TouchType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

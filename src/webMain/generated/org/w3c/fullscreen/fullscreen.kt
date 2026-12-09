@@ -11,6 +11,7 @@ package org.w3c.fullscreen
 import kotlin.js.*
 import org.w3c.dom.*
 
+@JsName("Object")
 public external interface FullscreenNavigationUI : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -20,6 +21,7 @@ public inline val FullscreenNavigationUI.Companion.AUTO: FullscreenNavigationUI 
 public inline val FullscreenNavigationUI.Companion.SHOW: FullscreenNavigationUI get() = "show".toJsString().unsafeCast<FullscreenNavigationUI>()
 public inline val FullscreenNavigationUI.Companion.HIDE: FullscreenNavigationUI get() = "hide".toJsString().unsafeCast<FullscreenNavigationUI>()
 
+@JsName("Object")
 public external interface FullscreenKeyboardLock : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

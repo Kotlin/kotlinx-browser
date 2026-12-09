@@ -274,6 +274,7 @@ public open external class Animation : EventTarget {
     public open fun commitStyles()
 }
 
+@JsName("Object")
 public external interface AnimationPlayState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -284,6 +285,7 @@ public inline val AnimationPlayState.Companion.RUNNING: AnimationPlayState get()
 public inline val AnimationPlayState.Companion.PAUSED: AnimationPlayState get() = "paused".toJsString().unsafeCast<AnimationPlayState>()
 public inline val AnimationPlayState.Companion.FINISHED: AnimationPlayState get() = "finished".toJsString().unsafeCast<AnimationPlayState>()
 
+@JsName("Object")
 public external interface AnimationReplaceState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -374,6 +376,7 @@ public fun OptionalEffectTiming(delay: Double? = null, endDelay: Double? = null,
     return dictionary
 }
 
+@JsName("Object")
 public external interface FillMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -385,6 +388,7 @@ public inline val FillMode.Companion.BACKWARDS: FillMode get() = "backwards".toJ
 public inline val FillMode.Companion.BOTH: FillMode get() = "both".toJsString().unsafeCast<FillMode>()
 public inline val FillMode.Companion.AUTO: FillMode get() = "auto".toJsString().unsafeCast<FillMode>()
 
+@JsName("Object")
 public external interface PlaybackDirection : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -575,6 +579,7 @@ public fun KeyframeEffectOptions(fill: FillMode? = null, iterationStart: Double?
     return dictionary
 }
 
+@JsName("Object")
 public external interface CompositeOperation : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -584,6 +589,7 @@ public inline val CompositeOperation.Companion.REPLACE: CompositeOperation get()
 public inline val CompositeOperation.Companion.ADD: CompositeOperation get() = "add".toJsString().unsafeCast<CompositeOperation>()
 public inline val CompositeOperation.Companion.ACCUMULATE: CompositeOperation get() = "accumulate".toJsString().unsafeCast<CompositeOperation>()
 
+@JsName("Object")
 public external interface CompositeOperationOrAuto : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

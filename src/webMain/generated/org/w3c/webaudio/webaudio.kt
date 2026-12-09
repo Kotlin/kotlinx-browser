@@ -16,6 +16,7 @@ import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 import org.w3c.dom.mediacapture.*
 
+@JsName("Object")
 public external interface AudioContextState : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -26,6 +27,7 @@ public inline val AudioContextState.Companion.RUNNING: AudioContextState get() =
 public inline val AudioContextState.Companion.CLOSED: AudioContextState get() = "closed".toJsString().unsafeCast<AudioContextState>()
 public inline val AudioContextState.Companion.INTERRUPTED: AudioContextState get() = "interrupted".toJsString().unsafeCast<AudioContextState>()
 
+@JsName("Object")
 public external interface AudioContextRenderSizeCategory : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -326,6 +328,7 @@ public abstract external class BaseAudioContext : EventTarget {
     public open fun decodeAudioData(audioData: ArrayBuffer, successCallback: ((AudioBuffer) -> Unit)? = definedExternally, errorCallback: ((DOMException) -> Unit)? = definedExternally): Promise<AudioBuffer>
 }
 
+@JsName("Object")
 public external interface AudioContextLatencyCategory : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -335,6 +338,7 @@ public inline val AudioContextLatencyCategory.Companion.BALANCED: AudioContextLa
 public inline val AudioContextLatencyCategory.Companion.INTERACTIVE: AudioContextLatencyCategory get() = "interactive".toJsString().unsafeCast<AudioContextLatencyCategory>()
 public inline val AudioContextLatencyCategory.Companion.PLAYBACK: AudioContextLatencyCategory get() = "playback".toJsString().unsafeCast<AudioContextLatencyCategory>()
 
+@JsName("Object")
 public external interface AudioSinkType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -1001,6 +1005,7 @@ public abstract external class AudioNode : EventTarget {
     public open var channelInterpretation: ChannelInterpretation
 }
 
+@JsName("Object")
 public external interface ChannelCountMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -1010,6 +1015,7 @@ public inline val ChannelCountMode.Companion.MAX: ChannelCountMode get() = "max"
 public inline val ChannelCountMode.Companion.CLAMPED_MAX: ChannelCountMode get() = "clamped-max".toJsString().unsafeCast<ChannelCountMode>()
 public inline val ChannelCountMode.Companion.EXPLICIT: ChannelCountMode get() = "explicit".toJsString().unsafeCast<ChannelCountMode>()
 
+@JsName("Object")
 public external interface ChannelInterpretation : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -1032,6 +1038,7 @@ public fun AudioNodeOptions(channelCount: Int? = null, channelCountMode: Channel
     return dictionary
 }
 
+@JsName("Object")
 public external interface AutomationRate : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -1675,6 +1682,7 @@ public fun AudioProcessingEventInit(playbackTime: Double, inputBuffer: AudioBuff
     return dictionary
 }
 
+@JsName("Object")
 public external interface BiquadFilterType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -2340,6 +2348,7 @@ public fun MediaStreamTrackAudioSourceOptions(mediaStreamTrack: MediaStreamTrack
     return dictionary
 }
 
+@JsName("Object")
 public external interface OscillatorType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -2432,6 +2441,7 @@ public fun OscillatorOptions(channelCount: Int? = null, channelCountMode: Channe
     return dictionary
 }
 
+@JsName("Object")
 public external interface PanningModelType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -2440,6 +2450,7 @@ public external interface PanningModelType : JsAny {
 public inline val PanningModelType.Companion.EQUALPOWER: PanningModelType get() = "equalpower".toJsString().unsafeCast<PanningModelType>()
 public inline val PanningModelType.Companion.HRTF: PanningModelType get() = "HRTF".toJsString().unsafeCast<PanningModelType>()
 
+@JsName("Object")
 public external interface DistanceModelType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -2801,6 +2812,7 @@ public fun StereoPannerOptions(channelCount: Int? = null, channelCountMode: Chan
     return dictionary
 }
 
+@JsName("Object")
 public external interface OverSampleType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

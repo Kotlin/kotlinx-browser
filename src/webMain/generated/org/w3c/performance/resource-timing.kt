@@ -282,6 +282,7 @@ public abstract external class PerformanceResourceTiming : PerformanceEntry {
     override fun toJSON(): JsAny
 }
 
+@JsName("Object")
 public external interface RenderBlockingStatusType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

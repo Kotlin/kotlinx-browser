@@ -135,7 +135,7 @@ The lowerings, briefly:
 |---|---|
 | interface | `external open/abstract class`, or `external interface` for mixins and callback interfaces |
 | dictionary | `external interface X : Parent` with a `var` per field, plus a factory `fun X(...)`. Inherited fields come first, least derived first; required fields have no default. The factory only sets the arguments that are not `null`, so absent members stay absent |
-| enum | `external interface X : JsAny` with an empty companion; each value is `inline val X.Companion.V: X` (`RequestMode.CORS`) |
+| enum | `@JsName("Object") external interface X : JsAny` with an empty companion; each value is `inline val X.Companion.V: X` (`RequestMode.CORS`). The `@JsName` points the companion at the JS global `Object`, because enums have no global of their own |
 | constant on a class | `val` in the class companion, read from the JS class |
 | constant on an interface | `inline val X.Companion.NAME: T get() = <IDL value>`, because an external interface's companion is not usable on Wasm |
 | special getter/setter | `operator fun X.get/set` extension over the helpers in `JsObjects.kt` |

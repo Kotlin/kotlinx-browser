@@ -4005,6 +4005,7 @@ public abstract external class ShadowRoot : DocumentFragment, DocumentOrShadowRo
     }
 }
 
+@JsName("Object")
 public external interface ShadowRootMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -4013,6 +4014,7 @@ public external interface ShadowRootMode : JsAny {
 public inline val ShadowRootMode.Companion.OPEN: ShadowRootMode get() = "open".toJsString().unsafeCast<ShadowRootMode>()
 public inline val ShadowRootMode.Companion.CLOSED: ShadowRootMode get() = "closed".toJsString().unsafeCast<ShadowRootMode>()
 
+@JsName("Object")
 public external interface SlotAssignmentMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -6301,6 +6303,7 @@ public abstract external class TreeWalker : JsAny {
     public open fun nextNode(): Node?
 }
 
+@JsName("Object")
 public external interface NodeFilter : JsAny {
     public fun acceptNode(node: Node): Short
 

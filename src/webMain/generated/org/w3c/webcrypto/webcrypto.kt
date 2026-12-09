@@ -79,6 +79,7 @@ public fun KeyAlgorithm(name: String): KeyAlgorithm {
     return dictionary
 }
 
+@JsName("Object")
 public external interface KeyType : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object

@@ -8183,6 +8183,7 @@ public fun RequestInit(method: String? = null, headers: JsAny? = null, body: JsA
     return dictionary
 }
 
+@JsName("Object")
 public external interface RequestMode : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
@@ -8193,6 +8194,7 @@ public inline val RequestMode.Companion.SAME_ORIGIN: RequestMode get() = "same-o
 public inline val RequestMode.Companion.NO_CORS: RequestMode get() = "no-cors".toJsString().unsafeCast<RequestMode>()
 public inline val RequestMode.Companion.CORS: RequestMode get() = "cors".toJsString().unsafeCast<RequestMode>()
 
+@JsName("Object")
 public external interface RequestCredentials : JsAny {
     @Suppress("COMPANION_OBJECT_IN_EXTERNAL_INTERFACE")
     public companion object
