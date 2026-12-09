@@ -236,7 +236,8 @@ check against that class's JS global, and it throws if the browser has no such g
 - About 200 declarations the old snapshot did not have, among them Streams, `AbortController`, `OffscreenCanvas`,
   WebGL 2, the Navigation API, `ElementInternals`, the HTML Sanitizer API and popovers.
 - APIs the old version did not cover at all, each in its own package: Web Animations (`org.w3c.animations`,
-  `element.animate(...)`), Web Crypto (`org.w3c.webcrypto`, `window.crypto`), IndexedDB (`org.w3c.indexeddb`),
+  `element.animate(...)`, with the timing of Web Animations Level 2; `duration` is `JsAny?` because it can be
+  `"auto"`, so pass `1000.0.toJsNumber()`), Web Crypto (`org.w3c.webcrypto`, `window.crypto`), IndexedDB (`org.w3c.indexeddb`),
   Gamepad (`org.w3c.gamepad`), Web Audio (`org.w3c.webaudio`) and Encoding (`org.w3c.encoding`,
   `TextEncoder`, `TextDecoder`) and CSS Font Loading (`org.w3c.css.fonts`, `FontFace`, `document.fonts`).
 - `on…` handlers typed with the event actually fired: `onclick: ((PointerEvent) -> Unit)?`.

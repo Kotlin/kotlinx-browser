@@ -53,6 +53,9 @@ val SPEC_ALLOWLIST: List<SpecEntry> = listOf(
     SpecEntry("performance-timeline", "org.w3c.performance"),
     SpecEntry("resource-timing", "org.w3c.performance"),
     SpecEntry("web-animations", "org.w3c.animations"),
+    // Level 2 holds the timing members (Animation.startTime/currentTime, EffectTiming.duration/delay) and
+    // AnimationPlaybackEvent since webref moved them out of level 1.
+    SpecEntry("web-animations-2", "org.w3c.animations"),
     SpecEntry("webcrypto", "org.w3c.webcrypto"),
     SpecEntry("IndexedDB", "org.w3c.indexeddb"),
     SpecEntry("gamepad", "org.w3c.gamepad"),
@@ -86,6 +89,11 @@ val EXCLUDED_SPECS: List<ExcludedSpec> = listOf(
     ExcludedSpec("permissions", "Permissions API is not part of the basic surface yet."),
     ExcludedSpec("urlpattern", "URLPattern is not part of the basic surface yet."),
     ExcludedSpec("mathml-core", "MathML is not part of the basic surface."),
+    ExcludedSpec(
+        "css-typed-om",
+        "CSS Typed OM is not part of the basic surface yet; dropping CSSNumericValue makes web-animations-2's CSSNumberish times Double, as document timelines report them."
+    ),
+    ExcludedSpec("animation-triggers", "Animation triggers are a draft; Animation.trigger and the trigger option are left out."),
 )
 
 /** A type defined by no spec in the corpus (an ECMAScript built-in) that is deliberately not provided. */

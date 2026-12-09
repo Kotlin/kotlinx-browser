@@ -55,6 +55,7 @@ html: removed from dictionary PageRevealEventInit: ViewTransition? viewTransitio
 cssom-view: removed CSSPseudoElement includes GeometryUtils: depends on CSSPseudoElement
 cssom-view: dropped union alternative CSSPseudoElement in typedef GeometryNode: typedef (Text or Element or CSSPseudoElement or Document) GeometryNode;
 SVG: dropped union alternative CSSPseudoElement in interface ShadowAnimation: constructor(Animation source, (Element or CSSPseudoElement) newTarget);
+web-animations-2: dropped union alternative CSSPseudoElement in callback EffectCallback: callback EffectCallback = undefined (double? progress, (Element or CSSPseudoElement) currentTarget, Animation animation);
 
 ## spec webgpu — WebGPU is not part of the basic surface.
 html: dropped union alternative GPUCanvasContext in typedef RenderingContext: typedef (CanvasRenderingContext2D or ImageBitmapRenderingContext or WebGLRenderingContext or WebGL2RenderingContext or GPUCanvasContext) RenderingContext;
@@ -69,10 +70,35 @@ mediacapture-streams: removed dictionary CameraDevicePermissionDescriptor: depen
 clipboard-apis: removed dictionary ClipboardPermissionDescriptor: depends on PermissionDescriptor
 
 ## spec urlpattern — URLPattern is not part of the basic surface yet.
-service-workers: removed from dictionary RouterCondition: URLPatternCompatible urlPattern;
+service-workers: dropped union alternative URLPatternInit in dictionary RouterCondition: URLPatternCompatible urlPattern;
+service-workers: dropped union alternative URLPattern in dictionary RouterCondition: URLPatternCompatible urlPattern;
 
 ## spec mathml-core — MathML is not part of the basic surface.
 cssom: removed MathMLElement includes ElementCSSInlineStyle: depends on MathMLElement
+
+## spec css-typed-om — CSS Typed OM is not part of the basic surface yet; dropping CSSNumericValue makes web-animations-2's CSSNumberish times Double, as document timelines report them.
+web-animations-2: dropped union alternative CSSNumericValue in partial interface AnimationTimeline: readonly attribute CSSNumberish? currentTime;
+web-animations-2: dropped union alternative CSSNumericValue in partial interface AnimationTimeline: readonly attribute CSSNumberish? duration;
+web-animations-2: dropped union alternative CSSNumericValue in partial interface Animation: attribute CSSNumberish? startTime;
+web-animations-2: dropped union alternative CSSNumericValue in partial interface Animation: attribute CSSNumberish? currentTime;
+web-animations-2: dropped union alternative CSSNumericValue in partial dictionary EffectTiming: (unrestricted double or CSSNumericValue or DOMString) duration = "auto";
+web-animations-2: dropped union alternative CSSNumericValue in partial dictionary ComputedEffectTiming: CSSNumberish startTime;
+web-animations-2: dropped union alternative CSSNumericValue in partial dictionary ComputedEffectTiming: CSSNumberish endTime;
+web-animations-2: dropped union alternative CSSNumericValue in partial dictionary ComputedEffectTiming: CSSNumberish activeDuration;
+web-animations-2: dropped union alternative CSSNumericValue in partial dictionary ComputedEffectTiming: CSSNumberish? localTime;
+web-animations-2: removed from dictionary TimelineRangeOffset: CSSNumericValue offset;
+web-animations-2: dropped union alternative CSSNumericValue in partial dictionary KeyframeAnimationOptions: (TimelineRangeOffset or CSSNumericValue or CSSKeywordValue or DOMString) rangeStart = "normal";
+web-animations-2: dropped union alternative CSSKeywordValue in partial dictionary KeyframeAnimationOptions: (TimelineRangeOffset or CSSNumericValue or CSSKeywordValue or DOMString) rangeStart = "normal";
+web-animations-2: dropped union alternative CSSNumericValue in partial dictionary KeyframeAnimationOptions: (TimelineRangeOffset or CSSNumericValue or CSSKeywordValue or DOMString) rangeEnd = "normal";
+web-animations-2: dropped union alternative CSSKeywordValue in partial dictionary KeyframeAnimationOptions: (TimelineRangeOffset or CSSNumericValue or CSSKeywordValue or DOMString) rangeEnd = "normal";
+web-animations-2: dropped union alternative CSSNumericValue in interface AnimationPlaybackEvent: readonly attribute CSSNumberish? currentTime;
+web-animations-2: dropped union alternative CSSNumericValue in interface AnimationPlaybackEvent: readonly attribute CSSNumberish? timelineTime;
+web-animations-2: dropped union alternative CSSNumericValue in dictionary AnimationPlaybackEventInit: CSSNumberish? currentTime = null;
+web-animations-2: dropped union alternative CSSNumericValue in dictionary AnimationPlaybackEventInit: CSSNumberish? timelineTime = null;
+
+## spec animation-triggers — Animation triggers are a draft; Animation.trigger and the trigger option are left out.
+web-animations-2: removed from partial interface Animation: attribute AnimationTrigger? trigger;
+web-animations-2: removed from partial dictionary KeyframeAnimationOptions: AnimationTrigger? trigger;
 
 ## type Float16Array — Not provided by the hand-written typed arrays yet; ImageData.data stays Uint8ClampedArray as in the legacy API.
 html: dropped union alternative Float16Array in typedef ImageDataArray: typedef (Uint8ClampedArray or Float16Array) ImageDataArray;

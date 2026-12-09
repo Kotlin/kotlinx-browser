@@ -21,7 +21,28 @@ import org.w3c.dom.*
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public abstract external class AnimationTimeline : JsAny
+public abstract external class AnimationTimeline : JsAny {
+    /**
+     * The currentTime read-only property of the Web Animations API's AnimationTimeline interface returns the timeline's
+     * current time in milliseconds, or null if the timeline is inactive.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AnimationTimeline/currentTime)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open val currentTime: Double?
+
+    /**
+     * The duration read-only property of the Web Animations API's AnimationTimeline interface returns the maximum value
+     * for this timeline or null.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AnimationTimeline/duration)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open val duration: Double?
+    public open fun play(effect: AnimationEffect? = definedExternally): Animation
+}
 
 public external interface DocumentTimelineOptions : JsAny {
     public var originTime: Double?
@@ -171,7 +192,7 @@ public open external class Animation : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onfinish: ((Event) -> Unit)?
+    public open var onfinish: ((AnimationPlaybackEvent) -> Unit)?
 
     /**
      * The cancel event of the Animation interface is fired when the Animation.cancel() method is called or when the
@@ -182,7 +203,7 @@ public open external class Animation : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var oncancel: ((Event) -> Unit)?
+    public open var oncancel: ((AnimationPlaybackEvent) -> Unit)?
 
     /**
      * The remove event of the Animation interface fires when the animation is automatically removed by the browser.
@@ -191,7 +212,7 @@ public open external class Animation : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onremove: ((Event) -> Unit)?
+    public open var onremove: ((AnimationPlaybackEvent) -> Unit)?
 
     /**
      * The Web Animations API's cancel() method of the Animation interface clears all KeyframeEffects caused by this
@@ -272,6 +293,37 @@ public open external class Animation : EventTarget {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun commitStyles()
+
+    /**
+     * The Animation.startTime property of the Animation interface is a double-precision floating-point value which
+     * indicates the scheduled time when an animation's playback should begin.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Animation/startTime)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open var startTime: Double?
+
+    /**
+     * The Animation.currentTime property of the Web Animations API returns and sets the current time value of the
+     * animation in milliseconds, whether running or paused.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Animation/currentTime)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open var currentTime: Double?
+
+    /**
+     * The overallProgress read-only property of the Animation interface returns a number between 0 and 1 indicating the
+     * animation's overall progress towards its finished state. This is the overall progress across all of the
+     * animation's iterations, not each individual iteration.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Animation/overallProgress)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open val overallProgress: Double?
 }
 
 @JsName("Object")
@@ -332,6 +384,13 @@ public abstract external class AnimationEffect : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun updateTiming(timing: OptionalEffectTiming = definedExternally)
+    public open val parent: GroupEffect?
+    public open val previousSibling: AnimationEffect?
+    public open val nextSibling: AnimationEffect?
+    public open fun before(vararg effects: AnimationEffect)
+    public open fun after(vararg effects: AnimationEffect)
+    public open fun replace(vararg effects: AnimationEffect)
+    public open fun remove()
 }
 
 public external interface EffectTiming : JsAny {
@@ -340,15 +399,23 @@ public external interface EffectTiming : JsAny {
     public var iterations: Double?
     public var direction: PlaybackDirection?
     public var easing: String?
+    public var delay: Double?
+    public var endDelay: Double?
+    public var playbackRate: Double?
+    public var duration: JsAny?
 }
 
-public fun EffectTiming(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null): EffectTiming {
+public fun EffectTiming(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? = null): EffectTiming {
     val dictionary = newJsObject<EffectTiming>()
     if (fill != null) dictionary.fill = fill
     if (iterationStart != null) dictionary.iterationStart = iterationStart
     if (iterations != null) dictionary.iterations = iterations
     if (direction != null) dictionary.direction = direction
     if (easing != null) dictionary.easing = easing
+    if (delay != null) dictionary.delay = delay
+    if (endDelay != null) dictionary.endDelay = endDelay
+    if (playbackRate != null) dictionary.playbackRate = playbackRate
+    if (duration != null) dictionary.duration = duration
     return dictionary
 }
 
@@ -361,9 +428,10 @@ public external interface OptionalEffectTiming : JsAny {
     public var duration: JsAny?
     public var direction: PlaybackDirection?
     public var easing: String?
+    public var playbackRate: Double?
 }
 
-public fun OptionalEffectTiming(delay: Double? = null, endDelay: Double? = null, fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, duration: JsAny? = null, direction: PlaybackDirection? = null, easing: String? = null): OptionalEffectTiming {
+public fun OptionalEffectTiming(delay: Double? = null, endDelay: Double? = null, fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, duration: JsAny? = null, direction: PlaybackDirection? = null, easing: String? = null, playbackRate: Double? = null): OptionalEffectTiming {
     val dictionary = newJsObject<OptionalEffectTiming>()
     if (delay != null) dictionary.delay = delay
     if (endDelay != null) dictionary.endDelay = endDelay
@@ -373,6 +441,7 @@ public fun OptionalEffectTiming(delay: Double? = null, endDelay: Double? = null,
     if (duration != null) dictionary.duration = duration
     if (direction != null) dictionary.direction = direction
     if (easing != null) dictionary.easing = easing
+    if (playbackRate != null) dictionary.playbackRate = playbackRate
     return dictionary
 }
 
@@ -402,17 +471,29 @@ public inline val PlaybackDirection.Companion.ALTERNATE_REVERSE: PlaybackDirecti
 public external interface ComputedEffectTiming : EffectTiming {
     public var progress: Double?
     public var currentIteration: Double?
+    public var startTime: Double?
+    public var endTime: Double?
+    public var activeDuration: Double?
+    public var localTime: Double?
 }
 
-public fun ComputedEffectTiming(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, progress: Double? = null, currentIteration: Double? = null): ComputedEffectTiming {
+public fun ComputedEffectTiming(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? = null, progress: Double? = null, currentIteration: Double? = null, startTime: Double? = null, endTime: Double? = null, activeDuration: Double? = null, localTime: Double? = null): ComputedEffectTiming {
     val dictionary = newJsObject<ComputedEffectTiming>()
     if (fill != null) dictionary.fill = fill
     if (iterationStart != null) dictionary.iterationStart = iterationStart
     if (iterations != null) dictionary.iterations = iterations
     if (direction != null) dictionary.direction = direction
     if (easing != null) dictionary.easing = easing
+    if (delay != null) dictionary.delay = delay
+    if (endDelay != null) dictionary.endDelay = endDelay
+    if (playbackRate != null) dictionary.playbackRate = playbackRate
+    if (duration != null) dictionary.duration = duration
     if (progress != null) dictionary.progress = progress
     if (currentIteration != null) dictionary.currentIteration = currentIteration
+    if (startTime != null) dictionary.startTime = startTime
+    if (endTime != null) dictionary.endTime = endTime
+    if (activeDuration != null) dictionary.activeDuration = activeDuration
+    if (localTime != null) dictionary.localTime = localTime
     return dictionary
 }
 
@@ -516,6 +597,16 @@ public open external class KeyframeEffect : AnimationEffect {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun setKeyframes(keyframes: JsAny?)
+
+    /**
+     * The iterationComposite property of a KeyframeEffect resolves how the animation's property value changes
+     * accumulate or override each other upon each of the animation's iterations.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/KeyframeEffect/iterationComposite)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open var iterationComposite: IterationCompositeOperation
 }
 
 public external interface BaseComputedKeyframe : JsAny {
@@ -565,17 +656,23 @@ public fun BaseKeyframe(offset: Double? = null, easing: String? = null, composit
 public external interface KeyframeEffectOptions : EffectTiming {
     public var composite: CompositeOperation?
     public var pseudoElement: String?
+    public var iterationComposite: IterationCompositeOperation?
 }
 
-public fun KeyframeEffectOptions(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, composite: CompositeOperation? = null, pseudoElement: String? = null): KeyframeEffectOptions {
+public fun KeyframeEffectOptions(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? = null, composite: CompositeOperation? = null, pseudoElement: String? = null, iterationComposite: IterationCompositeOperation? = null): KeyframeEffectOptions {
     val dictionary = newJsObject<KeyframeEffectOptions>()
     if (fill != null) dictionary.fill = fill
     if (iterationStart != null) dictionary.iterationStart = iterationStart
     if (iterations != null) dictionary.iterations = iterations
     if (direction != null) dictionary.direction = direction
     if (easing != null) dictionary.easing = easing
+    if (delay != null) dictionary.delay = delay
+    if (endDelay != null) dictionary.endDelay = endDelay
+    if (playbackRate != null) dictionary.playbackRate = playbackRate
+    if (duration != null) dictionary.duration = duration
     if (composite != null) dictionary.composite = composite
     if (pseudoElement != null) dictionary.pseudoElement = pseudoElement
+    if (iterationComposite != null) dictionary.iterationComposite = iterationComposite
     return dictionary
 }
 
@@ -646,19 +743,28 @@ public external interface Animatable : JsAny {
 public external interface KeyframeAnimationOptions : KeyframeEffectOptions {
     public var id: String?
     public var timeline: AnimationTimeline?
+    public var rangeStart: JsAny?
+    public var rangeEnd: JsAny?
 }
 
-public fun KeyframeAnimationOptions(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, composite: CompositeOperation? = null, pseudoElement: String? = null, id: String? = null, timeline: AnimationTimeline? = null): KeyframeAnimationOptions {
+public fun KeyframeAnimationOptions(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? = null, composite: CompositeOperation? = null, pseudoElement: String? = null, iterationComposite: IterationCompositeOperation? = null, id: String? = null, timeline: AnimationTimeline? = null, rangeStart: JsAny? = null, rangeEnd: JsAny? = null): KeyframeAnimationOptions {
     val dictionary = newJsObject<KeyframeAnimationOptions>()
     if (fill != null) dictionary.fill = fill
     if (iterationStart != null) dictionary.iterationStart = iterationStart
     if (iterations != null) dictionary.iterations = iterations
     if (direction != null) dictionary.direction = direction
     if (easing != null) dictionary.easing = easing
+    if (delay != null) dictionary.delay = delay
+    if (endDelay != null) dictionary.endDelay = endDelay
+    if (playbackRate != null) dictionary.playbackRate = playbackRate
+    if (duration != null) dictionary.duration = duration
     if (composite != null) dictionary.composite = composite
     if (pseudoElement != null) dictionary.pseudoElement = pseudoElement
+    if (iterationComposite != null) dictionary.iterationComposite = iterationComposite
     if (id != null) dictionary.id = id
     if (timeline != null) dictionary.timeline = timeline
+    if (rangeStart != null) dictionary.rangeStart = rangeStart
+    if (rangeEnd != null) dictionary.rangeEnd = rangeEnd
     return dictionary
 }
 

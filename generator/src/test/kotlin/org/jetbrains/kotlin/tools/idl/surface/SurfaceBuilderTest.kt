@@ -43,6 +43,27 @@ class SurfaceBuilderTest {
         assertEquals(listOf("ext"), r.pruned.map { it.excludedBy })
     }
 
+    /** `CSSNumberish` (`double or CSSNumericValue`, CSS Typed OM) keeps `double` when CSS Typed OM is excluded. */
+    @Test
+    fun typedefOfAnExcludedSpecIsExpandedAndPruned() {
+        val typed = spec(
+            "typed",
+            IdlTypedef("Numberish", IdlUnionType(listOf(t("double"), t("Numeric")), nullable = false), emptyList()),
+            IdlTypedef("OnlyNumeric", t("Numeric"), emptyList()),
+            iface("Numeric"),
+        )
+        val r = build(
+            iface("A", attr("time", t("Numberish", nullable = true)), attr("gone", t("OnlyNumeric"))),
+            exclusions = listOf(Exclusion.Spec("typed", "test")),
+            extra = listOf(typed),
+        )
+        assertEquals(listOf(attr("time", t("double", nullable = true))), r.main("A").members)
+        assertEquals(
+            listOf("dropped union alternative Numeric in interface A", "removed from interface A"),
+            r.pruned.map { it.description.substringBefore(":") },
+        )
+    }
+
     @Test
     fun memberThatCannotBeExpressedIsRemoved() {
         val r = build(iface("A", attr("keep", t("long")), op("drop", t("undefined"), t("Ext"))))

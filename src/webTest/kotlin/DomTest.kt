@@ -215,6 +215,31 @@ class DomTest {
         assertEquals(str(AnimationPlayState.IDLE), str(animation.playState))
     }
 
+    /**
+     * Web Animations timing comes from web-animations-2 (webref moved it out of level 1); `CSSNumberish` times are
+     * `Double` because CSS Typed OM is excluded.
+     */
+    @Test
+    fun animationTiming() {
+        if (!isBrowser()) return
+        val animation = div().animate(null, KeyframeAnimationOptions(duration = 1000.0.toJsNumber(), delay = 100.0))
+        val timing = animation.effect!!.getTiming()
+        assertEquals("1000", str(timing.duration!!))
+        assertEquals(100.0, timing.delay)
+
+        animation.pause()
+        animation.currentTime = 350.0
+        assertEquals(350.0, animation.currentTime)
+        assertEquals(350.0, animation.effect!!.getComputedTiming().localTime)
+        assertEquals(1100.0, animation.effect!!.getComputedTiming().endTime)
+        assertNotNull(document.timeline.currentTime)
+        animation.cancel()
+
+        val event = AnimationPlaybackEvent("finish", AnimationPlaybackEventInit(currentTime = 5.0))
+        assertEquals(5.0, event.currentTime)
+        assertNull(event.timelineTime)
+    }
+
     /** Pointer events carry sub-pixel coordinates, so `clientX` and the like are `Double` (`TYPE_CORRECTIONS`). */
     @Test
     fun fractionalPointerCoordinates() {

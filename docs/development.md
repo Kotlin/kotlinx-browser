@@ -150,8 +150,10 @@ the golden file.
 - **Add a spec:** add a `SpecEntry(spec, package)` to `SPEC_ALLOWLIST` in `Specs.kt`, then regenerate. Specs only
   referenced by allowlisted ones go into the "dependencies" part of the list.
 - **Leave out a spec or a built-in type that an allowlisted spec references:** add it to `EXCLUDED_SPECS` or
-  `EXCLUDED_TYPES` with a reason. References into it are pruned and listed in `surface-report.txt`. An entry that no
-  longer prunes anything fails generation, so the lists can only shrink.
+  `EXCLUDED_TYPES` with a reason. References into it are pruned and listed in `surface-report.txt`: a union loses
+  the excluded alternatives, and a member or definition that cannot be expressed without them is removed. A typedef
+  of an excluded spec is expanded first, so `CSSNumberish` (`double or CSSNumericValue`, CSS Typed OM) becomes
+  `double`. An entry that no longer prunes anything fails generation, so the lists can only shrink.
 - **A member whose IDL type browsers don't follow:** add a `TypeCorrection` to `TYPE_CORRECTIONS` with the reason,
   and a `DomTest` showing the runtime value. An entry that no longer changes anything fails generation.
 - **Packages:** every definition goes into its spec's package; there are no per-definition overrides.

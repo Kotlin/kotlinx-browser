@@ -117,7 +117,12 @@ object SurfaceBuilder {
             IdlSpec(source.spec, source.packageName, definitions)
         }
 
-        val pruner = Pruner(definedIn, excludedSpecs, excludedTypes)
+        val excludedTypedefs = corpus.specs
+            .filter { it.name in excludedSpecs }
+            .flatMap { it.definitions.filterIsInstance<IdlTypedef>() }
+            .associateBy { it.name }
+
+        val pruner = Pruner(definedIn, excludedSpecs, excludedTypes, excludedTypedefs)
         do {
             pruner.startPass(specs)
             specs = specs.map { spec ->
@@ -167,6 +172,11 @@ private class Pruner(
     private val definedIn: Map<String, Set<String>>,
     private val excludedSpecs: Set<String>,
     private val excludedTypes: Set<String>,
+    /**
+     * Typedefs of excluded specs. A reference to one is expanded and pruned like a union written in place, so
+     * `CSSNumberish` (`double or CSSNumericValue`, from CSS Typed OM) keeps `double` instead of removing the member.
+     */
+    private val excludedTypedefs: Map<String, IdlTypedef>,
 ) {
     val pruned = mutableListOf<PrunedItem>()
 
@@ -212,9 +222,21 @@ private class Pruner(
     }
 
     private fun pruneType(type: IdlType, from: String): TypeResult = when (type) {
-        is IdlNamedType -> exclusionOf(type.name, from)
-            ?.let { TypeResult.Dropped(type.name, it) }
-            ?: TypeResult.Kept(type, emptyList())
+        is IdlNamedType -> {
+            val excludedBy = exclusionOf(type.name, from)
+            val typedef = excludedTypedefs[type.name]
+            when {
+                excludedBy == null -> TypeResult.Kept(type, emptyList())
+                typedef == null -> TypeResult.Dropped(type.name, excludedBy)
+                else -> when (val expanded = pruneType(typedef.type, from)) {
+                    is TypeResult.Dropped -> TypeResult.Dropped(type.name, excludedBy)
+                    is TypeResult.Kept -> TypeResult.Kept(
+                        expanded.type.with(expanded.type.nullable || type.nullable, type.extAttrs + expanded.type.extAttrs),
+                        expanded.removed,
+                    )
+                }
+            }
+        }
 
         is IdlGenericType -> {
             val results = type.arguments.map { pruneType(it, from) }

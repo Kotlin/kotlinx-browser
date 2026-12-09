@@ -16,19 +16,64 @@ abstract interface org.khronos.webgl/WebGLContextEventInit : org.w3c.dom/EventIn
         abstract fun <set-statusMessage>(kotlin/String?) // org.khronos.webgl/WebGLContextEventInit.statusMessage.<set-statusMessage>|<set-statusMessage>(kotlin.String?){}[0]
 }
 
+abstract interface org.w3c.animations/AnimationPlaybackEventInit : org.w3c.dom/EventInit { // org.w3c.animations/AnimationPlaybackEventInit|null[0]
+    abstract var currentTime // org.w3c.animations/AnimationPlaybackEventInit.currentTime|{}currentTime[0]
+        abstract fun <get-currentTime>(): kotlin/Double? // org.w3c.animations/AnimationPlaybackEventInit.currentTime.<get-currentTime>|<get-currentTime>(){}[0]
+        abstract fun <set-currentTime>(kotlin/Double?) // org.w3c.animations/AnimationPlaybackEventInit.currentTime.<set-currentTime>|<set-currentTime>(kotlin.Double?){}[0]
+    abstract var timelineTime // org.w3c.animations/AnimationPlaybackEventInit.timelineTime|{}timelineTime[0]
+        abstract fun <get-timelineTime>(): kotlin/Double? // org.w3c.animations/AnimationPlaybackEventInit.timelineTime.<get-timelineTime>|<get-timelineTime>(){}[0]
+        abstract fun <set-timelineTime>(kotlin/Double?) // org.w3c.animations/AnimationPlaybackEventInit.timelineTime.<set-timelineTime>|<set-timelineTime>(kotlin.Double?){}[0]
+}
+
 abstract interface org.w3c.animations/ComputedEffectTiming : org.w3c.animations/EffectTiming { // org.w3c.animations/ComputedEffectTiming|null[0]
+    abstract var activeDuration // org.w3c.animations/ComputedEffectTiming.activeDuration|{}activeDuration[0]
+        abstract fun <get-activeDuration>(): kotlin/Double? // org.w3c.animations/ComputedEffectTiming.activeDuration.<get-activeDuration>|<get-activeDuration>(){}[0]
+        abstract fun <set-activeDuration>(kotlin/Double?) // org.w3c.animations/ComputedEffectTiming.activeDuration.<set-activeDuration>|<set-activeDuration>(kotlin.Double?){}[0]
     abstract var currentIteration // org.w3c.animations/ComputedEffectTiming.currentIteration|{}currentIteration[0]
         abstract fun <get-currentIteration>(): kotlin/Double? // org.w3c.animations/ComputedEffectTiming.currentIteration.<get-currentIteration>|<get-currentIteration>(){}[0]
         abstract fun <set-currentIteration>(kotlin/Double?) // org.w3c.animations/ComputedEffectTiming.currentIteration.<set-currentIteration>|<set-currentIteration>(kotlin.Double?){}[0]
+    abstract var endTime // org.w3c.animations/ComputedEffectTiming.endTime|{}endTime[0]
+        abstract fun <get-endTime>(): kotlin/Double? // org.w3c.animations/ComputedEffectTiming.endTime.<get-endTime>|<get-endTime>(){}[0]
+        abstract fun <set-endTime>(kotlin/Double?) // org.w3c.animations/ComputedEffectTiming.endTime.<set-endTime>|<set-endTime>(kotlin.Double?){}[0]
+    abstract var localTime // org.w3c.animations/ComputedEffectTiming.localTime|{}localTime[0]
+        abstract fun <get-localTime>(): kotlin/Double? // org.w3c.animations/ComputedEffectTiming.localTime.<get-localTime>|<get-localTime>(){}[0]
+        abstract fun <set-localTime>(kotlin/Double?) // org.w3c.animations/ComputedEffectTiming.localTime.<set-localTime>|<set-localTime>(kotlin.Double?){}[0]
     abstract var progress // org.w3c.animations/ComputedEffectTiming.progress|{}progress[0]
         abstract fun <get-progress>(): kotlin/Double? // org.w3c.animations/ComputedEffectTiming.progress.<get-progress>|<get-progress>(){}[0]
         abstract fun <set-progress>(kotlin/Double?) // org.w3c.animations/ComputedEffectTiming.progress.<set-progress>|<set-progress>(kotlin.Double?){}[0]
+    abstract var startTime // org.w3c.animations/ComputedEffectTiming.startTime|{}startTime[0]
+        abstract fun <get-startTime>(): kotlin/Double? // org.w3c.animations/ComputedEffectTiming.startTime.<get-startTime>|<get-startTime>(){}[0]
+        abstract fun <set-startTime>(kotlin/Double?) // org.w3c.animations/ComputedEffectTiming.startTime.<set-startTime>|<set-startTime>(kotlin.Double?){}[0]
 }
 
 abstract interface org.w3c.animations/KeyframeAnimationOptions : org.w3c.animations/KeyframeEffectOptions { // org.w3c.animations/KeyframeAnimationOptions|null[0]
     abstract var id // org.w3c.animations/KeyframeAnimationOptions.id|{}id[0]
         abstract fun <get-id>(): kotlin/String? // org.w3c.animations/KeyframeAnimationOptions.id.<get-id>|<get-id>(){}[0]
         abstract fun <set-id>(kotlin/String?) // org.w3c.animations/KeyframeAnimationOptions.id.<set-id>|<set-id>(kotlin.String?){}[0]
+    abstract var rangeEnd // org.w3c.animations/KeyframeAnimationOptions.rangeEnd|{}rangeEnd[0]
+        // Targets: [js]
+        abstract fun <get-rangeEnd>(): kotlin/Any? // org.w3c.animations/KeyframeAnimationOptions.rangeEnd.<get-rangeEnd>|<get-rangeEnd>(){}[0]
+
+        // Targets: [js]
+        abstract fun <set-rangeEnd>(kotlin/Any?) // org.w3c.animations/KeyframeAnimationOptions.rangeEnd.<set-rangeEnd>|<set-rangeEnd>(kotlin.Any?){}[0]
+
+        // Targets: [wasmJs]
+        abstract fun <get-rangeEnd>(): kotlin.js/JsAny? // org.w3c.animations/KeyframeAnimationOptions.rangeEnd.<get-rangeEnd>|<get-rangeEnd>(){}[0]
+
+        // Targets: [wasmJs]
+        abstract fun <set-rangeEnd>(kotlin.js/JsAny?) // org.w3c.animations/KeyframeAnimationOptions.rangeEnd.<set-rangeEnd>|<set-rangeEnd>(kotlin.js.JsAny?){}[0]
+    abstract var rangeStart // org.w3c.animations/KeyframeAnimationOptions.rangeStart|{}rangeStart[0]
+        // Targets: [js]
+        abstract fun <get-rangeStart>(): kotlin/Any? // org.w3c.animations/KeyframeAnimationOptions.rangeStart.<get-rangeStart>|<get-rangeStart>(){}[0]
+
+        // Targets: [js]
+        abstract fun <set-rangeStart>(kotlin/Any?) // org.w3c.animations/KeyframeAnimationOptions.rangeStart.<set-rangeStart>|<set-rangeStart>(kotlin.Any?){}[0]
+
+        // Targets: [wasmJs]
+        abstract fun <get-rangeStart>(): kotlin.js/JsAny? // org.w3c.animations/KeyframeAnimationOptions.rangeStart.<get-rangeStart>|<get-rangeStart>(){}[0]
+
+        // Targets: [wasmJs]
+        abstract fun <set-rangeStart>(kotlin.js/JsAny?) // org.w3c.animations/KeyframeAnimationOptions.rangeStart.<set-rangeStart>|<set-rangeStart>(kotlin.js.JsAny?){}[0]
     abstract var timeline // org.w3c.animations/KeyframeAnimationOptions.timeline|{}timeline[0]
         abstract fun <get-timeline>(): org.w3c.animations/AnimationTimeline? // org.w3c.animations/KeyframeAnimationOptions.timeline.<get-timeline>|<get-timeline>(){}[0]
         abstract fun <set-timeline>(org.w3c.animations/AnimationTimeline?) // org.w3c.animations/KeyframeAnimationOptions.timeline.<set-timeline>|<set-timeline>(org.w3c.animations.AnimationTimeline?){}[0]
@@ -38,6 +83,9 @@ abstract interface org.w3c.animations/KeyframeEffectOptions : org.w3c.animations
     abstract var composite // org.w3c.animations/KeyframeEffectOptions.composite|{}composite[0]
         abstract fun <get-composite>(): org.w3c.animations/CompositeOperation? // org.w3c.animations/KeyframeEffectOptions.composite.<get-composite>|<get-composite>(){}[0]
         abstract fun <set-composite>(org.w3c.animations/CompositeOperation?) // org.w3c.animations/KeyframeEffectOptions.composite.<set-composite>|<set-composite>(org.w3c.animations.CompositeOperation?){}[0]
+    abstract var iterationComposite // org.w3c.animations/KeyframeEffectOptions.iterationComposite|{}iterationComposite[0]
+        abstract fun <get-iterationComposite>(): org.w3c.animations/IterationCompositeOperation? // org.w3c.animations/KeyframeEffectOptions.iterationComposite.<get-iterationComposite>|<get-iterationComposite>(){}[0]
+        abstract fun <set-iterationComposite>(org.w3c.animations/IterationCompositeOperation?) // org.w3c.animations/KeyframeEffectOptions.iterationComposite.<set-iterationComposite>|<set-iterationComposite>(org.w3c.animations.IterationCompositeOperation?){}[0]
     abstract var pseudoElement // org.w3c.animations/KeyframeEffectOptions.pseudoElement|{}pseudoElement[0]
         abstract fun <get-pseudoElement>(): kotlin/String? // org.w3c.animations/KeyframeEffectOptions.pseudoElement.<get-pseudoElement>|<get-pseudoElement>(){}[0]
         abstract fun <set-pseudoElement>(kotlin/String?) // org.w3c.animations/KeyframeEffectOptions.pseudoElement.<set-pseudoElement>|<set-pseudoElement>(kotlin.String?){}[0]
@@ -3388,6 +3436,15 @@ abstract class org.khronos.webgl/WebGLTransformFeedback : org.khronos.webgl/WebG
 
 abstract class org.khronos.webgl/WebGLVertexArrayObject : org.khronos.webgl/WebGLObject { // org.khronos.webgl/WebGLVertexArrayObject|null[0]
     constructor <init>() // org.khronos.webgl/WebGLVertexArrayObject.<init>|<init>(){}[0]
+}
+
+abstract class org.w3c.animations/AnimationNodeList : org.w3c.dom/ItemArrayLike<org.w3c.animations/AnimationEffect> { // org.w3c.animations/AnimationNodeList|null[0]
+    constructor <init>() // org.w3c.animations/AnimationNodeList.<init>|<init>(){}[0]
+
+    open val length // org.w3c.animations/AnimationNodeList.length|{}length[0]
+        open fun <get-length>(): kotlin/Int // org.w3c.animations/AnimationNodeList.length.<get-length>|<get-length>(){}[0]
+
+    open fun item(kotlin/Int): org.w3c.animations/AnimationEffect? // org.w3c.animations/AnimationNodeList.item|item(kotlin.Int){}[0]
 }
 
 abstract class org.w3c.css.fonts/FontFaceSet : org.w3c.dom/EventTarget { // org.w3c.css.fonts/FontFaceSet|null[0]
@@ -15403,6 +15460,8 @@ open class org.w3c.animations/Animation : org.w3c.dom/EventTarget { // org.w3c.a
 
     open val finished // org.w3c.animations/Animation.finished|{}finished[0]
         open fun <get-finished>(): kotlin.js/Promise<org.w3c.animations/Animation> // org.w3c.animations/Animation.finished.<get-finished>|<get-finished>(){}[0]
+    open val overallProgress // org.w3c.animations/Animation.overallProgress|{}overallProgress[0]
+        open fun <get-overallProgress>(): kotlin/Double? // org.w3c.animations/Animation.overallProgress.<get-overallProgress>|<get-overallProgress>(){}[0]
     open val pending // org.w3c.animations/Animation.pending|{}pending[0]
         open fun <get-pending>(): kotlin/Boolean // org.w3c.animations/Animation.pending.<get-pending>|<get-pending>(){}[0]
     open val playState // org.w3c.animations/Animation.playState|{}playState[0]
@@ -15412,6 +15471,9 @@ open class org.w3c.animations/Animation : org.w3c.dom/EventTarget { // org.w3c.a
     open val replaceState // org.w3c.animations/Animation.replaceState|{}replaceState[0]
         open fun <get-replaceState>(): org.w3c.animations/AnimationReplaceState // org.w3c.animations/Animation.replaceState.<get-replaceState>|<get-replaceState>(){}[0]
 
+    open var currentTime // org.w3c.animations/Animation.currentTime|{}currentTime[0]
+        open fun <get-currentTime>(): kotlin/Double? // org.w3c.animations/Animation.currentTime.<get-currentTime>|<get-currentTime>(){}[0]
+        open fun <set-currentTime>(kotlin/Double?) // org.w3c.animations/Animation.currentTime.<set-currentTime>|<set-currentTime>(kotlin.Double?){}[0]
     open var effect // org.w3c.animations/Animation.effect|{}effect[0]
         open fun <get-effect>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/Animation.effect.<get-effect>|<get-effect>(){}[0]
         open fun <set-effect>(org.w3c.animations/AnimationEffect?) // org.w3c.animations/Animation.effect.<set-effect>|<set-effect>(org.w3c.animations.AnimationEffect?){}[0]
@@ -15419,17 +15481,20 @@ open class org.w3c.animations/Animation : org.w3c.dom/EventTarget { // org.w3c.a
         open fun <get-id>(): kotlin/String // org.w3c.animations/Animation.id.<get-id>|<get-id>(){}[0]
         open fun <set-id>(kotlin/String) // org.w3c.animations/Animation.id.<set-id>|<set-id>(kotlin.String){}[0]
     open var oncancel // org.w3c.animations/Animation.oncancel|{}oncancel[0]
-        open fun <get-oncancel>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.animations/Animation.oncancel.<get-oncancel>|<get-oncancel>(){}[0]
-        open fun <set-oncancel>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.animations/Animation.oncancel.<set-oncancel>|<set-oncancel>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
+        open fun <get-oncancel>(): kotlin/Function1<org.w3c.animations/AnimationPlaybackEvent, kotlin/Unit>? // org.w3c.animations/Animation.oncancel.<get-oncancel>|<get-oncancel>(){}[0]
+        open fun <set-oncancel>(kotlin/Function1<org.w3c.animations/AnimationPlaybackEvent, kotlin/Unit>?) // org.w3c.animations/Animation.oncancel.<set-oncancel>|<set-oncancel>(kotlin.Function1<org.w3c.animations.AnimationPlaybackEvent,kotlin.Unit>?){}[0]
     open var onfinish // org.w3c.animations/Animation.onfinish|{}onfinish[0]
-        open fun <get-onfinish>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.animations/Animation.onfinish.<get-onfinish>|<get-onfinish>(){}[0]
-        open fun <set-onfinish>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.animations/Animation.onfinish.<set-onfinish>|<set-onfinish>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
+        open fun <get-onfinish>(): kotlin/Function1<org.w3c.animations/AnimationPlaybackEvent, kotlin/Unit>? // org.w3c.animations/Animation.onfinish.<get-onfinish>|<get-onfinish>(){}[0]
+        open fun <set-onfinish>(kotlin/Function1<org.w3c.animations/AnimationPlaybackEvent, kotlin/Unit>?) // org.w3c.animations/Animation.onfinish.<set-onfinish>|<set-onfinish>(kotlin.Function1<org.w3c.animations.AnimationPlaybackEvent,kotlin.Unit>?){}[0]
     open var onremove // org.w3c.animations/Animation.onremove|{}onremove[0]
-        open fun <get-onremove>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.animations/Animation.onremove.<get-onremove>|<get-onremove>(){}[0]
-        open fun <set-onremove>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.animations/Animation.onremove.<set-onremove>|<set-onremove>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
+        open fun <get-onremove>(): kotlin/Function1<org.w3c.animations/AnimationPlaybackEvent, kotlin/Unit>? // org.w3c.animations/Animation.onremove.<get-onremove>|<get-onremove>(){}[0]
+        open fun <set-onremove>(kotlin/Function1<org.w3c.animations/AnimationPlaybackEvent, kotlin/Unit>?) // org.w3c.animations/Animation.onremove.<set-onremove>|<set-onremove>(kotlin.Function1<org.w3c.animations.AnimationPlaybackEvent,kotlin.Unit>?){}[0]
     open var playbackRate // org.w3c.animations/Animation.playbackRate|{}playbackRate[0]
         open fun <get-playbackRate>(): kotlin/Double // org.w3c.animations/Animation.playbackRate.<get-playbackRate>|<get-playbackRate>(){}[0]
         open fun <set-playbackRate>(kotlin/Double) // org.w3c.animations/Animation.playbackRate.<set-playbackRate>|<set-playbackRate>(kotlin.Double){}[0]
+    open var startTime // org.w3c.animations/Animation.startTime|{}startTime[0]
+        open fun <get-startTime>(): kotlin/Double? // org.w3c.animations/Animation.startTime.<get-startTime>|<get-startTime>(){}[0]
+        open fun <set-startTime>(kotlin/Double?) // org.w3c.animations/Animation.startTime.<set-startTime>|<set-startTime>(kotlin.Double?){}[0]
     open var timeline // org.w3c.animations/Animation.timeline|{}timeline[0]
         open fun <get-timeline>(): org.w3c.animations/AnimationTimeline? // org.w3c.animations/Animation.timeline.<get-timeline>|<get-timeline>(){}[0]
         open fun <set-timeline>(org.w3c.animations/AnimationTimeline?) // org.w3c.animations/Animation.timeline.<set-timeline>|<set-timeline>(org.w3c.animations.AnimationTimeline?){}[0]
@@ -15444,6 +15509,26 @@ open class org.w3c.animations/Animation : org.w3c.dom/EventTarget { // org.w3c.a
     open fun updatePlaybackRate(kotlin/Double) // org.w3c.animations/Animation.updatePlaybackRate|updatePlaybackRate(kotlin.Double){}[0]
 }
 
+open class org.w3c.animations/AnimationPlaybackEvent : org.w3c.dom/Event { // org.w3c.animations/AnimationPlaybackEvent|null[0]
+    constructor <init>(kotlin/String, org.w3c.animations/AnimationPlaybackEventInit = ...) // org.w3c.animations/AnimationPlaybackEvent.<init>|<init>(kotlin.String;org.w3c.animations.AnimationPlaybackEventInit){}[0]
+
+    open val currentTime // org.w3c.animations/AnimationPlaybackEvent.currentTime|{}currentTime[0]
+        open fun <get-currentTime>(): kotlin/Double? // org.w3c.animations/AnimationPlaybackEvent.currentTime.<get-currentTime>|<get-currentTime>(){}[0]
+    open val timelineTime // org.w3c.animations/AnimationPlaybackEvent.timelineTime|{}timelineTime[0]
+        open fun <get-timelineTime>(): kotlin/Double? // org.w3c.animations/AnimationPlaybackEvent.timelineTime.<get-timelineTime>|<get-timelineTime>(){}[0]
+
+    final object Companion { // org.w3c.animations/AnimationPlaybackEvent.Companion|null[0]
+        final val AT_TARGET // org.w3c.animations/AnimationPlaybackEvent.Companion.AT_TARGET|{}AT_TARGET[0]
+            final fun <get-AT_TARGET>(): kotlin/Short // org.w3c.animations/AnimationPlaybackEvent.Companion.AT_TARGET.<get-AT_TARGET>|<get-AT_TARGET>(){}[0]
+        final val BUBBLING_PHASE // org.w3c.animations/AnimationPlaybackEvent.Companion.BUBBLING_PHASE|{}BUBBLING_PHASE[0]
+            final fun <get-BUBBLING_PHASE>(): kotlin/Short // org.w3c.animations/AnimationPlaybackEvent.Companion.BUBBLING_PHASE.<get-BUBBLING_PHASE>|<get-BUBBLING_PHASE>(){}[0]
+        final val CAPTURING_PHASE // org.w3c.animations/AnimationPlaybackEvent.Companion.CAPTURING_PHASE|{}CAPTURING_PHASE[0]
+            final fun <get-CAPTURING_PHASE>(): kotlin/Short // org.w3c.animations/AnimationPlaybackEvent.Companion.CAPTURING_PHASE.<get-CAPTURING_PHASE>|<get-CAPTURING_PHASE>(){}[0]
+        final val NONE // org.w3c.animations/AnimationPlaybackEvent.Companion.NONE|{}NONE[0]
+            final fun <get-NONE>(): kotlin/Short // org.w3c.animations/AnimationPlaybackEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
+    }
+}
+
 open class org.w3c.animations/DocumentTimeline : org.w3c.animations/AnimationTimeline { // org.w3c.animations/DocumentTimeline|null[0]
     constructor <init>(org.w3c.animations/DocumentTimelineOptions = ...) // org.w3c.animations/DocumentTimeline.<init>|<init>(org.w3c.animations.DocumentTimelineOptions){}[0]
 }
@@ -15454,6 +15539,9 @@ open class org.w3c.animations/KeyframeEffect : org.w3c.animations/AnimationEffec
     open var composite // org.w3c.animations/KeyframeEffect.composite|{}composite[0]
         open fun <get-composite>(): org.w3c.animations/CompositeOperation // org.w3c.animations/KeyframeEffect.composite.<get-composite>|<get-composite>(){}[0]
         open fun <set-composite>(org.w3c.animations/CompositeOperation) // org.w3c.animations/KeyframeEffect.composite.<set-composite>|<set-composite>(org.w3c.animations.CompositeOperation){}[0]
+    open var iterationComposite // org.w3c.animations/KeyframeEffect.iterationComposite|{}iterationComposite[0]
+        open fun <get-iterationComposite>(): org.w3c.animations/IterationCompositeOperation // org.w3c.animations/KeyframeEffect.iterationComposite.<get-iterationComposite>|<get-iterationComposite>(){}[0]
+        open fun <set-iterationComposite>(org.w3c.animations/IterationCompositeOperation) // org.w3c.animations/KeyframeEffect.iterationComposite.<set-iterationComposite>|<set-iterationComposite>(org.w3c.animations.IterationCompositeOperation){}[0]
     open var pseudoElement // org.w3c.animations/KeyframeEffect.pseudoElement|{}pseudoElement[0]
         open fun <get-pseudoElement>(): kotlin/String? // org.w3c.animations/KeyframeEffect.pseudoElement.<get-pseudoElement>|<get-pseudoElement>(){}[0]
         open fun <set-pseudoElement>(kotlin/String?) // org.w3c.animations/KeyframeEffect.pseudoElement.<set-pseudoElement>|<set-pseudoElement>(kotlin.String?){}[0]
@@ -15490,6 +15578,28 @@ open class org.w3c.animations/KeyframeEffect : org.w3c.animations/AnimationEffec
 
     // Targets: [wasmJs]
     open fun setKeyframes(kotlin.js/JsAny?) // org.w3c.animations/KeyframeEffect.setKeyframes|setKeyframes(kotlin.js.JsAny?){}[0]
+}
+
+open class org.w3c.animations/SequenceEffect : org.w3c.animations/GroupEffect { // org.w3c.animations/SequenceEffect|null[0]
+    open fun clone(): org.w3c.animations/SequenceEffect // org.w3c.animations/SequenceEffect.clone|clone(){}[0]
+
+    // Targets: [js]
+    constructor <init>(kotlin/Array<org.w3c.animations/AnimationEffect>?) // org.w3c.animations/SequenceEffect.<init>|<init>(kotlin.Array<org.w3c.animations.AnimationEffect>?){}[0]
+
+    // Targets: [js]
+    constructor <init>(kotlin/Array<org.w3c.animations/AnimationEffect>?, kotlin/Double) // org.w3c.animations/SequenceEffect.<init>|<init>(kotlin.Array<org.w3c.animations.AnimationEffect>?;kotlin.Double){}[0]
+
+    // Targets: [js]
+    constructor <init>(kotlin/Array<org.w3c.animations/AnimationEffect>?, org.w3c.animations/EffectTiming) // org.w3c.animations/SequenceEffect.<init>|<init>(kotlin.Array<org.w3c.animations.AnimationEffect>?;org.w3c.animations.EffectTiming){}[0]
+
+    // Targets: [wasmJs]
+    constructor <init>(kotlin.js/JsArray<org.w3c.animations/AnimationEffect>?) // org.w3c.animations/SequenceEffect.<init>|<init>(kotlin.js.JsArray<org.w3c.animations.AnimationEffect>?){}[0]
+
+    // Targets: [wasmJs]
+    constructor <init>(kotlin.js/JsArray<org.w3c.animations/AnimationEffect>?, kotlin/Double) // org.w3c.animations/SequenceEffect.<init>|<init>(kotlin.js.JsArray<org.w3c.animations.AnimationEffect>?;kotlin.Double){}[0]
+
+    // Targets: [wasmJs]
+    constructor <init>(kotlin.js/JsArray<org.w3c.animations/AnimationEffect>?, org.w3c.animations/EffectTiming) // org.w3c.animations/SequenceEffect.<init>|<init>(kotlin.js.JsArray<org.w3c.animations.AnimationEffect>?;org.w3c.animations.EffectTiming){}[0]
 }
 
 open class org.w3c.css.fonts/FontFaceSetLoadEvent : org.w3c.dom/Event { // org.w3c.css.fonts/FontFaceSetLoadEvent|null[0]
@@ -22092,6 +22202,8 @@ final val org.w3c.animations/ACCUMULATE // org.w3c.animations/ACCUMULATE|@org.w3
     final inline fun (org.w3c.animations/CompositeOperation.Companion).<get-ACCUMULATE>(): org.w3c.animations/CompositeOperation // org.w3c.animations/ACCUMULATE.<get-ACCUMULATE>|<get-ACCUMULATE>@org.w3c.animations.CompositeOperation.Companion(){}[0]
 final val org.w3c.animations/ACCUMULATE // org.w3c.animations/ACCUMULATE|@org.w3c.animations.CompositeOperationOrAuto.Companion{}ACCUMULATE[0]
     final inline fun (org.w3c.animations/CompositeOperationOrAuto.Companion).<get-ACCUMULATE>(): org.w3c.animations/CompositeOperationOrAuto // org.w3c.animations/ACCUMULATE.<get-ACCUMULATE>|<get-ACCUMULATE>@org.w3c.animations.CompositeOperationOrAuto.Companion(){}[0]
+final val org.w3c.animations/ACCUMULATE // org.w3c.animations/ACCUMULATE|@org.w3c.animations.IterationCompositeOperation.Companion{}ACCUMULATE[0]
+    final inline fun (org.w3c.animations/IterationCompositeOperation.Companion).<get-ACCUMULATE>(): org.w3c.animations/IterationCompositeOperation // org.w3c.animations/ACCUMULATE.<get-ACCUMULATE>|<get-ACCUMULATE>@org.w3c.animations.IterationCompositeOperation.Companion(){}[0]
 final val org.w3c.animations/ACTIVE // org.w3c.animations/ACTIVE|@org.w3c.animations.AnimationReplaceState.Companion{}ACTIVE[0]
     final inline fun (org.w3c.animations/AnimationReplaceState.Companion).<get-ACTIVE>(): org.w3c.animations/AnimationReplaceState // org.w3c.animations/ACTIVE.<get-ACTIVE>|<get-ACTIVE>@org.w3c.animations.AnimationReplaceState.Companion(){}[0]
 final val org.w3c.animations/ADD // org.w3c.animations/ADD|@org.w3c.animations.CompositeOperation.Companion{}ADD[0]
@@ -22130,6 +22242,8 @@ final val org.w3c.animations/REPLACE // org.w3c.animations/REPLACE|@org.w3c.anim
     final inline fun (org.w3c.animations/CompositeOperation.Companion).<get-REPLACE>(): org.w3c.animations/CompositeOperation // org.w3c.animations/REPLACE.<get-REPLACE>|<get-REPLACE>@org.w3c.animations.CompositeOperation.Companion(){}[0]
 final val org.w3c.animations/REPLACE // org.w3c.animations/REPLACE|@org.w3c.animations.CompositeOperationOrAuto.Companion{}REPLACE[0]
     final inline fun (org.w3c.animations/CompositeOperationOrAuto.Companion).<get-REPLACE>(): org.w3c.animations/CompositeOperationOrAuto // org.w3c.animations/REPLACE.<get-REPLACE>|<get-REPLACE>@org.w3c.animations.CompositeOperationOrAuto.Companion(){}[0]
+final val org.w3c.animations/REPLACE // org.w3c.animations/REPLACE|@org.w3c.animations.IterationCompositeOperation.Companion{}REPLACE[0]
+    final inline fun (org.w3c.animations/IterationCompositeOperation.Companion).<get-REPLACE>(): org.w3c.animations/IterationCompositeOperation // org.w3c.animations/REPLACE.<get-REPLACE>|<get-REPLACE>@org.w3c.animations.IterationCompositeOperation.Companion(){}[0]
 final val org.w3c.animations/REVERSE // org.w3c.animations/REVERSE|@org.w3c.animations.PlaybackDirection.Companion{}REVERSE[0]
     final inline fun (org.w3c.animations/PlaybackDirection.Companion).<get-REVERSE>(): org.w3c.animations/PlaybackDirection // org.w3c.animations/REVERSE.<get-REVERSE>|<get-REVERSE>@org.w3c.animations.PlaybackDirection.Companion(){}[0]
 final val org.w3c.animations/RUNNING // org.w3c.animations/RUNNING|@org.w3c.animations.AnimationPlayState.Companion{}RUNNING[0]
@@ -22943,6 +23057,7 @@ final fun (kotlinx.browser.typedarrays/Uint8Array).kotlinx.browser.typedarrays/g
 final fun (kotlinx.browser.typedarrays/Uint8Array).kotlinx.browser.typedarrays/set(kotlin/Int, kotlin/UByte) // kotlinx.browser.typedarrays/set|set@kotlinx.browser.typedarrays.Uint8Array(kotlin.Int;kotlin.UByte){}[0]
 final fun (kotlinx.browser.typedarrays/Uint8ClampedArray).kotlinx.browser.typedarrays/get(kotlin/Int): kotlin/UByte // kotlinx.browser.typedarrays/get|get@kotlinx.browser.typedarrays.Uint8ClampedArray(kotlin.Int){}[0]
 final fun (kotlinx.browser.typedarrays/Uint8ClampedArray).kotlinx.browser.typedarrays/set(kotlin/Int, kotlin/UByte) // kotlinx.browser.typedarrays/set|set@kotlinx.browser.typedarrays.Uint8ClampedArray(kotlin.Int;kotlin.UByte){}[0]
+final fun (org.w3c.animations/AnimationNodeList).org.w3c.animations/get(kotlin/Int): org.w3c.animations/AnimationEffect? // org.w3c.animations/get|get@org.w3c.animations.AnimationNodeList(kotlin.Int){}[0]
 final fun (org.w3c.css.fonts/FontFacePalette).org.w3c.css.fonts/get(kotlin/Int): kotlin/String? // org.w3c.css.fonts/get|get@org.w3c.css.fonts.FontFacePalette(kotlin.Int){}[0]
 final fun (org.w3c.css.fonts/FontFacePalettes).org.w3c.css.fonts/get(kotlin/Int): org.w3c.css.fonts/FontFacePalette? // org.w3c.css.fonts/get|get@org.w3c.css.fonts.FontFacePalettes(kotlin.Int){}[0]
 final fun (org.w3c.dom.css/CSSRuleList).org.w3c.dom.css/get(kotlin/Int): org.w3c.dom.css/CSSRule? // org.w3c.dom.css/get|get@org.w3c.dom.css.CSSRuleList(kotlin.Int){}[0]
@@ -22999,14 +23114,12 @@ final fun (org.w3c.dom/VideoTrackList).org.w3c.dom/get(kotlin/Int): org.w3c.dom/
 final fun (org.w3c.files/FileList).org.w3c.files/get(kotlin/Int): org.w3c.files/File? // org.w3c.files/get|get@org.w3c.files.FileList(kotlin.Int){}[0]
 final fun org.khronos.webgl/WebGLContextAttributes(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., org.khronos.webgl/WebGLPowerPreference? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ...): org.khronos.webgl/WebGLContextAttributes // org.khronos.webgl/WebGLContextAttributes|WebGLContextAttributes(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;org.khronos.webgl.WebGLPowerPreference?;kotlin.Boolean?;kotlin.Boolean?){}[0]
 final fun org.khronos.webgl/WebGLContextEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/String? = ...): org.khronos.webgl/WebGLContextEventInit // org.khronos.webgl/WebGLContextEventInit|WebGLContextEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.String?){}[0]
+final fun org.w3c.animations/AnimationPlaybackEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Double? = ..., kotlin/Double? = ...): org.w3c.animations/AnimationPlaybackEventInit // org.w3c.animations/AnimationPlaybackEventInit|AnimationPlaybackEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Double?;kotlin.Double?){}[0]
 final fun org.w3c.animations/BaseComputedKeyframe(kotlin/Double? = ..., kotlin/Double? = ..., kotlin/String? = ..., org.w3c.animations/CompositeOperationOrAuto? = ...): org.w3c.animations/BaseComputedKeyframe // org.w3c.animations/BaseComputedKeyframe|BaseComputedKeyframe(kotlin.Double?;kotlin.Double?;kotlin.String?;org.w3c.animations.CompositeOperationOrAuto?){}[0]
 final fun org.w3c.animations/BaseKeyframe(kotlin/Double? = ..., kotlin/String? = ..., org.w3c.animations/CompositeOperationOrAuto? = ...): org.w3c.animations/BaseKeyframe // org.w3c.animations/BaseKeyframe|BaseKeyframe(kotlin.Double?;kotlin.String?;org.w3c.animations.CompositeOperationOrAuto?){}[0]
-final fun org.w3c.animations/ComputedEffectTiming(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ...): org.w3c.animations/ComputedEffectTiming // org.w3c.animations/ComputedEffectTiming|ComputedEffectTiming(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?){}[0]
 final fun org.w3c.animations/DocumentTimelineOptions(kotlin/Double? = ...): org.w3c.animations/DocumentTimelineOptions // org.w3c.animations/DocumentTimelineOptions|DocumentTimelineOptions(kotlin.Double?){}[0]
-final fun org.w3c.animations/EffectTiming(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ...): org.w3c.animations/EffectTiming // org.w3c.animations/EffectTiming|EffectTiming(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?){}[0]
 final fun org.w3c.animations/GetAnimationsOptions(kotlin/Boolean? = ..., kotlin/String? = ...): org.w3c.animations/GetAnimationsOptions // org.w3c.animations/GetAnimationsOptions|GetAnimationsOptions(kotlin.Boolean?;kotlin.String?){}[0]
-final fun org.w3c.animations/KeyframeAnimationOptions(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., org.w3c.animations/CompositeOperation? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.animations/AnimationTimeline? = ...): org.w3c.animations/KeyframeAnimationOptions // org.w3c.animations/KeyframeAnimationOptions|KeyframeAnimationOptions(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;org.w3c.animations.CompositeOperation?;kotlin.String?;kotlin.String?;org.w3c.animations.AnimationTimeline?){}[0]
-final fun org.w3c.animations/KeyframeEffectOptions(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., org.w3c.animations/CompositeOperation? = ..., kotlin/String? = ...): org.w3c.animations/KeyframeEffectOptions // org.w3c.animations/KeyframeEffectOptions|KeyframeEffectOptions(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;org.w3c.animations.CompositeOperation?;kotlin.String?){}[0]
+final fun org.w3c.animations/TimelineRangeOffset(kotlin/String? = ...): org.w3c.animations/TimelineRangeOffset // org.w3c.animations/TimelineRangeOffset|TimelineRangeOffset(kotlin.String?){}[0]
 final fun org.w3c.css.fonts/FontFaceDescriptors(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...): org.w3c.css.fonts/FontFaceDescriptors // org.w3c.css.fonts/FontFaceDescriptors|FontFaceDescriptors(kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
 final fun org.w3c.dom.clipboard/ClipboardEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., org.w3c.dom/DataTransfer? = ...): org.w3c.dom.clipboard/ClipboardEventInit // org.w3c.dom.clipboard/ClipboardEventInit|ClipboardEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;org.w3c.dom.DataTransfer?){}[0]
 final fun org.w3c.dom.clipboard/ClipboardItemOptions(org.w3c.dom.clipboard/PresentationStyle? = ...): org.w3c.dom.clipboard/ClipboardItemOptions // org.w3c.dom.clipboard/ClipboardItemOptions|ClipboardItemOptions(org.w3c.dom.clipboard.PresentationStyle?){}[0]
@@ -23665,12 +23778,21 @@ abstract interface org.w3c.animations/DocumentTimelineOptions { // org.w3c.anima
 
 // Targets: [js]
 abstract interface org.w3c.animations/EffectTiming { // org.w3c.animations/EffectTiming|null[0]
+    abstract var delay // org.w3c.animations/EffectTiming.delay|{}delay[0]
+        abstract fun <get-delay>(): kotlin/Double? // org.w3c.animations/EffectTiming.delay.<get-delay>|<get-delay>(){}[0]
+        abstract fun <set-delay>(kotlin/Double?) // org.w3c.animations/EffectTiming.delay.<set-delay>|<set-delay>(kotlin.Double?){}[0]
     abstract var direction // org.w3c.animations/EffectTiming.direction|{}direction[0]
         abstract fun <get-direction>(): org.w3c.animations/PlaybackDirection? // org.w3c.animations/EffectTiming.direction.<get-direction>|<get-direction>(){}[0]
         abstract fun <set-direction>(org.w3c.animations/PlaybackDirection?) // org.w3c.animations/EffectTiming.direction.<set-direction>|<set-direction>(org.w3c.animations.PlaybackDirection?){}[0]
+    abstract var duration // org.w3c.animations/EffectTiming.duration|{}duration[0]
+        abstract fun <get-duration>(): kotlin/Any? // org.w3c.animations/EffectTiming.duration.<get-duration>|<get-duration>(){}[0]
+        abstract fun <set-duration>(kotlin/Any?) // org.w3c.animations/EffectTiming.duration.<set-duration>|<set-duration>(kotlin.Any?){}[0]
     abstract var easing // org.w3c.animations/EffectTiming.easing|{}easing[0]
         abstract fun <get-easing>(): kotlin/String? // org.w3c.animations/EffectTiming.easing.<get-easing>|<get-easing>(){}[0]
         abstract fun <set-easing>(kotlin/String?) // org.w3c.animations/EffectTiming.easing.<set-easing>|<set-easing>(kotlin.String?){}[0]
+    abstract var endDelay // org.w3c.animations/EffectTiming.endDelay|{}endDelay[0]
+        abstract fun <get-endDelay>(): kotlin/Double? // org.w3c.animations/EffectTiming.endDelay.<get-endDelay>|<get-endDelay>(){}[0]
+        abstract fun <set-endDelay>(kotlin/Double?) // org.w3c.animations/EffectTiming.endDelay.<set-endDelay>|<set-endDelay>(kotlin.Double?){}[0]
     abstract var fill // org.w3c.animations/EffectTiming.fill|{}fill[0]
         abstract fun <get-fill>(): org.w3c.animations/FillMode? // org.w3c.animations/EffectTiming.fill.<get-fill>|<get-fill>(){}[0]
         abstract fun <set-fill>(org.w3c.animations/FillMode?) // org.w3c.animations/EffectTiming.fill.<set-fill>|<set-fill>(org.w3c.animations.FillMode?){}[0]
@@ -23680,6 +23802,9 @@ abstract interface org.w3c.animations/EffectTiming { // org.w3c.animations/Effec
     abstract var iterations // org.w3c.animations/EffectTiming.iterations|{}iterations[0]
         abstract fun <get-iterations>(): kotlin/Double? // org.w3c.animations/EffectTiming.iterations.<get-iterations>|<get-iterations>(){}[0]
         abstract fun <set-iterations>(kotlin/Double?) // org.w3c.animations/EffectTiming.iterations.<set-iterations>|<set-iterations>(kotlin.Double?){}[0]
+    abstract var playbackRate // org.w3c.animations/EffectTiming.playbackRate|{}playbackRate[0]
+        abstract fun <get-playbackRate>(): kotlin/Double? // org.w3c.animations/EffectTiming.playbackRate.<get-playbackRate>|<get-playbackRate>(){}[0]
+        abstract fun <set-playbackRate>(kotlin/Double?) // org.w3c.animations/EffectTiming.playbackRate.<set-playbackRate>|<set-playbackRate>(kotlin.Double?){}[0]
 }
 
 // Targets: [js]
@@ -23695,6 +23820,11 @@ abstract interface org.w3c.animations/GetAnimationsOptions { // org.w3c.animatio
     abstract var subtree // org.w3c.animations/GetAnimationsOptions.subtree|{}subtree[0]
         abstract fun <get-subtree>(): kotlin/Boolean? // org.w3c.animations/GetAnimationsOptions.subtree.<get-subtree>|<get-subtree>(){}[0]
         abstract fun <set-subtree>(kotlin/Boolean?) // org.w3c.animations/GetAnimationsOptions.subtree.<set-subtree>|<set-subtree>(kotlin.Boolean?){}[0]
+}
+
+// Targets: [js]
+abstract interface org.w3c.animations/IterationCompositeOperation { // org.w3c.animations/IterationCompositeOperation|null[0]
+    final object Companion // org.w3c.animations/IterationCompositeOperation.Companion|null[0]
 }
 
 // Targets: [js]
@@ -23723,11 +23853,21 @@ abstract interface org.w3c.animations/OptionalEffectTiming { // org.w3c.animatio
     abstract var iterations // org.w3c.animations/OptionalEffectTiming.iterations|{}iterations[0]
         abstract fun <get-iterations>(): kotlin/Double? // org.w3c.animations/OptionalEffectTiming.iterations.<get-iterations>|<get-iterations>(){}[0]
         abstract fun <set-iterations>(kotlin/Double?) // org.w3c.animations/OptionalEffectTiming.iterations.<set-iterations>|<set-iterations>(kotlin.Double?){}[0]
+    abstract var playbackRate // org.w3c.animations/OptionalEffectTiming.playbackRate|{}playbackRate[0]
+        abstract fun <get-playbackRate>(): kotlin/Double? // org.w3c.animations/OptionalEffectTiming.playbackRate.<get-playbackRate>|<get-playbackRate>(){}[0]
+        abstract fun <set-playbackRate>(kotlin/Double?) // org.w3c.animations/OptionalEffectTiming.playbackRate.<set-playbackRate>|<set-playbackRate>(kotlin.Double?){}[0]
 }
 
 // Targets: [js]
 abstract interface org.w3c.animations/PlaybackDirection { // org.w3c.animations/PlaybackDirection|null[0]
     final object Companion // org.w3c.animations/PlaybackDirection.Companion|null[0]
+}
+
+// Targets: [js]
+abstract interface org.w3c.animations/TimelineRangeOffset { // org.w3c.animations/TimelineRangeOffset|null[0]
+    abstract var rangeName // org.w3c.animations/TimelineRangeOffset.rangeName|{}rangeName[0]
+        abstract fun <get-rangeName>(): kotlin/String? // org.w3c.animations/TimelineRangeOffset.rangeName.<get-rangeName>|<get-rangeName>(){}[0]
+        abstract fun <set-rangeName>(kotlin/String?) // org.w3c.animations/TimelineRangeOffset.rangeName.<set-rangeName>|<set-rangeName>(kotlin.String?){}[0]
 }
 
 // Targets: [js]
@@ -27242,6 +27382,9 @@ abstract interface org.w3c.workers/RouterCondition { // org.w3c.workers/RouterCo
     abstract var runningStatus // org.w3c.workers/RouterCondition.runningStatus|{}runningStatus[0]
         abstract fun <get-runningStatus>(): org.w3c.workers/RunningStatus? // org.w3c.workers/RouterCondition.runningStatus.<get-runningStatus>|<get-runningStatus>(){}[0]
         abstract fun <set-runningStatus>(org.w3c.workers/RunningStatus?) // org.w3c.workers/RouterCondition.runningStatus.<set-runningStatus>|<set-runningStatus>(org.w3c.workers.RunningStatus?){}[0]
+    abstract var urlPattern // org.w3c.workers/RouterCondition.urlPattern|{}urlPattern[0]
+        abstract fun <get-urlPattern>(): kotlin/String? // org.w3c.workers/RouterCondition.urlPattern.<get-urlPattern>|<get-urlPattern>(){}[0]
+        abstract fun <set-urlPattern>(kotlin/String?) // org.w3c.workers/RouterCondition.urlPattern.<set-urlPattern>|<set-urlPattern>(kotlin.String?){}[0]
 }
 
 // Targets: [js]
@@ -27331,14 +27474,32 @@ abstract class org.khronos.webgl/WebGLUniformLocation { // org.khronos.webgl/Web
 abstract class org.w3c.animations/AnimationEffect { // org.w3c.animations/AnimationEffect|null[0]
     constructor <init>() // org.w3c.animations/AnimationEffect.<init>|<init>(){}[0]
 
+    open val nextSibling // org.w3c.animations/AnimationEffect.nextSibling|{}nextSibling[0]
+        open fun <get-nextSibling>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/AnimationEffect.nextSibling.<get-nextSibling>|<get-nextSibling>(){}[0]
+    open val parent // org.w3c.animations/AnimationEffect.parent|{}parent[0]
+        open fun <get-parent>(): org.w3c.animations/GroupEffect? // org.w3c.animations/AnimationEffect.parent.<get-parent>|<get-parent>(){}[0]
+    open val previousSibling // org.w3c.animations/AnimationEffect.previousSibling|{}previousSibling[0]
+        open fun <get-previousSibling>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/AnimationEffect.previousSibling.<get-previousSibling>|<get-previousSibling>(){}[0]
+
+    open fun after(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/AnimationEffect.after|after(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
+    open fun before(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/AnimationEffect.before|before(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
     open fun getComputedTiming(): org.w3c.animations/ComputedEffectTiming // org.w3c.animations/AnimationEffect.getComputedTiming|getComputedTiming(){}[0]
     open fun getTiming(): org.w3c.animations/EffectTiming // org.w3c.animations/AnimationEffect.getTiming|getTiming(){}[0]
+    open fun remove() // org.w3c.animations/AnimationEffect.remove|remove(){}[0]
+    open fun replace(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/AnimationEffect.replace|replace(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
     open fun updateTiming(org.w3c.animations/OptionalEffectTiming = ...) // org.w3c.animations/AnimationEffect.updateTiming|updateTiming(org.w3c.animations.OptionalEffectTiming){}[0]
 }
 
 // Targets: [js]
 abstract class org.w3c.animations/AnimationTimeline { // org.w3c.animations/AnimationTimeline|null[0]
     constructor <init>() // org.w3c.animations/AnimationTimeline.<init>|<init>(){}[0]
+
+    open val currentTime // org.w3c.animations/AnimationTimeline.currentTime|{}currentTime[0]
+        open fun <get-currentTime>(): kotlin/Double? // org.w3c.animations/AnimationTimeline.currentTime.<get-currentTime>|<get-currentTime>(){}[0]
+    open val duration // org.w3c.animations/AnimationTimeline.duration|{}duration[0]
+        open fun <get-duration>(): kotlin/Double? // org.w3c.animations/AnimationTimeline.duration.<get-duration>|<get-duration>(){}[0]
+
+    open fun play(org.w3c.animations/AnimationEffect? = ...): org.w3c.animations/Animation // org.w3c.animations/AnimationTimeline.play|play(org.w3c.animations.AnimationEffect?){}[0]
 }
 
 // Targets: [js]
@@ -29294,6 +29455,24 @@ open class kotlinx.browser.typedarrays/Uint8ClampedArray : kotlinx.browser.typed
 }
 
 // Targets: [js]
+open class org.w3c.animations/GroupEffect { // org.w3c.animations/GroupEffect|null[0]
+    constructor <init>(kotlin/Array<org.w3c.animations/AnimationEffect>?) // org.w3c.animations/GroupEffect.<init>|<init>(kotlin.Array<org.w3c.animations.AnimationEffect>?){}[0]
+    constructor <init>(kotlin/Array<org.w3c.animations/AnimationEffect>?, kotlin/Double) // org.w3c.animations/GroupEffect.<init>|<init>(kotlin.Array<org.w3c.animations.AnimationEffect>?;kotlin.Double){}[0]
+    constructor <init>(kotlin/Array<org.w3c.animations/AnimationEffect>?, org.w3c.animations/EffectTiming) // org.w3c.animations/GroupEffect.<init>|<init>(kotlin.Array<org.w3c.animations.AnimationEffect>?;org.w3c.animations.EffectTiming){}[0]
+
+    open val children // org.w3c.animations/GroupEffect.children|{}children[0]
+        open fun <get-children>(): org.w3c.animations/AnimationNodeList // org.w3c.animations/GroupEffect.children.<get-children>|<get-children>(){}[0]
+    open val firstChild // org.w3c.animations/GroupEffect.firstChild|{}firstChild[0]
+        open fun <get-firstChild>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/GroupEffect.firstChild.<get-firstChild>|<get-firstChild>(){}[0]
+    open val lastChild // org.w3c.animations/GroupEffect.lastChild|{}lastChild[0]
+        open fun <get-lastChild>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/GroupEffect.lastChild.<get-lastChild>|<get-lastChild>(){}[0]
+
+    open fun append(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/GroupEffect.append|append(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
+    open fun clone(): org.w3c.animations/GroupEffect // org.w3c.animations/GroupEffect.clone|clone(){}[0]
+    open fun prepend(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/GroupEffect.prepend|prepend(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
+}
+
+// Targets: [js]
 open class org.w3c.css.fonts/FontFace { // org.w3c.css.fonts/FontFace|null[0]
     constructor <init>(kotlin/String, kotlin/String, org.w3c.css.fonts/FontFaceDescriptors = ...) // org.w3c.css.fonts/FontFace.<init>|<init>(kotlin.String;kotlin.String;org.w3c.css.fonts.FontFaceDescriptors){}[0]
     constructor <init>(kotlin/String, kotlinx.browser.typedarrays/BufferDataSource, org.w3c.css.fonts/FontFaceDescriptors = ...) // org.w3c.css.fonts/FontFace.<init>|<init>(kotlin.String;kotlinx.browser.typedarrays.BufferDataSource;org.w3c.css.fonts.FontFaceDescriptors){}[0]
@@ -30083,7 +30262,19 @@ final fun kotlinx.browser.typedarrays/Int8Array(kotlin/Array<kotlin/Byte>): kotl
 final fun org.w3c.animations/BasePropertyIndexedKeyframe(kotlin/Any? = ..., kotlin/Any? = ..., kotlin/Any? = ...): org.w3c.animations/BasePropertyIndexedKeyframe // org.w3c.animations/BasePropertyIndexedKeyframe|BasePropertyIndexedKeyframe(kotlin.Any?;kotlin.Any?;kotlin.Any?){}[0]
 
 // Targets: [js]
-final fun org.w3c.animations/OptionalEffectTiming(kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Any? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ...): org.w3c.animations/OptionalEffectTiming // org.w3c.animations/OptionalEffectTiming|OptionalEffectTiming(kotlin.Double?;kotlin.Double?;org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;kotlin.Any?;org.w3c.animations.PlaybackDirection?;kotlin.String?){}[0]
+final fun org.w3c.animations/ComputedEffectTiming(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Any? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ...): org.w3c.animations/ComputedEffectTiming // org.w3c.animations/ComputedEffectTiming|ComputedEffectTiming(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Any?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?){}[0]
+
+// Targets: [js]
+final fun org.w3c.animations/EffectTiming(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Any? = ...): org.w3c.animations/EffectTiming // org.w3c.animations/EffectTiming|EffectTiming(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Any?){}[0]
+
+// Targets: [js]
+final fun org.w3c.animations/KeyframeAnimationOptions(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Any? = ..., org.w3c.animations/CompositeOperation? = ..., kotlin/String? = ..., org.w3c.animations/IterationCompositeOperation? = ..., kotlin/String? = ..., org.w3c.animations/AnimationTimeline? = ..., kotlin/Any? = ..., kotlin/Any? = ...): org.w3c.animations/KeyframeAnimationOptions // org.w3c.animations/KeyframeAnimationOptions|KeyframeAnimationOptions(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Any?;org.w3c.animations.CompositeOperation?;kotlin.String?;org.w3c.animations.IterationCompositeOperation?;kotlin.String?;org.w3c.animations.AnimationTimeline?;kotlin.Any?;kotlin.Any?){}[0]
+
+// Targets: [js]
+final fun org.w3c.animations/KeyframeEffectOptions(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Any? = ..., org.w3c.animations/CompositeOperation? = ..., kotlin/String? = ..., org.w3c.animations/IterationCompositeOperation? = ...): org.w3c.animations/KeyframeEffectOptions // org.w3c.animations/KeyframeEffectOptions|KeyframeEffectOptions(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Any?;org.w3c.animations.CompositeOperation?;kotlin.String?;org.w3c.animations.IterationCompositeOperation?){}[0]
+
+// Targets: [js]
+final fun org.w3c.animations/OptionalEffectTiming(kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Any? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ...): org.w3c.animations/OptionalEffectTiming // org.w3c.animations/OptionalEffectTiming|OptionalEffectTiming(kotlin.Double?;kotlin.Double?;org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;kotlin.Any?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?){}[0]
 
 // Targets: [js]
 final fun org.w3c.css.fonts/FontFaceSetLoadEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Array<org.w3c.css.fonts/FontFace>? = ...): org.w3c.css.fonts/FontFaceSetLoadEventInit // org.w3c.css.fonts/FontFaceSetLoadEventInit|FontFaceSetLoadEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Array<org.w3c.css.fonts.FontFace>?){}[0]
@@ -30278,7 +30469,7 @@ final fun org.w3c.workers/ExtendableMessageEventInit(kotlin/Boolean? = ..., kotl
 final fun org.w3c.workers/FetchEventInit(org.w3c.fetch/Request, kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.js/Promise<kotlin/Any?>? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.js/Promise<kotlin/Any?>? = ...): org.w3c.workers/FetchEventInit // org.w3c.workers/FetchEventInit|FetchEventInit(org.w3c.fetch.Request;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.js.Promise<kotlin.Any?>?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.js.Promise<kotlin.Any?>?){}[0]
 
 // Targets: [js]
-final fun org.w3c.workers/RouterCondition(kotlin/String? = ..., org.w3c.fetch/RequestMode? = ..., org.w3c.fetch/RequestDestination? = ..., org.w3c.workers/RunningStatus? = ..., kotlin/Array<org.w3c.workers/RouterCondition>? = ..., org.w3c.workers/RouterCondition? = ...): org.w3c.workers/RouterCondition // org.w3c.workers/RouterCondition|RouterCondition(kotlin.String?;org.w3c.fetch.RequestMode?;org.w3c.fetch.RequestDestination?;org.w3c.workers.RunningStatus?;kotlin.Array<org.w3c.workers.RouterCondition>?;org.w3c.workers.RouterCondition?){}[0]
+final fun org.w3c.workers/RouterCondition(kotlin/String? = ..., kotlin/String? = ..., org.w3c.fetch/RequestMode? = ..., org.w3c.fetch/RequestDestination? = ..., org.w3c.workers/RunningStatus? = ..., kotlin/Array<org.w3c.workers/RouterCondition>? = ..., org.w3c.workers/RouterCondition? = ...): org.w3c.workers/RouterCondition // org.w3c.workers/RouterCondition|RouterCondition(kotlin.String?;kotlin.String?;org.w3c.fetch.RequestMode?;org.w3c.fetch.RequestDestination?;org.w3c.workers.RunningStatus?;kotlin.Array<org.w3c.workers.RouterCondition>?;org.w3c.workers.RouterCondition?){}[0]
 
 // Targets: [js]
 final fun org.w3c.workers/RouterRule(org.w3c.workers/RouterCondition, kotlin/Any): org.w3c.workers/RouterRule // org.w3c.workers/RouterRule|RouterRule(org.w3c.workers.RouterCondition;kotlin.Any){}[0]
@@ -30825,12 +31016,21 @@ abstract interface org.w3c.animations/DocumentTimelineOptions : kotlin.js/JsAny 
 
 // Targets: [wasmJs]
 abstract interface org.w3c.animations/EffectTiming : kotlin.js/JsAny { // org.w3c.animations/EffectTiming|null[0]
+    abstract var delay // org.w3c.animations/EffectTiming.delay|{}delay[0]
+        abstract fun <get-delay>(): kotlin/Double? // org.w3c.animations/EffectTiming.delay.<get-delay>|<get-delay>(){}[0]
+        abstract fun <set-delay>(kotlin/Double?) // org.w3c.animations/EffectTiming.delay.<set-delay>|<set-delay>(kotlin.Double?){}[0]
     abstract var direction // org.w3c.animations/EffectTiming.direction|{}direction[0]
         abstract fun <get-direction>(): org.w3c.animations/PlaybackDirection? // org.w3c.animations/EffectTiming.direction.<get-direction>|<get-direction>(){}[0]
         abstract fun <set-direction>(org.w3c.animations/PlaybackDirection?) // org.w3c.animations/EffectTiming.direction.<set-direction>|<set-direction>(org.w3c.animations.PlaybackDirection?){}[0]
+    abstract var duration // org.w3c.animations/EffectTiming.duration|{}duration[0]
+        abstract fun <get-duration>(): kotlin.js/JsAny? // org.w3c.animations/EffectTiming.duration.<get-duration>|<get-duration>(){}[0]
+        abstract fun <set-duration>(kotlin.js/JsAny?) // org.w3c.animations/EffectTiming.duration.<set-duration>|<set-duration>(kotlin.js.JsAny?){}[0]
     abstract var easing // org.w3c.animations/EffectTiming.easing|{}easing[0]
         abstract fun <get-easing>(): kotlin/String? // org.w3c.animations/EffectTiming.easing.<get-easing>|<get-easing>(){}[0]
         abstract fun <set-easing>(kotlin/String?) // org.w3c.animations/EffectTiming.easing.<set-easing>|<set-easing>(kotlin.String?){}[0]
+    abstract var endDelay // org.w3c.animations/EffectTiming.endDelay|{}endDelay[0]
+        abstract fun <get-endDelay>(): kotlin/Double? // org.w3c.animations/EffectTiming.endDelay.<get-endDelay>|<get-endDelay>(){}[0]
+        abstract fun <set-endDelay>(kotlin/Double?) // org.w3c.animations/EffectTiming.endDelay.<set-endDelay>|<set-endDelay>(kotlin.Double?){}[0]
     abstract var fill // org.w3c.animations/EffectTiming.fill|{}fill[0]
         abstract fun <get-fill>(): org.w3c.animations/FillMode? // org.w3c.animations/EffectTiming.fill.<get-fill>|<get-fill>(){}[0]
         abstract fun <set-fill>(org.w3c.animations/FillMode?) // org.w3c.animations/EffectTiming.fill.<set-fill>|<set-fill>(org.w3c.animations.FillMode?){}[0]
@@ -30840,6 +31040,9 @@ abstract interface org.w3c.animations/EffectTiming : kotlin.js/JsAny { // org.w3
     abstract var iterations // org.w3c.animations/EffectTiming.iterations|{}iterations[0]
         abstract fun <get-iterations>(): kotlin/Double? // org.w3c.animations/EffectTiming.iterations.<get-iterations>|<get-iterations>(){}[0]
         abstract fun <set-iterations>(kotlin/Double?) // org.w3c.animations/EffectTiming.iterations.<set-iterations>|<set-iterations>(kotlin.Double?){}[0]
+    abstract var playbackRate // org.w3c.animations/EffectTiming.playbackRate|{}playbackRate[0]
+        abstract fun <get-playbackRate>(): kotlin/Double? // org.w3c.animations/EffectTiming.playbackRate.<get-playbackRate>|<get-playbackRate>(){}[0]
+        abstract fun <set-playbackRate>(kotlin/Double?) // org.w3c.animations/EffectTiming.playbackRate.<set-playbackRate>|<set-playbackRate>(kotlin.Double?){}[0]
 }
 
 // Targets: [wasmJs]
@@ -30855,6 +31058,11 @@ abstract interface org.w3c.animations/GetAnimationsOptions : kotlin.js/JsAny { /
     abstract var subtree // org.w3c.animations/GetAnimationsOptions.subtree|{}subtree[0]
         abstract fun <get-subtree>(): kotlin/Boolean? // org.w3c.animations/GetAnimationsOptions.subtree.<get-subtree>|<get-subtree>(){}[0]
         abstract fun <set-subtree>(kotlin/Boolean?) // org.w3c.animations/GetAnimationsOptions.subtree.<set-subtree>|<set-subtree>(kotlin.Boolean?){}[0]
+}
+
+// Targets: [wasmJs]
+abstract interface org.w3c.animations/IterationCompositeOperation : kotlin.js/JsAny { // org.w3c.animations/IterationCompositeOperation|null[0]
+    final object Companion // org.w3c.animations/IterationCompositeOperation.Companion|null[0]
 }
 
 // Targets: [wasmJs]
@@ -30883,11 +31091,21 @@ abstract interface org.w3c.animations/OptionalEffectTiming : kotlin.js/JsAny { /
     abstract var iterations // org.w3c.animations/OptionalEffectTiming.iterations|{}iterations[0]
         abstract fun <get-iterations>(): kotlin/Double? // org.w3c.animations/OptionalEffectTiming.iterations.<get-iterations>|<get-iterations>(){}[0]
         abstract fun <set-iterations>(kotlin/Double?) // org.w3c.animations/OptionalEffectTiming.iterations.<set-iterations>|<set-iterations>(kotlin.Double?){}[0]
+    abstract var playbackRate // org.w3c.animations/OptionalEffectTiming.playbackRate|{}playbackRate[0]
+        abstract fun <get-playbackRate>(): kotlin/Double? // org.w3c.animations/OptionalEffectTiming.playbackRate.<get-playbackRate>|<get-playbackRate>(){}[0]
+        abstract fun <set-playbackRate>(kotlin/Double?) // org.w3c.animations/OptionalEffectTiming.playbackRate.<set-playbackRate>|<set-playbackRate>(kotlin.Double?){}[0]
 }
 
 // Targets: [wasmJs]
 abstract interface org.w3c.animations/PlaybackDirection : kotlin.js/JsAny { // org.w3c.animations/PlaybackDirection|null[0]
     final object Companion // org.w3c.animations/PlaybackDirection.Companion|null[0]
+}
+
+// Targets: [wasmJs]
+abstract interface org.w3c.animations/TimelineRangeOffset : kotlin.js/JsAny { // org.w3c.animations/TimelineRangeOffset|null[0]
+    abstract var rangeName // org.w3c.animations/TimelineRangeOffset.rangeName|{}rangeName[0]
+        abstract fun <get-rangeName>(): kotlin/String? // org.w3c.animations/TimelineRangeOffset.rangeName.<get-rangeName>|<get-rangeName>(){}[0]
+        abstract fun <set-rangeName>(kotlin/String?) // org.w3c.animations/TimelineRangeOffset.rangeName.<set-rangeName>|<set-rangeName>(kotlin.String?){}[0]
 }
 
 // Targets: [wasmJs]
@@ -34402,6 +34620,9 @@ abstract interface org.w3c.workers/RouterCondition : kotlin.js/JsAny { // org.w3
     abstract var runningStatus // org.w3c.workers/RouterCondition.runningStatus|{}runningStatus[0]
         abstract fun <get-runningStatus>(): org.w3c.workers/RunningStatus? // org.w3c.workers/RouterCondition.runningStatus.<get-runningStatus>|<get-runningStatus>(){}[0]
         abstract fun <set-runningStatus>(org.w3c.workers/RunningStatus?) // org.w3c.workers/RouterCondition.runningStatus.<set-runningStatus>|<set-runningStatus>(org.w3c.workers.RunningStatus?){}[0]
+    abstract var urlPattern // org.w3c.workers/RouterCondition.urlPattern|{}urlPattern[0]
+        abstract fun <get-urlPattern>(): kotlin/String? // org.w3c.workers/RouterCondition.urlPattern.<get-urlPattern>|<get-urlPattern>(){}[0]
+        abstract fun <set-urlPattern>(kotlin/String?) // org.w3c.workers/RouterCondition.urlPattern.<set-urlPattern>|<set-urlPattern>(kotlin.String?){}[0]
 }
 
 // Targets: [wasmJs]
@@ -34491,14 +34712,32 @@ abstract class org.khronos.webgl/WebGLUniformLocation : kotlin.js/JsAny { // org
 abstract class org.w3c.animations/AnimationEffect : kotlin.js/JsAny { // org.w3c.animations/AnimationEffect|null[0]
     constructor <init>() // org.w3c.animations/AnimationEffect.<init>|<init>(){}[0]
 
+    open val nextSibling // org.w3c.animations/AnimationEffect.nextSibling|{}nextSibling[0]
+        open fun <get-nextSibling>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/AnimationEffect.nextSibling.<get-nextSibling>|<get-nextSibling>(){}[0]
+    open val parent // org.w3c.animations/AnimationEffect.parent|{}parent[0]
+        open fun <get-parent>(): org.w3c.animations/GroupEffect? // org.w3c.animations/AnimationEffect.parent.<get-parent>|<get-parent>(){}[0]
+    open val previousSibling // org.w3c.animations/AnimationEffect.previousSibling|{}previousSibling[0]
+        open fun <get-previousSibling>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/AnimationEffect.previousSibling.<get-previousSibling>|<get-previousSibling>(){}[0]
+
+    open fun after(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/AnimationEffect.after|after(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
+    open fun before(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/AnimationEffect.before|before(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
     open fun getComputedTiming(): org.w3c.animations/ComputedEffectTiming // org.w3c.animations/AnimationEffect.getComputedTiming|getComputedTiming(){}[0]
     open fun getTiming(): org.w3c.animations/EffectTiming // org.w3c.animations/AnimationEffect.getTiming|getTiming(){}[0]
+    open fun remove() // org.w3c.animations/AnimationEffect.remove|remove(){}[0]
+    open fun replace(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/AnimationEffect.replace|replace(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
     open fun updateTiming(org.w3c.animations/OptionalEffectTiming = ...) // org.w3c.animations/AnimationEffect.updateTiming|updateTiming(org.w3c.animations.OptionalEffectTiming){}[0]
 }
 
 // Targets: [wasmJs]
 abstract class org.w3c.animations/AnimationTimeline : kotlin.js/JsAny { // org.w3c.animations/AnimationTimeline|null[0]
     constructor <init>() // org.w3c.animations/AnimationTimeline.<init>|<init>(){}[0]
+
+    open val currentTime // org.w3c.animations/AnimationTimeline.currentTime|{}currentTime[0]
+        open fun <get-currentTime>(): kotlin/Double? // org.w3c.animations/AnimationTimeline.currentTime.<get-currentTime>|<get-currentTime>(){}[0]
+    open val duration // org.w3c.animations/AnimationTimeline.duration|{}duration[0]
+        open fun <get-duration>(): kotlin/Double? // org.w3c.animations/AnimationTimeline.duration.<get-duration>|<get-duration>(){}[0]
+
+    open fun play(org.w3c.animations/AnimationEffect? = ...): org.w3c.animations/Animation // org.w3c.animations/AnimationTimeline.play|play(org.w3c.animations.AnimationEffect?){}[0]
 }
 
 // Targets: [wasmJs]
@@ -36454,6 +36693,24 @@ open class kotlinx.browser.typedarrays/Uint8ClampedArray : kotlin.js/JsAny, kotl
 }
 
 // Targets: [wasmJs]
+open class org.w3c.animations/GroupEffect : kotlin.js/JsAny { // org.w3c.animations/GroupEffect|null[0]
+    constructor <init>(kotlin.js/JsArray<org.w3c.animations/AnimationEffect>?) // org.w3c.animations/GroupEffect.<init>|<init>(kotlin.js.JsArray<org.w3c.animations.AnimationEffect>?){}[0]
+    constructor <init>(kotlin.js/JsArray<org.w3c.animations/AnimationEffect>?, kotlin/Double) // org.w3c.animations/GroupEffect.<init>|<init>(kotlin.js.JsArray<org.w3c.animations.AnimationEffect>?;kotlin.Double){}[0]
+    constructor <init>(kotlin.js/JsArray<org.w3c.animations/AnimationEffect>?, org.w3c.animations/EffectTiming) // org.w3c.animations/GroupEffect.<init>|<init>(kotlin.js.JsArray<org.w3c.animations.AnimationEffect>?;org.w3c.animations.EffectTiming){}[0]
+
+    open val children // org.w3c.animations/GroupEffect.children|{}children[0]
+        open fun <get-children>(): org.w3c.animations/AnimationNodeList // org.w3c.animations/GroupEffect.children.<get-children>|<get-children>(){}[0]
+    open val firstChild // org.w3c.animations/GroupEffect.firstChild|{}firstChild[0]
+        open fun <get-firstChild>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/GroupEffect.firstChild.<get-firstChild>|<get-firstChild>(){}[0]
+    open val lastChild // org.w3c.animations/GroupEffect.lastChild|{}lastChild[0]
+        open fun <get-lastChild>(): org.w3c.animations/AnimationEffect? // org.w3c.animations/GroupEffect.lastChild.<get-lastChild>|<get-lastChild>(){}[0]
+
+    open fun append(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/GroupEffect.append|append(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
+    open fun clone(): org.w3c.animations/GroupEffect // org.w3c.animations/GroupEffect.clone|clone(){}[0]
+    open fun prepend(kotlin/Array<out org.w3c.animations/AnimationEffect>...) // org.w3c.animations/GroupEffect.prepend|prepend(kotlin.Array<out|org.w3c.animations.AnimationEffect>...){}[0]
+}
+
+// Targets: [wasmJs]
 open class org.w3c.css.fonts/FontFace : kotlin.js/JsAny { // org.w3c.css.fonts/FontFace|null[0]
     constructor <init>(kotlin/String, kotlin/String, org.w3c.css.fonts/FontFaceDescriptors = ...) // org.w3c.css.fonts/FontFace.<init>|<init>(kotlin.String;kotlin.String;org.w3c.css.fonts.FontFaceDescriptors){}[0]
     constructor <init>(kotlin/String, kotlinx.browser.typedarrays/BufferDataSource, org.w3c.css.fonts/FontFaceDescriptors = ...) // org.w3c.css.fonts/FontFace.<init>|<init>(kotlin.String;kotlinx.browser.typedarrays.BufferDataSource;org.w3c.css.fonts.FontFaceDescriptors){}[0]
@@ -37273,7 +37530,19 @@ final fun <#A: kotlin.js/JsAny?> (org.w3c.dom/ItemArrayLike<#A>).org.w3c.dom/asL
 final fun org.w3c.animations/BasePropertyIndexedKeyframe(kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ...): org.w3c.animations/BasePropertyIndexedKeyframe // org.w3c.animations/BasePropertyIndexedKeyframe|BasePropertyIndexedKeyframe(kotlin.js.JsAny?;kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
 
 // Targets: [wasmJs]
-final fun org.w3c.animations/OptionalEffectTiming(kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin.js/JsAny? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ...): org.w3c.animations/OptionalEffectTiming // org.w3c.animations/OptionalEffectTiming|OptionalEffectTiming(kotlin.Double?;kotlin.Double?;org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;kotlin.js.JsAny?;org.w3c.animations.PlaybackDirection?;kotlin.String?){}[0]
+final fun org.w3c.animations/ComputedEffectTiming(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin.js/JsAny? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ...): org.w3c.animations/ComputedEffectTiming // org.w3c.animations/ComputedEffectTiming|ComputedEffectTiming(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.js.JsAny?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.Double?){}[0]
+
+// Targets: [wasmJs]
+final fun org.w3c.animations/EffectTiming(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin.js/JsAny? = ...): org.w3c.animations/EffectTiming // org.w3c.animations/EffectTiming|EffectTiming(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.js.JsAny?){}[0]
+
+// Targets: [wasmJs]
+final fun org.w3c.animations/KeyframeAnimationOptions(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin.js/JsAny? = ..., org.w3c.animations/CompositeOperation? = ..., kotlin/String? = ..., org.w3c.animations/IterationCompositeOperation? = ..., kotlin/String? = ..., org.w3c.animations/AnimationTimeline? = ..., kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ...): org.w3c.animations/KeyframeAnimationOptions // org.w3c.animations/KeyframeAnimationOptions|KeyframeAnimationOptions(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.js.JsAny?;org.w3c.animations.CompositeOperation?;kotlin.String?;org.w3c.animations.IterationCompositeOperation?;kotlin.String?;org.w3c.animations.AnimationTimeline?;kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
+
+// Targets: [wasmJs]
+final fun org.w3c.animations/KeyframeEffectOptions(org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin.js/JsAny? = ..., org.w3c.animations/CompositeOperation? = ..., kotlin/String? = ..., org.w3c.animations/IterationCompositeOperation? = ...): org.w3c.animations/KeyframeEffectOptions // org.w3c.animations/KeyframeEffectOptions|KeyframeEffectOptions(org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?;kotlin.Double?;kotlin.Double?;kotlin.js.JsAny?;org.w3c.animations.CompositeOperation?;kotlin.String?;org.w3c.animations.IterationCompositeOperation?){}[0]
+
+// Targets: [wasmJs]
+final fun org.w3c.animations/OptionalEffectTiming(kotlin/Double? = ..., kotlin/Double? = ..., org.w3c.animations/FillMode? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin.js/JsAny? = ..., org.w3c.animations/PlaybackDirection? = ..., kotlin/String? = ..., kotlin/Double? = ...): org.w3c.animations/OptionalEffectTiming // org.w3c.animations/OptionalEffectTiming|OptionalEffectTiming(kotlin.Double?;kotlin.Double?;org.w3c.animations.FillMode?;kotlin.Double?;kotlin.Double?;kotlin.js.JsAny?;org.w3c.animations.PlaybackDirection?;kotlin.String?;kotlin.Double?){}[0]
 
 // Targets: [wasmJs]
 final fun org.w3c.css.fonts/FontFaceSetLoadEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.js/JsArray<org.w3c.css.fonts/FontFace>? = ...): org.w3c.css.fonts/FontFaceSetLoadEventInit // org.w3c.css.fonts/FontFaceSetLoadEventInit|FontFaceSetLoadEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.js.JsArray<org.w3c.css.fonts.FontFace>?){}[0]
@@ -37468,7 +37737,7 @@ final fun org.w3c.workers/ExtendableMessageEventInit(kotlin/Boolean? = ..., kotl
 final fun org.w3c.workers/FetchEventInit(org.w3c.fetch/Request, kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.js/Promise<kotlin.js/JsAny?>? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.js/Promise<kotlin.js/JsAny?>? = ...): org.w3c.workers/FetchEventInit // org.w3c.workers/FetchEventInit|FetchEventInit(org.w3c.fetch.Request;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.js.Promise<kotlin.js.JsAny?>?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.js.Promise<kotlin.js.JsAny?>?){}[0]
 
 // Targets: [wasmJs]
-final fun org.w3c.workers/RouterCondition(kotlin/String? = ..., org.w3c.fetch/RequestMode? = ..., org.w3c.fetch/RequestDestination? = ..., org.w3c.workers/RunningStatus? = ..., kotlin.js/JsArray<org.w3c.workers/RouterCondition>? = ..., org.w3c.workers/RouterCondition? = ...): org.w3c.workers/RouterCondition // org.w3c.workers/RouterCondition|RouterCondition(kotlin.String?;org.w3c.fetch.RequestMode?;org.w3c.fetch.RequestDestination?;org.w3c.workers.RunningStatus?;kotlin.js.JsArray<org.w3c.workers.RouterCondition>?;org.w3c.workers.RouterCondition?){}[0]
+final fun org.w3c.workers/RouterCondition(kotlin/String? = ..., kotlin/String? = ..., org.w3c.fetch/RequestMode? = ..., org.w3c.fetch/RequestDestination? = ..., org.w3c.workers/RunningStatus? = ..., kotlin.js/JsArray<org.w3c.workers/RouterCondition>? = ..., org.w3c.workers/RouterCondition? = ...): org.w3c.workers/RouterCondition // org.w3c.workers/RouterCondition|RouterCondition(kotlin.String?;kotlin.String?;org.w3c.fetch.RequestMode?;org.w3c.fetch.RequestDestination?;org.w3c.workers.RunningStatus?;kotlin.js.JsArray<org.w3c.workers.RouterCondition>?;org.w3c.workers.RouterCondition?){}[0]
 
 // Targets: [wasmJs]
 final fun org.w3c.workers/RouterRule(org.w3c.workers/RouterCondition, kotlin.js/JsAny): org.w3c.workers/RouterRule // org.w3c.workers/RouterRule|RouterRule(org.w3c.workers.RouterCondition;kotlin.js.JsAny){}[0]

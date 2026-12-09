@@ -878,6 +878,7 @@ public fun RouterRule(condition: RouterCondition, source: JsAny): RouterRule {
 }
 
 public external interface RouterCondition : JsAny {
+    public var urlPattern: String?
     public var requestMethod: String?
     public var requestMode: RequestMode?
     public var requestDestination: RequestDestination?
@@ -886,8 +887,9 @@ public external interface RouterCondition : JsAny {
     public var not: RouterCondition?
 }
 
-public fun RouterCondition(requestMethod: String? = null, requestMode: RequestMode? = null, requestDestination: RequestDestination? = null, runningStatus: RunningStatus? = null, or: JsArray<RouterCondition>? = null, not: RouterCondition? = null): RouterCondition {
+public fun RouterCondition(urlPattern: String? = null, requestMethod: String? = null, requestMode: RequestMode? = null, requestDestination: RequestDestination? = null, runningStatus: RunningStatus? = null, or: JsArray<RouterCondition>? = null, not: RouterCondition? = null): RouterCondition {
     val dictionary = newJsObject<RouterCondition>()
+    if (urlPattern != null) dictionary.urlPattern = urlPattern
     if (requestMethod != null) dictionary.requestMethod = requestMethod
     if (requestMode != null) dictionary.requestMode = requestMode
     if (requestDestination != null) dictionary.requestDestination = requestDestination
