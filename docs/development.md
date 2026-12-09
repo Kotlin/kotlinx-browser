@@ -178,6 +178,67 @@ Review in this order:
 
 To see the raw upstream change, compare `generator/build/webref/` before and after the bump.
 
+## CI and releases
+
+The builds run on [TeamCity](https://teamcity.jetbrains.com/project/KotlinTools_KotlinxBrowser). The configuration
+lives on the server, not in this repository.
+
+| Configuration | Starts on | Does |
+|---|---|---|
+| **Build** | Every push to a branch | `./gradlew clean build`, which includes `check` |
+| **Publish dev** | The Run button, on any branch | Publishes `<version>-dev-<N>` to `https://packages.jetbrains.team/maven/p/kt/kotlinx-dev` |
+| **Publish to Central / Release** | The Run button, on a `vX.Y.Z` tag | Builds, signs and uploads to Maven Central, then publishes after approval |
+
+Both publishing configurations depend on **Build** for the same commit: a red commit can't be published, and a
+green one isn't tested twice.
+
+**Why the CI build runs in Docker.** Build runs in `mcr.microsoft.com/playwright/java:v<playwright>-noble`, because
+the agents lack Chromium's system libraries (`libatk` and others) and the browser tests can't start without them.
+- Keep the image tag equal to the `playwright@` version in `kotlin-js-store/yarn.lock`. When a Kotlin upgrade
+  changes it, update the image in Build.
+- The image ships Java 25, so the Gradle wrapper must be 9.1 or newer. Gradle 9 also removed `-b`, so the Gradle
+  step's "build file" field must stay empty.
+
+### Dev builds
+
+Open **Publish dev**, click **Run…**, pick the branch and run it. The version is `version` from `gradle.properties`
+plus `-dev-<counter>`, for example `0.8.0-dev-12`. To use another suffix for a one-off build, change `versionSuffix`
+in the Run dialog.
+
+### Stable releases
+
+1. **Prepare master.** In a PR:
+   - set `version=X.Y.Z` in `gradle.properties`
+   - complete `CHANGELOG.md`
+   - add any user-visible breaks to the migration guide
+   
+   Merge it, and wait for a green **Build** on master.
+2. **Tag the merge commit:**
+   ```shell
+   git tag vX.Y.Z && git push origin vX.Y.Z
+   ```
+   Release candidates use a suffix: `vX.Y.Z-RC1`.
+3. **Run the release.** Open **Publish to Central / Release**, click **Run…**, and on the **Changes** tab pick the
+   branch `vX.Y.Z`.
+   - The first step fails unless the tag is `v<version>` or `v<version>-<suffix>` for the `version` in
+     `gradle.properties`.
+   - A new tag on an already-built commit has no pending changes, so no trigger fires for it. That's why the
+     release starts with a click.
+4. **Approve.**
+   - The chain builds the signed artifacts, validates them against `artifacts/kotlinx-browser.txt`, and uploads
+     them to the Central Portal. Up to this point you can drop the deployment on central.sonatype.com.
+   - **Publish deployment** then waits for an approver. Publishing is irreversible: a version on Central can't be
+     deleted or replaced.
+5. **After publishing:**
+   - Create the GitHub release from the tag.
+   - Bump master to the next version, for example `0.7.1`. Gradle orders `0.7.1-dev-N` above `0.7.0`; if master
+     stays at `0.7.0`, later dev builds would sort below the release.
+
+**To test the release chain without publishing:**
+1. Push a tag such as `vX.Y.Z-test1` and run Release on it.
+2. Reject the approval and drop the deployment on central.sonatype.com.
+3. Delete the tag with `git push origin :refs/tags/vX.Y.Z-test1`.
+
 ## KDoc
 
 Every generated declaration that MDN documents gets KDoc: MDN's summary of the page, a deprecation note if BCD marks
