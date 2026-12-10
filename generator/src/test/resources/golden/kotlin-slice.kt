@@ -1926,7 +1926,7 @@ public open external class Image : HTMLImageElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String, Int, Int, JsAny?) -> Unit)?
+    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -2880,7 +2880,7 @@ public external interface GlobalEventHandlers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var onerror: ((JsAny, String, Int, Int, JsAny?) -> Unit)?
+    public var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -5544,7 +5544,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String, Int, Int, JsAny?) -> Unit)?
+    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin

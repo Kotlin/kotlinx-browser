@@ -755,16 +755,18 @@ private class SpecFile(
 
     /**
      * A callback as a Kotlin function type. [eventType], for an event handler, replaces the type of its first
-     * parameter. Event handler callbacks return `Unit` rather than `any`, as in the legacy API, so a Kotlin lambda
+     * parameter. An optional argument is nullable: the browser calls the function and may leave it out
+     * (`img.onerror` gets only the event). Event handler callbacks return `Unit` rather than `any`, as in the legacy API, so a Kotlin lambda
      * whose last expression is not a `JsAny?` can be assigned.
      */
     private fun functionType(callback: IdlCallback, nullable: Boolean, eventType: String?): String {
         val parameters = callback.arguments
             .mapIndexed { i, a ->
-                if (i == 0 && eventType != null) {
-                    reference(eventType)
-                } else {
-                    type(map(a.type, TypePosition.VALUE))
+                when {
+                    i == 0 && eventType != null -> reference(eventType)
+                    // JS calls the callback: an optional argument it does not pass arrives as `undefined`.
+                    a.optional -> type(map(a.type, TypePosition.VALUE).withNullable())
+                    else -> type(map(a.type, TypePosition.VALUE))
                 }
             }
 

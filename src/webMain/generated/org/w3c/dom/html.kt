@@ -3783,7 +3783,7 @@ public open external class Image : HTMLImageElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String, Int, Int, JsAny?) -> Unit)?
+    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -5998,7 +5998,7 @@ public open external class Audio : HTMLAudioElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String, Int, Int, JsAny?) -> Unit)?
+    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -11554,7 +11554,7 @@ public open external class Option : HTMLOptionElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String, Int, Int, JsAny?) -> Unit)?
+    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -19045,7 +19045,7 @@ public external interface GlobalEventHandlers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var onerror: ((JsAny, String, Int, Int, JsAny?) -> Unit)?
+    public var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -21127,7 +21127,7 @@ public abstract external class WorkerGlobalScope : EventTarget, WindowOrWorkerGl
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onerror: ((JsAny, String, Int, Int, JsAny?) -> Unit)?
+    public open var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The languagechange event is fired at the global scope object when the user's preferred language changes.

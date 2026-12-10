@@ -104,7 +104,7 @@ public open external class PerformanceObserver : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(callback: (PerformanceObserverEntryList, PerformanceObserver, PerformanceObserverCallbackOptions) -> Unit)
+    public constructor(callback: (PerformanceObserverEntryList, PerformanceObserver, PerformanceObserverCallbackOptions?) -> Unit)
 
     /**
      * The observe() method of the PerformanceObserver interface is used to specify the set of performance entry types

@@ -240,6 +240,32 @@ class DomTest {
         assertNull(event.timelineTime)
     }
 
+    /**
+     * `onerror` takes `(event, source?, lineno?, colno?, error?)`: an element's error event passes only the event, so
+     * the optional arguments arrive as `undefined`. `source` and `error` are then `null` on both targets. `lineno` and
+     * `colno` are not asserted: Kotlin/Wasm turns `undefined` into `0` for an `Int?` (KT-92646).
+     */
+    @Test
+    fun onerrorOptionalArguments() {
+        if (!isBrowser()) return
+        val image = document.createElement("img").unsafeCast<HTMLImageElement>()
+        var fromElement: List<Any?>? = null
+        image.onerror = { _, source, _, _, error -> fromElement = listOf(source, error) }
+        image.dispatchEvent(Event("error"))
+        assertEquals(listOf<Any?>(null, null), fromElement)
+
+        // An ErrorEvent at the window passes all five: the message instead of the event, then the location.
+        val previous = window.onerror
+        var fromWindow: List<Any?>? = null
+        window.onerror = { message, source, lineno, colno, _ -> fromWindow = listOf(str(message), source, lineno, colno) }
+        try {
+            window.dispatchEvent(ErrorEvent("error", ErrorEventInit(message = "m", filename = "f.js", lineno = 3, colno = 4)))
+        } finally {
+            window.onerror = previous
+        }
+        assertEquals(listOf<Any?>("m", "f.js", 3, 4), fromWindow)
+    }
+
     /** Pointer events carry sub-pixel coordinates, so `clientX` and the like are `Double` (`TYPE_CORRECTIONS`). */
     @Test
     fun fractionalPointerCoordinates() {

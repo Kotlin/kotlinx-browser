@@ -14498,16 +14498,16 @@ abstract class org.w3c.dom/WorkerGlobalScope : org.w3c.css.fonts/FontFaceSource,
 
     open var onerror // org.w3c.dom/WorkerGlobalScope.onerror|{}onerror[0]
         // Targets: [js]
-        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/WorkerGlobalScope.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/WorkerGlobalScope.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [js]
-        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/WorkerGlobalScope.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String,kotlin.Int,kotlin.Int,kotlin.Any?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/WorkerGlobalScope.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.Any?,kotlin.Unit>?){}[0]
 
         // Targets: [wasmJs]
-        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/WorkerGlobalScope.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/WorkerGlobalScope.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [wasmJs]
-        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/WorkerGlobalScope.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String,kotlin.Int,kotlin.Int,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/WorkerGlobalScope.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
     open var onlanguagechange // org.w3c.dom/WorkerGlobalScope.onlanguagechange|{}onlanguagechange[0]
         open fun <get-onlanguagechange>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/WorkerGlobalScope.onlanguagechange.<get-onlanguagechange>|<get-onlanguagechange>(){}[0]
         open fun <set-onlanguagechange>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/WorkerGlobalScope.onlanguagechange.<set-onlanguagechange>|<set-onlanguagechange>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
@@ -16590,16 +16590,16 @@ open class org.w3c.dom/Audio : org.w3c.dom/HTMLAudioElement { // org.w3c.dom/Aud
         open fun <set-onended>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/Audio.onended.<set-onended>|<set-onended>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     open var onerror // org.w3c.dom/Audio.onerror|{}onerror[0]
         // Targets: [js]
-        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/Audio.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/Audio.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [js]
-        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/Audio.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String,kotlin.Int,kotlin.Int,kotlin.Any?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/Audio.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.Any?,kotlin.Unit>?){}[0]
 
         // Targets: [wasmJs]
-        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/Audio.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/Audio.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [wasmJs]
-        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/Audio.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String,kotlin.Int,kotlin.Int,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/Audio.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
     open var onfocus // org.w3c.dom/Audio.onfocus|{}onfocus[0]
         open fun <get-onfocus>(): kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>? // org.w3c.dom/Audio.onfocus.<get-onfocus>|<get-onfocus>(){}[0]
         open fun <set-onfocus>(kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>?) // org.w3c.dom/Audio.onfocus.<set-onfocus>|<set-onfocus>(kotlin.Function1<org.w3c.dom.events.FocusEvent,kotlin.Unit>?){}[0]
@@ -17440,16 +17440,16 @@ open class org.w3c.dom/Document : org.w3c.css.fonts/FontFaceSource, org.w3c.dom/
         open fun <set-onended>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/Document.onended.<set-onended>|<set-onended>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     open var onerror // org.w3c.dom/Document.onerror|{}onerror[0]
         // Targets: [js]
-        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/Document.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/Document.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [js]
-        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/Document.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String,kotlin.Int,kotlin.Int,kotlin.Any?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/Document.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.Any?,kotlin.Unit>?){}[0]
 
         // Targets: [wasmJs]
-        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/Document.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/Document.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [wasmJs]
-        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/Document.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String,kotlin.Int,kotlin.Int,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/Document.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
     open var onfocus // org.w3c.dom/Document.onfocus|{}onfocus[0]
         open fun <get-onfocus>(): kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>? // org.w3c.dom/Document.onfocus.<get-onfocus>|<get-onfocus>(){}[0]
         open fun <set-onfocus>(kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>?) // org.w3c.dom/Document.onfocus.<set-onfocus>|<set-onfocus>(kotlin.Function1<org.w3c.dom.events.FocusEvent,kotlin.Unit>?){}[0]
@@ -18314,16 +18314,16 @@ open class org.w3c.dom/Image : org.w3c.dom/HTMLImageElement { // org.w3c.dom/Ima
         open fun <set-onended>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/Image.onended.<set-onended>|<set-onended>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     open var onerror // org.w3c.dom/Image.onerror|{}onerror[0]
         // Targets: [js]
-        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/Image.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/Image.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [js]
-        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/Image.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String,kotlin.Int,kotlin.Int,kotlin.Any?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/Image.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.Any?,kotlin.Unit>?){}[0]
 
         // Targets: [wasmJs]
-        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/Image.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/Image.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [wasmJs]
-        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/Image.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String,kotlin.Int,kotlin.Int,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/Image.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
     open var onfocus // org.w3c.dom/Image.onfocus|{}onfocus[0]
         open fun <get-onfocus>(): kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>? // org.w3c.dom/Image.onfocus.<get-onfocus>|<get-onfocus>(){}[0]
         open fun <set-onfocus>(kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>?) // org.w3c.dom/Image.onfocus.<set-onfocus>|<set-onfocus>(kotlin.Function1<org.w3c.dom.events.FocusEvent,kotlin.Unit>?){}[0]
@@ -19130,16 +19130,16 @@ open class org.w3c.dom/Option : org.w3c.dom/HTMLOptionElement { // org.w3c.dom/O
         open fun <set-onended>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/Option.onended.<set-onended>|<set-onended>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     open var onerror // org.w3c.dom/Option.onerror|{}onerror[0]
         // Targets: [js]
-        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/Option.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/Option.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [js]
-        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/Option.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String,kotlin.Int,kotlin.Int,kotlin.Any?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/Option.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.Any?,kotlin.Unit>?){}[0]
 
         // Targets: [wasmJs]
-        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/Option.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/Option.onerror.<get-onerror>|<get-onerror>(){}[0]
 
         // Targets: [wasmJs]
-        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/Option.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String,kotlin.Int,kotlin.Int,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
+        open fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/Option.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
     open var onfocus // org.w3c.dom/Option.onfocus|{}onfocus[0]
         open fun <get-onfocus>(): kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>? // org.w3c.dom/Option.onfocus.<get-onfocus>|<get-onfocus>(){}[0]
         open fun <set-onfocus>(kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>?) // org.w3c.dom/Option.onfocus.<set-onfocus>|<set-onfocus>(kotlin.Function1<org.w3c.dom.events.FocusEvent,kotlin.Unit>?){}[0]
@@ -25294,8 +25294,8 @@ abstract interface org.w3c.dom/GlobalEventHandlers { // org.w3c.dom/GlobalEventH
         abstract fun <get-onended>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/GlobalEventHandlers.onended.<get-onended>|<get-onended>(){}[0]
         abstract fun <set-onended>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/GlobalEventHandlers.onended.<set-onended>|<set-onended>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     abstract var onerror // org.w3c.dom/GlobalEventHandlers.onerror|{}onerror[0]
-        abstract fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/GlobalEventHandlers.onerror.<get-onerror>|<get-onerror>(){}[0]
-        abstract fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/GlobalEventHandlers.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String,kotlin.Int,kotlin.Int,kotlin.Any?,kotlin.Unit>?){}[0]
+        abstract fun <get-onerror>(): kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>? // org.w3c.dom/GlobalEventHandlers.onerror.<get-onerror>|<get-onerror>(){}[0]
+        abstract fun <set-onerror>(kotlin/Function5<kotlin/Any, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Any?, kotlin/Unit>?) // org.w3c.dom/GlobalEventHandlers.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.Any,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.Any?,kotlin.Unit>?){}[0]
     abstract var onfocus // org.w3c.dom/GlobalEventHandlers.onfocus|{}onfocus[0]
         abstract fun <get-onfocus>(): kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>? // org.w3c.dom/GlobalEventHandlers.onfocus.<get-onfocus>|<get-onfocus>(){}[0]
         abstract fun <set-onfocus>(kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>?) // org.w3c.dom/GlobalEventHandlers.onfocus.<set-onfocus>|<set-onfocus>(kotlin.Function1<org.w3c.dom.events.FocusEvent,kotlin.Unit>?){}[0]
@@ -30091,7 +30091,7 @@ open class org.w3c.files/FileReaderSync { // org.w3c.files/FileReaderSync|null[0
 
 // Targets: [js]
 open class org.w3c.performance/PerformanceObserver { // org.w3c.performance/PerformanceObserver|null[0]
-    constructor <init>(kotlin/Function3<org.w3c.performance/PerformanceObserverEntryList, org.w3c.performance/PerformanceObserver, org.w3c.performance/PerformanceObserverCallbackOptions, kotlin/Unit>) // org.w3c.performance/PerformanceObserver.<init>|<init>(kotlin.Function3<org.w3c.performance.PerformanceObserverEntryList,org.w3c.performance.PerformanceObserver,org.w3c.performance.PerformanceObserverCallbackOptions,kotlin.Unit>){}[0]
+    constructor <init>(kotlin/Function3<org.w3c.performance/PerformanceObserverEntryList, org.w3c.performance/PerformanceObserver, org.w3c.performance/PerformanceObserverCallbackOptions?, kotlin/Unit>) // org.w3c.performance/PerformanceObserver.<init>|<init>(kotlin.Function3<org.w3c.performance.PerformanceObserverEntryList,org.w3c.performance.PerformanceObserver,org.w3c.performance.PerformanceObserverCallbackOptions?,kotlin.Unit>){}[0]
 
     open fun disconnect() // org.w3c.performance/PerformanceObserver.disconnect|disconnect(){}[0]
     open fun observe(org.w3c.performance/PerformanceObserverInit = ...) // org.w3c.performance/PerformanceObserver.observe|observe(org.w3c.performance.PerformanceObserverInit){}[0]
@@ -32532,8 +32532,8 @@ abstract interface org.w3c.dom/GlobalEventHandlers : kotlin.js/JsAny { // org.w3
         abstract fun <get-onended>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/GlobalEventHandlers.onended.<get-onended>|<get-onended>(){}[0]
         abstract fun <set-onended>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/GlobalEventHandlers.onended.<set-onended>|<set-onended>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     abstract var onerror // org.w3c.dom/GlobalEventHandlers.onerror|{}onerror[0]
-        abstract fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/GlobalEventHandlers.onerror.<get-onerror>|<get-onerror>(){}[0]
-        abstract fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String, kotlin/Int, kotlin/Int, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/GlobalEventHandlers.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String,kotlin.Int,kotlin.Int,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
+        abstract fun <get-onerror>(): kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>? // org.w3c.dom/GlobalEventHandlers.onerror.<get-onerror>|<get-onerror>(){}[0]
+        abstract fun <set-onerror>(kotlin/Function5<kotlin.js/JsAny, kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin.js/JsAny?, kotlin/Unit>?) // org.w3c.dom/GlobalEventHandlers.onerror.<set-onerror>|<set-onerror>(kotlin.Function5<kotlin.js.JsAny,kotlin.String?,kotlin.Int?,kotlin.Int?,kotlin.js.JsAny?,kotlin.Unit>?){}[0]
     abstract var onfocus // org.w3c.dom/GlobalEventHandlers.onfocus|{}onfocus[0]
         abstract fun <get-onfocus>(): kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>? // org.w3c.dom/GlobalEventHandlers.onfocus.<get-onfocus>|<get-onfocus>(){}[0]
         abstract fun <set-onfocus>(kotlin/Function1<org.w3c.dom.events/FocusEvent, kotlin/Unit>?) // org.w3c.dom/GlobalEventHandlers.onfocus.<set-onfocus>|<set-onfocus>(kotlin.Function1<org.w3c.dom.events.FocusEvent,kotlin.Unit>?){}[0]
@@ -37329,7 +37329,7 @@ open class org.w3c.files/FileReaderSync : kotlin.js/JsAny { // org.w3c.files/Fil
 
 // Targets: [wasmJs]
 open class org.w3c.performance/PerformanceObserver : kotlin.js/JsAny { // org.w3c.performance/PerformanceObserver|null[0]
-    constructor <init>(kotlin/Function3<org.w3c.performance/PerformanceObserverEntryList, org.w3c.performance/PerformanceObserver, org.w3c.performance/PerformanceObserverCallbackOptions, kotlin/Unit>) // org.w3c.performance/PerformanceObserver.<init>|<init>(kotlin.Function3<org.w3c.performance.PerformanceObserverEntryList,org.w3c.performance.PerformanceObserver,org.w3c.performance.PerformanceObserverCallbackOptions,kotlin.Unit>){}[0]
+    constructor <init>(kotlin/Function3<org.w3c.performance/PerformanceObserverEntryList, org.w3c.performance/PerformanceObserver, org.w3c.performance/PerformanceObserverCallbackOptions?, kotlin/Unit>) // org.w3c.performance/PerformanceObserver.<init>|<init>(kotlin.Function3<org.w3c.performance.PerformanceObserverEntryList,org.w3c.performance.PerformanceObserver,org.w3c.performance.PerformanceObserverCallbackOptions?,kotlin.Unit>){}[0]
 
     open fun disconnect() // org.w3c.performance/PerformanceObserver.disconnect|disconnect(){}[0]
     open fun observe(org.w3c.performance/PerformanceObserverInit = ...) // org.w3c.performance/PerformanceObserver.observe|observe(org.w3c.performance.PerformanceObserverInit){}[0]
