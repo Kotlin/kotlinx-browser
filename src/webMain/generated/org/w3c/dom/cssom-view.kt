@@ -12,6 +12,7 @@
 package org.w3c.dom
 
 import kotlin.js.*
+import kotlinx.browser.*
 
 public external interface GeometryNode : JsAny
 
@@ -417,9 +418,28 @@ public fun ConvertCoordinateOptions(fromBox: CSSBoxType? = null, toBox: CSSBoxTy
 }
 
 public external interface GeometryUtils : JsAny {
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public fun getBoxQuads(options: BoxQuadOptions = definedExternally): JsArray<DOMQuad>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public fun convertQuadFromNode(quad: DOMQuadInit, from: GeometryNode, options: ConvertCoordinateOptions = definedExternally): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions = definedExternally): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions = definedExternally): DOMPoint
 }
 
@@ -534,9 +554,12 @@ public abstract external class VisualViewport : EventTarget {
      * resize and scroll events to keep an element fixed to the visual viewport as it is pinch-zoomed and scrolled, and
      * update it with new content when scrolling ends using scrollend.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/VisualViewport/scrollend_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var onscrollend: ((Event) -> Unit)?
 }

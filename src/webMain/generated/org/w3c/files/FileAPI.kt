@@ -12,6 +12,7 @@
 package org.w3c.files
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 import org.w3c.dom.url.*
@@ -99,10 +100,13 @@ public open external class Blob : ImageBitmapSource, UnionBlobOrMediaSource {
      * The textStream() method of the Blob interface returns a ReadableStream that can be used to read the contents of
      * the Blob in chunks of UTF-8.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/textStream)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun textStream(): ReadableStream
 
     /**

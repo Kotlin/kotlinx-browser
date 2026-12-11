@@ -12,6 +12,7 @@
 package org.khronos.webgl
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 
@@ -56,10 +57,13 @@ public fun WebGLContextAttributes(alpha: Boolean? = null, depth: Boolean? = null
 /**
  * The WebGLObject is part of the WebGL API and is the parent interface for all WebGL objects.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLObject)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class WebGLObject : JsAny {
     public open var label: String
 }
@@ -248,6 +252,11 @@ public external interface WebGLRenderingContextBase : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public val drawingBufferHeight: Int
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public val drawingBufferFormat: Int
 
     /**
@@ -264,10 +273,13 @@ public external interface WebGLRenderingContextBase : JsAny {
      * The WebGLRenderingContext.unpackColorSpace property specifies the color space to convert to when importing
      * textures. Along with the default (srgb), the display-p3 color space can be used.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/unpackColorSpace)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var unpackColorSpace: PredefinedColorSpace
 
     /**
@@ -307,6 +319,11 @@ public external interface WebGLRenderingContextBase : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public fun getExtension(name: String): JsAny?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun drawingBufferStorage(sizedFormat: Int, width: Int, height: Int)
 
     /**

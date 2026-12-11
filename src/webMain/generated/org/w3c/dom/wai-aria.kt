@@ -12,6 +12,7 @@
 package org.w3c.dom
 
 import kotlin.js.*
+import kotlinx.browser.*
 
 public external interface ARIAMixin : JsAny {
     /**
@@ -368,10 +369,13 @@ public external interface ARIAMixin : JsAny {
      * its child elements. This is used when the shadow DOM hierarchy cannot be used to represent the relationship, and
      * it would not otherwise be available to assistive technology,
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/ariaOwnsElements)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public var ariaOwnsElements: JsArray<Element>?
 
     /**

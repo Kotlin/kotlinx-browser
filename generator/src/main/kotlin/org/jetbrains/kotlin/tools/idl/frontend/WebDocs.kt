@@ -9,9 +9,17 @@ import kotlinx.serialization.Serializable
 import java.nio.file.Files
 import java.nio.file.Path
 
-/** What `bcd-api.json` keeps of a BCD compat statement (written by `prepareWebref` from `@mdn/browser-compat-data`). */
+/**
+ * What `bcd-api.json` keeps of a BCD compat statement (written by `prepareWebref` from `@mdn/browser-compat-data`):
+ * the MDN page, the status, and the [browsers] that ship it (`chrome`, `firefox`, `safari`, each with its mobile
+ * version).
+ */
 @Serializable
-data class BcdEntry(val mdnUrl: String? = null, val deprecated: Boolean = false)
+data class BcdEntry(
+    val mdnUrl: String? = null,
+    val deprecated: Boolean = false,
+    val browsers: List<String> = emptyList(),
+)
 
 /**
  * A BCD `api.*` interface: its own entry and its [members] by BCD key. The keys are IDL member names, plus `X` for the
@@ -21,6 +29,7 @@ data class BcdEntry(val mdnUrl: String? = null, val deprecated: Boolean = false)
 data class BcdInterface(
     val mdnUrl: String? = null,
     val deprecated: Boolean = false,
+    val browsers: List<String> = emptyList(),
     val members: Map<String, BcdEntry> = emptyMap(),
 )
 
@@ -45,6 +54,15 @@ class WebDocs(
 
     /** Whether BCD has the interface [name] at all, even without an MDN page. */
     fun hasInterface(name: String): Boolean = name in bcd
+
+    /** Whether BCD was loaded: without it ([EMPTY], in unit tests) nothing is marked as not supported everywhere. */
+    val hasSupportData: Boolean get() = bcd.isNotEmpty()
+
+    /** The entry of the BCD interface (or global feature, such as `setTimeout`) [name]. */
+    fun interfaceEntry(name: String): BcdEntry? = bcd[name]?.let { BcdEntry(it.mdnUrl, it.deprecated, it.browsers) }
+
+    /** The entry of the member [key] of the BCD interface [owner]: see [BcdInterface.members]. */
+    fun memberEntry(owner: String, key: String): BcdEntry? = bcd[owner]?.members?.get(key)
 
     private fun doc(mdnUrl: String?, deprecated: Boolean): WebDoc? {
         if (mdnUrl == null) return null

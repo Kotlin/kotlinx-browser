@@ -5,6 +5,7 @@
 
 package org.jetbrains.kotlin.tools.idl.backend
 
+import org.jetbrains.kotlin.tools.idl.frontend.BcdEntry
 import org.jetbrains.kotlin.tools.idl.frontend.WebDoc
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
 import org.jetbrains.kotlin.tools.idl.ir.*
@@ -20,6 +21,11 @@ internal class DocLookup(private val docs: WebDocs, ir: IdlIR) {
     private val hostsOf: Map<String, List<String>> = ir.definitions
         .filterIsInstance<IdlIncludes>()
         .groupBy({ it.mixin }, { it.target })
+
+    private val namespaces: Set<String> = ir.definitions
+        .filterIsInstance<IdlNamespace>()
+        .map { it.name }
+        .toSet()
 
     private val parentOf: Map<String, String> = ir.definitions
         .filterIsInstance<IdlInterface>()
@@ -37,6 +43,26 @@ internal class DocLookup(private val docs: WebDocs, ir: IdlIR) {
             }
         }
         return null
+    }
+
+    /**
+     * Every BCD entry of [member] on [owner], looked up as [ofMember] does, for its browser support. If there is none:
+     * `name_static` for a member of a namespace (`CSS.escape_static`), and the global feature (`api.setTimeout`) for a
+     * member of `Window` or of a worker's global scope.
+     */
+    fun entries(owner: String, member: IdlMember): List<BcdEntry> {
+        val candidates = candidates(owner)
+        val found = candidates.flatMap { c -> keys(c, member).mapNotNull { docs.memberEntry(c, it) } }
+        if (found.isNotEmpty()) return found
+        val name = when (member) {
+            is IdlAttribute -> member.name
+            is IdlOperation -> member.name
+            else -> null
+        } ?: return emptyList()
+        return listOfNotNull(
+            docs.memberEntry(owner, "${name}_static").takeIf { owner in namespaces },
+            docs.interfaceEntry(name).takeIf { candidates.any { it == "Window" || it.endsWith("GlobalScope") } },
+        )
     }
 
     private fun candidates(owner: String): List<String> =
@@ -68,12 +94,19 @@ private const val KDOC_WIDTH = 120
 
 /**
  * The lines of the KDoc of a declaration indented by [indent] (in columns), without the indentation: MDN's summary,
- * notes on deprecation and secure contexts, and the link to the MDN page. Empty when there is nothing to say.
+ * notes on deprecation, browser support ([experimental]) and secure contexts, and the link to the MDN page. Empty
+ * when there is nothing to say.
  */
-internal fun kdocLines(doc: WebDoc?, secureContext: Boolean, indent: Int): List<String> {
+internal fun kdocLines(
+    doc: WebDoc?,
+    secureContext: Boolean,
+    indent: Int,
+    experimental: Experimental? = null,
+): List<String> {
     val paragraphs = buildList {
         doc?.summary?.let(::summaryText)?.let { add(escapeKDoc(it)) }
         if (doc?.deprecated == true) add("Deprecated: MDN no longer recommends using this feature.")
+        experimental?.let { add(it.note) }
         if (secureContext) add("Available only in secure contexts.")
         doc?.let { add("[MDN Reference](${it.mdnUrl})") }
         doc?.let { add("© Mozilla Contributors, licensed under CC BY-SA 2.5") }

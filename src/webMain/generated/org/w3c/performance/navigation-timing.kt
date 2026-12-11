@@ -12,6 +12,7 @@
 package org.w3c.performance
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
 /**
@@ -131,10 +132,13 @@ public abstract external class PerformanceNavigationTiming : PerformanceResource
      * header could have been, but wasn't, included in the HTTP request initially sent. If the browser does not support
      * that client hint, it is ignored and no connection restart occurs.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/criticalCHRestart)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val criticalCHRestart: Double
 
     /**
@@ -142,10 +146,13 @@ public abstract external class PerformanceNavigationTiming : PerformanceResource
      * NotRestoredReasons object providing report data on the reasons why the current document was blocked from using
      * the back/forward cache (bfcache) on navigation.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/notRestoredReasons)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val notRestoredReasons: NotRestoredReasons?
 
     /**
@@ -153,10 +160,13 @@ public abstract external class PerformanceNavigationTiming : PerformanceResource
      * PerformanceTimingConfidence object containing information that indicates whether a performance record reflects
      * typical application performance, or is likely affected by external factors.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/confidence)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val confidence: PerformanceTimingConfidence
 
     /**
@@ -184,10 +194,13 @@ public inline val NavigationTimingType.Companion.BACK_FORWARD: NavigationTimingT
  * The PerformanceTimingConfidence interface provides access to information that indicates whether a performance record
  * reflects typical application performance, or is likely affected by external factors.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceTimingConfidence)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class PerformanceTimingConfidence : JsAny {
     /**
      * The randomizedTriggerRate read-only property of the PerformanceTimingConfidence interface indicates how often

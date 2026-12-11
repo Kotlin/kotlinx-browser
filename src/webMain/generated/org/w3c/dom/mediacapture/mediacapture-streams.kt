@@ -12,6 +12,7 @@
 package org.w3c.dom.mediacapture
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
 /**
@@ -609,10 +610,13 @@ public fun MediaStreamTrackEventInit(track: MediaStreamTrack, bubbles: Boolean? 
  * MediaStreamTrack, it is muted until either the current constraints can be established or until satisfiable
  * constraints are applied.
  *
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/OverconstrainedError)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public open external class OverconstrainedError : DOMException {
     /**
      * The OverconstrainedError() constructor creates a new OverconstrainedError object which indicates that the set of
@@ -794,12 +798,15 @@ public inline val MediaDeviceKind.Companion.VIDEOINPUT: MediaDeviceKind get() = 
  * The InputDeviceInfo interface of the Media Capture and Streams API gives access to the capabilities of the input
  * device that it represents.
  *
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ *
  * Available only in secure contexts.
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/InputDeviceInfo)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public abstract external class InputDeviceInfo : MediaDeviceInfo {
     /**
      * The getCapabilities() method of the InputDeviceInfo interface returns a MediaTrackCapabilities object describing
@@ -812,6 +819,10 @@ public abstract external class InputDeviceInfo : MediaDeviceInfo {
     public open fun getCapabilities(): MediaTrackCapabilities
 }
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public open external class DeviceChangeEvent : Event {
     public constructor(type: String, eventInitDict: DeviceChangeEventInit = definedExternally)
     public open val devices: JsArray<MediaDeviceInfo>

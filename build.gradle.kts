@@ -63,6 +63,8 @@ kotlin {
 
     compilerOptions {
         optIn.add("kotlin.js.ExperimentalWasmJsInterop")
+        // The library uses its own experimental declarations in signatures; users are warned where they use them.
+        optIn.add("kotlinx.browser.ExperimentalWebApi")
     }
 
     js {

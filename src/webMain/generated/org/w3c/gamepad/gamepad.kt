@@ -12,6 +12,7 @@
 package org.w3c.gamepad
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
 /**
@@ -92,16 +93,24 @@ public abstract external class Gamepad : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val buttons: JsArray<GamepadButton>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val touches: JsArray<GamepadTouch>
 
     /**
      * The vibrationActuator read-only property of the Gamepad interface returns a GamepadHapticActuator object, which
      * represents haptic feedback hardware available on the controller.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Gamepad/vibrationActuator)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val vibrationActuator: GamepadHapticActuator
 }
 
@@ -128,10 +137,13 @@ public abstract external class GamepadButton : JsAny {
      * The touched property of the GamepadButton interface returns a boolean indicating whether a button capable of
      * detecting touch is currently touched (true) or not touched (false).
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GamepadButton/touched)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val touched: Boolean
 
     /**
@@ -184,30 +196,39 @@ public abstract external class GamepadHapticActuator : JsAny {
      * The effects read-only property of the GamepadHapticActuator interface returns an array of enumerated values
      * representing the different haptic effects that the actuator supports.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GamepadHapticActuator/effects)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val effects: JsArray<GamepadHapticEffectType>
 
     /**
      * The playEffect() method of the GamepadHapticActuator interface causes the hardware to play a specific vibration
      * effect.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GamepadHapticActuator/playEffect)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open fun playEffect(type: GamepadHapticEffectType, params: GamepadEffectParameters = definedExternally): Promise<GamepadHapticsResult>
 
     /**
      * The reset() method of the GamepadHapticActuator interface stops the hardware from playing an active vibration
      * effect.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GamepadHapticActuator/reset)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open fun reset(): Promise<GamepadHapticsResult>
 }
 

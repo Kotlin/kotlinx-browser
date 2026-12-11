@@ -12,6 +12,7 @@
 package org.w3c.fetch
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 import org.w3c.dom.url.*
@@ -203,10 +204,13 @@ public external interface Body : JsAny {
      * The textStream() method of the Request interface returns a ReadableStream that can be used to read the contents
      * of the request body in chunks of UTF-8.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/textStream)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun textStream(): ReadableStream
 }
 
@@ -359,20 +363,26 @@ public open external class Request : Body {
      * The isReloadNavigation read-only property of the Request interface is a boolean indicating whether the request is
      * a user-triggered reload.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/isReloadNavigation)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val isReloadNavigation: Boolean
 
     /**
      * The isHistoryNavigation read-only property of the Request interface is a boolean indicating whether the request
      * is a history navigation.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/isHistoryNavigation)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val isHistoryNavigation: Boolean
 
     /**
@@ -388,10 +398,13 @@ public open external class Request : Body {
      * The duplex read-only property of the Request interface returns the duplex mode of the request, which determines
      * whether the browser must send the entire request before processing the response.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/duplex)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val duplex: RequestDuplex
 
     /**
@@ -488,10 +501,13 @@ public open external class Request : Body {
      * The textStream() method of the Request interface returns a ReadableStream that can be used to read the contents
      * of the request body in chunks of UTF-8.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/textStream)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun textStream(): ReadableStream
 }
 
@@ -857,10 +873,13 @@ public open external class Response : Body {
      * The textStream() method of the Response interface returns a ReadableStream that can be used to read the contents
      * of the response body in chunks of UTF-8.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/textStream)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun textStream(): ReadableStream
 
     public companion object {
@@ -953,10 +972,13 @@ public fun DeferredRequestInit(method: String? = null, headers: JsAny? /* JsArra
  * The FetchLaterResult interface of the Fetch API is returned by the Window.fetchLater() method after a deferred fetch
  * has been created.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/FetchLaterResult)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class FetchLaterResult : JsAny {
     /**
      * The activated read-only property of the FetchLaterResult interface returns a boolean specifying whether the

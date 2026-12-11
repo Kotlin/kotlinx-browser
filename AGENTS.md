@@ -67,6 +67,7 @@ built-ins (`kotlinx.browser.typedarrays`), `ItemArrayLike` and `JsObjects.kt`.
 | How anything is printed | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/backend/KotlinBackend.kt` |
 | Inputs outside Web IDL (CSS properties, events) | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/frontend/WebrefCss.kt`, `WebrefEvents.kt` |
 | KDoc (MDN summaries and links, which declaration gets which page) | `frontend/WebDocs.kt`, `backend/DocComments.kt` |
+| `@ExperimentalWebApi` (what not every browser ships), its exceptions | `backend/WebSupport.kt`, `SUPPORTED_DESPITE_BCD` in `Specs.kt`, the BCD extract in `scripts/prepare-webref.js` |
 | Helpers the generated code calls (`newJsObject`, `getProperty`, …) | `src/webMain/kotlin/org/w3c/dom/JsObjects.kt` |
 
 ## Verifying a change

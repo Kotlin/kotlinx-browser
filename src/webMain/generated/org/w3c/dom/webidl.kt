@@ -12,15 +12,19 @@
 package org.w3c.dom
 
 import kotlin.js.*
+import kotlinx.browser.*
 
 /**
  * The QuotaExceededError interface represents an error when a requested operation would exceed a system-imposed storage
  * quota.
  *
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/QuotaExceededError)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public open external class QuotaExceededError : DOMException {
     /**
      * The QuotaExceededError() constructor creates a new QuotaExceededError object.

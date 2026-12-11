@@ -95,10 +95,10 @@ All generator code is under `generator/src/main/kotlin/org/jetbrains/kotlin/tool
 
 | Stage | Code | What it does |
 |---|---|---|
-| Inputs | `IdlInput.kt`, `Specs.kt` | `GeneratorPaths` (locations from system properties); `SPEC_ALLOWLIST` (spec → Kotlin package), `EXCLUDED_SPECS`, `EXCLUDED_TYPES`, `TYPE_CORRECTIONS` |
+| Inputs | `IdlInput.kt`, `Specs.kt` | `GeneratorPaths` (locations from system properties); `SPEC_ALLOWLIST` (spec → Kotlin package), `EXCLUDED_SPECS`, `EXCLUDED_TYPES`, `TYPE_CORRECTIONS`, `SUPPORTED_DESPITE_BCD` |
 | Front-end | `frontend/WebIdl2JsonFrontend.kt` | Reads `webref-idl.json` into the IR (`ir/IdlIR.kt`). The IR is lossless: `checkIrRoundTrip` prints it back and compares |
 | | `frontend/WebrefEvents.kt` | Which event each `on…` handler receives |
-| | `frontend/WebDocs.kt` | The KDoc inputs: MDN page and deprecation per declaration (BCD), MDN summaries |
+| | `frontend/WebDocs.kt` | The KDoc inputs: MDN page, deprecation and supporting browsers per declaration (BCD), MDN summaries |
 | | `frontend/WebrefCss.kt` | Adds the CSS property attributes of `CSSStyleProperties`, which CSSOM defines in prose rather than IDL, as a partial interface |
 | Surface | `surface/Surface.kt`, `surface/Builtins.kt` | Starts from the whole corpus. Keeps the allowlisted specs and prunes references into excluded specs and types (recorded in `surface-report.txt`). Any reference left unresolved fails generation |
 | Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `UnionMarkers`, `expandUnionOverloads`, `Shapes`, `EventHandlerTypes`, `Overrides` |
@@ -177,6 +177,9 @@ npm install --package-lock-only
 Review in this order:
 1. `src/webMain/generated` and `surface-report.txt`: what changed upstream, and what is pruned now.
 2. The ABI diff: what users get.
+3. For a `@mdn/browser-compat-data` bump, the `@ExperimentalWebApi` lines in the generated diff (and the count
+   pinned in `DocCommentsTest`): what browsers now ship or dropped. The ABI dump does not show them. A failing
+   `SUPPORTED_DESPITE_BCD` entry means BCD caught up; remove it.
 
 To see the raw upstream change, compare `generator/build/webref/` before and after the bump.
 
@@ -244,7 +247,9 @@ in the Run dialog.
 ## KDoc
 
 Every generated declaration that MDN documents gets KDoc: MDN's summary of the page, a deprecation note if BCD marks
-it deprecated, "Available only in secure contexts." for `[SecureContext]`, and a link to the page.
+it deprecated, the browsers that lack it if it is `@ExperimentalWebApi` (see
+[Browser support](#browser-support-experimentalwebapi); such a declaration gets this note even without an MDN page),
+"Available only in secure contexts." for `[SecureContext]`, and a link to the page.
 
 - **Links and deprecation** come from `@mdn/browser-compat-data` (BCD, CC0), pinned in `package-lock.json` and
   extracted by `prepareWebref` into `bcd-api.json`. BCD keys are IDL names: `Element.getAttribute`, `URL.URL` for the
@@ -267,6 +272,32 @@ it deprecated, "Available only in secure contexts." for `[SecureContext]`, and a
   documented with MDN's page of `Document.append`. Dictionaries, enums and typedefs have no BCD entries.
 - **Text:** a summary ending in a sentence that introduces a list (`…the following values:`) loses that sentence;
   `[`, `]`, `<`, `>`, `&`, `*/` and a leading `@` are escaped; lines are wrapped at 120 columns.
+
+## Browser support: `@ExperimentalWebApi`
+
+A declaration that not all of Chrome, Firefox and Safari ship is generated with `@ExperimentalWebApi`, a hand-written
+`@RequiresOptIn` marker (warning level) in `kotlinx.browser`. Its arguments say why (`missingIn = [Browser.SAFARI]`,
+or `noSupportData = true`), and so does its KDoc; the compiler's warning cannot, its text is fixed per marker. Nothing is
+left out for lack of support: when the last browser ships an API, a BCD bump removes the mark, which breaks no one.
+The library opts in for its own sources in `build.gradle.kts`.
+
+- **Data.** `prepareWebref` adds to each `bcd-api.json` entry the browsers that ship it: in a release (not
+  `preview`), not removed, not only behind a flag, with a prefix or under another name. A browser's mobile version
+  counts for it (Firefox has touch events only on Android). A feature shipped under another name gets an entry of
+  that name (`Window.pageXOffset` from `Window.scrollX`), and each CSS property's support (`css.properties.*`) is
+  added as the member of `CSSStyleProperties` named after its camel-cased attribute; these entries have no MDN page,
+  so the KDoc does not change.
+- **Rule** (`backend/WebSupport.kt`): an interface or namespace, and each of its members, is marked unless one of its
+  BCD entries lists all three browsers. A member is looked up as for the KDoc, then as a static (`CSS.escape_static`),
+  as a global (`api.setTimeout`) for members of `Window` and worker scopes, and for an `on…` handler as its event on
+  the interfaces `@webref/events` says fire it (`onplay`: `HTMLMediaElement.play_event`). No entry at all (drafts,
+  old aliases) also marks it. Not checked: mixins, callback interfaces and their members, dictionaries, enums,
+  callbacks and constants. Members of a marked declaration are not marked again; an `override` is checked on its
+  own, because Kotlin does not carry the mark of the overridden member to it. Kotlin warns users of any declaration
+  whose signature uses a marked type, so those need no mark of their own.
+- **Exceptions.** `SUPPORTED_DESPITE_BCD` in `Specs.kt` names declarations that are marked by the data but work in
+  every browser, each with its reason (`CSSStyleProperties`: Chrome returns the same properties on a
+  `CSSStyleDeclaration`). An entry that keeps nothing from being marked fails generation.
 
 Generation fails on anything unresolved or ambiguous, for example a new reference into a spec that isn't allowlisted,
 or two enum values with the same Kotlin name. Resolve these explicitly; don't silence them.

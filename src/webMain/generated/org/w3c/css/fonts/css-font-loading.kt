@@ -12,6 +12,7 @@
 package org.w3c.css.fonts
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 
@@ -140,10 +141,13 @@ public open external class FontFace : JsAny {
      * The variationSettings property of the FontFace interface retrieves or sets low-level OpenType or TrueType font
      * variations.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/FontFace/variationSettings)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var variationSettings: String
 
     /**
@@ -217,13 +221,36 @@ public open external class FontFace : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val loaded: Promise<FontFace>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val features: FontFaceFeatures
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val variations: FontFaceVariations
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val palettes: FontFacePalettes
 }
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public abstract external class FontFaceFeatures : JsAny
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public abstract external class FontFaceVariationAxis : JsAny {
     public open val name: String
     public open val axisTag: String
@@ -232,10 +259,18 @@ public abstract external class FontFaceVariationAxis : JsAny {
     public open val defaultValue: Double
 }
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public abstract external class FontFaceVariations : JsAny {
     // not printed yet: setlike
 }
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public abstract external class FontFacePalette : JsAny {
     // not printed yet: iterable
     public open val length: Int
@@ -245,6 +280,10 @@ public abstract external class FontFacePalette : JsAny {
 
 public operator fun FontFacePalette.get(index: Int): String? = getStringProperty(this, index)
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public abstract external class FontFacePalettes : JsAny {
     // not printed yet: iterable
     public open val length: Int
@@ -269,10 +308,13 @@ public fun FontFaceSetLoadEventInit(bubbles: Boolean? = null, cancelable: Boolea
  * The FontFaceSetLoadEvent interface of the CSS Font Loading API represents events fired at a FontFaceSet after it
  * starts loading font faces.
  *
+ * Experimental: not available in Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/FontFaceSetLoadEvent)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.SAFARI])
 public open external class FontFaceSetLoadEvent : Event {
     /**
      * The FontFaceSetLoadEvent() constructor creates a new FontFaceSetLoadEvent object which is fired whenever a

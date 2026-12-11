@@ -31,3 +31,6 @@ This release is **source- and binary-incompatible** with 0.6.0 and earlier. See 
   instead of failing at runtime (KT-16008).
 - Dictionary factories no longer go through `apply` (KT-90953).
 - KDoc from MDN Web Docs summaries, licensed under CC BY-SA 2.5 (see `NOTICE`).
+- APIs that not all of Chrome, Firefox and Safari ship, according to browser-compat-data, are marked
+  `@ExperimentalWebApi`: using them is a warning until you opt in, and the annotation's `missingIn` and their KDoc
+  say which browsers lack them.

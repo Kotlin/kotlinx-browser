@@ -13,6 +13,7 @@
 package org.w3c.dom
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.khronos.webgl.*
 import org.w3c.animations.*
 import org.w3c.dom.clipboard.*
@@ -145,10 +146,13 @@ public abstract external class HTMLElement : Element, GlobalEventHandlers, Eleme
      * The HTMLElement.accessKeyLabel read-only property returns a string containing the element's browser-assigned
      * access key (if any); otherwise it returns an empty string.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/accessKeyLabel)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open val accessKeyLabel: String
 
     /**
@@ -175,10 +179,13 @@ public abstract external class HTMLElement : Element, GlobalEventHandlers, Eleme
      * The writingSuggestions property of the HTMLElement interface is a string indicating if browser-provided writing
      * suggestions should be enabled under the scope of the element or not.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/writingSuggestions)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var writingSuggestions: String
 
     /**
@@ -293,8 +300,23 @@ public abstract external class HTMLElement : Element, GlobalEventHandlers, Eleme
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open var popover: String?
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var headingOffset: Int
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var headingReset: Boolean
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val scrollParent: Element?
 
     /**
@@ -576,6 +598,11 @@ public abstract external class HTMLImageElement : HTMLElement, CanvasImageSource
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open var isMap: Boolean
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var controls: Boolean
 
     /**
@@ -951,10 +978,13 @@ public open external class Image : HTMLImageElement {
      * The moveBefore() method of the Document interface moves a given Node inside the Document DOM node as a direct
      * child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -996,11 +1026,41 @@ public open external class Image : HTMLImageElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val nextElementSibling: Element?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
 
     /**
@@ -1121,9 +1181,29 @@ public open external class Image : HTMLImageElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val assignedSlot: HTMLSlotElement?
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     override fun getBoxQuads(options: BoxQuadOptions): JsArray<DOMQuad>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertQuadFromNode(quad: DOMQuadInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
@@ -1480,10 +1560,13 @@ public open external class Image : HTMLImageElement {
      * its child elements. This is used when the shadow DOM hierarchy cannot be used to represent the relationship, and
      * it would not otherwise be available to assistive technology,
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/ariaOwnsElements)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     override var ariaOwnsElements: JsArray<Element>?
 
     /**
@@ -1802,6 +1885,11 @@ public open external class Image : HTMLImageElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncommand: ((CommandEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextlost: ((Event) -> Unit)?
 
     /**
@@ -1813,6 +1901,11 @@ public open external class Image : HTMLImageElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncontextmenu: ((PointerEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextrestored: ((Event) -> Unit)?
 
     /**
@@ -2139,9 +2232,29 @@ public open external class Image : HTMLImageElement {
     override var ontoggle: ((ToggleEvent) -> Unit)?
     override var onvolumechange: ((Event) -> Unit)?
     override var onwaiting: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     override var onwebkitanimationend: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationiteration: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationstart: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkittransitionend: ((Event) -> Unit)?
 
     /**
@@ -2240,12 +2353,15 @@ public open external class Image : HTMLImageElement {
      * The pointerrawupdate event is fired when a pointer changes any properties that don't fire pointerdown or
      * pointerup events. See pointermove for a list of these properties.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/pointerrawupdate_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var onpointerrawupdate: ((PointerEvent) -> Unit)?
 
     /**
@@ -2756,6 +2872,11 @@ public external interface GlobalEventHandlers : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public var oncommand: ((CommandEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var oncontextlost: ((Event) -> Unit)?
 
     /**
@@ -2767,6 +2888,11 @@ public external interface GlobalEventHandlers : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public var oncontextmenu: ((PointerEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var oncontextrestored: ((Event) -> Unit)?
 
     /**
@@ -3093,9 +3219,29 @@ public external interface GlobalEventHandlers : JsAny {
     public var ontoggle: ((ToggleEvent) -> Unit)?
     public var onvolumechange: ((Event) -> Unit)?
     public var onwaiting: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public var onwebkitanimationend: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public var onwebkitanimationiteration: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public var onwebkitanimationstart: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public var onwebkittransitionend: ((Event) -> Unit)?
 
     /**
@@ -3194,12 +3340,15 @@ public external interface GlobalEventHandlers : JsAny {
      * The pointerrawupdate event is fired when a pointer changes any properties that don't fire pointerdown or
      * pointerup events. See pointermove for a list of these properties.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/pointerrawupdate_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var onpointerrawupdate: ((PointerEvent) -> Unit)?
 
     /**
@@ -3310,6 +3459,7 @@ public external interface WindowOrWorkerGlobalScope : JsAny {
 package org.w3c.dom
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.animations.*
 import org.w3c.css.fonts.*
 import org.w3c.dom.clipboard.*
@@ -4029,10 +4179,13 @@ public external interface ParentNode : JsAny {
      * The moveBefore() method of the Document interface moves a given Node inside the Document DOM node as a direct
      * child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -5420,6 +5573,11 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncommand: ((CommandEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextlost: ((Event) -> Unit)?
 
     /**
@@ -5431,6 +5589,11 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncontextmenu: ((PointerEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextrestored: ((Event) -> Unit)?
 
     /**
@@ -5757,9 +5920,29 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
     override var ontoggle: ((ToggleEvent) -> Unit)?
     override var onvolumechange: ((Event) -> Unit)?
     override var onwaiting: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     override var onwebkitanimationend: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationiteration: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationstart: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkittransitionend: ((Event) -> Unit)?
 
     /**
@@ -5858,12 +6041,15 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * The pointerrawupdate event is fired when a pointer changes any properties that don't fire pointerdown or
      * pointerup events. See pointermove for a list of these properties.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/pointerrawupdate_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var onpointerrawupdate: ((PointerEvent) -> Unit)?
 
     /**
@@ -6134,10 +6320,13 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * The moveBefore() method of the Document interface moves a given Node inside the Document DOM node as a direct
      * child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -6209,9 +6398,29 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override fun evaluate(expression: String, contextNode: Node, resolver: (String?) -> String?, type: Short, result: XPathResult?): XPathResult
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     override fun getBoxQuads(options: BoxQuadOptions): JsArray<DOMQuad>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertQuadFromNode(quad: DOMQuadInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
@@ -6266,10 +6475,13 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
          * The parseHTML() static method of the Document object provides an XSS-safe method to parse and sanitize a
          * string of HTML in order to create a new Document instance.
          *
+         * Experimental: not available in Safari, according to browser-compat-data.
+         *
          * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/parseHTML_static)
          *
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
+        @ExperimentalWebApi(missingIn = [Browser.SAFARI])
         public fun parseHTML(html: String, options: SetHTMLOptions = definedExternally): Document
     }
 }
@@ -6637,12 +6849,25 @@ public abstract external class Element : Node, ParentNode, NonDocumentTypeChildN
      * The setHTML() method of the Element interface provides an XSS-safe method to parse and sanitize a string of HTML
      * and insert it into the DOM as a subtree of the element.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setHTML)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open fun setHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun appendHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun prependHTML(html: String, options: SetHTMLOptions = definedExternally)
 
     /**
@@ -6655,7 +6880,17 @@ public abstract external class Element : Node, ParentNode, NonDocumentTypeChildN
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun setHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun appendHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun prependHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
 
     /**
@@ -7177,16 +7412,20 @@ public external object CSS {
 package org.w3c.dom.clipboard
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
 /**
  * The ClipboardChangeEvent interface of the Clipboard API represents events fired whenever the contents of the system
  * clipboard are changed.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ClipboardChangeEvent)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public open external class ClipboardChangeEvent : Event {
     /**
      * The ClipboardChangeEvent() constructor creates a new ClipboardChangeEvent object instance when a clipboardchange

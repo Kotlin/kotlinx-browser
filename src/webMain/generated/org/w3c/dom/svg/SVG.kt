@@ -12,6 +12,7 @@
 package org.w3c.dom.svg
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.animations.*
 import org.w3c.dom.*
 import org.w3c.dom.css.*
@@ -1187,27 +1188,43 @@ public abstract external class SVGSVGElement : SVGGraphicsElement, SVGFitToViewB
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val currentTranslate: DOMPoint
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open fun getIntersectionList(rect: DOMRect, referenceElement: SVGElement?): NodeList
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open fun getEnclosureList(rect: DOMRect, referenceElement: SVGElement?): NodeList
 
     /**
      * The checkIntersection() method of the SVGSVGElement interface checks if the rendered content of the given element
      * intersects the supplied rectangle.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGSVGElement/checkIntersection)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open fun checkIntersection(element: SVGElement, rect: DOMRect): Boolean
 
     /**
      * The checkEnclosure() method of the SVGSVGElement interface checks if the rendered content of the given element is
      * entirely contained within the supplied rectangle.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGSVGElement/checkEnclosure)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open fun checkEnclosure(element: SVGElement, rect: DOMRect): Boolean
 
     /**
@@ -1593,6 +1610,10 @@ public abstract external class SVGUseElement : SVGGraphicsElement, SVGURIReferen
     }
 }
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public open external class ShadowAnimation : Animation {
     public constructor(source: Animation, newTarget: Element)
     public open val sourceAnimation: Animation
@@ -1630,6 +1651,10 @@ public abstract external class SVGSwitchElement : SVGGraphicsElement {
 }
 
 public external interface GetSVGDocument : JsAny {
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public fun getSVGDocument(): Document
 }
 
@@ -2860,10 +2885,13 @@ public abstract external class SVGTextPathElement : SVGTextContentElement, SVGUR
      * The side read-only property of the SVGTextPathElement interface represents the side of the path that the text is
      * placed on (relative to the path direction).
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPathElement/side)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val side: SVGAnimatedEnumeration
 
     public companion object {
@@ -2969,6 +2997,11 @@ public abstract external class SVGImageElement : SVGGraphicsElement, SVGURIRefer
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open var crossOrigin: String?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var referrerPolicy: String
 
     public companion object {
@@ -3151,10 +3184,13 @@ public abstract external class SVGMarkerElement : SVGElement, SVGFitToViewBox {
      * The orient property of the SVGMarkerElement interface defines how the marker is rotated when it is placed at its
      * position on the shape. It reflects the orient attribute value of the corresponding &lt;marker&gt; element.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGMarkerElement/orient)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var orient: String
 
     /**
@@ -3615,11 +3651,19 @@ public abstract external class SVGScriptElement : SVGElement, SVGURIReference, H
      * information will be exposed. For module scripts, it controls the script itself and any scripts it imports. See
      * CORS settings attributes for details.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGScriptElement/crossOrigin)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public open var crossOrigin: String?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public open var referrerPolicy: String
 
     public companion object {
@@ -3667,10 +3711,13 @@ public abstract external class SVGAElement : SVGGraphicsElement, SVGURIReference
      * The download property of the SVGAElement interface returns a string indicating that the browser should treat the
      * linked URL as a download.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/download)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var download: String
 
     /**
@@ -3678,10 +3725,13 @@ public abstract external class SVGAElement : SVGGraphicsElement, SVGURIReference
      * space-separated list of URLs to which, when the hyperlink is followed, POST requests with the body PING will be
      * sent by the browser (in the background). Typically used for tracking.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/ping)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var ping: String
 
     /**
@@ -3708,10 +3758,13 @@ public abstract external class SVGAElement : SVGGraphicsElement, SVGURIReference
      * The referrerPolicy property of the SVGAElement interface returns a string specifying which referrer to send when
      * fetching the URL.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/referrerPolicy)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var referrerPolicy: String
 
     public companion object {

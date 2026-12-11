@@ -12,6 +12,7 @@
 package org.w3c.dom
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.animations.*
 import org.w3c.css.fonts.*
 import org.w3c.dom.clipboard.*
@@ -854,10 +855,13 @@ public external interface ParentNode : JsAny {
      * The moveBefore() method of the Document interface moves a given Node inside the Document DOM node as a direct
      * child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -901,11 +905,41 @@ public external interface NonDocumentTypeChildNode : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public val nextElementSibling: Element?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun beforeHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun afterHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun replaceWithHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun beforeHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun afterHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun replaceWithHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
 }
 
@@ -2618,6 +2652,11 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncommand: ((CommandEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextlost: ((Event) -> Unit)?
 
     /**
@@ -2629,6 +2668,11 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncontextmenu: ((PointerEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextrestored: ((Event) -> Unit)?
 
     /**
@@ -2955,9 +2999,29 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
     override var ontoggle: ((ToggleEvent) -> Unit)?
     override var onvolumechange: ((Event) -> Unit)?
     override var onwaiting: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     override var onwebkitanimationend: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationiteration: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationstart: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkittransitionend: ((Event) -> Unit)?
 
     /**
@@ -3056,12 +3120,15 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * The pointerrawupdate event is fired when a pointer changes any properties that don't fire pointerdown or
      * pointerup events. See pointermove for a list of these properties.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/pointerrawupdate_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var onpointerrawupdate: ((PointerEvent) -> Unit)?
 
     /**
@@ -3332,10 +3399,13 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * The moveBefore() method of the Document interface moves a given Node inside the Document DOM node as a direct
      * child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -3407,9 +3477,29 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override fun evaluate(expression: String, contextNode: Node, resolver: (String?) -> String?, type: Short, result: XPathResult?): XPathResult
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     override fun getBoxQuads(options: BoxQuadOptions): JsArray<DOMQuad>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertQuadFromNode(quad: DOMQuadInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
@@ -3464,10 +3554,13 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
          * The parseHTML() static method of the Document object provides an XSS-safe method to parse and sanitize a
          * string of HTML in order to create a new Document instance.
          *
+         * Experimental: not available in Safari, according to browser-compat-data.
+         *
          * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/parseHTML_static)
          *
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
+        @ExperimentalWebApi(missingIn = [Browser.SAFARI])
         public fun parseHTML(html: String, options: SetHTMLOptions = definedExternally): Document
     }
 }
@@ -3519,10 +3612,13 @@ public abstract external class XMLDocument : Document {
          * The parseHTML() static method of the Document object provides an XSS-safe method to parse and sanitize a
          * string of HTML in order to create a new Document instance.
          *
+         * Experimental: not available in Safari, according to browser-compat-data.
+         *
          * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/parseHTML_static)
          *
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
+        @ExperimentalWebApi(missingIn = [Browser.SAFARI])
         public fun parseHTML(html: String, options: SetHTMLOptions = definedExternally): Document
     }
 }
@@ -3821,10 +3917,13 @@ public open external class DocumentFragment : Node, NonElementParentNode, Parent
      * The moveBefore() method of the DocumentFragment interface moves a given Node inside the invoking DocumentFragment
      * as a direct child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DocumentFragment/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -3943,12 +4042,25 @@ public abstract external class ShadowRoot : DocumentFragment, DocumentOrShadowRo
      * The setHTML() method of the ShadowRoot interface provides an XSS-safe method to parse and sanitize a string of
      * HTML, which then replaces the existing tree in the Shadow DOM.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ShadowRoot/setHTML)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open fun setHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun appendHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun prependHTML(html: String, options: SetHTMLOptions = definedExternally)
 
     /**
@@ -3961,7 +4073,17 @@ public abstract external class ShadowRoot : DocumentFragment, DocumentOrShadowRo
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun setHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun appendHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun prependHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
 
     /**
@@ -4384,12 +4506,25 @@ public abstract external class Element : Node, ParentNode, NonDocumentTypeChildN
      * The setHTML() method of the Element interface provides an XSS-safe method to parse and sanitize a string of HTML
      * and insert it into the DOM as a subtree of the element.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setHTML)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open fun setHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun appendHTML(html: String, options: SetHTMLOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun prependHTML(html: String, options: SetHTMLOptions = definedExternally)
 
     /**
@@ -4402,7 +4537,17 @@ public abstract external class Element : Node, ParentNode, NonDocumentTypeChildN
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun setHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun appendHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun prependHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions = definedExternally)
 
     /**
@@ -5109,11 +5254,41 @@ public open external class Text : CharacterData, Slottable, GeometryUtils, Union
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val nextElementSibling: Element?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
 
     /**
@@ -5234,9 +5409,29 @@ public open external class Text : CharacterData, Slottable, GeometryUtils, Union
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val assignedSlot: HTMLSlotElement?
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     override fun getBoxQuads(options: BoxQuadOptions): JsArray<DOMQuad>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertQuadFromNode(quad: DOMQuadInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     public companion object {
@@ -5302,6 +5497,10 @@ public abstract external class CDATASection : Text {
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
 public open external class ProcessingInstruction : CharacterData, LinkStyle, UnionElementOrProcessingInstruction {
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public constructor(target: String, data: String = definedExternally)
 
     /**
@@ -5318,10 +5517,13 @@ public open external class ProcessingInstruction : CharacterData, LinkStyle, Uni
      * The hasAttributes() method of the ProcessingInstruction interface returns a boolean value indicating whether the
      * current element has any attributes or not.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction/hasAttributes)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun hasAttributes(): Boolean
 
     /**
@@ -5329,20 +5531,26 @@ public open external class ProcessingInstruction : CharacterData, LinkStyle, Uni
      * processing instruction as an Array of strings. If the processing instruction has no attributes it returns an
      * empty array.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction/getAttributeNames)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun getAttributeNames(): JsArray<JsString>
 
     /**
      * The getAttribute() method of the ProcessingInstruction interface returns the value of a specified attribute on
      * the processing instruction.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction/getAttribute)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun getAttribute(name: String): String?
 
     /**
@@ -5350,40 +5558,52 @@ public open external class ProcessingInstruction : CharacterData, LinkStyle, Uni
      * instruction. If the attribute already exists, the value is updated; otherwise, a new attribute is added with the
      * specified name and value.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction/setAttribute)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun setAttribute(name: String, value: String)
 
     /**
      * The removeAttribute() method of the ProcessingInstruction removes the attribute with the specified name from the
      * processing instruction.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction/removeAttribute)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun removeAttribute(name: String)
 
     /**
      * The toggleAttribute() method of the ProcessingInstruction interface toggles a boolean attribute on the given
      * processing instruction, removing it if present and adding it if not present.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction/toggleAttribute)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun toggleAttribute(name: String, force: Boolean = definedExternally): Boolean
 
     /**
      * The hasAttribute() method of the ProcessingInstruction interface returns a boolean value indicating whether the
      * specified element has the specified attribute or not.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction/hasAttribute)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun hasAttribute(name: String): Boolean
 
     /**
@@ -5405,11 +5625,41 @@ public open external class ProcessingInstruction : CharacterData, LinkStyle, Uni
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val nextElementSibling: Element?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
 
     /**
@@ -5591,11 +5841,41 @@ public open external class Comment : CharacterData {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val nextElementSibling: Element?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
 
     /**

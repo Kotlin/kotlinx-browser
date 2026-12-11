@@ -12,6 +12,7 @@
 package org.w3c.performance
 
 import kotlin.js.*
+import kotlinx.browser.*
 
 /**
  * The PerformanceResourceTiming interface enables retrieval and analysis of detailed network timing data regarding the
@@ -197,9 +198,29 @@ public abstract external class PerformanceResourceTiming : PerformanceEntry {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val responseEnd: Double
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val workerRouterEvaluationStart: Double
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val workerCacheLookupStart: Double
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val workerMatchedRouterSource: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val workerFinalRouterSource: String
 
     /**
@@ -236,39 +257,51 @@ public abstract external class PerformanceResourceTiming : PerformanceEntry {
      * The responseStatus read-only property represents the HTTP response status code returned when fetching the
      * resource.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/responseStatus)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val responseStatus: Short
 
     /**
      * The renderBlockingStatus read-only property returns the render-blocking status of the resource.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/renderBlockingStatus)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val renderBlockingStatus: RenderBlockingStatusType
 
     /**
      * The contentType read-only property of the PerformanceResourceTiming interface is a string indicating the content
      * type of the fetched resource, formatted as a MIME type and subtype separated by a forward slash.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/contentType)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val contentType: String
 
     /**
      * The contentEncoding read-only property of the PerformanceResourceTiming interface is a string indicating the
      * content encoding of the fetched resource.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/contentEncoding)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val contentEncoding: String
 
     /**

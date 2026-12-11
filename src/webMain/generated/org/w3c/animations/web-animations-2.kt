@@ -12,8 +12,13 @@
 package org.w3c.animations
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public open external class GroupEffect : JsAny {
     public constructor(children: JsArray<AnimationEffect>?, timing: Double)
     public constructor(children: JsArray<AnimationEffect>?, timing: EffectTiming)
@@ -26,6 +31,10 @@ public open external class GroupEffect : JsAny {
     public open fun append(vararg effects: AnimationEffect)
 }
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public abstract external class AnimationNodeList : ItemArrayLike<AnimationEffect> {
     override val length: Int
     override fun item(index: Int): AnimationEffect?
@@ -33,6 +42,10 @@ public abstract external class AnimationNodeList : ItemArrayLike<AnimationEffect
 
 public operator fun AnimationNodeList.get(index: Int): AnimationEffect? = getProperty(this, index)
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public open external class SequenceEffect : GroupEffect {
     public constructor(children: JsArray<AnimationEffect>?, timing: Double)
     public constructor(children: JsArray<AnimationEffect>?, timing: EffectTiming)

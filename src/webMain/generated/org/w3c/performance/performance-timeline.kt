@@ -12,6 +12,7 @@
 package org.w3c.performance
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
 /**
@@ -23,6 +24,10 @@ import org.w3c.dom.*
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
 public abstract external class PerformanceEntry : JsAny {
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val id: Double
 
     /**
@@ -69,10 +74,13 @@ public abstract external class PerformanceEntry : JsAny {
      * The navigationId read-only property of the PerformanceEntry interface returns the ID of the navigation that this
      * paint happened under.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceEntry/navigationId)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val navigationId: Double
 
     /**

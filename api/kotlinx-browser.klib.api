@@ -6,6 +6,27 @@
 // - Show declarations: true
 
 // Library unique name: <org.jetbrains.kotlinx:kotlinx-browser>
+open annotation class kotlinx.browser/ExperimentalWebApi : kotlin/Annotation { // kotlinx.browser/ExperimentalWebApi|null[0]
+    constructor <init>(kotlin/Array<kotlinx.browser/Browser> = ..., kotlin/Boolean = ...) // kotlinx.browser/ExperimentalWebApi.<init>|<init>(kotlin.Array<kotlinx.browser.Browser>;kotlin.Boolean){}[0]
+
+    final val missingIn // kotlinx.browser/ExperimentalWebApi.missingIn|{}missingIn[0]
+        final fun <get-missingIn>(): kotlin/Array<kotlinx.browser/Browser> // kotlinx.browser/ExperimentalWebApi.missingIn.<get-missingIn>|<get-missingIn>(){}[0]
+    final val noSupportData // kotlinx.browser/ExperimentalWebApi.noSupportData|{}noSupportData[0]
+        final fun <get-noSupportData>(): kotlin/Boolean // kotlinx.browser/ExperimentalWebApi.noSupportData.<get-noSupportData>|<get-noSupportData>(){}[0]
+}
+
+final enum class kotlinx.browser/Browser : kotlin/Enum<kotlinx.browser/Browser> { // kotlinx.browser/Browser|null[0]
+    enum entry CHROME // kotlinx.browser/Browser.CHROME|null[0]
+    enum entry FIREFOX // kotlinx.browser/Browser.FIREFOX|null[0]
+    enum entry SAFARI // kotlinx.browser/Browser.SAFARI|null[0]
+
+    final val entries // kotlinx.browser/Browser.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<kotlinx.browser/Browser> // kotlinx.browser/Browser.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): kotlinx.browser/Browser // kotlinx.browser/Browser.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<kotlinx.browser/Browser> // kotlinx.browser/Browser.values|values#static(){}[0]
+}
+
 abstract interface kotlinx.browser.typedarrays/BufferDataSource // kotlinx.browser.typedarrays/BufferDataSource|null[0]
 
 abstract interface org.khronos.webgl/TexImageSource : org.w3c.dom/ImageBitmapSource // org.khronos.webgl/TexImageSource|null[0]

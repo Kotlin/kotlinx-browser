@@ -88,6 +88,18 @@ kotlin {
 kotlin.js.stdlib.dom.api.included=false
 ```
 
+- APIs that not all of Chrome, Firefox and Safari ship are marked `@ExperimentalWebApi`, and using them is a
+  warning. The annotation (`missingIn = [Browser.SAFARI]`) and the KDoc say which browsers lack them. To use them,
+  opt in with `@OptIn(ExperimentalWebApi::class)`, or for a whole module:
+
+```kotlin
+kotlin {
+    compilerOptions {
+        optIn.add("kotlinx.browser.ExperimentalWebApi")
+    }
+}
+```
+
 
 ## Documentation
 

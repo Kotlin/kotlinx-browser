@@ -12,6 +12,7 @@
 package org.w3c.workers
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 import org.w3c.fetch.*
 import org.w3c.notifications.*
@@ -461,10 +462,13 @@ public abstract external class ServiceWorkerGlobalScope : WorkerGlobalScope {
      * The serviceWorker read-only property of the ServiceWorkerGlobalScope interface returns a reference to the
      * ServiceWorker object, which represents the service worker.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/serviceWorker)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val serviceWorker: ServiceWorker
 
     /**
@@ -653,10 +657,13 @@ public abstract external class WindowClient : Client {
      * The ancestorOrigins read-only property of the WindowClient interface is an array of strings listing the origins
      * of all ancestors of the browsing context represented by this WindowClient in reverse order.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WindowClient/ancestorOrigins)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val ancestorOrigins: JsArray<JsString>
 
     /**
@@ -819,10 +826,13 @@ public fun ExtendableEventInit(bubbles: Boolean? = null, cancelable: Boolean? = 
  * that is dispatched on the ServiceWorkerGlobalScope of a ServiceWorker. As a child of ExtendableEvent, it ensures that
  * functional events such as FetchEvent are not dispatched during installation.
  *
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/InstallEvent)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public open external class InstallEvent : ExtendableEvent {
     /**
      * The InstallEvent() constructor creates a new InstallEvent object.
@@ -986,6 +996,11 @@ public open external class FetchEvent : ExtendableEvent {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val resultingClientId: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val replacesClientId: String
 
     /**

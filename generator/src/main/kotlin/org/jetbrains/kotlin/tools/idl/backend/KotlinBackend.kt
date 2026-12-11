@@ -6,6 +6,7 @@
 package org.jetbrains.kotlin.tools.idl.backend
 
 import org.jetbrains.kotlin.generators.helpers.generatedFileHeader
+import org.jetbrains.kotlin.tools.idl.SUPPORTED_DESPITE_BCD
 import org.jetbrains.kotlin.tools.idl.frontend.WebDoc
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
 import org.jetbrains.kotlin.tools.idl.ir.*
@@ -30,6 +31,15 @@ class KotlinBackend(internal val lowered: LoweredIR, docs: WebDocs = WebDocs.EMP
 
     /** The KDoc of the declarations: MDN summaries and links (see [DocLookup]). */
     internal val docs = DocLookup(docs, lowered.ir)
+
+    /** What is marked `@ExperimentalWebApi` (see [WebSupport]). */
+    internal val support = WebSupport(
+        docs,
+        this@KotlinBackend.docs,
+        lowered.ir,
+        lowered.eventHandlerTypes,
+        SUPPORTED_DESPITE_BCD
+    )
 
     val definitions: Map<String, IdlNamedDefinition> = lowered.ir.definitions
         .filterIsInstance<IdlNamedDefinition>()
@@ -59,6 +69,8 @@ class KotlinBackend(internal val lowered: LoweredIR, docs: WebDocs = WebDocs.EMP
         }
 
         put(ITEM_ARRAY_LIKE, "org.w3c.dom")
+        put(EXPERIMENTAL_WEB_API, "kotlinx.browser")
+        put(BROWSER_ENUM, "kotlinx.browser")
         listOf(
             NEW_JS_OBJECT,
             "getProperty",
@@ -180,6 +192,9 @@ private class SpecFile(
     private val out = StringBuilder()
     private var indent = 0
 
+    private val support
+        get() = kotlinBackend.support
+
     fun print(): String {
         val markers = kotlinBackend.lowered.unionMarkers.byName.values
             .filter { it.spec == spec.name }
@@ -243,15 +258,19 @@ private class SpecFile(
         val overrides = kotlinBackend.lowered.overrides[i.name]
         val isClass = shape.kind != ShapeKind.INTERFACE
 
-        kdoc(docs.ofDefinition(i.name), i.extAttrs)
+        val experimental = support.ofDefinition(i)
+        kdoc(docs.ofDefinition(i.name), i.extAttrs, experimental)
+        annotate(experimental)
         if (!isClass && i.members.any { it is IdlConstant }) line(JS_NAME_FOR_COMPANION)
-        block("public ${modifier}external $keyword ${i.name} : ${supertypes(shape)}") {
+        block("public ${modifier}external $keyword ${i.name} : ${supertypes(shape)}", experimental) {
             if (shape.kind == ShapeKind.OPEN_CLASS) {
                 i.members
                     .filterIsInstance<IdlConstructor>()
                     .filter { !it.extAttrs.has("HTMLConstructor") }
                     .forEach {
-                        kdoc(docs.ofMember(i.name, it), it.extAttrs)
+                        val constructor = memberSupport(i.name, i.name, it)
+                        kdoc(docs.ofMember(i.name, it), it.extAttrs, constructor)
+                        annotate(constructor)
                         line("public constructor(${parameters(it.arguments, defaults = true)})")
                     }
             }
@@ -351,7 +370,11 @@ private class SpecFile(
 
     private fun printFactory(factory: FactoryClass) {
         val shape = kotlinBackend.lowered.shapes[factory.name]
-        block("public open external class ${factory.name} : ${supertypes(shape)}") {
+        // `new Image()` ships where its interface does: BCD has it as the constructor `HTMLImageElement.Image`.
+        val experimental = kotlinBackend.definitions[factory.host]?.let { support.ofDefinition(it) }
+        kdoc(null, emptyList(), experimental)
+        annotate(experimental)
+        block("public open external class ${factory.name} : ${supertypes(shape)}", experimental) {
             line("public constructor(${parameters(factory.arguments, defaults = true)})")
             for (added in kotlinBackend.lowered.overrides[factory.name].added) {
                 member(added, owner = factory.name, modifier = "override ", shape = shape)
@@ -361,8 +384,10 @@ private class SpecFile(
     }
 
     private fun printNamespace(n: IdlNamespace) {
-        kdoc(docs.ofDefinition(n.name), n.extAttrs)
-        block("public external object ${n.name}") {
+        val experimental = support.ofDefinition(n)
+        kdoc(docs.ofDefinition(n.name), n.extAttrs, experimental)
+        annotate(experimental)
+        block("public external object ${n.name}", experimental) {
             for (m in n.members) {
                 if (m is IdlConstant) {
                     constant(n.name, m)
@@ -503,7 +528,10 @@ private class SpecFile(
             }
 
             val arguments = op.arguments.joinToString(", ") { if (it == callback) "listener" else name(it.name) }
-            kdoc(docs.ofMember(i.name, op), op.extAttrs)
+            // On an experimental interface the receiver type already warns.
+            val experimental = if (support.ofDefinition(i) != null) null else support.ofMember(i.name, i.name, op)
+            kdoc(docs.ofMember(i.name, op), op.extAttrs, experimental)
+            annotate(experimental)
             block(
                 "public fun ${i.name}.${op.name}(${
                     parameters(
@@ -591,9 +619,11 @@ private class SpecFile(
         // is not a Kotlin identifier; the camel-case one is enough.
         if (m.member is IdlAttribute && '-' in m.member.name) return
         val doc = if (withDoc) docs.ofMember(owner, m.member) ?: docs.ofMember(m.declaredIn, m.member) else null
+        val experimental = memberSupport(owner, m.declaredIn, m.member)
         fun header(extAttrs: List<IdlExtendedAttribute>) {
-            kdoc(doc, extAttrs)
+            kdoc(doc, extAttrs, experimental)
             annotations.forEach { line(it) }
+            annotate(experimental)
         }
 
         when (val member = m.member) {
@@ -825,8 +855,18 @@ private class SpecFile(
     private var hasMdnDocs = false
 
     /** The KDoc of the next declaration, if there is anything to say: see [kdocLines]. */
-    private fun kdoc(doc: WebDoc?, extAttrs: List<IdlExtendedAttribute>) {
-        val lines = kdocLines(doc, secureContext = extAttrs.has("SecureContext"), indent = indent * 4)
+    /** Whether the declaration being printed is `@ExperimentalWebApi`: its members then need no mark of their own. */
+    private var insideExperimental = false
+
+    private fun memberSupport(owner: String, declaredIn: String, member: IdlMember): Experimental? =
+        if (insideExperimental) null else support.ofMember(owner, declaredIn, member)
+
+    private fun annotate(experimental: Experimental?) {
+        if (experimental != null) line("@${reference(EXPERIMENTAL_WEB_API)}(${experimental.arguments})")
+    }
+
+    private fun kdoc(doc: WebDoc?, extAttrs: List<IdlExtendedAttribute>, experimental: Experimental? = null) {
+        val lines = kdocLines(doc, secureContext = extAttrs.has("SecureContext"), indent = indent * 4, experimental)
         if (lines.isEmpty()) return
         if (doc != null) hasMdnDocs = true
         // A documented declaration is set apart from the one before it, unless it opens a block.
@@ -839,13 +879,17 @@ private class SpecFile(
         out.append(text).append('\n')
     }
 
-    private fun block(header: String, body: () -> Unit) {
+    /** [header] `{` [body] `}`; [experimental]: the declaration is `@ExperimentalWebApi`, so its members need no mark. */
+    private fun block(header: String, experimental: Experimental? = null, body: () -> Unit) {
         val start = out.length
         line("$header {")
         val bodyStart = out.length
+        val outer = insideExperimental
+        insideExperimental = outer || experimental != null
         indent++
         body()
         indent--
+        insideExperimental = outer
         if (out.length == bodyStart) {
             // Nothing inside: drop the braces.
             out.setLength(start)

@@ -12,6 +12,7 @@
 package org.w3c.dom.mediasource
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 import org.w3c.dom.url.*
@@ -59,10 +60,13 @@ public open external class MediaSource : EventTarget, UnionBlobOrMediaSource {
      * MediaSource that can be transferred from a dedicated worker back to the main thread and attached to a media
      * element via its HTMLMediaElement.srcObject property.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSource/handle)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val handle: MediaSourceHandle
 
     /**
@@ -193,10 +197,13 @@ public open external class MediaSource : EventTarget, UnionBlobOrMediaSource {
          * The canConstructInDedicatedWorker read-only static property of the MediaSource interface returns true if
          * MediaSource worker support is implemented, providing a low-latency feature detection mechanism.
          *
+         * Experimental: not available in Firefox, according to browser-compat-data.
+         *
          * [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSource/canConstructInDedicatedWorker_static)
          *
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
+        @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
         public val canConstructInDedicatedWorker: Boolean
 
         /**
@@ -217,10 +224,13 @@ public open external class MediaSource : EventTarget, UnionBlobOrMediaSource {
  * HTMLMediaElement.srcObject property. MediaSource objects are not transferable because they are event targets, hence
  * the need for MediaSourceHandles.
  *
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSourceHandle)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public abstract external class MediaSourceHandle : JsAny
 
 @JsName("Object")
@@ -285,30 +295,39 @@ public abstract external class SourceBuffer : EventTarget {
      * The audioTracks read-only property of the SourceBuffer interface returns a list of the audio tracks currently
      * contained inside the SourceBuffer.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SourceBuffer/audioTracks)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val audioTracks: AudioTrackList
 
     /**
      * The videoTracks read-only property of the SourceBuffer interface returns a list of the video tracks currently
      * contained inside the SourceBuffer.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SourceBuffer/videoTracks)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val videoTracks: VideoTrackList
 
     /**
      * The textTracks read-only property of the SourceBuffer interface returns a list of the text tracks currently
      * contained inside the SourceBuffer.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SourceBuffer/textTracks)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val textTracks: TextTrackList
 
     /**
@@ -459,10 +478,13 @@ public operator fun SourceBufferList.get(index: Int): SourceBuffer? = getPropert
  * time, for reasons such as memory or hardware limitations. This makes it suitable for power-efficient streaming
  * scenarios where the user agent needs more control over buffered media data.
  *
+ * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ManagedMediaSource)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
 public open external class ManagedMediaSource : MediaSource {
     /**
      * The ManagedMediaSource() constructor of the ManagedMediaSource interface constructs and returns a new
@@ -535,10 +557,13 @@ public open external class ManagedMediaSource : MediaSource {
  * ManagedSourceBuffer change, for example as a result of appendBuffer(), remove(), or endOfStream() calls, or when the
  * user agent runs the memory cleanup algorithm.
  *
+ * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/BufferedChangeEvent)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
 public open external class BufferedChangeEvent : Event {
     /**
      * The BufferedChangeEvent() constructor of the BufferedChangeEvent interface creates a new BufferedChangeEvent
@@ -602,10 +627,13 @@ public fun BufferedChangeEventInit(bubbles: Boolean? = null, cancelable: Boolean
  * additionally fires a bufferedchange event whenever the buffered ranges change — including when the user agent evicts
  * content as part of its memory cleanup algorithm.
  *
+ * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ManagedSourceBuffer)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
 public abstract external class ManagedSourceBuffer : SourceBuffer {
     /**
      * The bufferedchange event of the ManagedSourceBuffer interface is fired when the ManagedSourceBuffer's buffered

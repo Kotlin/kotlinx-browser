@@ -12,6 +12,7 @@
 package org.w3c.dom
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.events.*
 
 @JsName("Object")
@@ -214,10 +215,13 @@ public open external class Touch : JsAny {
      * stylus) axis and the X-Y plane of a device screen. The altitude angle describes whether the transducer is
      * perpendicular to the screen, parallel, or at some angle in between.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Touch/altitudeAngle)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val altitudeAngle: Float
 
     /**
@@ -225,20 +229,26 @@ public open external class Touch : JsAny {
      * containing both the transducer (pointer or stylus) axis and the Y axis. This represents the compass direction
      * that the transducer is pointing in relative to the device surface.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Touch/azimuthAngle)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val azimuthAngle: Float
 
     /**
      * The touchType read-only property of the Touch interface returns the type of device that triggered the touch, such
      * as a stylus, or direct touch from a finger.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Touch/touchType)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val touchType: TouchType
 }
 
@@ -399,6 +409,11 @@ public open external class TouchEvent : UIEvent {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val shiftKey: Boolean
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open fun getModifierState(keyArg: String): Boolean
 
     public companion object {

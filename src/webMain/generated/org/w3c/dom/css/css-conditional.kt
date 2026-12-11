@@ -11,6 +11,8 @@
 
 package org.w3c.dom.css
 
+import kotlinx.browser.*
+
 /**
  * An object implementing the CSSConditionRule interface represents a single condition CSS at-rule, which consists of a
  * condition and a statement block.
@@ -59,6 +61,11 @@ public abstract external class CSSMediaRule : CSSConditionRule {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val media: MediaList
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val matches: Boolean
 
     public companion object {
@@ -82,6 +89,10 @@ public abstract external class CSSMediaRule : CSSConditionRule {
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
 public abstract external class CSSSupportsRule : CSSConditionRule {
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val matches: Boolean
 
     public companion object {

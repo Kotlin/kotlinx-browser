@@ -12,6 +12,7 @@
 package org.w3c.animations
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
 /**
@@ -41,6 +42,11 @@ public abstract external class AnimationTimeline : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val duration: Double?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open fun play(effect: AnimationEffect? = definedExternally): Animation
 }
 
@@ -384,12 +390,47 @@ public abstract external class AnimationEffect : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun updateTiming(timing: OptionalEffectTiming = definedExternally)
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val parent: GroupEffect?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val previousSibling: AnimationEffect?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val nextSibling: AnimationEffect?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open fun before(vararg effects: AnimationEffect)
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open fun after(vararg effects: AnimationEffect)
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open fun replace(vararg effects: AnimationEffect)
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open fun remove()
 }
 
@@ -602,10 +643,13 @@ public open external class KeyframeEffect : AnimationEffect {
      * The iterationComposite property of a KeyframeEffect resolves how the animation's property value changes
      * accumulate or override each other upon each of the animation's iterations.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/KeyframeEffect/iterationComposite)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open var iterationComposite: IterationCompositeOperation
 }
 

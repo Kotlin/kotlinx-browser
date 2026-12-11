@@ -12,6 +12,7 @@
 package org.w3c.webcrypto
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 
@@ -440,99 +441,156 @@ public abstract external class SubtleCrypto : JsAny {
     public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: String, unwrappedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun encapsulateKey(encapsulationAlgorithm: JsAny, encapsulationKey: CryptoKey, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<EncapsulatedKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun encapsulateKey(encapsulationAlgorithm: JsAny, encapsulationKey: CryptoKey, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<EncapsulatedKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun encapsulateKey(encapsulationAlgorithm: String, encapsulationKey: CryptoKey, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<EncapsulatedKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun encapsulateKey(encapsulationAlgorithm: String, encapsulationKey: CryptoKey, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<EncapsulatedKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun encapsulateBits(encapsulationAlgorithm: JsAny, encapsulationKey: CryptoKey): Promise<EncapsulatedBits>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun encapsulateBits(encapsulationAlgorithm: String, encapsulationKey: CryptoKey): Promise<EncapsulatedBits>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun decapsulateKey(decapsulationAlgorithm: JsAny, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun decapsulateKey(decapsulationAlgorithm: JsAny, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun decapsulateKey(decapsulationAlgorithm: String, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun decapsulateKey(decapsulationAlgorithm: String, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun decapsulateBits(decapsulationAlgorithm: JsAny, decapsulationKey: CryptoKey, ciphertext: BufferDataSource): Promise<ArrayBuffer>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun decapsulateBits(decapsulationAlgorithm: String, decapsulationKey: CryptoKey, ciphertext: BufferDataSource): Promise<ArrayBuffer>
 
     /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun getPublicKey(key: CryptoKey, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
 
     public companion object {
         /**
+         * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+         *
          * Available only in secure contexts.
          */
+        @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
         public fun supports(operation: String, algorithm: JsAny, length: Int? = definedExternally): Boolean
 
         /**
+         * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+         *
          * Available only in secure contexts.
          */
+        @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
         public fun supports(operation: String, algorithm: String, length: Int? = definedExternally): Boolean
 
         /**
+         * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+         *
          * Available only in secure contexts.
          */
+        @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
         public fun supports(operation: String, algorithm: JsAny, additionalAlgorithm: JsAny): Boolean
 
         /**
+         * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+         *
          * Available only in secure contexts.
          */
+        @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
         public fun supports(operation: String, algorithm: JsAny, additionalAlgorithm: String): Boolean
 
         /**
+         * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+         *
          * Available only in secure contexts.
          */
+        @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
         public fun supports(operation: String, algorithm: String, additionalAlgorithm: JsAny): Boolean
 
         /**
+         * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+         *
          * Available only in secure contexts.
          */
+        @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
         public fun supports(operation: String, algorithm: String, additionalAlgorithm: String): Boolean
     }
 }

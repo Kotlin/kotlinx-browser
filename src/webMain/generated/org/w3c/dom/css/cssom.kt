@@ -12,6 +12,7 @@
 package org.w3c.dom.css
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
 public external interface UnionElementOrProcessingInstruction : JsAny
@@ -583,10 +584,13 @@ public abstract external class CSSGroupingRule : CSSRule {
 /**
  * The CSSPageDescriptors interface represents a CSS declaration block for an \@page at-rule.
  *
+ * Experimental: not available in Chrome, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSPageDescriptors)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME])
 public abstract external class CSSPageDescriptors : CSSStyleDeclaration {
     /**
      * The CSSPageDescriptors interface represents a CSS declaration block for an \@page at-rule.
@@ -695,6 +699,10 @@ public abstract external class CSSPageRule : CSSGroupingRule {
     }
 }
 
+/**
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class CSSMarginRule : CSSRule {
     public open val name: String
     public open val style: CSSStyleDeclaration
@@ -852,10 +860,13 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     /**
      * The cssFloat property of the CSSStyleProperties interface returns the CSS float property.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleProperties/cssFloat)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open var cssFloat: String
     public open var accentColor: String
     public open var alignContent: String
@@ -868,7 +879,17 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var animation: String
     public open var animationComposition: String
     public open var animationDelay: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var animationDelayEnd: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var animationDelayStart: String
     public open var animationDirection: String
     public open var animationDuration: String
@@ -877,11 +898,21 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var animationName: String
     public open var animationPlayState: String
     public open var animationRange: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var animationRangeCenter: String
     public open var animationRangeEnd: String
     public open var animationRangeStart: String
     public open var animationTimeline: String
     public open var animationTimingFunction: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var animationTrigger: String
     public open var appearance: String
     public open var aspectRatio: String
@@ -895,56 +926,186 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var backgroundImage: String
     public open var backgroundOrigin: String
     public open var backgroundPosition: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var backgroundPositionBlock: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var backgroundPositionInline: String
     public open var backgroundPositionX: String
     public open var backgroundPositionY: String
     public open var backgroundRepeat: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var backgroundRepeatBlock: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var backgroundRepeatInline: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var backgroundRepeatX: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var backgroundRepeatY: String
     public open var backgroundSize: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var backgroundTbd: String
     public open var baselineShift: String
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var baselineSource: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var blockEllipsis: String
     public open var blockSize: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var blockStep: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var blockStepAlign: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var blockStepInsert: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var blockStepRound: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var blockStepSize: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var bookmarkLabel: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var bookmarkLevel: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var bookmarkState: String
     public open var border: String
     public open var borderBlock: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderBlockClip: String
     public open var borderBlockColor: String
     public open var borderBlockEnd: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderBlockEndClip: String
     public open var borderBlockEndColor: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var borderBlockEndRadius: String
     public open var borderBlockEndStyle: String
     public open var borderBlockEndWidth: String
     public open var borderBlockStart: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderBlockStartClip: String
     public open var borderBlockStartColor: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var borderBlockStartRadius: String
     public open var borderBlockStartStyle: String
     public open var borderBlockStartWidth: String
     public open var borderBlockStyle: String
     public open var borderBlockWidth: String
     public open var borderBottom: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderBottomClip: String
     public open var borderBottomColor: String
     public open var borderBottomLeftRadius: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var borderBottomRadius: String
     public open var borderBottomRightRadius: String
     public open var borderBottomStyle: String
     public open var borderBottomWidth: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderBoundary: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderClip: String
     public open var borderCollapse: String
     public open var borderColor: String
@@ -957,73 +1118,193 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var borderImageSource: String
     public open var borderImageWidth: String
     public open var borderInline: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderInlineClip: String
     public open var borderInlineColor: String
     public open var borderInlineEnd: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderInlineEndClip: String
     public open var borderInlineEndColor: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var borderInlineEndRadius: String
     public open var borderInlineEndStyle: String
     public open var borderInlineEndWidth: String
     public open var borderInlineStart: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderInlineStartClip: String
     public open var borderInlineStartColor: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var borderInlineStartRadius: String
     public open var borderInlineStartStyle: String
     public open var borderInlineStartWidth: String
     public open var borderInlineStyle: String
     public open var borderInlineWidth: String
     public open var borderLeft: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderLeftClip: String
     public open var borderLeftColor: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var borderLeftRadius: String
     public open var borderLeftStyle: String
     public open var borderLeftWidth: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderLimit: String
     public open var borderRadius: String
     public open var borderRight: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderRightClip: String
     public open var borderRightColor: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var borderRightRadius: String
     public open var borderRightStyle: String
     public open var borderRightWidth: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var borderShape: String
     public open var borderSpacing: String
     public open var borderStartEndRadius: String
     public open var borderStartStartRadius: String
     public open var borderStyle: String
     public open var borderTop: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var borderTopClip: String
     public open var borderTopColor: String
     public open var borderTopLeftRadius: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var borderTopRadius: String
     public open var borderTopRightRadius: String
     public open var borderTopStyle: String
     public open var borderTopWidth: String
     public open var borderWidth: String
     public open var bottom: String
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var boxDecorationBreak: String
     public open var boxShadow: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var boxShadowBlur: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var boxShadowColor: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var boxShadowOffset: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var boxShadowPosition: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var boxShadowSpread: String
     public open var boxSizing: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var boxSnap: String
     public open var breakAfter: String
     public open var breakBefore: String
     public open var breakInside: String
     public open var captionSide: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var caret: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var caretAnimation: String
     public open var caretColor: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var caretShape: String
     public open var clear: String
     public open var clip: String
     public open var clipPath: String
     public open var clipRule: String
     public open var color: String
+
+    /**
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open var colorAdjust: String
     public open var colorInterpolation: String
     public open var colorInterpolationFilters: String
@@ -1031,24 +1312,89 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var columnCount: String
     public open var columnFill: String
     public open var columnGap: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnHeight: String
     public open var columnRule: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleBreak: String
     public open var columnRuleColor: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInset: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInsetCap: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInsetCapEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInsetCapStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInsetEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInsetJunction: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInsetJunctionEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInsetJunctionStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleInsetStart: String
     public open var columnRuleStyle: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnRuleVisibilityItems: String
     public open var columnRuleWidth: String
     public open var columnSpan: String
     public open var columnWidth: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var columnWrap: String
     public open var columns: String
     public open var contain: String
@@ -1062,93 +1408,388 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var containerType: String
     public open var content: String
     public open var contentVisibility: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var `continue`: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var copyInto: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var corner: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerBlockEnd: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerBlockEndShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerBlockStart: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerBlockStartShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerBottom: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerBottomLeft: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerBottomLeftShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerBottomRight: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerBottomRightShape: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerBottomShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerEndEnd: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerEndEndShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerEndStart: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerEndStartShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerInlineEnd: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerInlineEndShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerInlineStart: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerInlineStartShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerLeft: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerLeftShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerRight: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerRightShape: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerStartEnd: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerStartEndShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerStartStart: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerStartStartShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerTop: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerTopLeft: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerTopLeftShape: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cornerTopRight: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerTopRightShape: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var cornerTopShape: String
     public open var counterIncrement: String
     public open var counterReset: String
     public open var counterSet: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cue: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cueAfter: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var cueBefore: String
     public open var cursor: String
     public open var cx: String
     public open var cy: String
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var d: String
     public open var direction: String
     public open var display: String
     public open var dominantBaseline: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var dynamicRangeLimit: String
     public open var emptyCells: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var eventTrigger: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var eventTriggerName: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var eventTriggerSource: String
     public open var fieldSizing: String
     public open var fill: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var fillBreak: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var fillColor: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var fillImage: String
     public open var fillOpacity: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var fillOrigin: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var fillPosition: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var fillRepeat: String
     public open var fillRule: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var fillSize: String
     public open var filter: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var fitTolerance: String
     public open var flex: String
     public open var flexBasis: String
     public open var flexDirection: String
     public open var flexFlow: String
     public open var flexGrow: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var flexLineCount: String
     public open var flexShrink: String
     public open var flexWrap: String
     public open var float: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var floatDefer: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var floatOffset: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var floatReference: String
     public open var floodColor: String
     public open var floodOpacity: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var flowFrom: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var flowInto: String
     public open var font: String
     public open var fontFamily: String
     public open var fontFeatureSettings: String
     public open var fontKerning: String
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var fontLanguageOverride: String
     public open var fontOpticalSizing: String
     public open var fontPalette: String
@@ -1157,6 +1798,11 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var fontStretch: String
     public open var fontStyle: String
     public open var fontSynthesis: String
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public open var fontSynthesisPosition: String
     public open var fontSynthesisSmallCaps: String
     public open var fontSynthesisStyle: String
@@ -1165,18 +1811,53 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var fontVariantAlternates: String
     public open var fontVariantCaps: String
     public open var fontVariantEastAsian: String
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var fontVariantEmoji: String
     public open var fontVariantLigatures: String
     public open var fontVariantNumeric: String
     public open var fontVariantPosition: String
     public open var fontVariationSettings: String
     public open var fontWeight: String
+
+    /**
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open var fontWidth: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var footnoteDisplay: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var footnotePolicy: String
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var forcedColorAdjust: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var frameSizing: String
     public open var gap: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var glyphOrientationVertical: String
     public open var grid: String
     public open var gridArea: String
@@ -1196,23 +1877,78 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var gridTemplateAreas: String
     public open var gridTemplateColumns: String
     public open var gridTemplateRows: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var hangingPunctuation: String
     public open var height: String
     public open var hyphenateCharacter: String
     public open var hyphenateLimitChars: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var hyphenateLimitLast: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var hyphenateLimitLines: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var hyphenateLimitZone: String
     public open var hyphens: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var imageAnimation: String
     public open var imageOrientation: String
     public open var imageRendering: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var imageResolution: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var initialLetter: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var initialLetterAlign: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var initialLetterWrap: String
     public open var inlineSize: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var inlineSizing: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var inputSecurity: String
     public open var inset: String
     public open var insetBlock: String
@@ -1221,10 +1957,35 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var insetInline: String
     public open var insetInlineEnd: String
     public open var insetInlineStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var interactivity: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var interestDelay: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var interestDelayEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var interestDelayStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var interpolateSize: String
     public open var isolation: String
     public open var justifyContent: String
@@ -1234,13 +1995,48 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var letterSpacing: String
     public open var lightingColor: String
     public open var lineBreak: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var lineClamp: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var lineFitEdge: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var lineGrid: String
     public open var lineHeight: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var lineHeightStep: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var linePadding: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var lineSnap: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var linkParameters: String
     public open var listStyle: String
     public open var listStyleImage: String
@@ -1251,6 +2047,11 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var marginBlockEnd: String
     public open var marginBlockStart: String
     public open var marginBottom: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var marginBreak: String
     public open var marginInline: String
     public open var marginInlineEnd: String
@@ -1258,19 +2059,64 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var marginLeft: String
     public open var marginRight: String
     public open var marginTop: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var marginTrim: String
     public open var marker: String
     public open var markerEnd: String
     public open var markerMid: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var markerSide: String
     public open var markerStart: String
     public open var mask: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var maskBorder: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var maskBorderMode: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var maskBorderOutset: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var maskBorderRepeat: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var maskBorderSlice: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var maskBorderSource: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var maskBorderWidth: String
     public open var maskClip: String
     public open var maskComposite: String
@@ -1287,22 +2133,67 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var maxBlockSize: String
     public open var maxHeight: String
     public open var maxInlineSize: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var maxLines: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var maxSize: String
     public open var maxWidth: String
     public open var minBlockSize: String
     public open var minHeight: String
     public open var minInlineSize: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var minIntrinsicSizing: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var minSize: String
     public open var minWidth: String
     public open var mixBlendMode: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var navDown: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var navLeft: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var navRight: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var navUp: String
     public open var objectFit: String
     public open var objectPosition: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var objectViewBox: String
     public open var offset: String
     public open var offsetAnchor: String
@@ -1312,6 +2203,11 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var offsetRotate: String
     public open var opacity: String
     public open var order: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var orphans: String
     public open var outline: String
     public open var outlineColor: String
@@ -1321,21 +2217,81 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var overflow: String
     public open var overflowAnchor: String
     public open var overflowBlock: String
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var overflowClipMargin: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginBlock: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginBlockEnd: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginBlockStart: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginBottom: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginInline: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginInlineEnd: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginInlineStart: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginLeft: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginRight: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var overflowClipMarginTop: String
     public open var overflowInline: String
     public open var overflowWrap: String
     public open var overflowX: String
     public open var overflowY: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var overlay: String
     public open var overscrollBehavior: String
     public open var overscrollBehaviorBlock: String
@@ -1358,9 +2314,29 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var pageBreakBefore: String
     public open var pageBreakInside: String
     public open var paintOrder: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var pathLength: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var pause: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var pauseAfter: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var pauseBefore: String
     public open var perspective: String
     public open var perspectiveOrigin: String
@@ -1368,8 +2344,23 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var placeItems: String
     public open var placeSelf: String
     public open var pointerEvents: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var pointerTimeline: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var pointerTimelineAxis: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var pointerTimelineName: String
     public open var position: String
     public open var positionAnchor: String
@@ -1381,52 +2372,237 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var printColorAdjust: String
     public open var quotes: String
     public open var r: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var readingFlow: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var readingOrder: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var regionFragment: String
     public open var resize: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var rest: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var restAfter: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var restBefore: String
     public open var right: String
     public open var rotate: String
     public open var rowGap: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRule: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleBreak: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleColor: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInset: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInsetCap: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInsetCapEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInsetCapStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInsetEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInsetJunction: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInsetJunctionEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInsetJunctionStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleInsetStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleStyle: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleVisibilityItems: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rowRuleWidth: String
     public open var rubyAlign: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var rubyMerge: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var rubyOverhang: String
     public open var rubyPosition: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var rule: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleBreak: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleColor: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleInset: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleInsetCap: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleInsetEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleInsetJunction: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleInsetStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleOverlap: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleStyle: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleVisibilityItems: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var ruleWidth: String
     public open var rx: String
     public open var ry: String
     public open var scale: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var scrollAxisLock: String
     public open var scrollBehavior: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var scrollInitialTarget: String
     public open var scrollMargin: String
     public open var scrollMarginBlock: String
@@ -1439,6 +2615,11 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var scrollMarginLeft: String
     public open var scrollMarginRight: String
     public open var scrollMarginTop: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var scrollMarkerGroup: String
     public open var scrollPadding: String
     public open var scrollPaddingBlock: String
@@ -1454,6 +2635,11 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var scrollSnapAlign: String
     public open var scrollSnapStop: String
     public open var scrollSnapType: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var scrollTargetGroup: String
     public open var scrollTimeline: String
     public open var scrollTimelineAxis: String
@@ -1462,45 +2648,165 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var scrollbarGutter: String
     public open var scrollbarWidth: String
     public open var shapeImageThreshold: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var shapeInside: String
     public open var shapeMargin: String
     public open var shapeOutside: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var shapePadding: String
     public open var shapeRendering: String
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     public open var size: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var sliderOrientation: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var spatialNavigationAction: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var spatialNavigationContain: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var spatialNavigationFunction: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var speak: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var speakAs: String
     public open var stopColor: String
     public open var stopOpacity: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var stringSet: String
     public open var stroke: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeAlign: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeAlignment: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeBreak: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var strokeColor: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeDashCorner: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeDashJustify: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeDashadjust: String
     public open var strokeDasharray: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeDashcorner: String
     public open var strokeDashoffset: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeImage: String
     public open var strokeLinecap: String
     public open var strokeLinejoin: String
     public open var strokeMiterlimit: String
     public open var strokeOpacity: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeOrigin: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokePosition: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeRepeat: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var strokeSize: String
     public open var strokeWidth: String
     public open var tabSize: String
     public open var tableLayout: String
     public open var textAlign: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var textAlignAll: String
     public open var textAlignLast: String
     public open var textAnchor: String
@@ -1513,28 +2819,83 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var textDecorationColor: String
     public open var textDecorationInset: String
     public open var textDecorationLine: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var textDecorationSkip: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var textDecorationSkipBox: String
     public open var textDecorationSkipInk: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var textDecorationSkipSelf: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var textDecorationSkipSpaces: String
     public open var textDecorationStyle: String
     public open var textDecorationThickness: String
     public open var textEmphasis: String
     public open var textEmphasisColor: String
     public open var textEmphasisPosition: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var textEmphasisSkip: String
     public open var textEmphasisStyle: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var textFit: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var textGroupAlign: String
     public open var textIndent: String
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var textJustify: String
     public open var textOrientation: String
     public open var textOverflow: String
     public open var textRendering: String
     public open var textShadow: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var textSizeAdjust: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var textSpacing: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var textSpacingTrim: String
     public open var textTransform: String
     public open var textUnderlineOffset: String
@@ -1543,15 +2904,65 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var textWrapMode: String
     public open var textWrapStyle: String
     public open var timelineScope: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTrigger: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTriggerActivationRange: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTriggerActivationRangeEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTriggerActivationRangeStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTriggerActiveRange: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTriggerActiveRangeEnd: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTriggerActiveRangeStart: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTriggerName: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var timelineTriggerRange: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var timelineTriggerSource: String
     public open var top: String
     public open var touchAction: String
@@ -1566,6 +2977,11 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var transitionProperty: String
     public open var transitionTimingFunction: String
     public open var translate: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var triggerScope: String
     public open var unicodeBidi: String
     public open var userSelect: String
@@ -1576,17 +2992,67 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var viewTimelineInset: String
     public open var viewTimelineName: String
     public open var viewTransitionClass: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var viewTransitionGroup: String
     public open var viewTransitionName: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var viewTransitionScope: String
     public open var visibility: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var voiceBalance: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var voiceDuration: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var voiceFamily: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var voicePitch: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var voiceRange: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var voiceRate: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var voiceStress: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var voiceVolume: String
     public open var webkitBoxAlign: String
     public open var webkitBoxFlex: String
@@ -1601,19 +3067,64 @@ public abstract external class CSSStyleProperties : CSSStyleDeclaration {
     public open var webkitUserSelect: String
     public open var whiteSpace: String
     public open var whiteSpaceCollapse: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var whiteSpaceTrim: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var widows: String
     public open var width: String
     public open var willChange: String
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var windowDrag: String
     public open var wordBreak: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var wordSpaceTransform: String
     public open var wordSpacing: String
     public open var wordWrap: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var wrapAfter: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var wrapBefore: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var wrapFlow: String
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var wrapInside: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var wrapThrough: String
     public open var writingMode: String
     public open var x: String

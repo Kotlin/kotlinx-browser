@@ -35,7 +35,11 @@ class EventHandlerTypes private constructor(
     private val byAttribute: Map<Pair<String, String>, String>,
     /** Handlers no `@webref/events` entry reaches (e.g. `onwebkitanimationend`), as `owner` to `attribute`. */
     val withoutEventData: List<Pair<String, String>>,
+    private val targetsByType: Map<String, List<String>> = emptyMap(),
 ) {
+
+    /** The interfaces `@webref/events` says events of [type] are fired at (`play`: `HTMLMediaElement`). */
+    fun targetsOf(type: String): List<String> = targetsByType[type].orEmpty()
 
     /** The narrowed event type of [attribute] declared on [owner] (an interface or mixin), or `null` for `Event`. */
     operator fun get(owner: String, attribute: String): String? = byAttribute[owner to attribute]
@@ -63,7 +67,9 @@ class EventHandlerTypes private constructor(
             fun related(a: String, b: String) = isSameOrDescendant(a, b) || isSameOrDescendant(b, a)
 
             fun candidates(type: String, hosts: List<String>): List<WebrefEvent> {
-                fun reaches(t: WebrefEventTarget) = (listOf(t.target) + t.bubblingPath).any { p -> hosts.any { related(it, p) } }
+                fun reaches(t: WebrefEventTarget) =
+                    (listOf(t.target) + t.bubblingPath).any { p -> hosts.any { related(it, p) } }
+
                 val reaching = eventsByType[type].orEmpty().filter { e -> e.targets.any(::reaches) }
                 val specific = reaching.filter { it.eventInterface != EVENT }
                 return reaching.filter { e ->
@@ -79,7 +85,8 @@ class EventHandlerTypes private constructor(
             val byAttribute = mutableMapOf<Pair<String, String>, String>()
             val withoutEventData = mutableListOf<Pair<String, String>>()
             for (owner in interfaces.values) {
-                val hosts = if (owner.kind == IdlInterfaceKind.MIXIN) includedBy[owner.name].orEmpty() else listOf(owner.name)
+                val hosts =
+                    if (owner.kind == IdlInterfaceKind.MIXIN) includedBy[owner.name].orEmpty() else listOf(owner.name)
                 for (a in owner.members.filterIsInstance<IdlAttribute>()) {
                     if (!a.name.startsWith("on") || !takesEvent(a.type)) continue
                     val handler = "${owner.name}.${a.name}"
@@ -90,12 +97,18 @@ class EventHandlerTypes private constructor(
                     }
                     val types = found.map { if (it.eventInterface in interfaces) it.eventInterface else EVENT }.toSet()
                     val type = commonAncestor(types)
-                        ?: continue.also { problems += "$handler: events $types have no common ancestor" }
+                        ?: let {
+                            problems += "$handler: events $types have no common ancestor"
+                            continue
+                        }
                     if (type != EVENT) byAttribute[owner.name to a.name] = type
                 }
             }
             if (problems.isNotEmpty()) throw LoweringException(problems)
-            return EventHandlerTypes(byAttribute, withoutEventData)
+            val targetsByType = eventsByType.mapValues { [_, sameType] ->
+                sameType.flatMap { e -> e.targets.map { it.target } }.distinct()
+            }
+            return EventHandlerTypes(byAttribute, withoutEventData, targetsByType)
         }
 
         private const val EVENT = "Event"

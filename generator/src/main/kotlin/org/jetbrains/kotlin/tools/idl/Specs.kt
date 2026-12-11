@@ -139,3 +139,21 @@ val TYPE_CORRECTIONS: List<TypeCorrection> = listOf("screenX", "screenY", "clien
             TypeCorrection("MouseEventInit", it, "double", FRACTIONAL_COORDINATES),
         )
     }
+
+/**
+ * A declaration that browser-compat-data does not list as shipped by all of Chrome, Firefox and Safari, generated
+ * without `@ExperimentalWebApi` anyway: [name] is an interface (`CSSStyleProperties`) or a member
+ * (`Interface.member`). Each entry must keep a declaration from being marked, or the build fails.
+ */
+data class SupportedDespiteBcd(
+    val name: String,
+    val reason: String,
+)
+
+/** See [SupportedDespiteBcd]. */
+val SUPPORTED_DESPITE_BCD: List<SupportedDespiteBcd> = listOf(
+    SupportedDespiteBcd(
+        "CSSStyleProperties",
+        "Chrome returns these properties on a CSSStyleDeclaration (element.style); only the interface name is missing."
+    ),
+)

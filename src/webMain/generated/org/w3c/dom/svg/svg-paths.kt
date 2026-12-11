@@ -12,8 +12,13 @@
 package org.w3c.dom.svg
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 
+/**
+ * Experimental: browser-compat-data has no support data for it.
+ */
+@ExperimentalWebApi(noSupportData = true)
 public abstract external class SVGPathSegment : JsAny {
     public open var type: String
     public open var values: JsArray<JsNumber>
@@ -34,19 +39,25 @@ public external interface SVGPathData : JsAny {
      * The SVGPathElement.getPathData() method returns the sequence of path segments that corresponds to the path data,
      * optionally normalizing the values and segment types.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGPathElement/getPathData)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public fun getPathData(settings: SVGPathDataSettings = definedExternally): JsArray<SVGPathSegment>
 
     /**
      * The SVGPathElement.setPathData() method sets the sequence of path segments as the new path data.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGPathElement/setPathData)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public fun setPathData(pathData: JsArray<SVGPathSegment>)
 }
 
@@ -92,10 +103,13 @@ public abstract external class SVGPathElement : SVGGeometryElement, SVGPathData 
      * The getPathSegmentAtLength() method of the SVGPathElement interface returns the path segment at a given distance
      * along the path.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGPathElement/getPathSegmentAtLength)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public open fun getPathSegmentAtLength(distance: Float): SVGPathSegment?
 
     public companion object {

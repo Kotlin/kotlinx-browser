@@ -12,6 +12,7 @@
 package org.w3c.dom.encryptedmedia
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 
@@ -135,10 +136,13 @@ public abstract external class MediaKeys : JsAny {
      * (CDM) would allow the presentation of encrypted media data using the keys, based on the specified policy
      * requirements.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeys/getStatusForPolicy)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open fun getStatusForPolicy(policy: MediaKeysPolicy = definedExternally): Promise<MediaKeyStatus>
 
     /**

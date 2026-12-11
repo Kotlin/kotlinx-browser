@@ -12,6 +12,7 @@
 package org.w3c.notifications
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 import org.w3c.workers.*
 
@@ -114,20 +115,26 @@ public open external class Notification : EventTarget {
      * The navigate read-only property of the Notification interface contains the URL the user agent will navigate to
      * when the user activates the notification.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/navigate)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open val navigate: String
 
     /**
      * The tag read-only property of the Notification interface signifies an identifying tag for the notification, as
      * specified in the tag option of the Notification() constructor.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/tag)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val tag: String
 
     /**
@@ -135,10 +142,13 @@ public open external class Notification : EventTarget {
      * displayed as part of the notification's content body — for example, a news photo or product thumbnail. It has the
      * highest visual priority of the three image options (image, icon, badge).
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/image)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val image: String
 
     /**
@@ -146,10 +156,13 @@ public open external class Notification : EventTarget {
      * that reinforces the notification — for example, an app logo or a photo of the message sender. It is displayed
      * alongside the notification title and body.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/icon)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val icon: String
 
     /**
@@ -158,30 +171,39 @@ public open external class Notification : EventTarget {
      * display the full notification — for example, in a status bar. On Android, the badge should accommodate up to 4x
      * display resolution (about 96×96px), and the image will be automatically masked to a monochrome silhouette.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/badge)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val badge: String
 
     /**
      * The timestamp read-only property of the Notification interface returns a number, as specified in the timestamp
      * option of the Notification() constructor.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/timestamp)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val timestamp: Double
 
     /**
      * The renotify read-only property of the Notification interface specifies whether the user should be notified after
      * a new notification replaces an old one, as specified in the renotify option of the Notification() constructor.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/renotify)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val renotify: Boolean
 
     /**
@@ -199,10 +221,13 @@ public open external class Notification : EventTarget {
      * The requireInteraction read-only property of the Notification interface returns a boolean value indicating that a
      * notification should remain active until the user clicks or dismisses it, rather than closing automatically.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/requireInteraction)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val requireInteraction: Boolean
 
     /**
@@ -219,10 +244,13 @@ public open external class Notification : EventTarget {
      * The actions read-only property of the Notification interface provides the actions available for users to select
      * when interacting with the notification.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/actions)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val actions: JsArray<NotificationAction>
 
     /**
@@ -259,10 +287,13 @@ public open external class Notification : EventTarget {
          * The maxActions read-only static property of the Notification interface returns the maximum number of actions
          * that can be displayed in a notification.
          *
+         * Experimental: not available in Safari, according to browser-compat-data.
+         *
          * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/maxActions_static)
          *
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
+        @ExperimentalWebApi(missingIn = [Browser.SAFARI])
         public val maxActions: Int
     }
 }
@@ -373,10 +404,13 @@ public open external class NotificationEvent : ExtendableEvent {
      * at the instantiation time of the Notification such as tag and data attributes that allow you to store information
      * for deferred use in the notificationclick event.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/NotificationEvent/notification)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val notification: Notification
 
     /**
@@ -385,10 +419,13 @@ public open external class NotificationEvent : ExtendableEvent {
      * action button, or the notification does not have a button. The notification id is set during the creation of the
      * Notification via the actions array attribute and can't be modified unless the notification is replaced.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/NotificationEvent/action)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val action: String
 
     public companion object {

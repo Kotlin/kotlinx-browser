@@ -12,6 +12,7 @@
 package org.w3c.dom.clipboard
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 import org.w3c.files.*
 
@@ -81,10 +82,13 @@ public fun ClipboardChangeEventInit(bubbles: Boolean? = null, cancelable: Boolea
  * The ClipboardChangeEvent interface of the Clipboard API represents events fired whenever the contents of the system
  * clipboard are changed.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ClipboardChangeEvent)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public open external class ClipboardChangeEvent : Event {
     /**
      * The ClipboardChangeEvent() constructor creates a new ClipboardChangeEvent object instance when a clipboardchange
@@ -151,10 +155,13 @@ public open external class ClipboardItem : JsAny {
      * The read-only presentationStyle property of the ClipboardItem interface returns a string indicating how an item
      * should be presented.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ClipboardItem/presentationStyle)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open val presentationStyle: PresentationStyle
 
     /**

@@ -12,6 +12,7 @@
 package org.w3c.dom.pointerevents
 
 import kotlin.js.*
+import kotlinx.browser.*
 import org.w3c.dom.*
 import org.w3c.dom.events.*
 
@@ -229,10 +230,13 @@ public open external class PointerEvent : MouseEvent {
      * device generating the PointerEvent. This provides a secure, reliable way to identify multiple pointing devices
      * (such as pens) interacting with the screen simultaneously.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PointerEvent/persistentDeviceId)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val persistentDeviceId: Int
 
     /**
@@ -649,6 +653,11 @@ public open external class WheelEvent : MouseEvent {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val deltaMode: Int
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val momentum: Boolean
 
     public companion object {

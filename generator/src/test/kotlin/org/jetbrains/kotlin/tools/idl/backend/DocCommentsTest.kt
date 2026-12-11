@@ -118,14 +118,18 @@ class DocCommentsTest {
         assertEquals("One line.", summaryText("  One\n   line. "))
     }
 
-    /** The pinned BCD and MDN summaries: how much of the generated API is documented. */
+    /**
+     * The pinned BCD and MDN summaries: how much of the generated API is documented, and how much is marked
+     * `@ExperimentalWebApi` (each marked declaration says why in its KDoc).
+     */
     @Test
     fun pinnedCoverage() {
         val kdocs = generateWebApi().values.flatMap { file -> Regex("/\\*\\*\n(.*?)\\*/", RegexOption.DOT_MATCHES_ALL).findAll(file).map { it.groupValues[1] } }
-        assertEquals(4716, kdocs.size)
+        assertEquals(5175, kdocs.size)
         assertEquals(4687, kdocs.count { "[MDN Reference]" in it })
         assertEquals(4676, kdocs.count { "[MDN Reference]" in it && !it.trimStart().startsWith("* [MDN Reference]") })
         assertEquals(175, kdocs.count { "Deprecated:" in it })
+        assertEquals(660, kdocs.count { "Experimental:" in it })
     }
 
     private fun IdlOperation.static() = copy(special = IdlOperationSpecial.STATIC)

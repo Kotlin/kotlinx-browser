@@ -234,6 +234,20 @@ check against that class's JS global, and it throws if the browser has no such g
 
 ## New in this version
 
+- `@ExperimentalWebApi` (`kotlinx.browser`) marks the APIs that not all of Chrome, Firefox and Safari ship,
+  according to browser-compat-data: about 40 interfaces (`Sanitizer`, `AudioTrack`, `ManagedMediaSource`,
+  `QuotaExceededError`, …) and about 620 members, half of them CSS properties that are still drafts. Using one is a warning; the
+  annotation's `missingIn` (`[Browser.SAFARI]`) and the KDoc say which browsers lack it. Opt in where you use them with `@OptIn(ExperimentalWebApi::class)`, or for a
+  module:
+  ```kotlin
+  kotlin {
+      compilerOptions {
+          optIn.add("kotlinx.browser.ExperimentalWebApi")
+      }
+  }
+  ```
+  The mark is removed once every browser ships the API.
+
 - About 200 declarations the old snapshot did not have, among them Streams, `AbortController`, `OffscreenCanvas`,
   WebGL 2, the Navigation API, `ElementInternals`, the HTML Sanitizer API and popovers.
 - APIs the old version did not cover at all, each in its own package: Web Animations (`org.w3c.animations`,

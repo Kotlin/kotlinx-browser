@@ -12,6 +12,7 @@
 package org.w3c.webaudio
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.w3c.dom.*
 import org.w3c.dom.mediacapture.*
@@ -103,10 +104,13 @@ public abstract external class BaseAudioContext : EventTarget {
      * render quantum size of the audio graph, which is the number of audio sample frames processed in each processing
      * iteration.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/BaseAudioContext/renderQuantumSize)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val renderQuantumSize: Int
 
     /**
@@ -390,23 +394,34 @@ public open external class AudioContext : BaseAudioContext {
      * The sinkId read-only property of the AudioContext interface returns the sink ID of the current output audio
      * device.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioContext/sinkId)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val sinkId: JsAny /* String | AudioSinkInfo */
 
     /**
      * The sinkchange event of the AudioContext interface is fired when the output audio device (and therefore, the
      * AudioContext.sinkId) has changed.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioContext/sinkchange_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var onsinkchange: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var onerror: ((Event) -> Unit)?
 
     /**
@@ -414,10 +429,13 @@ public open external class AudioContext : BaseAudioContext {
      * access to duration, underrun, and latency statistics for the AudioContext. These statistics allow you to measure
      * audio delay and glitches.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioContext/playbackStats)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val playbackStats: AudioPlaybackStats
 
     /**
@@ -465,24 +483,30 @@ public open external class AudioContext : BaseAudioContext {
      * The setSinkId() method of the AudioContext interface sets the output audio device for the AudioContext. If a sink
      * ID is not explicitly set, the default system audio output device will be used.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioContext/setSinkId)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun setSinkId(sinkId: String): Promise<JsAny?>
 
     /**
      * The setSinkId() method of the AudioContext interface sets the output audio device for the AudioContext. If a sink
      * ID is not explicitly set, the default system audio output device will be used.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioContext/setSinkId)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun setSinkId(sinkId: AudioSinkOptions): Promise<JsAny?>
 
     /**
@@ -512,10 +536,13 @@ public open external class AudioContext : BaseAudioContext {
      * MediaStreamTrackAudioSourceNode which represents an audio source whose data comes from the specified
      * MediaStreamTrack.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioContext/createMediaStreamTrackSource)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public open fun createMediaStreamTrackSource(mediaStreamTrack: MediaStreamTrack): MediaStreamTrackAudioSourceNode
 
     /**
@@ -560,10 +587,13 @@ public fun AudioSinkOptions(type: AudioSinkType): AudioSinkOptions {
  * The AudioSinkInfo interface of the Web Audio API represents information describing an AudioContext's sink ID,
  * retrieved via AudioContext.sinkId.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioSinkInfo)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class AudioSinkInfo : JsAny {
     /**
      * The type read-only property of the AudioSinkInfo interface returns the type of the audio output device.
@@ -643,11 +673,19 @@ public open external class OfflineAudioContext : BaseAudioContext {
      * audio context at the specified time and returns a promise. This is generally useful at the time of manipulating
      * the audio graph synchronously on OfflineAudioContext.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/OfflineAudioContext/suspend)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open fun suspend(suspendTime: Double): Promise<JsAny?>
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun close(): Promise<JsAny?>
 
     /**
@@ -1065,6 +1103,11 @@ public abstract external class AudioParam : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open var value: Float
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var automationRate: AutomationRate
 
     /**
@@ -1164,10 +1207,13 @@ public abstract external class AudioParam : JsAny {
      * The cancelAndHoldAtTime() method of the AudioParam interface cancels all scheduled future changes to the
      * AudioParam but holds its value at a given time until further changes are made using other methods.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioParam/cancelAndHoldAtTime)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open fun cancelAndHoldAtTime(cancelTime: Double): AudioParam
 }
 
@@ -1490,90 +1536,117 @@ public abstract external class AudioListener : JsAny {
      * The positionX read-only property of the AudioListener interface is an AudioParam representing the x position of
      * the listener in 3D cartesian space.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/positionX)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val positionX: AudioParam
 
     /**
      * The positionY read-only property of the AudioListener interface is an AudioParam representing the y position of
      * the listener in 3D cartesian space.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/positionY)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val positionY: AudioParam
 
     /**
      * The positionZ read-only property of the AudioListener interface is an AudioParam representing the z position of
      * the listener in 3D cartesian space.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/positionZ)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val positionZ: AudioParam
 
     /**
      * The forwardX read-only property of the AudioListener interface is an AudioParam representing the x value of the
      * direction vector defining the forward direction the listener is pointing in.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/forwardX)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val forwardX: AudioParam
 
     /**
      * The forwardY read-only property of the AudioListener interface is an AudioParam representing the y value of the
      * direction vector defining the forward direction the listener is pointing in.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/forwardY)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val forwardY: AudioParam
 
     /**
      * The forwardZ read-only property of the AudioListener interface is an AudioParam representing the z value of the
      * direction vector defining the forward direction the listener is pointing in.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/forwardZ)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val forwardZ: AudioParam
 
     /**
      * The upX read-only property of the AudioListener interface is an AudioParam representing the x value of the
      * direction vector defining the up direction the listener is pointing in.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/upX)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val upX: AudioParam
 
     /**
      * The upY read-only property of the AudioListener interface is an AudioParam representing the y value of the
      * direction vector defining the up direction the listener is pointing in.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/upY)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val upY: AudioParam
 
     /**
      * The upZ read-only property of the AudioListener interface is an AudioParam representing the z value of the
      * direction vector defining the up direction the listener is pointing in.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioListener/upZ)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val upZ: AudioParam
 
     /**
@@ -1615,10 +1688,13 @@ public open external class AudioProcessingEvent : Event {
      *
      * Deprecated: MDN no longer recommends using this feature.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioProcessingEvent/AudioProcessingEvent)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public constructor(type: String, eventInitDict: AudioProcessingEventInit)
 
     /**
@@ -2320,10 +2396,13 @@ public fun MediaStreamAudioSourceOptions(mediaStream: MediaStream): MediaStreamA
  * The MediaStreamTrackAudioSourceNode interface is a type of AudioNode which represents a source of audio data taken
  * from a specific MediaStreamTrack obtained through the WebRTC or Media Capture and Streams APIs.
  *
+ * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaStreamTrackAudioSourceNode)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
 public open external class MediaStreamTrackAudioSourceNode : AudioNode {
     /**
      * The Web Audio API's MediaStreamTrackAudioSourceNode() constructor creates and returns a new
@@ -2892,10 +2971,13 @@ public abstract external class AudioWorklet : Worklet {
      * The port read-only property of the AudioWorklet interface returns a MessagePort object that can be used to send
      * and receive messages between the main thread and the associated AudioWorkletGlobalScope.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioWorklet/port)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public open val port: MessagePort
 }
 
@@ -2949,16 +3031,24 @@ public abstract external class AudioWorkletGlobalScope : WorkletGlobalScope {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val sampleRate: Float
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val renderQuantumSize: Int
 
     /**
      * The port read-only property of the AudioWorkletGlobalScope interface returns a MessagePort object that can be
      * used to send and receive messages between the main thread and the associated AudioWorklet.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioWorkletGlobalScope/port)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public open val port: MessagePort
 }
 
@@ -3102,12 +3192,15 @@ public fun AudioParamDescriptor(name: String, defaultValue: Float? = null, minVa
  * The AudioPlaybackStats interface of the Web Audio API provides access to duration, underrun, and latency statistics
  * for the associated AudioContext. These statistics allow you to measure audio delay and glitches.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * Available only in secure contexts.
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioPlaybackStats)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class AudioPlaybackStats : JsAny {
     /**
      * The underrunDuration read-only property of the AudioPlaybackStats interface is a number indicating the total

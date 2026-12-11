@@ -12,6 +12,7 @@
 package org.w3c.dom
 
 import kotlin.js.*
+import kotlinx.browser.*
 import kotlinx.browser.typedarrays.*
 import org.khronos.webgl.*
 import org.w3c.animations.*
@@ -378,10 +379,13 @@ public abstract external class HTMLElement : Element, GlobalEventHandlers, Eleme
      * The HTMLElement.accessKeyLabel read-only property returns a string containing the element's browser-assigned
      * access key (if any); otherwise it returns an empty string.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/accessKeyLabel)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open val accessKeyLabel: String
 
     /**
@@ -408,10 +412,13 @@ public abstract external class HTMLElement : Element, GlobalEventHandlers, Eleme
      * The writingSuggestions property of the HTMLElement interface is a string indicating if browser-provided writing
      * suggestions should be enabled under the scope of the element or not.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/writingSuggestions)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var writingSuggestions: String
 
     /**
@@ -526,8 +533,23 @@ public abstract external class HTMLElement : Element, GlobalEventHandlers, Eleme
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open var popover: String?
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var headingOffset: Int
+
+    /**
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var headingReset: Boolean
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open val scrollParent: Element?
 
     /**
@@ -1051,10 +1073,13 @@ public abstract external class HTMLLinkElement : HTMLElement, LinkStyle {
      * operations that should be blocked on the fetching of an external resource. It reflects the &lt;link&gt; element's
      * blocking content attribute.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLLinkElement/blocking)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val blocking: DOMTokenList
 
     /**
@@ -1224,10 +1249,13 @@ public abstract external class HTMLStyleElement : HTMLElement, LinkStyle {
      * operations that should be blocked on the fetching of an external resource. It reflects the &lt;style&gt;
      * element's blocking content attribute.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLStyleElement/blocking)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val blocking: DOMTokenList
 
     /**
@@ -2433,6 +2461,11 @@ public abstract external class HTMLImageElement : HTMLElement, CanvasImageSource
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open var isMap: Boolean
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var controls: Boolean
 
     /**
@@ -2808,10 +2841,13 @@ public open external class Image : HTMLImageElement {
      * The moveBefore() method of the Document interface moves a given Node inside the Document DOM node as a direct
      * child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -2853,11 +2889,41 @@ public open external class Image : HTMLImageElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val nextElementSibling: Element?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
 
     /**
@@ -2978,9 +3044,29 @@ public open external class Image : HTMLImageElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val assignedSlot: HTMLSlotElement?
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     override fun getBoxQuads(options: BoxQuadOptions): JsArray<DOMQuad>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertQuadFromNode(quad: DOMQuadInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
@@ -3337,10 +3423,13 @@ public open external class Image : HTMLImageElement {
      * its child elements. This is used when the shadow DOM hierarchy cannot be used to represent the relationship, and
      * it would not otherwise be available to assistive technology,
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/ariaOwnsElements)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     override var ariaOwnsElements: JsArray<Element>?
 
     /**
@@ -3659,6 +3748,11 @@ public open external class Image : HTMLImageElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncommand: ((CommandEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextlost: ((Event) -> Unit)?
 
     /**
@@ -3670,6 +3764,11 @@ public open external class Image : HTMLImageElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncontextmenu: ((PointerEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextrestored: ((Event) -> Unit)?
 
     /**
@@ -3996,9 +4095,29 @@ public open external class Image : HTMLImageElement {
     override var ontoggle: ((ToggleEvent) -> Unit)?
     override var onvolumechange: ((Event) -> Unit)?
     override var onwaiting: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     override var onwebkitanimationend: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationiteration: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationstart: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkittransitionend: ((Event) -> Unit)?
 
     /**
@@ -4097,12 +4216,15 @@ public open external class Image : HTMLImageElement {
      * The pointerrawupdate event is fired when a pointer changes any properties that don't fire pointerdown or
      * pointerup events. See pointermove for a list of these properties.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/pointerrawupdate_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var onpointerrawupdate: ((PointerEvent) -> Unit)?
 
     /**
@@ -4813,6 +4935,11 @@ public abstract external class HTMLVideoElement : HTMLMediaElement, CanvasImageS
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open var poster: String
+
+    /**
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open var playsInline: Boolean
 
     public companion object {
@@ -5023,10 +5150,13 @@ public open external class Audio : HTMLAudioElement {
      * The moveBefore() method of the Document interface moves a given Node inside the Document DOM node as a direct
      * child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -5068,11 +5198,41 @@ public open external class Audio : HTMLAudioElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val nextElementSibling: Element?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
 
     /**
@@ -5193,9 +5353,29 @@ public open external class Audio : HTMLAudioElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val assignedSlot: HTMLSlotElement?
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     override fun getBoxQuads(options: BoxQuadOptions): JsArray<DOMQuad>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertQuadFromNode(quad: DOMQuadInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
@@ -5552,10 +5732,13 @@ public open external class Audio : HTMLAudioElement {
      * its child elements. This is used when the shadow DOM hierarchy cannot be used to represent the relationship, and
      * it would not otherwise be available to assistive technology,
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/ariaOwnsElements)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     override var ariaOwnsElements: JsArray<Element>?
 
     /**
@@ -5874,6 +6057,11 @@ public open external class Audio : HTMLAudioElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncommand: ((CommandEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextlost: ((Event) -> Unit)?
 
     /**
@@ -5885,6 +6073,11 @@ public open external class Audio : HTMLAudioElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncontextmenu: ((PointerEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextrestored: ((Event) -> Unit)?
 
     /**
@@ -6211,9 +6404,29 @@ public open external class Audio : HTMLAudioElement {
     override var ontoggle: ((ToggleEvent) -> Unit)?
     override var onvolumechange: ((Event) -> Unit)?
     override var onwaiting: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     override var onwebkitanimationend: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationiteration: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationstart: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkittransitionend: ((Event) -> Unit)?
 
     /**
@@ -6312,12 +6525,15 @@ public open external class Audio : HTMLAudioElement {
      * The pointerrawupdate event is fired when a pointer changes any properties that don't fire pointerdown or
      * pointerup events. See pointermove for a list of these properties.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/pointerrawupdate_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var onpointerrawupdate: ((PointerEvent) -> Unit)?
 
     /**
@@ -6778,10 +6994,13 @@ public abstract external class HTMLMediaElement : HTMLElement {
     /**
      * The HTMLMediaElement.fastSeek() method quickly seeks the media to the new time with precision tradeoff.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/fastSeek)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open fun fastSeek(time: Double)
 
     /**
@@ -6797,10 +7016,13 @@ public abstract external class HTMLMediaElement : HTMLElement {
      * The getStartDate() method of the HTMLMediaElement interface returns a new Date object representing the real-world
      * date and time corresponding to the beginning of the media.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/getStartDate)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open fun getStartDate(): JsAny
 
     /**
@@ -6960,30 +7182,39 @@ public abstract external class HTMLMediaElement : HTMLElement {
      * immediately during the initial page load. It reflects the &lt;audio&gt; element's loading content attribute or
      * the &lt;video&gt; element's loading content attribute.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/loading)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var loading: String
 
     /**
      * The read-only audioTracks property on HTMLMediaElement objects returns an AudioTrackList object listing all of
      * the AudioTrack objects representing the media element's audio tracks.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/audioTracks)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val audioTracks: AudioTrackList
 
     /**
      * The read-only videoTracks property on HTMLMediaElement objects returns a VideoTrackList object listing all of the
      * VideoTrack objects representing the media element's video tracks.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/videoTracks)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val videoTracks: VideoTrackList
 
     /**
@@ -7123,10 +7354,13 @@ public abstract external class MediaError : JsAny {
  * The AudioTrackList interface is used to represent a list of the audio tracks contained within a given HTML media
  * element, with each track represented by a separate AudioTrack object in the list.
  *
+ * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioTrackList)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
 public abstract external class AudioTrackList : EventTarget {
     /**
      * The read-only AudioTrackList property length returns the number of entries in the AudioTrackList, each of which
@@ -7184,10 +7418,13 @@ public operator fun AudioTrackList.get(index: Int): AudioTrack? = getProperty(th
  * The AudioTrack interface represents a single audio track from one of the HTML media elements, &lt;audio&gt; or
  * &lt;video&gt;.
  *
+ * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioTrack)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
 public abstract external class AudioTrack : UnionAudioTrackOrTextTrackOrVideoTrack {
     /**
      * The id read-only property of the AudioTrack interface contains a string which uniquely identifies the track
@@ -7254,10 +7491,13 @@ public abstract external class AudioTrack : UnionAudioTrackOrTextTrackOrVideoTra
  * The VideoTrackList interface is used to represent a list of the video tracks contained within a &lt;video&gt;
  * element, with each track represented by a separate VideoTrack object in the list.
  *
+ * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/VideoTrackList)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
 public abstract external class VideoTrackList : EventTarget {
     /**
      * The read-only VideoTrackList property length returns the number of entries in the VideoTrackList, each of which
@@ -7323,10 +7563,13 @@ public operator fun VideoTrackList.get(index: Int): VideoTrack? = getProperty(th
 /**
  * The VideoTrack interface represents a single video track from a &lt;video&gt; element.
  *
+ * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/VideoTrack)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
 public abstract external class VideoTrack : UnionAudioTrackOrTextTrackOrVideoTrack {
     /**
      * The id read-only property of the VideoTrack interface contains a string which uniquely identifies the track
@@ -7519,10 +7762,13 @@ public abstract external class TextTrack : EventTarget, UnionAudioTrackOrTextTra
      * The inBandMetadataTrackDispatchType read-only property of the TextTrack interface returns the text track's
      * in-band metadata dispatch type of the text track represented by the TextTrack object.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/TextTrack/inBandMetadataTrackDispatchType)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open val inBandMetadataTrackDispatchType: String
 
     /**
@@ -7589,10 +7835,13 @@ public abstract external class TextTrack : EventTarget, UnionAudioTrackOrTextTra
      * or null if the track was not created by a SourceBuffer or the SourceBuffer has been removed from the
      * MediaSource.sourceBuffers attribute of its parent media source.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/TextTrack/sourceBuffer)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open val sourceBuffer: SourceBuffer?
 }
 
@@ -9093,10 +9342,13 @@ public abstract external class HTMLInputElement : HTMLElement, PopoverTargetAttr
      * indicates whether the CSS color's alpha component can be manipulated by the end user and does not have to be
      * fully opaque. It is only relevant to color controls.
      *
+     * Experimental: not available in Chrome and Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/alpha)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX])
     public open var alpha: Boolean
 
     /**
@@ -9144,10 +9396,13 @@ public abstract external class HTMLInputElement : HTMLElement, PopoverTargetAttr
      * attribute, which indicates whether the color space of the serialized CSS color is sRGB (the default) or
      * display-p3. It is only relevant to color controls.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/colorSpace)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open var colorSpace: String
 
     /**
@@ -9655,7 +9910,17 @@ public abstract external class HTMLInputElement : HTMLElement, PopoverTargetAttr
     public open fun showPicker()
     public open var align: String
     public open var useMap: String
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var hspace: Int
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public open var vspace: Int
 
     public companion object {
@@ -10191,10 +10456,13 @@ public abstract external class HTMLSelectElement : HTMLElement, ItemArrayLike<HT
     /**
      * The HTMLSelectElement.showPicker() method displays the browser picker for a select element.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLSelectElement/showPicker)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open fun showPicker()
 
     /**
@@ -10579,10 +10847,13 @@ public open external class Option : HTMLOptionElement {
      * The moveBefore() method of the Document interface moves a given Node inside the Document DOM node as a direct
      * child, before a given reference node.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/moveBefore)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override fun moveBefore(node: Node, child: Node?)
 
     /**
@@ -10624,11 +10895,41 @@ public open external class Option : HTMLOptionElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val nextElementSibling: Element?
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTML(html: String, options: SetHTMLOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun beforeHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun afterHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
+
+    /**
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     override fun replaceWithHTMLUnsafe(html: String, options: SetHTMLUnsafeOptions)
 
     /**
@@ -10749,9 +11050,29 @@ public open external class Option : HTMLOptionElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override val assignedSlot: HTMLSlotElement?
+
+    /**
+     * Experimental: not available in Chrome, Firefox and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.FIREFOX, Browser.SAFARI])
     override fun getBoxQuads(options: BoxQuadOptions): JsArray<DOMQuad>
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertQuadFromNode(quad: DOMQuadInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
@@ -11108,10 +11429,13 @@ public open external class Option : HTMLOptionElement {
      * its child elements. This is used when the shadow DOM hierarchy cannot be used to represent the relationship, and
      * it would not otherwise be available to assistive technology,
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/ariaOwnsElements)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     override var ariaOwnsElements: JsArray<Element>?
 
     /**
@@ -11430,6 +11754,11 @@ public open external class Option : HTMLOptionElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncommand: ((CommandEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextlost: ((Event) -> Unit)?
 
     /**
@@ -11441,6 +11770,11 @@ public open external class Option : HTMLOptionElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     override var oncontextmenu: ((PointerEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var oncontextrestored: ((Event) -> Unit)?
 
     /**
@@ -11767,9 +12101,29 @@ public open external class Option : HTMLOptionElement {
     override var ontoggle: ((ToggleEvent) -> Unit)?
     override var onvolumechange: ((Event) -> Unit)?
     override var onwaiting: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     override var onwebkitanimationend: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationiteration: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkitanimationstart: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override var onwebkittransitionend: ((Event) -> Unit)?
 
     /**
@@ -11868,12 +12222,15 @@ public open external class Option : HTMLOptionElement {
      * The pointerrawupdate event is fired when a pointer changes any properties that don't fire pointerdown or
      * pointerup events. See pointermove for a list of these properties.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/pointerrawupdate_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     override var onpointerrawupdate: ((PointerEvent) -> Unit)?
 
     /**
@@ -12962,10 +13319,13 @@ public abstract external class HTMLLegendElement : HTMLElement {
 /**
  * The HTMLSelectedContentElement interface represents a &lt;selectedcontent&gt; element in the DOM.
  *
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLSelectedContentElement)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public abstract external class HTMLSelectedContentElement : HTMLElement {
 
     public companion object {
@@ -13446,10 +13806,13 @@ public abstract external class HTMLScriptElement : HTMLElement, HTMLOrSVGScriptE
      * operations that should be blocked on the fetching of an external resource. It reflects the &lt;script&gt;
      * element's blocking content attribute.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement/blocking)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val blocking: DOMTokenList
 
     /**
@@ -13586,10 +13949,13 @@ public abstract external class HTMLTemplateElement : HTMLElement {
      * replace with the contents of the associated &lt;template&gt; element. It reflects the value of, and is used to
      * set and get the for content attribute.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTemplateElement/htmlFor)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open var htmlFor: String
 
     /**
@@ -13962,10 +14328,13 @@ public external interface CanvasState : JsAny {
      * The CanvasRenderingContext2D.isContextLost() method of the Canvas 2D API returns true if the rendering context is
      * lost (and has not yet been reset). This might occur due to driver crashes, running out of memory, and so on.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/isContextLost)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public fun isContextLost(): Boolean
 }
 
@@ -14091,10 +14460,13 @@ public external interface CanvasImageSmoothing : JsAny {
      * The imageSmoothingQuality property of the CanvasRenderingContext2D interface, part of the Canvas API, lets you
      * set the quality of image smoothing.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/imageSmoothingQuality)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public var imageSmoothingQuality: ImageSmoothingQuality
 }
 
@@ -14206,10 +14578,13 @@ public external interface CanvasFilters : JsAny {
      * The CanvasRenderingContext2D.filter property of the Canvas 2D API provides filter effects such as blurring and
      * grayscaling. It is similar to the CSS filter property and accepts the same values.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/filter)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var filter: String
 }
 
@@ -14684,10 +15059,13 @@ public external interface CanvasTextDrawingStyles : JsAny {
      * The CanvasRenderingContext2D.lang property of the Canvas 2D API gets or sets the language of the canvas drawing
      * context.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/lang)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var lang: String
 
     /**
@@ -14744,40 +15122,52 @@ public external interface CanvasTextDrawingStyles : JsAny {
      * The CanvasRenderingContext2D.fontKerning property of the Canvas API specifies how font kerning information is
      * used.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/fontKerning)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var fontKerning: CanvasFontKerning
 
     /**
      * The CanvasRenderingContext2D.fontStretch property of the Canvas API specifies how the font may be expanded or
      * condensed when drawing text.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/fontStretch)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var fontStretch: CanvasFontStretch
 
     /**
      * The CanvasRenderingContext2D.fontVariantCaps property of the Canvas API specifies an alternative capitalization
      * of the rendered text.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/fontVariantCaps)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var fontVariantCaps: CanvasFontVariantCaps
 
     /**
      * The CanvasRenderingContext2D.textRendering property of the Canvas API provides information to the rendering
      * engine about what to optimize for when rendering text.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/textRendering)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var textRendering: CanvasTextRendering
 
     /**
@@ -15059,10 +15449,13 @@ public abstract external class TextMetrics : JsAny {
      * indicated by the CanvasRenderingContext2D.textBaseline property to the top of the em square in the line box, in
      * CSS pixels.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/TextMetrics/emHeightAscent)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open val emHeightAscent: Double
 
     /**
@@ -15070,10 +15463,13 @@ public abstract external class TextMetrics : JsAny {
      * indicated by the CanvasRenderingContext2D.textBaseline property to the bottom of the em square in the line box,
      * in CSS pixels.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/TextMetrics/emHeightDescent)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open val emHeightDescent: Double
 
     /**
@@ -15431,20 +15827,26 @@ public open external class OffscreenCanvas : EventTarget, UnionHTMLCanvasElement
      * OffscreenCanvasRenderingContext2D context is lost. Contexts can be lost for several reasons, such as an
      * associated GPU driver crashes, or the application runs out of memory, and so on.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/contextlost_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var oncontextlost: ((Event) -> Unit)?
 
     /**
      * The contextrestored event of the OffscreenCanvas interface is fired if the browser restores an
      * OffscreenCanvasRenderingContext2D context that was previously lost.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/contextrestored_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var oncontextrestored: ((Event) -> Unit)?
 }
 
@@ -15842,10 +16244,13 @@ public abstract external class CustomStateSet : JsAny {
  * The VisibilityStateEntry interface provides timings of page visibility state changes, i.e., when a tab changes from
  * the foreground to the background or vice versa.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/VisibilityStateEntry)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class VisibilityStateEntry : PerformanceEntry {
     override val name: String
     override val entryType: String
@@ -16482,6 +16887,10 @@ public external interface PopoverTargetAttributes : JsAny {
     public var popoverTargetAction: String
 }
 
+/**
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public open external class Origin : JsAny {
     public constructor()
     public open val opaque: Boolean
@@ -16891,10 +17300,13 @@ public abstract external class Window : EventTarget, GlobalEventHandlers, Window
      *
      * Deprecated: MDN no longer recommends using this feature.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/external)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open val external: External
 
     /**
@@ -17162,23 +17574,29 @@ public abstract external class Window : EventTarget, GlobalEventHandlers, Window
     /**
      * The fetchLater() method of the Window interface creates a deferred fetch.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/fetchLater)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun fetchLater(input: Request, init: DeferredRequestInit = definedExternally): FetchLaterResult
 
     /**
      * The fetchLater() method of the Window interface creates a deferred fetch.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/fetchLater)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open fun fetchLater(input: String, init: DeferredRequestInit = definedExternally): FetchLaterResult
 }
 
@@ -18412,10 +18830,13 @@ public fun HashChangeEventInit(bubbles: Boolean? = null, cancelable: Boolean? = 
 /**
  * The PageSwapEvent event object is made available inside handler functions for the pageswap event.
  *
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PageSwapEvent)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public open external class PageSwapEvent : Event {
     /**
      * The PageSwapEvent() constructor creates a new PageSwapEvent object instance.
@@ -18460,10 +18881,13 @@ public fun PageSwapEventInit(bubbles: Boolean? = null, cancelable: Boolean? = nu
 /**
  * The PageRevealEvent event object is made available inside handler functions for the pagereveal event.
  *
+ * Experimental: not available in Firefox, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PageRevealEvent)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX])
 public open external class PageRevealEvent : Event {
     /**
      * The PageRevealEvent() constructor creates a new PageRevealEvent object instance.
@@ -18568,10 +18992,13 @@ public abstract external class BeforeUnloadEvent : Event {
  * The NotRestoredReasonDetails interface of the Performance API represents a single reason why a navigated page was
  * blocked from using the back/forward cache (bfcache).
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/NotRestoredReasonDetails)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class NotRestoredReasonDetails : JsAny {
     /**
      * The reason read-only property of the NotRestoredReasonDetails interface returns a string describing a reason that
@@ -18598,10 +19025,13 @@ public abstract external class NotRestoredReasonDetails : JsAny {
  * The NotRestoredReasons interface of the Performance API provides report data containing reasons why the current
  * document was blocked from using the back/forward cache (bfcache) on navigation.
  *
+ * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/NotRestoredReasons)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
 public abstract external class NotRestoredReasons : JsAny {
     /**
      * The src read-only property of the NotRestoredReasons interface returns a string representing the path to the
@@ -18921,6 +19351,11 @@ public external interface GlobalEventHandlers : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public var oncommand: ((CommandEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var oncontextlost: ((Event) -> Unit)?
 
     /**
@@ -18932,6 +19367,11 @@ public external interface GlobalEventHandlers : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public var oncontextmenu: ((PointerEvent) -> Unit)?
+
+    /**
+     * Experimental: not available in Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var oncontextrestored: ((Event) -> Unit)?
 
     /**
@@ -19258,9 +19698,29 @@ public external interface GlobalEventHandlers : JsAny {
     public var ontoggle: ((ToggleEvent) -> Unit)?
     public var onvolumechange: ((Event) -> Unit)?
     public var onwaiting: ((Event) -> Unit)?
+
+    /**
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public var onwebkitanimationend: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public var onwebkitanimationiteration: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public var onwebkitanimationstart: ((Event) -> Unit)?
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public var onwebkittransitionend: ((Event) -> Unit)?
 
     /**
@@ -19359,12 +19819,15 @@ public external interface GlobalEventHandlers : JsAny {
      * The pointerrawupdate event is fired when a pointer changes any properties that don't fire pointerdown or
      * pointerup events. See pointermove for a list of these properties.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/pointerrawupdate_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public var onpointerrawupdate: ((PointerEvent) -> Unit)?
 
     /**
@@ -19533,10 +19996,13 @@ public external interface WindowEventHandlers : JsAny {
      * The pagereveal event is fired when a document is first rendered, either when loading a fresh document from the
      * network or activating a document (either from back/forward cache (bfcache) or prerender).
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/pagereveal_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public var onpagereveal: ((PageRevealEvent) -> Unit)?
 
     /**
@@ -19551,10 +20017,13 @@ public external interface WindowEventHandlers : JsAny {
     /**
      * The pageswap event is fired when you navigate across documents, when the previous document is about to unload.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/pageswap_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public var onpageswap: ((PageSwapEvent) -> Unit)?
 
     /**
@@ -19785,10 +20254,13 @@ public open external class XMLSerializer : JsAny {
  * attributes and comments are allowed or should be removed when inserting strings of HTML into an Element or
  * ShadowRoot, or when parsing an HTML string into a Document.
  *
+ * Experimental: not available in Safari, according to browser-compat-data.
+ *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Sanitizer)
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
+@ExperimentalWebApi(missingIn = [Browser.SAFARI])
 public open external class Sanitizer : JsAny {
     /**
      * The Sanitizer() constructor creates a new Sanitizer object, which can be used to filter unwanted elements and
@@ -20100,10 +20572,13 @@ public abstract external class Navigator : NavigatorID, NavigatorLanguage, Navig
      * exists. If the device doesn't support vibration, this method has no effect. If a vibration pattern is already in
      * progress when this method is called, the previous pattern is halted and the new one begins instead.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/vibrate)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open fun vibrate(pattern: Int): Boolean
 
     /**
@@ -20111,10 +20586,13 @@ public abstract external class Navigator : NavigatorID, NavigatorLanguage, Navig
      * exists. If the device doesn't support vibration, this method has no effect. If a vibration pattern is already in
      * progress when this method is called, the previous pattern is halted and the new one begins instead.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/vibrate)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open fun vibrate(pattern: JsArray<JsNumber>): Boolean
 
     /**
@@ -20246,20 +20724,26 @@ public external interface NavigatorID : JsAny {
     /**
      * The Navigator.taintEnabled() method always returns false.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/taintEnabled)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public fun taintEnabled(): Boolean
 
     /**
      * The oscpu read-only property of the Navigator interface returns a string that identifies the current operating
      * system.
      *
+     * Experimental: not available in Chrome and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/oscpu)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
     public val oscpu: String
 }
 
@@ -20306,16 +20790,21 @@ public external interface NavigatorContentUtils : JsAny {
      * The Navigator method registerProtocolHandler() lets websites register their ability to open or handle particular
      * URL schemes (also known as protocols).
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/registerProtocolHandler)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public fun registerProtocolHandler(scheme: String, url: String)
 
     /**
      * The Navigator method unregisterProtocolHandler() removes a protocol handler for a given URL scheme.
+     *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
      *
      * Available only in secure contexts.
      *
@@ -20323,6 +20812,7 @@ public external interface NavigatorContentUtils : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public fun unregisterProtocolHandler(scheme: String, url: String)
 }
 
@@ -20542,19 +21032,25 @@ public open external class ImageData : TexImageSource {
     /**
      * The read-only ImageData.pixelFormat property is a string indicating the pixel format of the image data.
      *
+     * Experimental: not available in Firefox and Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ImageData/pixelFormat)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
     public open val pixelFormat: ImageDataPixelFormat
 
     /**
      * The read-only ImageData.colorSpace property is a string indicating the color space of the image data.
      *
+     * Experimental: not available in Firefox, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ImageData/colorSpace)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
     public open val colorSpace: PredefinedColorSpace
 }
 
@@ -21132,28 +21628,37 @@ public abstract external class WorkerGlobalScope : EventTarget, WindowOrWorkerGl
     /**
      * The languagechange event is fired at the global scope object when the user's preferred language changes.
      *
+     * Experimental: not available in Safari, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WorkerGlobalScope/languagechange_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.SAFARI])
     public open var onlanguagechange: ((Event) -> Unit)?
 
     /**
      * The offline event of the WorkerGlobalScope fires when the device loses connection to the internet.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WorkerGlobalScope/offline_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open var onoffline: ((Event) -> Unit)?
 
     /**
      * The online event of the WorkerGlobalScope fires when the device reconnects to the internet.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WorkerGlobalScope/online_event)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open var ononline: ((Event) -> Unit)?
 
     /**
@@ -21482,12 +21987,15 @@ public abstract external class WorkerNavigator : NavigatorID, NavigatorLanguage,
      * for the associated document, which provides access to registration, removal, upgrade, and communication with the
      * ServiceWorker.
      *
+     * Experimental: not available in Chrome, according to browser-compat-data.
+     *
      * Available only in secure contexts.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WorkerNavigator/serviceWorker)
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
+    @ExperimentalWebApi(missingIn = [Browser.CHROME])
     public open val serviceWorker: ServiceWorkerContainer
 }
 
@@ -22082,6 +22590,10 @@ public abstract external class HTMLParamElement : HTMLElement {
     }
 }
 
+/**
+ * Experimental: not available in Safari, according to browser-compat-data.
+ */
+@ExperimentalWebApi(missingIn = [Browser.SAFARI])
 public abstract external class External : JsAny {
     public open fun AddSearchProvider()
     public open fun IsSearchProviderInstalled()
