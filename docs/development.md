@@ -116,7 +116,7 @@ The lowerings, briefly:
 - **`UnionMarkers`:** a union whose members are all interfaces becomes an empty marker interface that every member
   extends. It is named after its typedef (`CanvasImageSource`) or after its members (`UnionElementOrText`).
 - **`expandUnionOverloads`:** any other union in an argument becomes a set of overloads. Elsewhere it becomes
-  `JsAny`.
+  `JsAny`, followed by a comment with its alternatives as Kotlin types (`JsAny? /* Double | String */`).
 - **`Shapes`:** decides each Kotlin shape:
   - an interface with its own constructor → `open class`, without one → `abstract class`
   - mixins and callback interfaces → `interface`

@@ -402,10 +402,10 @@ public external interface EffectTiming : JsAny {
     public var delay: Double?
     public var endDelay: Double?
     public var playbackRate: Double?
-    public var duration: JsAny?
+    public var duration: JsAny? /* Double | String */
 }
 
-public fun EffectTiming(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? = null): EffectTiming {
+public fun EffectTiming(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? /* Double | String */ = null): EffectTiming {
     val dictionary = newJsObject<EffectTiming>()
     if (fill != null) dictionary.fill = fill
     if (iterationStart != null) dictionary.iterationStart = iterationStart
@@ -425,13 +425,13 @@ public external interface OptionalEffectTiming : JsAny {
     public var fill: FillMode?
     public var iterationStart: Double?
     public var iterations: Double?
-    public var duration: JsAny?
+    public var duration: JsAny? /* Double | String */
     public var direction: PlaybackDirection?
     public var easing: String?
     public var playbackRate: Double?
 }
 
-public fun OptionalEffectTiming(delay: Double? = null, endDelay: Double? = null, fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, duration: JsAny? = null, direction: PlaybackDirection? = null, easing: String? = null, playbackRate: Double? = null): OptionalEffectTiming {
+public fun OptionalEffectTiming(delay: Double? = null, endDelay: Double? = null, fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, duration: JsAny? /* Double | String */ = null, direction: PlaybackDirection? = null, easing: String? = null, playbackRate: Double? = null): OptionalEffectTiming {
     val dictionary = newJsObject<OptionalEffectTiming>()
     if (delay != null) dictionary.delay = delay
     if (endDelay != null) dictionary.endDelay = endDelay
@@ -477,7 +477,7 @@ public external interface ComputedEffectTiming : EffectTiming {
     public var localTime: Double?
 }
 
-public fun ComputedEffectTiming(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? = null, progress: Double? = null, currentIteration: Double? = null, startTime: Double? = null, endTime: Double? = null, activeDuration: Double? = null, localTime: Double? = null): ComputedEffectTiming {
+public fun ComputedEffectTiming(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? /* Double | String */ = null, progress: Double? = null, currentIteration: Double? = null, startTime: Double? = null, endTime: Double? = null, activeDuration: Double? = null, localTime: Double? = null): ComputedEffectTiming {
     val dictionary = newJsObject<ComputedEffectTiming>()
     if (fill != null) dictionary.fill = fill
     if (iterationStart != null) dictionary.iterationStart = iterationStart
@@ -626,12 +626,12 @@ public fun BaseComputedKeyframe(offset: Double? = null, computedOffset: Double? 
 }
 
 public external interface BasePropertyIndexedKeyframe : JsAny {
-    public var offset: JsAny?
-    public var easing: JsAny?
-    public var composite: JsAny?
+    public var offset: JsAny? /* Double | JsArray<JsNumber> */
+    public var easing: JsAny? /* String | JsArray<JsString> */
+    public var composite: JsAny? /* CompositeOperationOrAuto | JsArray<CompositeOperationOrAuto> */
 }
 
-public fun BasePropertyIndexedKeyframe(offset: JsAny? = null, easing: JsAny? = null, composite: JsAny? = null): BasePropertyIndexedKeyframe {
+public fun BasePropertyIndexedKeyframe(offset: JsAny? /* Double | JsArray<JsNumber> */ = null, easing: JsAny? /* String | JsArray<JsString> */ = null, composite: JsAny? /* CompositeOperationOrAuto | JsArray<CompositeOperationOrAuto> */ = null): BasePropertyIndexedKeyframe {
     val dictionary = newJsObject<BasePropertyIndexedKeyframe>()
     if (offset != null) dictionary.offset = offset
     if (easing != null) dictionary.easing = easing
@@ -659,7 +659,7 @@ public external interface KeyframeEffectOptions : EffectTiming {
     public var iterationComposite: IterationCompositeOperation?
 }
 
-public fun KeyframeEffectOptions(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? = null, composite: CompositeOperation? = null, pseudoElement: String? = null, iterationComposite: IterationCompositeOperation? = null): KeyframeEffectOptions {
+public fun KeyframeEffectOptions(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? /* Double | String */ = null, composite: CompositeOperation? = null, pseudoElement: String? = null, iterationComposite: IterationCompositeOperation? = null): KeyframeEffectOptions {
     val dictionary = newJsObject<KeyframeEffectOptions>()
     if (fill != null) dictionary.fill = fill
     if (iterationStart != null) dictionary.iterationStart = iterationStart
@@ -743,11 +743,11 @@ public external interface Animatable : JsAny {
 public external interface KeyframeAnimationOptions : KeyframeEffectOptions {
     public var id: String?
     public var timeline: AnimationTimeline?
-    public var rangeStart: JsAny?
-    public var rangeEnd: JsAny?
+    public var rangeStart: JsAny? /* TimelineRangeOffset | String */
+    public var rangeEnd: JsAny? /* TimelineRangeOffset | String */
 }
 
-public fun KeyframeAnimationOptions(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? = null, composite: CompositeOperation? = null, pseudoElement: String? = null, iterationComposite: IterationCompositeOperation? = null, id: String? = null, timeline: AnimationTimeline? = null, rangeStart: JsAny? = null, rangeEnd: JsAny? = null): KeyframeAnimationOptions {
+public fun KeyframeAnimationOptions(fill: FillMode? = null, iterationStart: Double? = null, iterations: Double? = null, direction: PlaybackDirection? = null, easing: String? = null, delay: Double? = null, endDelay: Double? = null, playbackRate: Double? = null, duration: JsAny? /* Double | String */ = null, composite: CompositeOperation? = null, pseudoElement: String? = null, iterationComposite: IterationCompositeOperation? = null, id: String? = null, timeline: AnimationTimeline? = null, rangeStart: JsAny? /* TimelineRangeOffset | String */ = null, rangeEnd: JsAny? /* TimelineRangeOffset | String */ = null): KeyframeAnimationOptions {
     val dictionary = newJsObject<KeyframeAnimationOptions>()
     if (fill != null) dictionary.fill = fill
     if (iterationStart != null) dictionary.iterationStart = iterationStart

@@ -421,7 +421,7 @@ public external interface MediaTrackConstraints : MediaTrackConstraintSet {
     public var advanced: JsArray<MediaTrackConstraintSet>?
 }
 
-public fun MediaTrackConstraints(width: JsAny? = null, height: JsAny? = null, aspectRatio: JsAny? = null, frameRate: JsAny? = null, facingMode: JsAny? = null, resizeMode: JsAny? = null, sampleRate: JsAny? = null, sampleSize: JsAny? = null, echoCancellation: JsAny? = null, autoGainControl: JsAny? = null, noiseSuppression: JsAny? = null, latency: JsAny? = null, channelCount: JsAny? = null, deviceId: JsAny? = null, groupId: JsAny? = null, backgroundBlur: JsAny? = null, advanced: JsArray<MediaTrackConstraintSet>? = null): MediaTrackConstraints {
+public fun MediaTrackConstraints(width: JsAny? /* Int | ConstrainULongRange */ = null, height: JsAny? /* Int | ConstrainULongRange */ = null, aspectRatio: JsAny? /* Double | ConstrainDoubleRange */ = null, frameRate: JsAny? /* Double | ConstrainDoubleRange */ = null, facingMode: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */ = null, resizeMode: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */ = null, sampleRate: JsAny? /* Int | ConstrainULongRange */ = null, sampleSize: JsAny? /* Int | ConstrainULongRange */ = null, echoCancellation: JsAny? /* Boolean | String | ConstrainBooleanOrDOMStringParameters */ = null, autoGainControl: JsAny? /* Boolean | ConstrainBooleanParameters */ = null, noiseSuppression: JsAny? /* Boolean | ConstrainBooleanParameters */ = null, latency: JsAny? /* Double | ConstrainDoubleRange */ = null, channelCount: JsAny? /* Int | ConstrainULongRange */ = null, deviceId: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */ = null, groupId: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */ = null, backgroundBlur: JsAny? /* Boolean | ConstrainBooleanParameters */ = null, advanced: JsArray<MediaTrackConstraintSet>? = null): MediaTrackConstraints {
     val dictionary = newJsObject<MediaTrackConstraints>()
     if (width != null) dictionary.width = width
     if (height != null) dictionary.height = height
@@ -444,25 +444,25 @@ public fun MediaTrackConstraints(width: JsAny? = null, height: JsAny? = null, as
 }
 
 public external interface MediaTrackConstraintSet : JsAny {
-    public var width: JsAny?
-    public var height: JsAny?
-    public var aspectRatio: JsAny?
-    public var frameRate: JsAny?
-    public var facingMode: JsAny?
-    public var resizeMode: JsAny?
-    public var sampleRate: JsAny?
-    public var sampleSize: JsAny?
-    public var echoCancellation: JsAny?
-    public var autoGainControl: JsAny?
-    public var noiseSuppression: JsAny?
-    public var latency: JsAny?
-    public var channelCount: JsAny?
-    public var deviceId: JsAny?
-    public var groupId: JsAny?
-    public var backgroundBlur: JsAny?
+    public var width: JsAny? /* Int | ConstrainULongRange */
+    public var height: JsAny? /* Int | ConstrainULongRange */
+    public var aspectRatio: JsAny? /* Double | ConstrainDoubleRange */
+    public var frameRate: JsAny? /* Double | ConstrainDoubleRange */
+    public var facingMode: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */
+    public var resizeMode: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */
+    public var sampleRate: JsAny? /* Int | ConstrainULongRange */
+    public var sampleSize: JsAny? /* Int | ConstrainULongRange */
+    public var echoCancellation: JsAny? /* Boolean | String | ConstrainBooleanOrDOMStringParameters */
+    public var autoGainControl: JsAny? /* Boolean | ConstrainBooleanParameters */
+    public var noiseSuppression: JsAny? /* Boolean | ConstrainBooleanParameters */
+    public var latency: JsAny? /* Double | ConstrainDoubleRange */
+    public var channelCount: JsAny? /* Int | ConstrainULongRange */
+    public var deviceId: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */
+    public var groupId: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */
+    public var backgroundBlur: JsAny? /* Boolean | ConstrainBooleanParameters */
 }
 
-public fun MediaTrackConstraintSet(width: JsAny? = null, height: JsAny? = null, aspectRatio: JsAny? = null, frameRate: JsAny? = null, facingMode: JsAny? = null, resizeMode: JsAny? = null, sampleRate: JsAny? = null, sampleSize: JsAny? = null, echoCancellation: JsAny? = null, autoGainControl: JsAny? = null, noiseSuppression: JsAny? = null, latency: JsAny? = null, channelCount: JsAny? = null, deviceId: JsAny? = null, groupId: JsAny? = null, backgroundBlur: JsAny? = null): MediaTrackConstraintSet {
+public fun MediaTrackConstraintSet(width: JsAny? /* Int | ConstrainULongRange */ = null, height: JsAny? /* Int | ConstrainULongRange */ = null, aspectRatio: JsAny? /* Double | ConstrainDoubleRange */ = null, frameRate: JsAny? /* Double | ConstrainDoubleRange */ = null, facingMode: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */ = null, resizeMode: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */ = null, sampleRate: JsAny? /* Int | ConstrainULongRange */ = null, sampleSize: JsAny? /* Int | ConstrainULongRange */ = null, echoCancellation: JsAny? /* Boolean | String | ConstrainBooleanOrDOMStringParameters */ = null, autoGainControl: JsAny? /* Boolean | ConstrainBooleanParameters */ = null, noiseSuppression: JsAny? /* Boolean | ConstrainBooleanParameters */ = null, latency: JsAny? /* Double | ConstrainDoubleRange */ = null, channelCount: JsAny? /* Int | ConstrainULongRange */ = null, deviceId: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */ = null, groupId: JsAny? /* String | JsArray<JsString> | ConstrainDOMStringParameters */ = null, backgroundBlur: JsAny? /* Boolean | ConstrainBooleanParameters */ = null): MediaTrackConstraintSet {
     val dictionary = newJsObject<MediaTrackConstraintSet>()
     if (width != null) dictionary.width = width
     if (height != null) dictionary.height = height
@@ -492,7 +492,7 @@ public external interface MediaTrackSettings : JsAny {
     public var resizeMode: String?
     public var sampleRate: Int?
     public var sampleSize: Int?
-    public var echoCancellation: JsAny?
+    public var echoCancellation: JsAny? /* Boolean | String */
     public var autoGainControl: Boolean?
     public var noiseSuppression: Boolean?
     public var latency: Double?
@@ -502,7 +502,7 @@ public external interface MediaTrackSettings : JsAny {
     public var backgroundBlur: Boolean?
 }
 
-public fun MediaTrackSettings(width: Int? = null, height: Int? = null, aspectRatio: Double? = null, frameRate: Double? = null, facingMode: String? = null, resizeMode: String? = null, sampleRate: Int? = null, sampleSize: Int? = null, echoCancellation: JsAny? = null, autoGainControl: Boolean? = null, noiseSuppression: Boolean? = null, latency: Double? = null, channelCount: Int? = null, deviceId: String? = null, groupId: String? = null, backgroundBlur: Boolean? = null): MediaTrackSettings {
+public fun MediaTrackSettings(width: Int? = null, height: Int? = null, aspectRatio: Double? = null, frameRate: Double? = null, facingMode: String? = null, resizeMode: String? = null, sampleRate: Int? = null, sampleSize: Int? = null, echoCancellation: JsAny? /* Boolean | String */ = null, autoGainControl: Boolean? = null, noiseSuppression: Boolean? = null, latency: Double? = null, channelCount: Int? = null, deviceId: String? = null, groupId: String? = null, backgroundBlur: Boolean? = null): MediaTrackSettings {
     val dictionary = newJsObject<MediaTrackSettings>()
     if (width != null) dictionary.width = width
     if (height != null) dictionary.height = height
@@ -839,11 +839,11 @@ public fun DeviceChangeEventInit(bubbles: Boolean? = null, cancelable: Boolean? 
 }
 
 public external interface MediaStreamConstraints : JsAny {
-    public var video: JsAny?
-    public var audio: JsAny?
+    public var video: JsAny? /* Boolean | MediaTrackConstraints */
+    public var audio: JsAny? /* Boolean | MediaTrackConstraints */
 }
 
-public fun MediaStreamConstraints(video: JsAny? = null, audio: JsAny? = null): MediaStreamConstraints {
+public fun MediaStreamConstraints(video: JsAny? /* Boolean | MediaTrackConstraints */ = null, audio: JsAny? /* Boolean | MediaTrackConstraints */ = null): MediaStreamConstraints {
     val dictionary = newJsObject<MediaStreamConstraints>()
     if (video != null) dictionary.video = video
     if (audio != null) dictionary.audio = audio
@@ -915,11 +915,11 @@ public fun ConstrainBooleanParameters(exact: Boolean? = null, ideal: Boolean? = 
 }
 
 public external interface ConstrainDOMStringParameters : JsAny {
-    public var exact: JsAny?
-    public var ideal: JsAny?
+    public var exact: JsAny? /* String | JsArray<JsString> */
+    public var ideal: JsAny? /* String | JsArray<JsString> */
 }
 
-public fun ConstrainDOMStringParameters(exact: JsAny? = null, ideal: JsAny? = null): ConstrainDOMStringParameters {
+public fun ConstrainDOMStringParameters(exact: JsAny? /* String | JsArray<JsString> */ = null, ideal: JsAny? /* String | JsArray<JsString> */ = null): ConstrainDOMStringParameters {
     val dictionary = newJsObject<ConstrainDOMStringParameters>()
     if (exact != null) dictionary.exact = exact
     if (ideal != null) dictionary.ideal = ideal
@@ -927,11 +927,11 @@ public fun ConstrainDOMStringParameters(exact: JsAny? = null, ideal: JsAny? = nu
 }
 
 public external interface ConstrainBooleanOrDOMStringParameters : JsAny {
-    public var exact: JsAny?
-    public var ideal: JsAny?
+    public var exact: JsAny? /* Boolean | String */
+    public var ideal: JsAny? /* Boolean | String */
 }
 
-public fun ConstrainBooleanOrDOMStringParameters(exact: JsAny? = null, ideal: JsAny? = null): ConstrainBooleanOrDOMStringParameters {
+public fun ConstrainBooleanOrDOMStringParameters(exact: JsAny? /* Boolean | String */ = null, ideal: JsAny? /* Boolean | String */ = null): ConstrainBooleanOrDOMStringParameters {
     val dictionary = newJsObject<ConstrainBooleanOrDOMStringParameters>()
     if (exact != null) dictionary.exact = exact
     if (ideal != null) dictionary.ideal = ideal

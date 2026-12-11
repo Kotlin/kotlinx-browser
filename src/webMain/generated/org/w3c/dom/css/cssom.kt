@@ -271,11 +271,11 @@ public open external class CSSStyleSheet : StyleSheet {
 
 public external interface CSSStyleSheetInit : JsAny {
     public var baseURL: String?
-    public var media: JsAny?
+    public var media: JsAny? /* MediaList | String */
     public var disabled: Boolean?
 }
 
-public fun CSSStyleSheetInit(baseURL: String? = null, media: JsAny? = null, disabled: Boolean? = null): CSSStyleSheetInit {
+public fun CSSStyleSheetInit(baseURL: String? = null, media: JsAny? /* MediaList | String */ = null, disabled: Boolean? = null): CSSStyleSheetInit {
     val dictionary = newJsObject<CSSStyleSheetInit>()
     if (baseURL != null) dictionary.baseURL = baseURL
     if (media != null) dictionary.media = media

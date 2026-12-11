@@ -401,7 +401,7 @@ public open external class FormData : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun get(name: String): JsAny?
+    public open fun get(name: String): JsAny? /* File | String */
 
     /**
      * The getAll() method of the FormData interface returns all the values associated with a given key from within a

@@ -340,7 +340,7 @@ public abstract external class HTMLElement : Element, GlobalEventHandlers, Eleme
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var hidden: JsAny?
+    public open var hidden: JsAny? /* Boolean | Double | String */
 
     /**
      * The HTMLElement property inert reflects the value of the element's inert attribute. It is a boolean value that,
@@ -3783,7 +3783,7 @@ public open external class Image : HTMLImageElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
+    override var onerror: ((JsAny /* Event | String */, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -5998,7 +5998,7 @@ public open external class Audio : HTMLAudioElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
+    override var onerror: ((JsAny /* Event | String */, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -11554,7 +11554,7 @@ public open external class Option : HTMLOptionElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
+    override var onerror: ((JsAny /* Event | String */, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -14107,7 +14107,7 @@ public external interface CanvasFillStrokeStyles : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var strokeStyle: JsAny
+    public var strokeStyle: JsAny /* String | CanvasGradient | CanvasPattern */
 
     /**
      * The CanvasRenderingContext2D.fillStyle property of the Canvas 2D API specifies the color, gradient, or pattern to
@@ -14117,7 +14117,7 @@ public external interface CanvasFillStrokeStyles : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var fillStyle: JsAny
+    public var fillStyle: JsAny /* String | CanvasGradient | CanvasPattern */
 
     /**
      * The CanvasRenderingContext2D.createLinearGradient() method of the Canvas 2D API creates a gradient along the line
@@ -19045,7 +19045,7 @@ public external interface GlobalEventHandlers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
+    public var onerror: ((JsAny /* Event | String */, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -19668,21 +19668,21 @@ public external interface SanitizerPresets : JsAny {
 public inline val SanitizerPresets.Companion.DEFAULT: SanitizerPresets get() = "default".toJsString().unsafeCast<SanitizerPresets>()
 
 public external interface SetHTMLOptions : JsAny {
-    public var sanitizer: JsAny?
+    public var sanitizer: JsAny? /* Sanitizer | SanitizerConfig | SanitizerPresets */
 }
 
-public fun SetHTMLOptions(sanitizer: JsAny? = null): SetHTMLOptions {
+public fun SetHTMLOptions(sanitizer: JsAny? /* Sanitizer | SanitizerConfig | SanitizerPresets */ = null): SetHTMLOptions {
     val dictionary = newJsObject<SetHTMLOptions>()
     if (sanitizer != null) dictionary.sanitizer = sanitizer
     return dictionary
 }
 
 public external interface SetHTMLUnsafeOptions : JsAny {
-    public var sanitizer: JsAny?
+    public var sanitizer: JsAny? /* Sanitizer | SanitizerConfig | SanitizerPresets */
     public var runScripts: Boolean?
 }
 
-public fun SetHTMLUnsafeOptions(sanitizer: JsAny? = null, runScripts: Boolean? = null): SetHTMLUnsafeOptions {
+public fun SetHTMLUnsafeOptions(sanitizer: JsAny? /* Sanitizer | SanitizerConfig | SanitizerPresets */ = null, runScripts: Boolean? = null): SetHTMLUnsafeOptions {
     val dictionary = newJsObject<SetHTMLUnsafeOptions>()
     if (sanitizer != null) dictionary.sanitizer = sanitizer
     if (runScripts != null) dictionary.runScripts = runScripts
@@ -19690,10 +19690,10 @@ public fun SetHTMLUnsafeOptions(sanitizer: JsAny? = null, runScripts: Boolean? =
 }
 
 public external interface ParseHTMLUnsafeOptions : JsAny {
-    public var sanitizer: JsAny?
+    public var sanitizer: JsAny? /* Sanitizer | SanitizerConfig | SanitizerPresets */
 }
 
-public fun ParseHTMLUnsafeOptions(sanitizer: JsAny? = null): ParseHTMLUnsafeOptions {
+public fun ParseHTMLUnsafeOptions(sanitizer: JsAny? /* Sanitizer | SanitizerConfig | SanitizerPresets */ = null): ParseHTMLUnsafeOptions {
     val dictionary = newJsObject<ParseHTMLUnsafeOptions>()
     if (sanitizer != null) dictionary.sanitizer = sanitizer
     return dictionary
@@ -21127,7 +21127,7 @@ public abstract external class WorkerGlobalScope : EventTarget, WindowOrWorkerGl
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
+    public open var onerror: ((JsAny /* Event | String */, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The languagechange event is fired at the global scope object when the user's preferred language changes.

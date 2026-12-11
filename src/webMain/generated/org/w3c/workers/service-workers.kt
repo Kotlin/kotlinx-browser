@@ -867,10 +867,10 @@ public open external class InstallEvent : ExtendableEvent {
 
 public external interface RouterRule : JsAny {
     public var condition: RouterCondition
-    public var source: JsAny
+    public var source: JsAny /* RouterSourceDict | RouterSourceEnum */
 }
 
-public fun RouterRule(condition: RouterCondition, source: JsAny): RouterRule {
+public fun RouterRule(condition: RouterCondition, source: JsAny /* RouterSourceDict | RouterSourceEnum */): RouterRule {
     val dictionary = newJsObject<RouterRule>()
     dictionary.condition = condition
     dictionary.source = source

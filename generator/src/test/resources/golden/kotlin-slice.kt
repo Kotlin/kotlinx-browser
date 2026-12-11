@@ -107,7 +107,7 @@ public abstract external class HTMLElement : Element, GlobalEventHandlers, Eleme
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var hidden: JsAny?
+    public open var hidden: JsAny? /* Boolean | Double | String */
 
     /**
      * The HTMLElement property inert reflects the value of the element's inert attribute. It is a boolean value that,
@@ -1926,7 +1926,7 @@ public open external class Image : HTMLImageElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
+    override var onerror: ((JsAny /* Event | String */, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -2880,7 +2880,7 @@ public external interface GlobalEventHandlers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
+    public var onerror: ((JsAny /* Event | String */, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -5544,7 +5544,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onerror: ((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?
+    override var onerror: ((JsAny /* Event | String */, String?, Int?, Int?, JsAny?) -> Unit)?
 
     /**
      * The focus event fires when an element has received focus. The event does not bubble, but the related focusin
@@ -7987,7 +7987,7 @@ public open external class FormData : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun get(name: String): JsAny?
+    public open fun get(name: String): JsAny? /* File | String */
 
     /**
      * The getAll() method of the FormData interface returns all the values associated with a given key from within a
@@ -8147,8 +8147,8 @@ public open external class Headers : JsAny {
 
 public external interface RequestInit : JsAny {
     public var method: String?
-    public var headers: JsAny?
-    public var body: JsAny?
+    public var headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */
+    public var body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */
     public var referrer: String?
     public var referrerPolicy: ReferrerPolicy?
     public var mode: RequestMode?
@@ -8163,7 +8163,7 @@ public external interface RequestInit : JsAny {
     public var window: JsAny?
 }
 
-public fun RequestInit(method: String? = null, headers: JsAny? = null, body: JsAny? = null, referrer: String? = null, referrerPolicy: ReferrerPolicy? = null, mode: RequestMode? = null, credentials: RequestCredentials? = null, cache: RequestCache? = null, redirect: RequestRedirect? = null, integrity: String? = null, keepalive: Boolean? = null, signal: AbortSignal? = null, duplex: RequestDuplex? = null, priority: RequestPriority? = null, window: JsAny? = null): RequestInit {
+public fun RequestInit(method: String? = null, headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */ = null, body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */ = null, referrer: String? = null, referrerPolicy: ReferrerPolicy? = null, mode: RequestMode? = null, credentials: RequestCredentials? = null, cache: RequestCache? = null, redirect: RequestRedirect? = null, integrity: String? = null, keepalive: Boolean? = null, signal: AbortSignal? = null, duplex: RequestDuplex? = null, priority: RequestPriority? = null, window: JsAny? = null): RequestInit {
     val dictionary = newJsObject<RequestInit>()
     if (method != null) dictionary.method = method
     if (headers != null) dictionary.headers = headers

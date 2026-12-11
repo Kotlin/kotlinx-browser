@@ -625,10 +625,10 @@ public fun RsaKeyGenParams(name: String, modulusLength: Int, publicExponent: Uin
 }
 
 public external interface RsaHashedKeyGenParams : RsaKeyGenParams {
-    public var hash: JsAny
+    public var hash: JsAny /* JsAny | String */
 }
 
-public fun RsaHashedKeyGenParams(name: String, modulusLength: Int, publicExponent: Uint8Array, hash: JsAny): RsaHashedKeyGenParams {
+public fun RsaHashedKeyGenParams(name: String, modulusLength: Int, publicExponent: Uint8Array, hash: JsAny /* JsAny | String */): RsaHashedKeyGenParams {
     val dictionary = newJsObject<RsaHashedKeyGenParams>()
     dictionary.name = name
     dictionary.modulusLength = modulusLength
@@ -664,10 +664,10 @@ public fun RsaHashedKeyAlgorithm(name: String, modulusLength: Int, publicExponen
 }
 
 public external interface RsaHashedImportParams : Algorithm {
-    public var hash: JsAny
+    public var hash: JsAny /* JsAny | String */
 }
 
-public fun RsaHashedImportParams(name: String, hash: JsAny): RsaHashedImportParams {
+public fun RsaHashedImportParams(name: String, hash: JsAny /* JsAny | String */): RsaHashedImportParams {
     val dictionary = newJsObject<RsaHashedImportParams>()
     dictionary.name = name
     dictionary.hash = hash
@@ -697,10 +697,10 @@ public fun RsaOaepParams(name: String, label: BufferDataSource? = null): RsaOaep
 }
 
 public external interface EcdsaParams : Algorithm {
-    public var hash: JsAny
+    public var hash: JsAny /* JsAny | String */
 }
 
-public fun EcdsaParams(name: String, hash: JsAny): EcdsaParams {
+public fun EcdsaParams(name: String, hash: JsAny /* JsAny | String */): EcdsaParams {
     val dictionary = newJsObject<EcdsaParams>()
     dictionary.name = name
     dictionary.hash = hash
@@ -824,11 +824,11 @@ public fun AesGcmParams(name: String, iv: BufferDataSource, additionalData: Buff
 }
 
 public external interface HmacImportParams : Algorithm {
-    public var hash: JsAny
+    public var hash: JsAny /* JsAny | String */
     public var length: Int?
 }
 
-public fun HmacImportParams(name: String, hash: JsAny, length: Int? = null): HmacImportParams {
+public fun HmacImportParams(name: String, hash: JsAny /* JsAny | String */, length: Int? = null): HmacImportParams {
     val dictionary = newJsObject<HmacImportParams>()
     dictionary.name = name
     dictionary.hash = hash
@@ -850,11 +850,11 @@ public fun HmacKeyAlgorithm(name: String, hash: KeyAlgorithm, length: Int): Hmac
 }
 
 public external interface HmacKeyGenParams : Algorithm {
-    public var hash: JsAny
+    public var hash: JsAny /* JsAny | String */
     public var length: Int?
 }
 
-public fun HmacKeyGenParams(name: String, hash: JsAny, length: Int? = null): HmacKeyGenParams {
+public fun HmacKeyGenParams(name: String, hash: JsAny /* JsAny | String */, length: Int? = null): HmacKeyGenParams {
     val dictionary = newJsObject<HmacKeyGenParams>()
     dictionary.name = name
     dictionary.hash = hash
@@ -863,12 +863,12 @@ public fun HmacKeyGenParams(name: String, hash: JsAny, length: Int? = null): Hma
 }
 
 public external interface HkdfParams : Algorithm {
-    public var hash: JsAny
+    public var hash: JsAny /* JsAny | String */
     public var salt: BufferDataSource
     public var info: BufferDataSource
 }
 
-public fun HkdfParams(name: String, hash: JsAny, salt: BufferDataSource, info: BufferDataSource): HkdfParams {
+public fun HkdfParams(name: String, hash: JsAny /* JsAny | String */, salt: BufferDataSource, info: BufferDataSource): HkdfParams {
     val dictionary = newJsObject<HkdfParams>()
     dictionary.name = name
     dictionary.hash = hash
@@ -880,10 +880,10 @@ public fun HkdfParams(name: String, hash: JsAny, salt: BufferDataSource, info: B
 public external interface Pbkdf2Params : Algorithm {
     public var salt: BufferDataSource
     public var iterations: Int
-    public var hash: JsAny
+    public var hash: JsAny /* JsAny | String */
 }
 
-public fun Pbkdf2Params(name: String, salt: BufferDataSource, iterations: Int, hash: JsAny): Pbkdf2Params {
+public fun Pbkdf2Params(name: String, salt: BufferDataSource, iterations: Int, hash: JsAny /* JsAny | String */): Pbkdf2Params {
     val dictionary = newJsObject<Pbkdf2Params>()
     dictionary.name = name
     dictionary.salt = salt

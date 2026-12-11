@@ -497,8 +497,8 @@ public open external class Request : Body {
 
 public external interface RequestInit : JsAny {
     public var method: String?
-    public var headers: JsAny?
-    public var body: JsAny?
+    public var headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */
+    public var body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */
     public var referrer: String?
     public var referrerPolicy: ReferrerPolicy?
     public var mode: RequestMode?
@@ -513,7 +513,7 @@ public external interface RequestInit : JsAny {
     public var window: JsAny?
 }
 
-public fun RequestInit(method: String? = null, headers: JsAny? = null, body: JsAny? = null, referrer: String? = null, referrerPolicy: ReferrerPolicy? = null, mode: RequestMode? = null, credentials: RequestCredentials? = null, cache: RequestCache? = null, redirect: RequestRedirect? = null, integrity: String? = null, keepalive: Boolean? = null, signal: AbortSignal? = null, duplex: RequestDuplex? = null, priority: RequestPriority? = null, window: JsAny? = null): RequestInit {
+public fun RequestInit(method: String? = null, headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */ = null, body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */ = null, referrer: String? = null, referrerPolicy: ReferrerPolicy? = null, mode: RequestMode? = null, credentials: RequestCredentials? = null, cache: RequestCache? = null, redirect: RequestRedirect? = null, integrity: String? = null, keepalive: Boolean? = null, signal: AbortSignal? = null, duplex: RequestDuplex? = null, priority: RequestPriority? = null, window: JsAny? = null): RequestInit {
     val dictionary = newJsObject<RequestInit>()
     if (method != null) dictionary.method = method
     if (headers != null) dictionary.headers = headers
@@ -900,10 +900,10 @@ public open external class Response : Body {
 public external interface ResponseInit : JsAny {
     public var status: Short?
     public var statusText: String?
-    public var headers: JsAny?
+    public var headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */
 }
 
-public fun ResponseInit(status: Short? = null, statusText: String? = null, headers: JsAny? = null): ResponseInit {
+public fun ResponseInit(status: Short? = null, statusText: String? = null, headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */ = null): ResponseInit {
     val dictionary = newJsObject<ResponseInit>()
     if (status != null) dictionary.status = status
     if (statusText != null) dictionary.statusText = statusText
@@ -928,7 +928,7 @@ public external interface DeferredRequestInit : RequestInit {
     public var activateAfter: Double?
 }
 
-public fun DeferredRequestInit(method: String? = null, headers: JsAny? = null, body: JsAny? = null, referrer: String? = null, referrerPolicy: ReferrerPolicy? = null, mode: RequestMode? = null, credentials: RequestCredentials? = null, cache: RequestCache? = null, redirect: RequestRedirect? = null, integrity: String? = null, keepalive: Boolean? = null, signal: AbortSignal? = null, duplex: RequestDuplex? = null, priority: RequestPriority? = null, window: JsAny? = null, activateAfter: Double? = null): DeferredRequestInit {
+public fun DeferredRequestInit(method: String? = null, headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */ = null, body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */ = null, referrer: String? = null, referrerPolicy: ReferrerPolicy? = null, mode: RequestMode? = null, credentials: RequestCredentials? = null, cache: RequestCache? = null, redirect: RequestRedirect? = null, integrity: String? = null, keepalive: Boolean? = null, signal: AbortSignal? = null, duplex: RequestDuplex? = null, priority: RequestPriority? = null, window: JsAny? = null, activateAfter: Double? = null): DeferredRequestInit {
     val dictionary = newJsObject<DeferredRequestInit>()
     if (method != null) dictionary.method = method
     if (headers != null) dictionary.headers = headers

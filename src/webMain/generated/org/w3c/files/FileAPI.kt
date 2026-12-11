@@ -315,7 +315,7 @@ public open external class FileReader : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val result: JsAny?
+    public open val result: JsAny? /* String | ArrayBuffer */
 
     /**
      * The error read-only property of the FileReader interface returns the error that occurred while reading the file.

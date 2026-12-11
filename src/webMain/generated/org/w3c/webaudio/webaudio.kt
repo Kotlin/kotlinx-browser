@@ -396,7 +396,7 @@ public open external class AudioContext : BaseAudioContext {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val sinkId: JsAny
+    public open val sinkId: JsAny /* String | AudioSinkInfo */
 
     /**
      * The sinkchange event of the AudioContext interface is fired when the output audio device (and therefore, the
@@ -531,13 +531,13 @@ public open external class AudioContext : BaseAudioContext {
 }
 
 public external interface AudioContextOptions : JsAny {
-    public var latencyHint: JsAny?
+    public var latencyHint: JsAny? /* AudioContextLatencyCategory | Double */
     public var sampleRate: Float?
-    public var sinkId: JsAny?
-    public var renderSizeHint: JsAny?
+    public var sinkId: JsAny? /* String | AudioSinkOptions */
+    public var renderSizeHint: JsAny? /* AudioContextRenderSizeCategory | Int */
 }
 
-public fun AudioContextOptions(latencyHint: JsAny? = null, sampleRate: Float? = null, sinkId: JsAny? = null, renderSizeHint: JsAny? = null): AudioContextOptions {
+public fun AudioContextOptions(latencyHint: JsAny? /* AudioContextLatencyCategory | Double */ = null, sampleRate: Float? = null, sinkId: JsAny? /* String | AudioSinkOptions */ = null, renderSizeHint: JsAny? /* AudioContextRenderSizeCategory | Int */ = null): AudioContextOptions {
     val dictionary = newJsObject<AudioContextOptions>()
     if (latencyHint != null) dictionary.latencyHint = latencyHint
     if (sampleRate != null) dictionary.sampleRate = sampleRate
@@ -675,10 +675,10 @@ public external interface OfflineAudioContextOptions : JsAny {
     public var numberOfChannels: Int?
     public var length: Int?
     public var sampleRate: Float
-    public var renderSizeHint: JsAny?
+    public var renderSizeHint: JsAny? /* AudioContextRenderSizeCategory | Int */
 }
 
-public fun OfflineAudioContextOptions(sampleRate: Float, numberOfChannels: Int? = null, length: Int? = null, renderSizeHint: JsAny? = null): OfflineAudioContextOptions {
+public fun OfflineAudioContextOptions(sampleRate: Float, numberOfChannels: Int? = null, length: Int? = null, renderSizeHint: JsAny? /* AudioContextRenderSizeCategory | Int */ = null): OfflineAudioContextOptions {
     val dictionary = newJsObject<OfflineAudioContextOptions>()
     dictionary.sampleRate = sampleRate
     if (numberOfChannels != null) dictionary.numberOfChannels = numberOfChannels

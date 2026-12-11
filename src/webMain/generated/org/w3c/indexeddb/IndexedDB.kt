@@ -402,11 +402,11 @@ public fun IDBTransactionOptions(durability: IDBTransactionDurability? = null): 
 }
 
 public external interface IDBObjectStoreParameters : JsAny {
-    public var keyPath: JsAny?
+    public var keyPath: JsAny? /* String | JsArray<JsString> */
     public var autoIncrement: Boolean?
 }
 
-public fun IDBObjectStoreParameters(keyPath: JsAny? = null, autoIncrement: Boolean? = null): IDBObjectStoreParameters {
+public fun IDBObjectStoreParameters(keyPath: JsAny? /* String | JsArray<JsString> */ = null, autoIncrement: Boolean? = null): IDBObjectStoreParameters {
     val dictionary = newJsObject<IDBObjectStoreParameters>()
     if (keyPath != null) dictionary.keyPath = keyPath
     if (autoIncrement != null) dictionary.autoIncrement = autoIncrement

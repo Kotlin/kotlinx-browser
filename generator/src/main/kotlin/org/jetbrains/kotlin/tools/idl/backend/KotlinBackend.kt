@@ -749,8 +749,22 @@ private class SpecFile(
         }
 
         // A union without a marker outside an argument (an attribute, a return type): the overload expansion
-        // does not apply, and JsAny is the closest common supertype.
-        is KotlinType.Union -> type(KotlinType.Named(JS_ANY, nullable = t.nullable))
+        // does not apply, and JsAny is the closest common supertype. The comment says what it can be.
+        is KotlinType.Union -> type(KotlinType.Named(JS_ANY, nullable = t.nullable)) + " /* ${alternatives(t)} */"
+    }
+
+    /**
+     * The alternatives of [union] as Kotlin types, by simple name and without nullability (`Double | String`), for the
+     * comment after `JsAny`. Only a comment, so nothing is imported for it.
+     */
+    private fun alternatives(union: KotlinType.Union): String {
+        fun name(t: KotlinType): String = when (t) {
+            is KotlinType.Named -> t.fqName.substringAfterLast('.') +
+                if (t.typeArguments.isEmpty()) "" else t.typeArguments.joinToString(", ", "<", ">") { name(it) }
+            is KotlinType.Reference -> t.idlName
+            is KotlinType.Union -> alternatives(t)
+        }
+        return union.alternatives.map(::name).distinct().joinToString(" | ")
     }
 
     /**
