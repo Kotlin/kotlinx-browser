@@ -18,6 +18,24 @@ private fun timers(): JsAny = js("({ setTimeout: (h, t) => { h(1, 'x', {}); retu
 
 /** The shapes the generator relies on, at runtime on both targets (Node: `EventTarget` and `Event` are global). */
 class InteropTest {
+    /**
+     * The type argument of a generic event is erased: `detail` and `data` are what was passed, on both targets, and a
+     * handler typed `MessageEvent<JsAny?>` takes an event made with another type argument.
+     */
+    @Test
+    fun genericEventsCarryTheirPayload() {
+        val target = EventTarget()
+        var detail: String? = null
+        target.addEventListener("x") { detail = str(it.unsafeCast<CustomEvent<JsString>>().detail) }
+        target.dispatchEvent(CustomEvent("x", CustomEventInit(detail = "d".toJsString())))
+        assertEquals("d", detail)
+
+        val message = MessageEvent("message", MessageEventInit(data = 1.toJsNumber()))
+        val handler: (MessageEvent<JsAny?>) -> Int = { it.data!!.unsafeCast<JsNumber>().toInt() }
+        assertEquals(1, handler(message))
+        assertNull(CustomEvent<JsAny?>("x").detail)
+    }
+
     @Test
     fun returnedFunctionRemoves() {
         val target = EventTarget()

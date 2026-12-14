@@ -19951,7 +19951,7 @@ public external interface WindowEventHandlers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var onmessage: ((MessageEvent) -> Unit)?
+    public var onmessage: ((MessageEvent<JsAny?>) -> Unit)?
 
     /**
      * The messageerror event is fired on a Window object when it receives a message that can't be deserialized.
@@ -19960,7 +19960,7 @@ public external interface WindowEventHandlers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var onmessageerror: ((MessageEvent) -> Unit)?
+    public var onmessageerror: ((MessageEvent<JsAny?>) -> Unit)?
 
     /**
      * The offline event of the Window interface is fired when the browser has lost access to the network and the value
@@ -21181,7 +21181,7 @@ public external interface AnimationFrameProvider : JsAny {
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class MessageEvent : Event {
+public open external class MessageEvent<out T : JsAny?> : Event {
     /**
      * The MessageEvent() constructor creates a new MessageEvent object.
      *
@@ -21189,7 +21189,7 @@ public open external class MessageEvent : Event {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(type: String, eventInitDict: MessageEventInit = definedExternally)
+    public constructor(type: String, eventInitDict: MessageEventInit<T> = definedExternally)
 
     /**
      * The data read-only property of the MessageEvent interface represents the data sent by the message emitter.
@@ -21198,7 +21198,7 @@ public open external class MessageEvent : Event {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val data: JsAny?
+    public open val data: T
 
     /**
      * The origin read-only property of the MessageEvent interface is a string representing the origin of the message
@@ -21249,16 +21249,16 @@ public open external class MessageEvent : Event {
     }
 }
 
-public external interface MessageEventInit : EventInit {
-    public var data: JsAny?
+public external interface MessageEventInit<T : JsAny?> : EventInit {
+    public var data: T?
     public var origin: String?
     public var lastEventId: String?
     public var source: MessageEventSource?
     public var ports: JsArray<MessagePort>?
 }
 
-public fun MessageEventInit(bubbles: Boolean? = null, cancelable: Boolean? = null, composed: Boolean? = null, data: JsAny? = null, origin: String? = null, lastEventId: String? = null, source: MessageEventSource? = null, ports: JsArray<MessagePort>? = null): MessageEventInit {
-    val dictionary = newJsObject<MessageEventInit>()
+public fun <T : JsAny?> MessageEventInit(bubbles: Boolean? = null, cancelable: Boolean? = null, composed: Boolean? = null, data: T? = null, origin: String? = null, lastEventId: String? = null, source: MessageEventSource? = null, ports: JsArray<MessagePort>? = null): MessageEventInit<T> {
+    val dictionary = newJsObject<MessageEventInit<T>>()
     if (bubbles != null) dictionary.bubbles = bubbles
     if (cancelable != null) dictionary.cancelable = cancelable
     if (composed != null) dictionary.composed = composed
@@ -21332,7 +21332,7 @@ public open external class EventSource : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onmessage: ((MessageEvent) -> Unit)?
+    public open var onmessage: ((MessageEvent<JsAny?>) -> Unit)?
 
     /**
      * The error event of the EventSource API is fired when a connection with an event source fails to be opened.
@@ -21418,7 +21418,7 @@ public external interface MessageEventTarget : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var onmessage: ((MessageEvent) -> Unit)?
+    public var onmessage: ((MessageEvent<JsAny?>) -> Unit)?
 
     /**
      * The messageerror event is fired on a MessagePort object when it receives a message that can't be deserialized.
@@ -21427,7 +21427,7 @@ public external interface MessageEventTarget : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public var onmessageerror: ((MessageEvent) -> Unit)?
+    public var onmessageerror: ((MessageEvent<JsAny?>) -> Unit)?
 }
 
 /**
@@ -21550,7 +21550,7 @@ public open external class BroadcastChannel : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onmessage: ((MessageEvent) -> Unit)?
+    public open var onmessage: ((MessageEvent<JsAny?>) -> Unit)?
 
     /**
      * The messageerror event of the BroadcastChannel interface fires when a message that can't be deserialized arrives
@@ -21560,7 +21560,7 @@ public open external class BroadcastChannel : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onmessageerror: ((MessageEvent) -> Unit)?
+    public open var onmessageerror: ((MessageEvent<JsAny?>) -> Unit)?
 }
 
 /**
@@ -21774,7 +21774,7 @@ public abstract external class SharedWorkerGlobalScope : WorkerGlobalScope {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onconnect: ((MessageEvent) -> Unit)?
+    public open var onconnect: ((MessageEvent<JsAny?>) -> Unit)?
 }
 
 public external interface AbstractWorker : JsAny {
@@ -21855,7 +21855,7 @@ public open external class Worker : EventTarget, AbstractWorker, MessageEventTar
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onmessage: ((MessageEvent) -> Unit)?
+    override var onmessage: ((MessageEvent<JsAny?>) -> Unit)?
 
     /**
      * The messageerror event is fired on a Worker object when it receives a message that can't be deserialized.
@@ -21864,7 +21864,7 @@ public open external class Worker : EventTarget, AbstractWorker, MessageEventTar
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override var onmessageerror: ((MessageEvent) -> Unit)?
+    override var onmessageerror: ((MessageEvent<JsAny?>) -> Unit)?
 }
 
 public external interface WorkerOptions : JsAny {

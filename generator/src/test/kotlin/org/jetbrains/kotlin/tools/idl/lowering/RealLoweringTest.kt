@@ -227,6 +227,7 @@ class RealLoweringTest {
             lowered.eventHandlerTypes,
             lowered.unionMarkers,
             lowered.overrides,
+            lowered.genericTypes,
         )
         Golden.assertMatches("lowered-slice.idl", slice.render())
     }

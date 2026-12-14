@@ -5,6 +5,8 @@
 
 package org.jetbrains.kotlin.tools.idl.mapping
 
+import org.jetbrains.kotlin.tools.idl.GENERIC_TYPE_PARAMETERS
+import org.jetbrains.kotlin.tools.idl.TYPE_PARAMETER_NAMES
 import org.jetbrains.kotlin.tools.idl.ir.IdlGenericType
 import org.jetbrains.kotlin.tools.idl.ir.IdlNamedType
 import org.jetbrains.kotlin.tools.idl.ir.IdlType
@@ -26,7 +28,15 @@ sealed interface KotlinType {
      * A reference to an IDL definition (interface, dictionary, enum, callback, typedef). Its Kotlin package and shape
      * are decided by the backend once lowerings have resolved typedefs, mixins and partials.
      */
-    data class Reference(val idlName: String, override val nullable: Boolean = false) : KotlinType
+    data class Reference(
+        val idlName: String,
+        override val nullable: Boolean = false,
+        /** The type arguments of a generic definition (see `GENERICS`); empty means `JsAny?` for each. */
+        val typeArguments: List<KotlinType> = emptyList(),
+    ) : KotlinType
+
+    /** A type parameter of a generic definition (`T` in `IDBRequest<out T>`), bounded by `JsAny?`. */
+    data class TypeParameter(val name: String, override val nullable: Boolean = false) : KotlinType
 
     /** A Web IDL union. The backend expands it into a (name-aware) overload set; it is never printed as a type. */
     data class Union(val alternatives: List<KotlinType>, override val nullable: Boolean = false) : KotlinType
@@ -76,6 +86,8 @@ class UnmappableTypeException(message: String) : IllegalArgumentException(messag
  * | `(undefined or T)`                        | `T?`                | `T?`                 |
  * | `WindowProxy`                              | `Window` reference  | same                 |
  * | union named by `unionName` (a marker)     | [KotlinType.Reference] to it | same        |
+ * | a generic definition of `GENERICS` with type arguments | [KotlinType.Reference] with them | same |
+ * | a type parameter of one (`T`)             | [KotlinType.TypeParameter] | same             |
  * | any other name                            | [KotlinType.Reference] | same              |
  *
  * `long long` deliberately maps to `Double`, not `JsBigInt`: per the Web IDL ECMAScript binding, `long long` and
@@ -135,6 +147,7 @@ object WasmTypeMapping {
         is KotlinType.Named -> copy(nullable = nullable)
         is KotlinType.Reference -> copy(nullable = nullable)
         is KotlinType.Union -> copy(nullable = nullable)
+        is KotlinType.TypeParameter -> copy(nullable = nullable)
     }
 
     private fun mapNamed(type: IdlNamedType, position: TypePosition): KotlinType {
@@ -157,6 +170,7 @@ object WasmTypeMapping {
             in NUMERIC_TYPES -> named(if (typeArgument) "kotlin.js.JsNumber" else NUMERIC_TYPES.getValue(name))
             in BUFFER_TYPES -> named(BUFFER_TYPES.getValue(name))
             in Builtins.ALIASES -> KotlinType.Reference(Builtins.ALIASES.getValue(name), type.nullable)
+            in TYPE_PARAMETER_NAMES -> KotlinType.TypeParameter(name, type.nullable)
             else -> KotlinType.Reference(name, type.nullable)
         }
     }
@@ -173,6 +187,13 @@ object WasmTypeMapping {
 
             "Promise" -> KotlinType.Named("kotlin.js.Promise", listOf(arg(0)), type.nullable)
             "record", "async_sequence" -> KotlinType.Named(JS_ANY, nullable = type.nullable)
+            in GENERIC_TYPE_PARAMETERS -> {
+                val expected = GENERIC_TYPE_PARAMETERS.getValue(type.generic).size
+                if (type.arguments.size != expected) {
+                    throw UnmappableTypeException("'${type.generic}' takes $expected type arguments, not ${type.arguments.size}")
+                }
+                KotlinType.Reference(type.generic, type.nullable, type.arguments.indices.map(::arg))
+            }
             else -> throw UnmappableTypeException("unknown generic type '${type.generic}' in position $position")
         }
     }

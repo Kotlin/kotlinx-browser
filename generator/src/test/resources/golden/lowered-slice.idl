@@ -317,6 +317,22 @@ dictionary EventInit {
   boolean cancelable = false;
   boolean composed = false;
 };
+// shape: open class : Event
+//   copied constants: Event(4)
+//   generic type parameters: out T
+//   generic detail: T
+//   generic constructor(eventInitDict): CustomEventInit<T>
+[Exposed=*]
+interface CustomEvent : Event {
+  constructor(DOMString type, optional CustomEventInit eventInitDict = {});
+  readonly attribute any detail;
+  undefined initCustomEvent(DOMString type, optional boolean bubbles = false, optional boolean cancelable = false, optional any detail = null);
+};
+//   generic type parameters: T
+//   generic detail: T
+dictionary CustomEventInit : EventInit {
+  any detail = null;
+};
 // shape: open class
 [Exposed=*]
 interface EventTarget {
@@ -775,5 +791,28 @@ Element includes ARIANotifyMixin;
 Document includes ARIANotifyMixin;
 // spec: web-animations (org.w3c.animations)
 Element includes Animatable;
+// spec: IndexedDB (org.w3c.indexeddb)
+// union marker UnionIDBCursorOrIDBIndexOrIDBObjectStore = IDBObjectStore | IDBIndex | IDBCursor
+// shape: abstract class : EventTarget
+//   generic type parameters: out T
+//   generic result: T
+[Exposed=(Window, Worker)]
+interface IDBRequest : EventTarget {
+  readonly attribute any result;
+  readonly attribute DOMException? error;
+  readonly attribute (IDBObjectStore or IDBIndex or IDBCursor)? source;
+  readonly attribute IDBTransaction? transaction;
+  readonly attribute IDBRequestReadyState readyState;
+  attribute EventHandlerNonNull? onsuccess;
+  attribute EventHandlerNonNull? onerror;
+};
+// shape: abstract class : IDBRequest
+//   event types: onblocked=IDBVersionChangeEvent, onupgradeneeded=IDBVersionChangeEvent
+//   generic parent: IDBRequest<IDBDatabase>
+[Exposed=(Window, Worker)]
+interface IDBOpenDBRequest : IDBRequest {
+  attribute EventHandlerNonNull? onblocked;
+  attribute EventHandlerNonNull? onupgradeneeded;
+};
 // spec: css-font-loading (org.w3c.css.fonts)
 Document includes FontFaceSource;

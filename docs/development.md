@@ -101,7 +101,7 @@ All generator code is under `generator/src/main/kotlin/org/jetbrains/kotlin/tool
 | | `frontend/WebDocs.kt` | The KDoc inputs: MDN page, deprecation and supporting browsers per declaration (BCD), MDN summaries |
 | | `frontend/WebrefCss.kt` | Adds the CSS property attributes of `CSSStyleProperties`, which CSSOM defines in prose rather than IDL, as a partial interface |
 | Surface | `surface/Surface.kt`, `surface/Builtins.kt` | Starts from the whole corpus. Keeps the allowlisted specs and prunes references into excluded specs and types (recorded in `surface-report.txt`). Any reference left unresolved fails generation |
-| Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `UnionMarkers`, `expandUnionOverloads`, `Shapes`, `EventHandlerTypes`, `Overrides` |
+| Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `UnionMarkers`, `expandUnionOverloads`, `Shapes`, `EventHandlerTypes`, `Overrides`, `GenericTypes` |
 | Type mapping | `mapping/WasmTypeMapping.kt` | IDL type → Kotlin type, depending on position (`String` in a signature, `JsString` as a type argument) |
 | Backend | `backend/KotlinBackend.kt` | Prints one Kotlin file per spec |
 
@@ -128,6 +128,12 @@ The lowerings, briefly:
   `(PointerEvent) -> Unit`.
 - **`Overrides`:** marks what must be `override`, adds members a class inherits through more than one path, and drops
   members that clash with a supertype.
+- **`GenericTypes`:** Web IDL has no generics, so which definitions take Kotlin type parameters
+  (`IDBRequest<out T>`, `CustomEvent<out T>`, `MessageEvent<out T>` and their inits) and the member types that use
+  them (`IDBObjectStore.count` returns `IDBRequest<unsigned long>`) are curated in `GENERICS`, after TypeScript's DOM library. Like `EventHandlerTypes`, it is a table beside the IR, which stays plain
+  IDL; the backend asks it for the types it prints, and the lowered golden shows it as `// generic` comments. Any
+  other reference to a generic definition gets `JsAny?` for each type parameter, as Kotlin has no default type
+  arguments.
 
 ### What the backend prints
 
@@ -156,6 +162,15 @@ the golden file.
   `double`. An entry that no longer prunes anything fails generation, so the lists can only shrink.
 - **A member whose IDL type browsers don't follow:** add a `TypeCorrection` to `TYPE_CORRECTIONS` with the reason,
   and a `DomTest` showing the runtime value. An entry that no longer changes anything fails generation.
+- **Type parameters:** add a `GenericDefinition` to `GENERICS` in `Specs.kt` (model in `Generics.kt`), with the
+  members that use its type parameters; a definition that only uses those of others is `members(name) { … }`:
+  ```kotlin
+  private val idbRequest = GenericDefinition("IDBRequest", out("T"), reason = "…") { (T) -> member("result", T) }
+  members("IDBObjectStore", reason = "…") { member("count", idbRequest.of(idl("unsigned long"))) }
+  ```
+  Prefer `out` for what the API only produces. A type parameter costs callers inference: a constructor
+  call that passes nothing of type `T` needs it spelled (`CustomEvent<JsAny?>("x")`). An entry that matches nothing,
+  or no longer changes a type, fails generation.
 - **Packages:** every definition goes into its spec's package; there are no per-definition overrides.
 - **A spec bug the backend must work around:** keep the workaround narrow, named and tested so that it fails once
   the spec is fixed. Example: `NOT_INDEXERS` in the backend, guarded by `notIndexersAreStillSpecial`.

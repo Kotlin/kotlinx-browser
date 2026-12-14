@@ -159,7 +159,7 @@ public open external class WebSocket : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onmessage: ((MessageEvent) -> Unit)?
+    public open var onmessage: ((MessageEvent<JsAny?>) -> Unit)?
 
     /**
      * The WebSocket.binaryType property controls the type of binary data being received over the WebSocket connection.

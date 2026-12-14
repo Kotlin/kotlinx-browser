@@ -55,6 +55,8 @@ class GoldenSliceTest {
             "HTMLTableCellElement",
             // length + getter item(unsigned long): ItemArrayLike<Node>
             "NodeList",
+            // GENERICS: type parameters on a class and a dictionary, a curated parent with a type argument
+            "CustomEvent", "CustomEventInit", "IDBRequest", "IDBOpenDBRequest",
             // [LegacyFactoryFunction=Image(...)]
             "HTMLImageElement",
             // [Exposed=*], constructor()

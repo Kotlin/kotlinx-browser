@@ -266,7 +266,7 @@ public fun EventInit(bubbles: Boolean? = null, cancelable: Boolean? = null, comp
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class CustomEvent : Event {
+public open external class CustomEvent<out T : JsAny?> : Event {
     /**
      * The CustomEvent() constructor creates a new CustomEvent object.
      *
@@ -274,7 +274,7 @@ public open external class CustomEvent : Event {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(type: String, eventInitDict: CustomEventInit = definedExternally)
+    public constructor(type: String, eventInitDict: CustomEventInit<T> = definedExternally)
 
     /**
      * The read-only detail property of the CustomEvent interface returns any data passed when initializing the event.
@@ -283,7 +283,7 @@ public open external class CustomEvent : Event {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val detail: JsAny?
+    public open val detail: T
 
     /**
      * The CustomEvent.initCustomEvent() method initializes a CustomEvent object. If the event has already been
@@ -305,12 +305,12 @@ public open external class CustomEvent : Event {
     }
 }
 
-public external interface CustomEventInit : EventInit {
-    public var detail: JsAny?
+public external interface CustomEventInit<T : JsAny?> : EventInit {
+    public var detail: T?
 }
 
-public fun CustomEventInit(bubbles: Boolean? = null, cancelable: Boolean? = null, composed: Boolean? = null, detail: JsAny? = null): CustomEventInit {
-    val dictionary = newJsObject<CustomEventInit>()
+public fun <T : JsAny?> CustomEventInit(bubbles: Boolean? = null, cancelable: Boolean? = null, composed: Boolean? = null, detail: T? = null): CustomEventInit<T> {
+    val dictionary = newJsObject<CustomEventInit<T>>()
     if (bubbles != null) dictionary.bubbles = bubbles
     if (cancelable != null) dictionary.cancelable = cancelable
     if (composed != null) dictionary.composed = composed

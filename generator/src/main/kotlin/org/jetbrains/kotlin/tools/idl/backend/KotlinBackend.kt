@@ -177,6 +177,7 @@ internal val NOT_INDEXERS = setOf("TouchEvent.getModifierState")
 /** `internal fun <T : JsAny> newJsObject(): T = js("({})")`, in `JsObjects.kt` next to [ITEM_ARRAY_LIKE]. */
 private const val NEW_JS_OBJECT = "newJsObject"
 private const val JS_ANY = "kotlin.js.JsAny"
+private val JS_ANY_NULLABLE = KotlinType.Named(JS_ANY, nullable = true)
 private const val UNIT = "kotlin.Unit"
 private const val STRING = "kotlin.String"
 private val INDEXER_KEY_TYPES = setOf("kotlin.Int", STRING)
@@ -262,7 +263,7 @@ private class SpecFile(
         kdoc(docs.ofDefinition(i.name), i.extAttrs, experimental)
         annotate(experimental)
         if (!isClass && i.members.any { it is IdlConstant }) line(JS_NAME_FOR_COMPANION)
-        block("public ${modifier}external $keyword ${i.name} : ${supertypes(shape)}", experimental) {
+        block("public ${modifier}external $keyword ${i.name}${typeParameters(i.name)} : ${supertypes(shape)}", experimental) {
             if (shape.kind == ShapeKind.OPEN_CLASS) {
                 i.members
                     .filterIsInstance<IdlConstructor>()
@@ -271,7 +272,10 @@ private class SpecFile(
                         val constructor = memberSupport(i.name, i.name, it)
                         kdoc(docs.ofMember(i.name, it), it.extAttrs, constructor)
                         annotate(constructor)
-                        line("public constructor(${parameters(it.arguments, defaults = true)})")
+                        val arguments = it.arguments.map { a ->
+                            a.copy(type = generics.constructorArgument(i.name, a.name, a.type))
+                        }
+                        line("public constructor(${parameters(arguments, defaults = true)})")
                     }
             }
 
@@ -409,18 +413,35 @@ private class SpecFile(
      */
     private fun printDictionary(d: IdlDictionary) {
         kdoc(docs.ofDefinition(d.name), d.extAttrs)
-        block("public external interface ${d.name} : ${supertypes(listOfNotNull(d.inheritance))}") {
+        block("public external interface ${d.name}${typeParameters(d.name)} : ${supertypes(listOfNotNull(d.inheritance))}") {
             for (f in d.members) {
-                line("public var ${name(f.name)}: ${fieldType(f)}")
+                line("public var ${name(f.name)}: ${fieldType(d.name, f)}")
             }
         }
 
         val fields = kotlinBackend.fieldsWithInherited(d).sortedBy { !it.required }
+        val chain = generateSequence(d) { it.inheritance?.let { n -> kotlinBackend.definitions[n] as? IdlDictionary } }
         val parameters = fields.joinToString(", ") { f ->
-            "${name(f.name)}: ${fieldType(f)}" + if (f.required) "" else " = null"
+            val owner = chain.first { f in it.members }.name
+            "${name(f.name)}: ${fieldType(owner, f)}" + if (f.required) "" else " = null"
         }
-        val header = "public fun ${d.name}($parameters): ${d.name}"
-        val newObject = "${reference(NEW_JS_OBJECT)}<${d.name}>()"
+        // A generic dictionary gets a generic factory: `fun <T : JsAny?> CustomEventInit(detail: T? = null, …)`.
+        val typeParameters = generics.typeParameters(d.name).map { it.substringAfterLast(' ') }
+
+        val self = d.name + if (typeParameters.isEmpty()) {
+            ""
+        } else {
+            typeParameters.joinToString(", ", "<", ">")
+        }
+
+        val generic = if (typeParameters.isEmpty()) {
+            ""
+        } else {
+            typeParameters.joinToString(", ", "<", "> ") { "$it : ${type(JS_ANY_NULLABLE)}" }
+        }
+
+        val header = "public fun $generic${d.name}($parameters): $self"
+        val newObject = "${reference(NEW_JS_OBJECT)}<$self>()"
         if (fields.isEmpty()) {
             line("$header = $newObject")
             line()
@@ -438,8 +459,8 @@ private class SpecFile(
         }
     }
 
-    private fun fieldType(f: IdlField): String {
-        val kotlin = map(f.type, TypePosition.VALUE)
+    private fun fieldType(owner: String, f: IdlField): String {
+        val kotlin = map(generics.member(owner, f.name, f.type), TypePosition.VALUE)
         return type(if (f.required) kotlin else kotlin.withNullable())
     }
 
@@ -644,7 +665,7 @@ private class SpecFile(
                         // Must match ItemArrayLike<T>.item(): T?, where T is a type argument (JsString, not String).
                         ": " + type(map(member.returnType!!, TypePosition.TYPE_ARGUMENT))
                     } else {
-                        returnType(member.returnType!!)
+                        returnType(generics.member(m.declaredIn, member.name, member.returnType!!))
                     }
                     val defaults = modifier != "override "
                     val signature = "$visibility${modifier}fun ${name(member.name)}"
@@ -722,7 +743,7 @@ private class SpecFile(
         return if (eventType != null && callback != null) {
             functionType(callback, a.type.nullable, eventType)
         } else {
-            type(map(a.type, TypePosition.VALUE))
+            type(map(generics.member(declaredIn, a.name, a.type), TypePosition.VALUE))
         }
     }
 
@@ -740,12 +761,18 @@ private class SpecFile(
         val itemArrayLike = shape.itemArrayLike?.let {
             "${reference(ITEM_ARRAY_LIKE)}<${type(map(it, TypePosition.TYPE_ARGUMENT))}>"
         }
-        return supertypes(shape.supertypes, listOfNotNull(itemArrayLike))
+        // A generic parent with its type arguments (`IDBOpenDBRequest : IDBRequest<IDBDatabase>`).
+        val parent = generics.parent(shape.name)?.let { it.generic to it.arguments.map { a -> map(a, TypePosition.TYPE_ARGUMENT) } }
+        return supertypes(shape.supertypes, listOfNotNull(itemArrayLike), listOfNotNull(parent).toMap())
     }
 
-    /** [names] (references), then [printed] (already spelled); `JsAny` if there are none. */
-    private fun supertypes(names: List<String>, printed: List<String> = emptyList()): String {
-        val all = names.map { reference(it) } + printed
+    /** [names] (references, with [typeArguments] if any), then [printed] (already spelled); `JsAny` if there are none. */
+    private fun supertypes(
+        names: List<String>,
+        printed: List<String> = emptyList(),
+        typeArguments: Map<String, List<KotlinType>> = emptyMap(),
+    ): String {
+        val all = names.map { type(KotlinType.Reference(it, typeArguments = typeArguments[it].orEmpty())) } + printed
         return if (all.isEmpty()) {
             type(KotlinType.Named(JS_ANY))
         } else {
@@ -772,7 +799,7 @@ private class SpecFile(
         is KotlinType.Reference -> {
             val callback = kotlinBackend.definitions[t.idlName] as? IdlCallback
             when {
-                callback == null -> reference(t.idlName) + nullability(t)
+                callback == null -> reference(t.idlName) + typeArguments(t) + nullability(t)
                 typeArgument -> type(KotlinType.Named(JS_ANY, nullable = t.nullable))
                 else -> functionType(callback, t.nullable, eventType = null)
             }
@@ -781,7 +808,25 @@ private class SpecFile(
         // A union without a marker outside an argument (an attribute, a return type): the overload expansion
         // does not apply, and JsAny is the closest common supertype. The comment says what it can be.
         is KotlinType.Union -> type(KotlinType.Named(JS_ANY, nullable = t.nullable)) + " /* ${alternatives(t)} */"
+
+        is KotlinType.TypeParameter -> t.name + nullability(t)
     }
+
+    /**
+     * The type arguments of a reference to a generic definition: its own, or `JsAny?` for each, as Kotlin has no
+     * default type arguments (`onmessage: ((MessageEvent<JsAny?>) -> Unit)?`).
+     */
+    private fun typeArguments(t: KotlinType.Reference): String {
+        val parameters = generics.typeParameters(t.idlName).ifEmpty { return "" }
+        val arguments = t.typeArguments.ifEmpty { parameters.map { JS_ANY_NULLABLE } }
+        return arguments.joinToString(", ", "<", ">") { type(it, typeArgument = true) }
+    }
+
+    /** The type parameters a generic definition declares (`<out T : JsAny?>`); empty for any other. */
+    private fun typeParameters(name: String): String =
+        generics.typeParameters(name).ifEmpty { return "" }.joinToString(", ", "<", ">") { "$it : ${type(JS_ANY_NULLABLE)}" }
+
+    private val generics get() = kotlinBackend.lowered.genericTypes
 
     /**
      * The alternatives of [union] as Kotlin types, by simple name and without nullability (`Double | String`), for the
@@ -791,8 +836,14 @@ private class SpecFile(
         fun name(t: KotlinType): String = when (t) {
             is KotlinType.Named -> t.fqName.substringAfterLast('.') +
                 if (t.typeArguments.isEmpty()) "" else t.typeArguments.joinToString(", ", "<", ">") { name(it) }
-            is KotlinType.Reference -> t.idlName
+            is KotlinType.Reference -> t.idlName +
+                if (t.typeArguments.isEmpty()) {
+                    ""
+                } else {
+                    t.typeArguments.joinToString(", ", "<", ">") { name(it) }
+                }
             is KotlinType.Union -> alternatives(t)
+            is KotlinType.TypeParameter -> t.name
         }
         return union.alternatives.map(::name).distinct().joinToString(" | ")
     }
@@ -807,7 +858,7 @@ private class SpecFile(
         val parameters = callback.arguments
             .mapIndexed { i, a ->
                 when {
-                    i == 0 && eventType != null -> reference(eventType)
+                    i == 0 && eventType != null -> type(KotlinType.Reference(eventType))
                     // JS calls the callback: an optional argument it does not pass arrives as `undefined`.
                     a.optional -> type(map(a.type, TypePosition.VALUE).withNullable())
                     else -> type(map(a.type, TypePosition.VALUE))
@@ -840,6 +891,7 @@ private class SpecFile(
         is KotlinType.Named -> copy(nullable = true)
         is KotlinType.Reference -> copy(nullable = true)
         is KotlinType.Union -> copy(nullable = true)
+        is KotlinType.TypeParameter -> copy(nullable = true)
     }
 
     private fun use(packageName: String) {

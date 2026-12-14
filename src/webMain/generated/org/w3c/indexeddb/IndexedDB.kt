@@ -26,7 +26,7 @@ public external interface UnionIDBIndexOrIDBObjectStore : UnionIDBCursorOrIDBInd
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public abstract external class IDBRequest : EventTarget {
+public abstract external class IDBRequest<out T : JsAny?> : EventTarget {
     /**
      * The result read-only property of the IDBRequest interface returns the result of the request.
      *
@@ -34,7 +34,7 @@ public abstract external class IDBRequest : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val result: JsAny?
+    public open val result: T
 
     /**
      * The error read-only property of the IDBRequest interface returns the error in the event of an unsuccessful
@@ -113,7 +113,7 @@ public inline val IDBRequestReadyState.Companion.DONE: IDBRequestReadyState get(
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public abstract external class IDBOpenDBRequest : IDBRequest {
+public abstract external class IDBOpenDBRequest : IDBRequest<IDBDatabase> {
     /**
      * The blocked handler is executed when an open connection to a database is blocking a versionchange transaction on
      * the same database.
@@ -478,7 +478,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun put(value: JsAny?, key: JsAny? = definedExternally): IDBRequest
+    public open fun put(value: JsAny?, key: JsAny? = definedExternally): IDBRequest<JsAny?>
 
     /**
      * The add() method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, creates
@@ -489,7 +489,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(value: JsAny?, key: JsAny? = definedExternally): IDBRequest
+    public open fun add(value: JsAny?, key: JsAny? = definedExternally): IDBRequest<JsAny?>
 
     /**
      * The delete() method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread,
@@ -499,7 +499,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun delete(query: JsAny?): IDBRequest
+    public open fun delete(query: JsAny?): IDBRequest<JsAny?>
 
     /**
      * The clear() method of the IDBObjectStore interface creates and immediately returns an IDBRequest object, and
@@ -509,7 +509,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun clear(): IDBRequest
+    public open fun clear(): IDBRequest<JsAny?>
 
     /**
      * The get() method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns
@@ -519,7 +519,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun get(query: JsAny?): IDBRequest
+    public open fun get(query: JsAny?): IDBRequest<JsAny?>
 
     /**
      * The getKey() method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread,
@@ -529,7 +529,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getKey(query: JsAny?): IDBRequest
+    public open fun getKey(query: JsAny?): IDBRequest<JsAny?>
 
     /**
      * The getAll() method of the IDBObjectStore interface returns an IDBRequest object containing all objects in the
@@ -539,7 +539,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getAll(queryOrOptions: JsAny? = definedExternally, count: Int = definedExternally): IDBRequest
+    public open fun getAll(queryOrOptions: JsAny? = definedExternally, count: Int = definedExternally): IDBRequest<JsArray<JsAny?>>
 
     /**
      * The getAllKeys() method of the IDBObjectStore interface returns an IDBRequest object retrieves record keys for
@@ -550,7 +550,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getAllKeys(queryOrOptions: JsAny? = definedExternally, count: Int = definedExternally): IDBRequest
+    public open fun getAllKeys(queryOrOptions: JsAny? = definedExternally, count: Int = definedExternally): IDBRequest<JsArray<JsAny?>>
 
     /**
      * The getAllRecords() method of the IDBObjectStore interface retrieves all records (including primary keys and
@@ -560,7 +560,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getAllRecords(options: IDBGetAllOptions = definedExternally): IDBRequest
+    public open fun getAllRecords(options: IDBGetAllOptions = definedExternally): IDBRequest<JsArray<IDBRecord>>
 
     /**
      * The count() method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread,
@@ -571,7 +571,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun count(query: JsAny? = definedExternally): IDBRequest
+    public open fun count(query: JsAny? = definedExternally): IDBRequest<JsNumber>
 
     /**
      * The openCursor() method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread,
@@ -581,7 +581,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun openCursor(query: JsAny? = definedExternally, direction: IDBCursorDirection = definedExternally): IDBRequest
+    public open fun openCursor(query: JsAny? = definedExternally, direction: IDBCursorDirection = definedExternally): IDBRequest<IDBCursorWithValue?>
 
     /**
      * The openKeyCursor() method of the IDBObjectStore interface returns an IDBRequest object whose result will be set
@@ -592,7 +592,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun openKeyCursor(query: JsAny? = definedExternally, direction: IDBCursorDirection = definedExternally): IDBRequest
+    public open fun openKeyCursor(query: JsAny? = definedExternally, direction: IDBCursorDirection = definedExternally): IDBRequest<IDBCursor?>
 
     /**
      * The index() method of the IDBObjectStore interface opens a named index in the current object store, after which
@@ -728,7 +728,7 @@ public abstract external class IDBIndex : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun get(query: JsAny?): IDBRequest
+    public open fun get(query: JsAny?): IDBRequest<JsAny?>
 
     /**
      * The getKey() method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, finds
@@ -739,7 +739,7 @@ public abstract external class IDBIndex : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getKey(query: JsAny?): IDBRequest
+    public open fun getKey(query: JsAny?): IDBRequest<JsAny?>
 
     /**
      * The getAll() method of the IDBIndex interface retrieves all objects that are inside the index.
@@ -748,7 +748,7 @@ public abstract external class IDBIndex : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getAll(queryOrOptions: JsAny? = definedExternally, count: Int = definedExternally): IDBRequest
+    public open fun getAll(queryOrOptions: JsAny? = definedExternally, count: Int = definedExternally): IDBRequest<JsArray<JsAny?>>
 
     /**
      * The getAllKeys() method of the IDBIndex interface asynchronously retrieves the primary keys of all objects inside
@@ -758,7 +758,7 @@ public abstract external class IDBIndex : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getAllKeys(queryOrOptions: JsAny? = definedExternally, count: Int = definedExternally): IDBRequest
+    public open fun getAllKeys(queryOrOptions: JsAny? = definedExternally, count: Int = definedExternally): IDBRequest<JsArray<JsAny?>>
 
     /**
      * The getAllRecords() method of the IDBIndex interface retrieves all records (including index keys, primary keys,
@@ -768,7 +768,7 @@ public abstract external class IDBIndex : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getAllRecords(options: IDBGetAllOptions = definedExternally): IDBRequest
+    public open fun getAllRecords(options: IDBGetAllOptions = definedExternally): IDBRequest<JsArray<IDBRecord>>
 
     /**
      * The count() method of the IDBIndex interface returns an IDBRequest object, and in a separate thread, returns the
@@ -778,7 +778,7 @@ public abstract external class IDBIndex : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun count(query: JsAny? = definedExternally): IDBRequest
+    public open fun count(query: JsAny? = definedExternally): IDBRequest<JsNumber>
 
     /**
      * The openCursor() method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread,
@@ -788,7 +788,7 @@ public abstract external class IDBIndex : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun openCursor(query: JsAny? = definedExternally, direction: IDBCursorDirection = definedExternally): IDBRequest
+    public open fun openCursor(query: JsAny? = definedExternally, direction: IDBCursorDirection = definedExternally): IDBRequest<IDBCursorWithValue?>
 
     /**
      * The openKeyCursor() method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread,
@@ -798,7 +798,7 @@ public abstract external class IDBIndex : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun openKeyCursor(query: JsAny? = definedExternally, direction: IDBCursorDirection = definedExternally): IDBRequest
+    public open fun openKeyCursor(query: JsAny? = definedExternally, direction: IDBCursorDirection = definedExternally): IDBRequest<IDBCursor?>
 }
 
 /**
@@ -974,7 +974,7 @@ public abstract external class IDBCursor : UnionIDBCursorOrIDBIndexOrIDBObjectSt
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val request: IDBRequest
+    public open val request: IDBRequest<JsAny?>
 
     /**
      * The advance() method of the IDBCursor interface sets the number of times a cursor should move its position
@@ -1016,7 +1016,7 @@ public abstract external class IDBCursor : UnionIDBCursorOrIDBIndexOrIDBObjectSt
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun update(value: JsAny?): IDBRequest
+    public open fun update(value: JsAny?): IDBRequest<JsAny?>
 
     /**
      * The delete() method of the IDBCursor interface returns an IDBRequest object, and, in a separate thread, deletes
@@ -1027,7 +1027,7 @@ public abstract external class IDBCursor : UnionIDBCursorOrIDBIndexOrIDBObjectSt
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun delete(): IDBRequest
+    public open fun delete(): IDBRequest<JsAny?>
 }
 
 @JsName("Object")

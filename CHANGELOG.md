@@ -30,6 +30,8 @@ This release is **source- and binary-incompatible** with 0.6.0 and earlier. See 
 - Members whose type conflicts with the inherited one (`SVGElement.className`, …) are deprecated with level `ERROR`
   instead of failing at runtime (KT-16008).
 - Dictionary factories no longer go through `apply` (KT-90953).
+- IndexedDB requests, `CustomEvent` and `MessageEvent` take a type parameter: `store.count()` is an
+  `IDBRequest<JsNumber>`, `CustomEvent<T>.detail` is a `T`.
 - KDoc from MDN Web Docs summaries, licensed under CC BY-SA 2.5 (see `NOTICE`).
 - APIs that not all of Chrome, Firefox and Safari ship, according to browser-compat-data, are marked
   `@ExperimentalWebApi`: using them is a warning until you opt in, and the annotation's `missingIn` and their KDoc

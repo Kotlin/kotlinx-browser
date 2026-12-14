@@ -20,6 +20,7 @@ class LoweredIR(
     val eventHandlerTypes: EventHandlerTypes,
     val unionMarkers: UnionMarkers,
     val overrides: Overrides,
+    val genericTypes: GenericTypes,
 )
 
 /**
@@ -46,12 +47,13 @@ fun IdlIR.lower(events: List<WebrefEvent>): LoweredIR {
         EventHandlerTypes.of(ir, events),
         markers,
         Overrides.of(ir, shapes, markers),
+        GenericTypes.of(ir),
     )
 }
 
 /**
  * Renders the lowered IR as Web IDL, with each interface preceded by a `// shape:` comment holding the facts the
- * backend will act on (kind, supertypes, copied constants and statics, overrides, narrowed event handler types), and each spec followed by the
+ * backend will act on (kind, supertypes, copied constants and statics, overrides, narrowed event handler types, generic types), and each spec followed by the
  * union markers it declares that its definitions use. Used for golden files.
  */
 fun LoweredIR.render(): String = buildString {
@@ -82,6 +84,7 @@ fun LoweredIR.render(): String = buildString {
                     append(events.entries.sortedBy { it.key }.joinToString(", ") { "${it.key}=${it.value}" })
                     append('\n')
                 }
+                genericTypes.render(d.name).forEach { append("//   generic ").append(it).append('\n') }
             }
 
             append(d.render()).append('\n')

@@ -352,6 +352,7 @@ private fun KotlinType.withNullable(nullable: Boolean): KotlinType =
         is KotlinType.Named -> copy(nullable = nullable)
         is KotlinType.Reference -> copy(nullable = nullable)
         is KotlinType.Union -> copy(nullable = nullable)
+        is KotlinType.TypeParameter -> copy(nullable = nullable)
     }
 
 private const val JS_ANY = "kotlin.js.JsAny"

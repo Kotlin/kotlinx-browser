@@ -123,6 +123,7 @@ declared; use the standard name. `wordWrap`, `fontStretch` and `gridGap` are kep
 | `WebGLRenderingContextBase.createBuffer(): WebGLBuffer?` and the other `create*` | Not nullable | WebGL spec change |
 | `Element.scroll*`, `Window.scroll*` returning `Unit` | Return `Promise<ScrollResult>` | CSSOM View change; ignoring the result is fine |
 | `ImageOrientation.FLIPY` | `ImageOrientation.FLIP_Y` | Enum names now split camel case |
+| `IDBRequest`, `CustomEvent`, `MessageEvent`, `CustomEventInit`, `MessageEventInit` | Generic: `IDBRequest<out T>` (`store.count(): IDBRequest<JsNumber>`, `result: T`), `CustomEvent<out T>` (`detail: T`), `MessageEvent<out T>` (`data: T`) | Typed results and payloads. Write `IDBRequest<*>` or `MessageEvent<*>` in your own signatures; `on…` handlers take `MessageEvent<JsAny?>`. A constructor call without an init needs the type argument: `CustomEvent<JsAny?>("x")`. The type argument is not checked at runtime, like a cast |
 | Dictionary fields declared `open var` | `abstract var` | A Kotlin object implementing a dictionary interface must implement every field; use the factory instead |
 
 ## Typed arrays

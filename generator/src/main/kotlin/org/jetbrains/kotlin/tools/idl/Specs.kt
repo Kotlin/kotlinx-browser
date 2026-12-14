@@ -157,3 +157,68 @@ val SUPPORTED_DESPITE_BCD: List<SupportedDespiteBcd> = listOf(
         "Chrome returns these properties on a CSSStyleDeclaration (element.style); only the interface name is missing."
     ),
 )
+
+private val idbRequest = GenericDefinition(
+    "IDBRequest", out("T"),
+    reason = "The type of result depends on the operation that made the request.",
+) { [T] ->
+    member("result", T)
+}
+
+/** The results of the IndexedDB operations that make a request, as TypeScript's DOM library types them. */
+private fun GenericMembers.indexedDbResults() {
+    member("getAll", idbRequest.of(idl("sequence<any>")))
+    member("getAllKeys", idbRequest.of(idl("sequence<any>")))
+    member("getAllRecords", idbRequest.of(idl("sequence<IDBRecord>")))
+    member("count", idbRequest.of(idl("unsigned long")))
+    member("openCursor", idbRequest.of(idl("IDBCursorWithValue?")))
+    member("openKeyCursor", idbRequest.of(idl("IDBCursor?")))
+}
+
+private val customEventInit = GenericDefinition(
+    "CustomEventInit", invariant("T"),
+    reason = "The detail of the CustomEvent it initializes.",
+) { [T] ->
+    member("detail", T)
+}
+
+private val customEvent = GenericDefinition(
+    "CustomEvent", out("T"),
+    reason = "detail is whatever the code that dispatched it passed.",
+) { [T] ->
+    member("detail", T)
+    constructorArgument("eventInitDict", customEventInit.of(T))
+}
+
+private val messageEventInit = GenericDefinition(
+    "MessageEventInit", invariant("T"),
+    reason = "The data of the MessageEvent it initializes.",
+) { [T] ->
+    member("data", T)
+}
+
+private val messageEvent = GenericDefinition(
+    "MessageEvent", out("T"),
+    reason = "data is whatever was posted.",
+) { [T] ->
+    member("data", T)
+    constructorArgument("eventInitDict", messageEventInit.of(T))
+}
+
+/**
+ * Kotlin type parameters, which Web IDL does not have, and the members that use them: see [GenericDefinition].
+ * Curated after TypeScript's DOM library. Every definition, member and argument named must exist and every type
+ * must change, or generation fails.
+ */
+val GENERICS: List<GenericDefinition> = listOf(
+    idbRequest,
+    members("IDBOpenDBRequest", reason = "Its result is the database.") {
+        parent(idbRequest.of(idl("IDBDatabase")))
+    },
+    members("IDBObjectStore", reason = "Typed request results.") { indexedDbResults() },
+    members("IDBIndex", reason = "Typed request results.") { indexedDbResults() },
+    customEventInit,
+    customEvent,
+    messageEventInit,
+    messageEvent,
+)

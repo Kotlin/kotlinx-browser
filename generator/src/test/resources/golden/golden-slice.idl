@@ -342,6 +342,15 @@ dictionary EventInit {
   boolean composed = false;
 };
 [Exposed=*]
+interface CustomEvent : Event {
+  constructor(DOMString type, optional CustomEventInit eventInitDict = {});
+  readonly attribute any detail;
+  undefined initCustomEvent(DOMString type, optional boolean bubbles = false, optional boolean cancelable = false, optional any detail = null);
+};
+dictionary CustomEventInit : EventInit {
+  any detail = null;
+};
+[Exposed=*]
 interface EventTarget {
   constructor();
   undefined addEventListener(DOMString type, EventListener? callback, optional (AddEventListenerOptions or boolean) options = {});
@@ -766,6 +775,21 @@ partial interface mixin WindowOrWorkerGlobalScope {
   [SameObject] readonly attribute Crypto crypto;
 };
 // spec: IndexedDB (org.w3c.indexeddb)
+[Exposed=(Window, Worker)]
+interface IDBRequest : EventTarget {
+  readonly attribute any result;
+  readonly attribute DOMException? error;
+  readonly attribute (IDBObjectStore or IDBIndex or IDBCursor)? source;
+  readonly attribute IDBTransaction? transaction;
+  readonly attribute IDBRequestReadyState readyState;
+  attribute EventHandler onsuccess;
+  attribute EventHandler onerror;
+};
+[Exposed=(Window, Worker)]
+interface IDBOpenDBRequest : IDBRequest {
+  attribute EventHandler onblocked;
+  attribute EventHandler onupgradeneeded;
+};
 partial interface mixin WindowOrWorkerGlobalScope {
   [SameObject] readonly attribute IDBFactory indexedDB;
 };

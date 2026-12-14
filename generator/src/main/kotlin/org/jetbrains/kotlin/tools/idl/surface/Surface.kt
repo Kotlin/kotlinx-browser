@@ -414,7 +414,7 @@ private class Pruner(
 
     private fun reportNarrowed(result: TypeResult, spec: String, owner: String, original: String) {
         if (result !is TypeResult.Kept) return
-        for ((alternative, excludedBy) in result.removed) {
+        for ([alternative, excludedBy] in result.removed) {
             pruned += PrunedItem(excludedBy, spec, "dropped union alternative $alternative in $owner: $original")
         }
     }

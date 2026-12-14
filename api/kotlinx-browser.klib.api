@@ -491,21 +491,6 @@ abstract interface org.w3c.dom/CommandEventInit : org.w3c.dom/EventInit { // org
         abstract fun <set-source>(org.w3c.dom/Element?) // org.w3c.dom/CommandEventInit.source.<set-source>|<set-source>(org.w3c.dom.Element?){}[0]
 }
 
-abstract interface org.w3c.dom/CustomEventInit : org.w3c.dom/EventInit { // org.w3c.dom/CustomEventInit|null[0]
-    abstract var detail // org.w3c.dom/CustomEventInit.detail|{}detail[0]
-        // Targets: [js]
-        abstract fun <get-detail>(): kotlin/Any? // org.w3c.dom/CustomEventInit.detail.<get-detail>|<get-detail>(){}[0]
-
-        // Targets: [js]
-        abstract fun <set-detail>(kotlin/Any?) // org.w3c.dom/CustomEventInit.detail.<set-detail>|<set-detail>(kotlin.Any?){}[0]
-
-        // Targets: [wasmJs]
-        abstract fun <get-detail>(): kotlin.js/JsAny? // org.w3c.dom/CustomEventInit.detail.<get-detail>|<get-detail>(){}[0]
-
-        // Targets: [wasmJs]
-        abstract fun <set-detail>(kotlin.js/JsAny?) // org.w3c.dom/CustomEventInit.detail.<set-detail>|<set-detail>(kotlin.js.JsAny?){}[0]
-}
-
 abstract interface org.w3c.dom/DOMMatrixInit : org.w3c.dom/DOMMatrix2DInit { // org.w3c.dom/DOMMatrixInit|null[0]
     abstract var is2D // org.w3c.dom/DOMMatrixInit.is2D|{}is2D[0]
         abstract fun <get-is2D>(): kotlin/Boolean? // org.w3c.dom/DOMMatrixInit.is2D.<get-is2D>|<get-is2D>(){}[0]
@@ -597,42 +582,6 @@ abstract interface org.w3c.dom/MediaQueryListEventInit : org.w3c.dom/EventInit {
     abstract var media // org.w3c.dom/MediaQueryListEventInit.media|{}media[0]
         abstract fun <get-media>(): kotlin/String? // org.w3c.dom/MediaQueryListEventInit.media.<get-media>|<get-media>(){}[0]
         abstract fun <set-media>(kotlin/String?) // org.w3c.dom/MediaQueryListEventInit.media.<set-media>|<set-media>(kotlin.String?){}[0]
-}
-
-abstract interface org.w3c.dom/MessageEventInit : org.w3c.dom/EventInit { // org.w3c.dom/MessageEventInit|null[0]
-    abstract var data // org.w3c.dom/MessageEventInit.data|{}data[0]
-        // Targets: [js]
-        abstract fun <get-data>(): kotlin/Any? // org.w3c.dom/MessageEventInit.data.<get-data>|<get-data>(){}[0]
-
-        // Targets: [js]
-        abstract fun <set-data>(kotlin/Any?) // org.w3c.dom/MessageEventInit.data.<set-data>|<set-data>(kotlin.Any?){}[0]
-
-        // Targets: [wasmJs]
-        abstract fun <get-data>(): kotlin.js/JsAny? // org.w3c.dom/MessageEventInit.data.<get-data>|<get-data>(){}[0]
-
-        // Targets: [wasmJs]
-        abstract fun <set-data>(kotlin.js/JsAny?) // org.w3c.dom/MessageEventInit.data.<set-data>|<set-data>(kotlin.js.JsAny?){}[0]
-    abstract var lastEventId // org.w3c.dom/MessageEventInit.lastEventId|{}lastEventId[0]
-        abstract fun <get-lastEventId>(): kotlin/String? // org.w3c.dom/MessageEventInit.lastEventId.<get-lastEventId>|<get-lastEventId>(){}[0]
-        abstract fun <set-lastEventId>(kotlin/String?) // org.w3c.dom/MessageEventInit.lastEventId.<set-lastEventId>|<set-lastEventId>(kotlin.String?){}[0]
-    abstract var origin // org.w3c.dom/MessageEventInit.origin|{}origin[0]
-        abstract fun <get-origin>(): kotlin/String? // org.w3c.dom/MessageEventInit.origin.<get-origin>|<get-origin>(){}[0]
-        abstract fun <set-origin>(kotlin/String?) // org.w3c.dom/MessageEventInit.origin.<set-origin>|<set-origin>(kotlin.String?){}[0]
-    abstract var ports // org.w3c.dom/MessageEventInit.ports|{}ports[0]
-        // Targets: [js]
-        abstract fun <get-ports>(): kotlin/Array<org.w3c.dom/MessagePort>? // org.w3c.dom/MessageEventInit.ports.<get-ports>|<get-ports>(){}[0]
-
-        // Targets: [js]
-        abstract fun <set-ports>(kotlin/Array<org.w3c.dom/MessagePort>?) // org.w3c.dom/MessageEventInit.ports.<set-ports>|<set-ports>(kotlin.Array<org.w3c.dom.MessagePort>?){}[0]
-
-        // Targets: [wasmJs]
-        abstract fun <get-ports>(): kotlin.js/JsArray<org.w3c.dom/MessagePort>? // org.w3c.dom/MessageEventInit.ports.<get-ports>|<get-ports>(){}[0]
-
-        // Targets: [wasmJs]
-        abstract fun <set-ports>(kotlin.js/JsArray<org.w3c.dom/MessagePort>?) // org.w3c.dom/MessageEventInit.ports.<set-ports>|<set-ports>(kotlin.js.JsArray<org.w3c.dom.MessagePort>?){}[0]
-    abstract var source // org.w3c.dom/MessageEventInit.source|{}source[0]
-        abstract fun <get-source>(): org.w3c.dom/MessageEventSource? // org.w3c.dom/MessageEventInit.source.<get-source>|<get-source>(){}[0]
-        abstract fun <set-source>(org.w3c.dom/MessageEventSource?) // org.w3c.dom/MessageEventInit.source.<set-source>|<set-source>(org.w3c.dom.MessageEventSource?){}[0]
 }
 
 abstract interface org.w3c.dom/NavigateEventInit : org.w3c.dom/EventInit { // org.w3c.dom/NavigateEventInit|null[0]
@@ -14193,8 +14142,17 @@ abstract class org.w3c.dom/SharedWorkerGlobalScope : org.w3c.dom/WorkerGlobalSco
         open fun <get-name>(): kotlin/String // org.w3c.dom/SharedWorkerGlobalScope.name.<get-name>|<get-name>(){}[0]
 
     open var onconnect // org.w3c.dom/SharedWorkerGlobalScope.onconnect|{}onconnect[0]
-        open fun <get-onconnect>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/SharedWorkerGlobalScope.onconnect.<get-onconnect>|<get-onconnect>(){}[0]
-        open fun <set-onconnect>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/SharedWorkerGlobalScope.onconnect.<set-onconnect>|<set-onconnect>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onconnect>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/SharedWorkerGlobalScope.onconnect.<get-onconnect>|<get-onconnect>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onconnect>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/SharedWorkerGlobalScope.onconnect.<set-onconnect>|<set-onconnect>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onconnect>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/SharedWorkerGlobalScope.onconnect.<get-onconnect>|<get-onconnect>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onconnect>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/SharedWorkerGlobalScope.onconnect.<set-onconnect>|<set-onconnect>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
 
     open fun close() // org.w3c.dom/SharedWorkerGlobalScope.close|close(){}[0]
 }
@@ -14628,12 +14586,15 @@ abstract class org.w3c.indexeddb/IDBCursor : org.w3c.indexeddb/UnionIDBCursorOrI
         // Targets: [wasmJs]
         open fun <get-primaryKey>(): kotlin.js/JsAny? // org.w3c.indexeddb/IDBCursor.primaryKey.<get-primaryKey>|<get-primaryKey>(){}[0]
     open val request // org.w3c.indexeddb/IDBCursor.request|{}request[0]
-        open fun <get-request>(): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBCursor.request.<get-request>|<get-request>(){}[0]
+        // Targets: [js]
+        open fun <get-request>(): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBCursor.request.<get-request>|<get-request>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-request>(): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBCursor.request.<get-request>|<get-request>(){}[0]
     open val source // org.w3c.indexeddb/IDBCursor.source|{}source[0]
         open fun <get-source>(): org.w3c.indexeddb/UnionIDBIndexOrIDBObjectStore // org.w3c.indexeddb/IDBCursor.source.<get-source>|<get-source>(){}[0]
 
     open fun advance(kotlin/Int) // org.w3c.indexeddb/IDBCursor.advance|advance(kotlin.Int){}[0]
-    open fun delete(): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBCursor.delete|delete(){}[0]
 
     // Targets: [js]
     open fun continue(kotlin/Any? = ...) // org.w3c.indexeddb/IDBCursor.continue|continue(kotlin.Any?){}[0]
@@ -14642,7 +14603,10 @@ abstract class org.w3c.indexeddb/IDBCursor : org.w3c.indexeddb/UnionIDBCursorOrI
     open fun continuePrimaryKey(kotlin/Any?, kotlin/Any?) // org.w3c.indexeddb/IDBCursor.continuePrimaryKey|continuePrimaryKey(kotlin.Any?;kotlin.Any?){}[0]
 
     // Targets: [js]
-    open fun update(kotlin/Any?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBCursor.update|update(kotlin.Any?){}[0]
+    open fun delete(): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBCursor.delete|delete(){}[0]
+
+    // Targets: [js]
+    open fun update(kotlin/Any?): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBCursor.update|update(kotlin.Any?){}[0]
 
     // Targets: [wasmJs]
     open fun continue(kotlin.js/JsAny? = ...) // org.w3c.indexeddb/IDBCursor.continue|continue(kotlin.js.JsAny?){}[0]
@@ -14651,7 +14615,10 @@ abstract class org.w3c.indexeddb/IDBCursor : org.w3c.indexeddb/UnionIDBCursorOrI
     open fun continuePrimaryKey(kotlin.js/JsAny?, kotlin.js/JsAny?) // org.w3c.indexeddb/IDBCursor.continuePrimaryKey|continuePrimaryKey(kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
-    open fun update(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBCursor.update|update(kotlin.js.JsAny?){}[0]
+    open fun delete(): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBCursor.delete|delete(){}[0]
+
+    // Targets: [wasmJs]
+    open fun update(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBCursor.update|update(kotlin.js.JsAny?){}[0]
 }
 
 abstract class org.w3c.indexeddb/IDBCursorWithValue : org.w3c.indexeddb/IDBCursor { // org.w3c.indexeddb/IDBCursorWithValue|null[0]
@@ -14720,49 +14687,53 @@ abstract class org.w3c.indexeddb/IDBIndex : org.w3c.indexeddb/UnionIDBIndexOrIDB
         open fun <get-name>(): kotlin/String // org.w3c.indexeddb/IDBIndex.name.<get-name>|<get-name>(){}[0]
         open fun <set-name>(kotlin/String) // org.w3c.indexeddb/IDBIndex.name.<set-name>|<set-name>(kotlin.String){}[0]
 
-    open fun getAllRecords(org.w3c.indexeddb/IDBGetAllOptions = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.getAllRecords|getAllRecords(org.w3c.indexeddb.IDBGetAllOptions){}[0]
+    // Targets: [js]
+    open fun count(kotlin/Any? = ...): org.w3c.indexeddb/IDBRequest<kotlin/Double> // org.w3c.indexeddb/IDBIndex.count|count(kotlin.Any?){}[0]
 
     // Targets: [js]
-    open fun count(kotlin/Any? = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.count|count(kotlin.Any?){}[0]
+    open fun get(kotlin/Any?): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBIndex.get|get(kotlin.Any?){}[0]
 
     // Targets: [js]
-    open fun get(kotlin/Any?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.get|get(kotlin.Any?){}[0]
+    open fun getAll(kotlin/Any? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest<kotlin/Array<kotlin/Any?>> // org.w3c.indexeddb/IDBIndex.getAll|getAll(kotlin.Any?;kotlin.Int){}[0]
 
     // Targets: [js]
-    open fun getAll(kotlin/Any? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.getAll|getAll(kotlin.Any?;kotlin.Int){}[0]
+    open fun getAllKeys(kotlin/Any? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest<kotlin/Array<kotlin/Any?>> // org.w3c.indexeddb/IDBIndex.getAllKeys|getAllKeys(kotlin.Any?;kotlin.Int){}[0]
 
     // Targets: [js]
-    open fun getAllKeys(kotlin/Any? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.getAllKeys|getAllKeys(kotlin.Any?;kotlin.Int){}[0]
+    open fun getAllRecords(org.w3c.indexeddb/IDBGetAllOptions = ...): org.w3c.indexeddb/IDBRequest<kotlin/Array<org.w3c.indexeddb/IDBRecord>> // org.w3c.indexeddb/IDBIndex.getAllRecords|getAllRecords(org.w3c.indexeddb.IDBGetAllOptions){}[0]
 
     // Targets: [js]
-    open fun getKey(kotlin/Any?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.getKey|getKey(kotlin.Any?){}[0]
+    open fun getKey(kotlin/Any?): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBIndex.getKey|getKey(kotlin.Any?){}[0]
 
     // Targets: [js]
-    open fun openCursor(kotlin/Any? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.openCursor|openCursor(kotlin.Any?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+    open fun openCursor(kotlin/Any? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBCursorWithValue?> // org.w3c.indexeddb/IDBIndex.openCursor|openCursor(kotlin.Any?;org.w3c.indexeddb.IDBCursorDirection){}[0]
 
     // Targets: [js]
-    open fun openKeyCursor(kotlin/Any? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.openKeyCursor|openKeyCursor(kotlin.Any?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+    open fun openKeyCursor(kotlin/Any? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBCursor?> // org.w3c.indexeddb/IDBIndex.openKeyCursor|openKeyCursor(kotlin.Any?;org.w3c.indexeddb.IDBCursorDirection){}[0]
 
     // Targets: [wasmJs]
-    open fun count(kotlin.js/JsAny? = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.count|count(kotlin.js.JsAny?){}[0]
+    open fun count(kotlin.js/JsAny? = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsNumber> // org.w3c.indexeddb/IDBIndex.count|count(kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
-    open fun get(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.get|get(kotlin.js.JsAny?){}[0]
+    open fun get(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBIndex.get|get(kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
-    open fun getAll(kotlin.js/JsAny? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.getAll|getAll(kotlin.js.JsAny?;kotlin.Int){}[0]
+    open fun getAll(kotlin.js/JsAny? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsArray<kotlin.js/JsAny?>> // org.w3c.indexeddb/IDBIndex.getAll|getAll(kotlin.js.JsAny?;kotlin.Int){}[0]
 
     // Targets: [wasmJs]
-    open fun getAllKeys(kotlin.js/JsAny? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.getAllKeys|getAllKeys(kotlin.js.JsAny?;kotlin.Int){}[0]
+    open fun getAllKeys(kotlin.js/JsAny? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsArray<kotlin.js/JsAny?>> // org.w3c.indexeddb/IDBIndex.getAllKeys|getAllKeys(kotlin.js.JsAny?;kotlin.Int){}[0]
 
     // Targets: [wasmJs]
-    open fun getKey(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.getKey|getKey(kotlin.js.JsAny?){}[0]
+    open fun getAllRecords(org.w3c.indexeddb/IDBGetAllOptions = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsArray<org.w3c.indexeddb/IDBRecord>> // org.w3c.indexeddb/IDBIndex.getAllRecords|getAllRecords(org.w3c.indexeddb.IDBGetAllOptions){}[0]
 
     // Targets: [wasmJs]
-    open fun openCursor(kotlin.js/JsAny? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.openCursor|openCursor(kotlin.js.JsAny?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+    open fun getKey(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBIndex.getKey|getKey(kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
-    open fun openKeyCursor(kotlin.js/JsAny? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBIndex.openKeyCursor|openKeyCursor(kotlin.js.JsAny?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+    open fun openCursor(kotlin.js/JsAny? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBCursorWithValue?> // org.w3c.indexeddb/IDBIndex.openCursor|openCursor(kotlin.js.JsAny?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+
+    // Targets: [wasmJs]
+    open fun openKeyCursor(kotlin.js/JsAny? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBCursor?> // org.w3c.indexeddb/IDBIndex.openKeyCursor|openKeyCursor(kotlin.js.JsAny?;org.w3c.indexeddb.IDBCursorDirection){}[0]
 }
 
 abstract class org.w3c.indexeddb/IDBObjectStore : org.w3c.indexeddb/UnionIDBIndexOrIDBObjectStore { // org.w3c.indexeddb/IDBObjectStore|null[0]
@@ -14785,80 +14756,90 @@ abstract class org.w3c.indexeddb/IDBObjectStore : org.w3c.indexeddb/UnionIDBInde
         open fun <get-name>(): kotlin/String // org.w3c.indexeddb/IDBObjectStore.name.<get-name>|<get-name>(){}[0]
         open fun <set-name>(kotlin/String) // org.w3c.indexeddb/IDBObjectStore.name.<set-name>|<set-name>(kotlin.String){}[0]
 
-    open fun clear(): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.clear|clear(){}[0]
     open fun createIndex(kotlin/String, kotlin/String, org.w3c.indexeddb/IDBIndexParameters = ...): org.w3c.indexeddb/IDBIndex // org.w3c.indexeddb/IDBObjectStore.createIndex|createIndex(kotlin.String;kotlin.String;org.w3c.indexeddb.IDBIndexParameters){}[0]
     open fun deleteIndex(kotlin/String) // org.w3c.indexeddb/IDBObjectStore.deleteIndex|deleteIndex(kotlin.String){}[0]
-    open fun getAllRecords(org.w3c.indexeddb/IDBGetAllOptions = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.getAllRecords|getAllRecords(org.w3c.indexeddb.IDBGetAllOptions){}[0]
     open fun index(kotlin/String): org.w3c.indexeddb/IDBIndex // org.w3c.indexeddb/IDBObjectStore.index|index(kotlin.String){}[0]
 
     // Targets: [js]
-    open fun add(kotlin/Any?, kotlin/Any? = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.add|add(kotlin.Any?;kotlin.Any?){}[0]
+    open fun add(kotlin/Any?, kotlin/Any? = ...): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBObjectStore.add|add(kotlin.Any?;kotlin.Any?){}[0]
 
     // Targets: [js]
-    open fun count(kotlin/Any? = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.count|count(kotlin.Any?){}[0]
+    open fun clear(): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBObjectStore.clear|clear(){}[0]
+
+    // Targets: [js]
+    open fun count(kotlin/Any? = ...): org.w3c.indexeddb/IDBRequest<kotlin/Double> // org.w3c.indexeddb/IDBObjectStore.count|count(kotlin.Any?){}[0]
 
     // Targets: [js]
     open fun createIndex(kotlin/String, kotlin/Array<kotlin/String>, org.w3c.indexeddb/IDBIndexParameters = ...): org.w3c.indexeddb/IDBIndex // org.w3c.indexeddb/IDBObjectStore.createIndex|createIndex(kotlin.String;kotlin.Array<kotlin.String>;org.w3c.indexeddb.IDBIndexParameters){}[0]
 
     // Targets: [js]
-    open fun delete(kotlin/Any?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.delete|delete(kotlin.Any?){}[0]
+    open fun delete(kotlin/Any?): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBObjectStore.delete|delete(kotlin.Any?){}[0]
 
     // Targets: [js]
-    open fun get(kotlin/Any?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.get|get(kotlin.Any?){}[0]
+    open fun get(kotlin/Any?): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBObjectStore.get|get(kotlin.Any?){}[0]
 
     // Targets: [js]
-    open fun getAll(kotlin/Any? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.getAll|getAll(kotlin.Any?;kotlin.Int){}[0]
+    open fun getAll(kotlin/Any? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest<kotlin/Array<kotlin/Any?>> // org.w3c.indexeddb/IDBObjectStore.getAll|getAll(kotlin.Any?;kotlin.Int){}[0]
 
     // Targets: [js]
-    open fun getAllKeys(kotlin/Any? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.getAllKeys|getAllKeys(kotlin.Any?;kotlin.Int){}[0]
+    open fun getAllKeys(kotlin/Any? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest<kotlin/Array<kotlin/Any?>> // org.w3c.indexeddb/IDBObjectStore.getAllKeys|getAllKeys(kotlin.Any?;kotlin.Int){}[0]
 
     // Targets: [js]
-    open fun getKey(kotlin/Any?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.getKey|getKey(kotlin.Any?){}[0]
+    open fun getAllRecords(org.w3c.indexeddb/IDBGetAllOptions = ...): org.w3c.indexeddb/IDBRequest<kotlin/Array<org.w3c.indexeddb/IDBRecord>> // org.w3c.indexeddb/IDBObjectStore.getAllRecords|getAllRecords(org.w3c.indexeddb.IDBGetAllOptions){}[0]
 
     // Targets: [js]
-    open fun openCursor(kotlin/Any? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.openCursor|openCursor(kotlin.Any?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+    open fun getKey(kotlin/Any?): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBObjectStore.getKey|getKey(kotlin.Any?){}[0]
 
     // Targets: [js]
-    open fun openKeyCursor(kotlin/Any? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.openKeyCursor|openKeyCursor(kotlin.Any?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+    open fun openCursor(kotlin/Any? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBCursorWithValue?> // org.w3c.indexeddb/IDBObjectStore.openCursor|openCursor(kotlin.Any?;org.w3c.indexeddb.IDBCursorDirection){}[0]
 
     // Targets: [js]
-    open fun put(kotlin/Any?, kotlin/Any? = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.put|put(kotlin.Any?;kotlin.Any?){}[0]
+    open fun openKeyCursor(kotlin/Any? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBCursor?> // org.w3c.indexeddb/IDBObjectStore.openKeyCursor|openKeyCursor(kotlin.Any?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+
+    // Targets: [js]
+    open fun put(kotlin/Any?, kotlin/Any? = ...): org.w3c.indexeddb/IDBRequest<kotlin/Any?> // org.w3c.indexeddb/IDBObjectStore.put|put(kotlin.Any?;kotlin.Any?){}[0]
 
     // Targets: [wasmJs]
-    open fun add(kotlin.js/JsAny?, kotlin.js/JsAny? = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.add|add(kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
+    open fun add(kotlin.js/JsAny?, kotlin.js/JsAny? = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBObjectStore.add|add(kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
-    open fun count(kotlin.js/JsAny? = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.count|count(kotlin.js.JsAny?){}[0]
+    open fun clear(): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBObjectStore.clear|clear(){}[0]
+
+    // Targets: [wasmJs]
+    open fun count(kotlin.js/JsAny? = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsNumber> // org.w3c.indexeddb/IDBObjectStore.count|count(kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
     open fun createIndex(kotlin/String, kotlin.js/JsArray<kotlin.js/JsString>, org.w3c.indexeddb/IDBIndexParameters = ...): org.w3c.indexeddb/IDBIndex // org.w3c.indexeddb/IDBObjectStore.createIndex|createIndex(kotlin.String;kotlin.js.JsArray<kotlin.js.JsString>;org.w3c.indexeddb.IDBIndexParameters){}[0]
 
     // Targets: [wasmJs]
-    open fun delete(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.delete|delete(kotlin.js.JsAny?){}[0]
+    open fun delete(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBObjectStore.delete|delete(kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
-    open fun get(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.get|get(kotlin.js.JsAny?){}[0]
+    open fun get(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBObjectStore.get|get(kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
-    open fun getAll(kotlin.js/JsAny? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.getAll|getAll(kotlin.js.JsAny?;kotlin.Int){}[0]
+    open fun getAll(kotlin.js/JsAny? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsArray<kotlin.js/JsAny?>> // org.w3c.indexeddb/IDBObjectStore.getAll|getAll(kotlin.js.JsAny?;kotlin.Int){}[0]
 
     // Targets: [wasmJs]
-    open fun getAllKeys(kotlin.js/JsAny? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.getAllKeys|getAllKeys(kotlin.js.JsAny?;kotlin.Int){}[0]
+    open fun getAllKeys(kotlin.js/JsAny? = ..., kotlin/Int = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsArray<kotlin.js/JsAny?>> // org.w3c.indexeddb/IDBObjectStore.getAllKeys|getAllKeys(kotlin.js.JsAny?;kotlin.Int){}[0]
 
     // Targets: [wasmJs]
-    open fun getKey(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.getKey|getKey(kotlin.js.JsAny?){}[0]
+    open fun getAllRecords(org.w3c.indexeddb/IDBGetAllOptions = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsArray<org.w3c.indexeddb/IDBRecord>> // org.w3c.indexeddb/IDBObjectStore.getAllRecords|getAllRecords(org.w3c.indexeddb.IDBGetAllOptions){}[0]
 
     // Targets: [wasmJs]
-    open fun openCursor(kotlin.js/JsAny? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.openCursor|openCursor(kotlin.js.JsAny?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+    open fun getKey(kotlin.js/JsAny?): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBObjectStore.getKey|getKey(kotlin.js.JsAny?){}[0]
 
     // Targets: [wasmJs]
-    open fun openKeyCursor(kotlin.js/JsAny? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.openKeyCursor|openKeyCursor(kotlin.js.JsAny?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+    open fun openCursor(kotlin.js/JsAny? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBCursorWithValue?> // org.w3c.indexeddb/IDBObjectStore.openCursor|openCursor(kotlin.js.JsAny?;org.w3c.indexeddb.IDBCursorDirection){}[0]
 
     // Targets: [wasmJs]
-    open fun put(kotlin.js/JsAny?, kotlin.js/JsAny? = ...): org.w3c.indexeddb/IDBRequest // org.w3c.indexeddb/IDBObjectStore.put|put(kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
+    open fun openKeyCursor(kotlin.js/JsAny? = ..., org.w3c.indexeddb/IDBCursorDirection = ...): org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBCursor?> // org.w3c.indexeddb/IDBObjectStore.openKeyCursor|openKeyCursor(kotlin.js.JsAny?;org.w3c.indexeddb.IDBCursorDirection){}[0]
+
+    // Targets: [wasmJs]
+    open fun put(kotlin.js/JsAny?, kotlin.js/JsAny? = ...): org.w3c.indexeddb/IDBRequest<kotlin.js/JsAny?> // org.w3c.indexeddb/IDBObjectStore.put|put(kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
 }
 
-abstract class org.w3c.indexeddb/IDBOpenDBRequest : org.w3c.indexeddb/IDBRequest { // org.w3c.indexeddb/IDBOpenDBRequest|null[0]
+abstract class org.w3c.indexeddb/IDBOpenDBRequest : org.w3c.indexeddb/IDBRequest<org.w3c.indexeddb/IDBDatabase> { // org.w3c.indexeddb/IDBOpenDBRequest|null[0]
     constructor <init>() // org.w3c.indexeddb/IDBOpenDBRequest.<init>|<init>(){}[0]
 
     open var onblocked // org.w3c.indexeddb/IDBOpenDBRequest.onblocked|{}onblocked[0]
@@ -14867,32 +14848,6 @@ abstract class org.w3c.indexeddb/IDBOpenDBRequest : org.w3c.indexeddb/IDBRequest
     open var onupgradeneeded // org.w3c.indexeddb/IDBOpenDBRequest.onupgradeneeded|{}onupgradeneeded[0]
         open fun <get-onupgradeneeded>(): kotlin/Function1<org.w3c.indexeddb/IDBVersionChangeEvent, kotlin/Unit>? // org.w3c.indexeddb/IDBOpenDBRequest.onupgradeneeded.<get-onupgradeneeded>|<get-onupgradeneeded>(){}[0]
         open fun <set-onupgradeneeded>(kotlin/Function1<org.w3c.indexeddb/IDBVersionChangeEvent, kotlin/Unit>?) // org.w3c.indexeddb/IDBOpenDBRequest.onupgradeneeded.<set-onupgradeneeded>|<set-onupgradeneeded>(kotlin.Function1<org.w3c.indexeddb.IDBVersionChangeEvent,kotlin.Unit>?){}[0]
-}
-
-abstract class org.w3c.indexeddb/IDBRequest : org.w3c.dom/EventTarget { // org.w3c.indexeddb/IDBRequest|null[0]
-    constructor <init>() // org.w3c.indexeddb/IDBRequest.<init>|<init>(){}[0]
-
-    open val error // org.w3c.indexeddb/IDBRequest.error|{}error[0]
-        open fun <get-error>(): org.w3c.dom/DOMException? // org.w3c.indexeddb/IDBRequest.error.<get-error>|<get-error>(){}[0]
-    open val readyState // org.w3c.indexeddb/IDBRequest.readyState|{}readyState[0]
-        open fun <get-readyState>(): org.w3c.indexeddb/IDBRequestReadyState // org.w3c.indexeddb/IDBRequest.readyState.<get-readyState>|<get-readyState>(){}[0]
-    open val result // org.w3c.indexeddb/IDBRequest.result|{}result[0]
-        // Targets: [js]
-        open fun <get-result>(): kotlin/Any? // org.w3c.indexeddb/IDBRequest.result.<get-result>|<get-result>(){}[0]
-
-        // Targets: [wasmJs]
-        open fun <get-result>(): kotlin.js/JsAny? // org.w3c.indexeddb/IDBRequest.result.<get-result>|<get-result>(){}[0]
-    open val source // org.w3c.indexeddb/IDBRequest.source|{}source[0]
-        open fun <get-source>(): org.w3c.indexeddb/UnionIDBCursorOrIDBIndexOrIDBObjectStore? // org.w3c.indexeddb/IDBRequest.source.<get-source>|<get-source>(){}[0]
-    open val transaction // org.w3c.indexeddb/IDBRequest.transaction|{}transaction[0]
-        open fun <get-transaction>(): org.w3c.indexeddb/IDBTransaction? // org.w3c.indexeddb/IDBRequest.transaction.<get-transaction>|<get-transaction>(){}[0]
-
-    open var onerror // org.w3c.indexeddb/IDBRequest.onerror|{}onerror[0]
-        open fun <get-onerror>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.indexeddb/IDBRequest.onerror.<get-onerror>|<get-onerror>(){}[0]
-        open fun <set-onerror>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.indexeddb/IDBRequest.onerror.<set-onerror>|<set-onerror>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
-    open var onsuccess // org.w3c.indexeddb/IDBRequest.onsuccess|{}onsuccess[0]
-        open fun <get-onsuccess>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.indexeddb/IDBRequest.onsuccess.<get-onsuccess>|<get-onsuccess>(){}[0]
-        open fun <set-onsuccess>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.indexeddb/IDBRequest.onsuccess.<set-onsuccess>|<set-onsuccess>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
 }
 
 abstract class org.w3c.indexeddb/IDBTransaction : org.w3c.dom/EventTarget { // org.w3c.indexeddb/IDBTransaction|null[0]
@@ -15313,11 +15268,29 @@ abstract class org.w3c.workers/ServiceWorkerContainer : org.w3c.dom/EventTarget 
         open fun <get-oncontrollerchange>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.workers/ServiceWorkerContainer.oncontrollerchange.<get-oncontrollerchange>|<get-oncontrollerchange>(){}[0]
         open fun <set-oncontrollerchange>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.workers/ServiceWorkerContainer.oncontrollerchange.<set-oncontrollerchange>|<set-oncontrollerchange>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     open var onmessage // org.w3c.workers/ServiceWorkerContainer.onmessage|{}onmessage[0]
-        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.workers/ServiceWorkerContainer.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.workers/ServiceWorkerContainer.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.workers/ServiceWorkerContainer.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.workers/ServiceWorkerContainer.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.workers/ServiceWorkerContainer.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.workers/ServiceWorkerContainer.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
     open var onmessageerror // org.w3c.workers/ServiceWorkerContainer.onmessageerror|{}onmessageerror[0]
-        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.workers/ServiceWorkerContainer.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
-        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.workers/ServiceWorkerContainer.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.workers/ServiceWorkerContainer.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.workers/ServiceWorkerContainer.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.workers/ServiceWorkerContainer.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.workers/ServiceWorkerContainer.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
 
     open fun getRegistration(kotlin/String = ...): kotlin.js/Promise<org.w3c.workers/ServiceWorkerRegistration?> // org.w3c.workers/ServiceWorkerContainer.getRegistration|getRegistration(kotlin.String){}[0]
     open fun register(kotlin/String, org.w3c.workers/RegistrationOptions = ...): kotlin.js/Promise<org.w3c.workers/ServiceWorkerRegistration> // org.w3c.workers/ServiceWorkerContainer.register|register(kotlin.String;org.w3c.workers.RegistrationOptions){}[0]
@@ -16938,11 +16911,29 @@ open class org.w3c.dom/BroadcastChannel : org.w3c.dom/EventTarget { // org.w3c.d
         open fun <get-name>(): kotlin/String // org.w3c.dom/BroadcastChannel.name.<get-name>|<get-name>(){}[0]
 
     open var onmessage // org.w3c.dom/BroadcastChannel.onmessage|{}onmessage[0]
-        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/BroadcastChannel.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/BroadcastChannel.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/BroadcastChannel.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/BroadcastChannel.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/BroadcastChannel.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/BroadcastChannel.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
     open var onmessageerror // org.w3c.dom/BroadcastChannel.onmessageerror|{}onmessageerror[0]
-        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/BroadcastChannel.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
-        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/BroadcastChannel.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/BroadcastChannel.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/BroadcastChannel.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/BroadcastChannel.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/BroadcastChannel.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
 
     open fun close() // org.w3c.dom/BroadcastChannel.close|close(){}[0]
 
@@ -17073,34 +17064,6 @@ open class org.w3c.dom/Comment : org.w3c.dom/CharacterData { // org.w3c.dom/Comm
         final val TEXT_NODE // org.w3c.dom/Comment.Companion.TEXT_NODE|{}TEXT_NODE[0]
             final fun <get-TEXT_NODE>(): kotlin/Short // org.w3c.dom/Comment.Companion.TEXT_NODE.<get-TEXT_NODE>|<get-TEXT_NODE>(){}[0]
     }
-}
-
-open class org.w3c.dom/CustomEvent : org.w3c.dom/Event { // org.w3c.dom/CustomEvent|null[0]
-    constructor <init>(kotlin/String, org.w3c.dom/CustomEventInit = ...) // org.w3c.dom/CustomEvent.<init>|<init>(kotlin.String;org.w3c.dom.CustomEventInit){}[0]
-
-    open val detail // org.w3c.dom/CustomEvent.detail|{}detail[0]
-        // Targets: [js]
-        open fun <get-detail>(): kotlin/Any? // org.w3c.dom/CustomEvent.detail.<get-detail>|<get-detail>(){}[0]
-
-        // Targets: [wasmJs]
-        open fun <get-detail>(): kotlin.js/JsAny? // org.w3c.dom/CustomEvent.detail.<get-detail>|<get-detail>(){}[0]
-
-    final object Companion { // org.w3c.dom/CustomEvent.Companion|null[0]
-        final val AT_TARGET // org.w3c.dom/CustomEvent.Companion.AT_TARGET|{}AT_TARGET[0]
-            final fun <get-AT_TARGET>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.AT_TARGET.<get-AT_TARGET>|<get-AT_TARGET>(){}[0]
-        final val BUBBLING_PHASE // org.w3c.dom/CustomEvent.Companion.BUBBLING_PHASE|{}BUBBLING_PHASE[0]
-            final fun <get-BUBBLING_PHASE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.BUBBLING_PHASE.<get-BUBBLING_PHASE>|<get-BUBBLING_PHASE>(){}[0]
-        final val CAPTURING_PHASE // org.w3c.dom/CustomEvent.Companion.CAPTURING_PHASE|{}CAPTURING_PHASE[0]
-            final fun <get-CAPTURING_PHASE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.CAPTURING_PHASE.<get-CAPTURING_PHASE>|<get-CAPTURING_PHASE>(){}[0]
-        final val NONE // org.w3c.dom/CustomEvent.Companion.NONE|{}NONE[0]
-            final fun <get-NONE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
-    }
-
-    // Targets: [js]
-    open fun initCustomEvent(kotlin/String, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Any? = ...) // org.w3c.dom/CustomEvent.initCustomEvent|initCustomEvent(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Any?){}[0]
-
-    // Targets: [wasmJs]
-    open fun initCustomEvent(kotlin/String, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin.js/JsAny? = ...) // org.w3c.dom/CustomEvent.initCustomEvent|initCustomEvent(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.js.JsAny?){}[0]
 }
 
 open class org.w3c.dom/DOMMatrix : org.w3c.dom/DOMMatrixReadOnly { // org.w3c.dom/DOMMatrix|null[0]
@@ -17932,8 +17895,17 @@ open class org.w3c.dom/EventSource : org.w3c.dom/EventTarget { // org.w3c.dom/Ev
         open fun <get-onerror>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/EventSource.onerror.<get-onerror>|<get-onerror>(){}[0]
         open fun <set-onerror>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/EventSource.onerror.<set-onerror>|<set-onerror>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     open var onmessage // org.w3c.dom/EventSource.onmessage|{}onmessage[0]
-        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/EventSource.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/EventSource.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/EventSource.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/EventSource.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/EventSource.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/EventSource.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
     open var onopen // org.w3c.dom/EventSource.onopen|{}onopen[0]
         open fun <get-onopen>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/EventSource.onopen.<get-onopen>|<get-onopen>(){}[0]
         open fun <set-onopen>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/EventSource.onopen.<set-onopen>|<set-onopen>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
@@ -18671,46 +18643,6 @@ open class org.w3c.dom/MediaQueryListEvent : org.w3c.dom/Event { // org.w3c.dom/
         final val NONE // org.w3c.dom/MediaQueryListEvent.Companion.NONE|{}NONE[0]
             final fun <get-NONE>(): kotlin/Short // org.w3c.dom/MediaQueryListEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
     }
-}
-
-open class org.w3c.dom/MessageEvent : org.w3c.dom/Event { // org.w3c.dom/MessageEvent|null[0]
-    constructor <init>(kotlin/String, org.w3c.dom/MessageEventInit = ...) // org.w3c.dom/MessageEvent.<init>|<init>(kotlin.String;org.w3c.dom.MessageEventInit){}[0]
-
-    open val data // org.w3c.dom/MessageEvent.data|{}data[0]
-        // Targets: [js]
-        open fun <get-data>(): kotlin/Any? // org.w3c.dom/MessageEvent.data.<get-data>|<get-data>(){}[0]
-
-        // Targets: [wasmJs]
-        open fun <get-data>(): kotlin.js/JsAny? // org.w3c.dom/MessageEvent.data.<get-data>|<get-data>(){}[0]
-    open val lastEventId // org.w3c.dom/MessageEvent.lastEventId|{}lastEventId[0]
-        open fun <get-lastEventId>(): kotlin/String // org.w3c.dom/MessageEvent.lastEventId.<get-lastEventId>|<get-lastEventId>(){}[0]
-    open val origin // org.w3c.dom/MessageEvent.origin|{}origin[0]
-        open fun <get-origin>(): kotlin/String // org.w3c.dom/MessageEvent.origin.<get-origin>|<get-origin>(){}[0]
-    open val ports // org.w3c.dom/MessageEvent.ports|{}ports[0]
-        // Targets: [js]
-        open fun <get-ports>(): kotlin/Array<org.w3c.dom/MessagePort> // org.w3c.dom/MessageEvent.ports.<get-ports>|<get-ports>(){}[0]
-
-        // Targets: [wasmJs]
-        open fun <get-ports>(): kotlin.js/JsArray<org.w3c.dom/MessagePort> // org.w3c.dom/MessageEvent.ports.<get-ports>|<get-ports>(){}[0]
-    open val source // org.w3c.dom/MessageEvent.source|{}source[0]
-        open fun <get-source>(): org.w3c.dom/MessageEventSource? // org.w3c.dom/MessageEvent.source.<get-source>|<get-source>(){}[0]
-
-    final object Companion { // org.w3c.dom/MessageEvent.Companion|null[0]
-        final val AT_TARGET // org.w3c.dom/MessageEvent.Companion.AT_TARGET|{}AT_TARGET[0]
-            final fun <get-AT_TARGET>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.AT_TARGET.<get-AT_TARGET>|<get-AT_TARGET>(){}[0]
-        final val BUBBLING_PHASE // org.w3c.dom/MessageEvent.Companion.BUBBLING_PHASE|{}BUBBLING_PHASE[0]
-            final fun <get-BUBBLING_PHASE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.BUBBLING_PHASE.<get-BUBBLING_PHASE>|<get-BUBBLING_PHASE>(){}[0]
-        final val CAPTURING_PHASE // org.w3c.dom/MessageEvent.Companion.CAPTURING_PHASE|{}CAPTURING_PHASE[0]
-            final fun <get-CAPTURING_PHASE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.CAPTURING_PHASE.<get-CAPTURING_PHASE>|<get-CAPTURING_PHASE>(){}[0]
-        final val NONE // org.w3c.dom/MessageEvent.Companion.NONE|{}NONE[0]
-            final fun <get-NONE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
-    }
-
-    // Targets: [js]
-    open fun initMessageEvent(kotlin/String, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Any? = ..., kotlin/String = ..., kotlin/String = ..., org.w3c.dom/MessageEventSource? = ..., kotlin/Array<org.w3c.dom/MessagePort> = ...) // org.w3c.dom/MessageEvent.initMessageEvent|initMessageEvent(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Any?;kotlin.String;kotlin.String;org.w3c.dom.MessageEventSource?;kotlin.Array<org.w3c.dom.MessagePort>){}[0]
-
-    // Targets: [wasmJs]
-    open fun initMessageEvent(kotlin/String, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin.js/JsAny? = ..., kotlin/String = ..., kotlin/String = ..., org.w3c.dom/MessageEventSource? = ..., kotlin.js/JsArray<org.w3c.dom/MessagePort> = ...) // org.w3c.dom/MessageEvent.initMessageEvent|initMessageEvent(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.js.JsAny?;kotlin.String;kotlin.String;org.w3c.dom.MessageEventSource?;kotlin.js.JsArray<org.w3c.dom.MessagePort>){}[0]
 }
 
 open class org.w3c.dom/NavigateEvent : org.w3c.dom/Event { // org.w3c.dom/NavigateEvent|null[0]
@@ -20006,8 +19938,17 @@ open class org.w3c.dom/WebSocket : org.w3c.dom/EventTarget { // org.w3c.dom/WebS
         open fun <get-onerror>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/WebSocket.onerror.<get-onerror>|<get-onerror>(){}[0]
         open fun <set-onerror>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/WebSocket.onerror.<set-onerror>|<set-onerror>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     open var onmessage // org.w3c.dom/WebSocket.onmessage|{}onmessage[0]
-        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/WebSocket.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/WebSocket.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/WebSocket.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/WebSocket.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/WebSocket.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/WebSocket.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
     open var onopen // org.w3c.dom/WebSocket.onopen|{}onopen[0]
         open fun <get-onopen>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/WebSocket.onopen.<get-onopen>|<get-onopen>(){}[0]
         open fun <set-onopen>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/WebSocket.onopen.<set-onopen>|<set-onopen>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
@@ -20042,11 +19983,29 @@ open class org.w3c.dom/Worker : org.w3c.dom/AbstractWorker, org.w3c.dom/EventTar
         open fun <get-onerror>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/Worker.onerror.<get-onerror>|<get-onerror>(){}[0]
         open fun <set-onerror>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/Worker.onerror.<set-onerror>|<set-onerror>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     open var onmessage // org.w3c.dom/Worker.onmessage|{}onmessage[0]
-        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/Worker.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/Worker.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/Worker.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/Worker.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/Worker.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/Worker.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
     open var onmessageerror // org.w3c.dom/Worker.onmessageerror|{}onmessageerror[0]
-        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/Worker.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
-        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/Worker.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        // Targets: [js]
+        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/Worker.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+
+        // Targets: [js]
+        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/Worker.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
+
+        // Targets: [wasmJs]
+        open fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/Worker.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+
+        // Targets: [wasmJs]
+        open fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/Worker.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
 
     open fun terminate() // org.w3c.dom/Worker.terminate|terminate(){}[0]
 
@@ -23312,6 +23271,32 @@ final fun org.w3c.workers/RouterSourceDict(kotlin/String? = ...): org.w3c.worker
 final fun org.w3c.xhr/ProgressEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Double? = ..., kotlin/Double? = ...): org.w3c.xhr/ProgressEventInit // org.w3c.xhr/ProgressEventInit|ProgressEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Double?;kotlin.Double?){}[0]
 
 // Targets: [js]
+abstract interface <#A: kotlin/Any?> org.w3c.dom/CustomEventInit : org.w3c.dom/EventInit { // org.w3c.dom/CustomEventInit|null[0]
+    abstract var detail // org.w3c.dom/CustomEventInit.detail|{}detail[0]
+        abstract fun <get-detail>(): #A? // org.w3c.dom/CustomEventInit.detail.<get-detail>|<get-detail>(){}[0]
+        abstract fun <set-detail>(#A?) // org.w3c.dom/CustomEventInit.detail.<set-detail>|<set-detail>(1:0?){}[0]
+}
+
+// Targets: [js]
+abstract interface <#A: kotlin/Any?> org.w3c.dom/MessageEventInit : org.w3c.dom/EventInit { // org.w3c.dom/MessageEventInit|null[0]
+    abstract var data // org.w3c.dom/MessageEventInit.data|{}data[0]
+        abstract fun <get-data>(): #A? // org.w3c.dom/MessageEventInit.data.<get-data>|<get-data>(){}[0]
+        abstract fun <set-data>(#A?) // org.w3c.dom/MessageEventInit.data.<set-data>|<set-data>(1:0?){}[0]
+    abstract var lastEventId // org.w3c.dom/MessageEventInit.lastEventId|{}lastEventId[0]
+        abstract fun <get-lastEventId>(): kotlin/String? // org.w3c.dom/MessageEventInit.lastEventId.<get-lastEventId>|<get-lastEventId>(){}[0]
+        abstract fun <set-lastEventId>(kotlin/String?) // org.w3c.dom/MessageEventInit.lastEventId.<set-lastEventId>|<set-lastEventId>(kotlin.String?){}[0]
+    abstract var origin // org.w3c.dom/MessageEventInit.origin|{}origin[0]
+        abstract fun <get-origin>(): kotlin/String? // org.w3c.dom/MessageEventInit.origin.<get-origin>|<get-origin>(){}[0]
+        abstract fun <set-origin>(kotlin/String?) // org.w3c.dom/MessageEventInit.origin.<set-origin>|<set-origin>(kotlin.String?){}[0]
+    abstract var ports // org.w3c.dom/MessageEventInit.ports|{}ports[0]
+        abstract fun <get-ports>(): kotlin/Array<org.w3c.dom/MessagePort>? // org.w3c.dom/MessageEventInit.ports.<get-ports>|<get-ports>(){}[0]
+        abstract fun <set-ports>(kotlin/Array<org.w3c.dom/MessagePort>?) // org.w3c.dom/MessageEventInit.ports.<set-ports>|<set-ports>(kotlin.Array<org.w3c.dom.MessagePort>?){}[0]
+    abstract var source // org.w3c.dom/MessageEventInit.source|{}source[0]
+        abstract fun <get-source>(): org.w3c.dom/MessageEventSource? // org.w3c.dom/MessageEventInit.source.<get-source>|<get-source>(){}[0]
+        abstract fun <set-source>(org.w3c.dom/MessageEventSource?) // org.w3c.dom/MessageEventInit.source.<set-source>|<set-source>(org.w3c.dom.MessageEventSource?){}[0]
+}
+
+// Targets: [js]
 abstract interface <#A: kotlinx.browser.typedarrays/TypedArray<#A>> kotlinx.browser.typedarrays/TypedArray : kotlinx.browser.typedarrays/ArrayBufferView { // kotlinx.browser.typedarrays/TypedArray|null[0]
     abstract val length // kotlinx.browser.typedarrays/TypedArray.length|{}length[0]
         abstract fun <get-length>(): kotlin/Int // kotlinx.browser.typedarrays/TypedArray.length.<get-length>|<get-length>(){}[0]
@@ -25657,11 +25642,11 @@ abstract interface org.w3c.dom/MessageEventSource // org.w3c.dom/MessageEventSou
 // Targets: [js]
 abstract interface org.w3c.dom/MessageEventTarget { // org.w3c.dom/MessageEventTarget|null[0]
     abstract var onmessage // org.w3c.dom/MessageEventTarget.onmessage|{}onmessage[0]
-        abstract fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/MessageEventTarget.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        abstract fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/MessageEventTarget.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        abstract fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/MessageEventTarget.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+        abstract fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/MessageEventTarget.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
     abstract var onmessageerror // org.w3c.dom/MessageEventTarget.onmessageerror|{}onmessageerror[0]
-        abstract fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/MessageEventTarget.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
-        abstract fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/MessageEventTarget.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        abstract fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/MessageEventTarget.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+        abstract fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/MessageEventTarget.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
 }
 
 // Targets: [js]
@@ -26248,11 +26233,11 @@ abstract interface org.w3c.dom/WindowEventHandlers { // org.w3c.dom/WindowEventH
         abstract fun <get-onlanguagechange>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onlanguagechange.<get-onlanguagechange>|<get-onlanguagechange>(){}[0]
         abstract fun <set-onlanguagechange>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onlanguagechange.<set-onlanguagechange>|<set-onlanguagechange>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     abstract var onmessage // org.w3c.dom/WindowEventHandlers.onmessage|{}onmessage[0]
-        abstract fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        abstract fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        abstract fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+        abstract fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
     abstract var onmessageerror // org.w3c.dom/WindowEventHandlers.onmessageerror|{}onmessageerror[0]
-        abstract fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
-        abstract fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        abstract fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+        abstract fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin/Any?>, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.Any?>,kotlin.Unit>?){}[0]
     abstract var onoffline // org.w3c.dom/WindowEventHandlers.onoffline|{}onoffline[0]
         abstract fun <get-onoffline>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onoffline.<get-onoffline>|<get-onoffline>(){}[0]
         abstract fun <set-onoffline>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onoffline.<set-onoffline>|<set-onoffline>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
@@ -27451,6 +27436,29 @@ abstract interface org.w3c.workers/UnionClientOrMessagePortOrServiceWorker // or
 // Targets: [js]
 abstract interface org.w3c.xhr/XMLHttpRequestResponseType { // org.w3c.xhr/XMLHttpRequestResponseType|null[0]
     final object Companion // org.w3c.xhr/XMLHttpRequestResponseType.Companion|null[0]
+}
+
+// Targets: [js]
+abstract class <#A: out kotlin/Any?> org.w3c.indexeddb/IDBRequest : org.w3c.dom/EventTarget { // org.w3c.indexeddb/IDBRequest|null[0]
+    constructor <init>() // org.w3c.indexeddb/IDBRequest.<init>|<init>(){}[0]
+
+    open val error // org.w3c.indexeddb/IDBRequest.error|{}error[0]
+        open fun <get-error>(): org.w3c.dom/DOMException? // org.w3c.indexeddb/IDBRequest.error.<get-error>|<get-error>(){}[0]
+    open val readyState // org.w3c.indexeddb/IDBRequest.readyState|{}readyState[0]
+        open fun <get-readyState>(): org.w3c.indexeddb/IDBRequestReadyState // org.w3c.indexeddb/IDBRequest.readyState.<get-readyState>|<get-readyState>(){}[0]
+    open val result // org.w3c.indexeddb/IDBRequest.result|{}result[0]
+        open fun <get-result>(): #A // org.w3c.indexeddb/IDBRequest.result.<get-result>|<get-result>(){}[0]
+    open val source // org.w3c.indexeddb/IDBRequest.source|{}source[0]
+        open fun <get-source>(): org.w3c.indexeddb/UnionIDBCursorOrIDBIndexOrIDBObjectStore? // org.w3c.indexeddb/IDBRequest.source.<get-source>|<get-source>(){}[0]
+    open val transaction // org.w3c.indexeddb/IDBRequest.transaction|{}transaction[0]
+        open fun <get-transaction>(): org.w3c.indexeddb/IDBTransaction? // org.w3c.indexeddb/IDBRequest.transaction.<get-transaction>|<get-transaction>(){}[0]
+
+    open var onerror // org.w3c.indexeddb/IDBRequest.onerror|{}onerror[0]
+        open fun <get-onerror>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.indexeddb/IDBRequest.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <set-onerror>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.indexeddb/IDBRequest.onerror.<set-onerror>|<set-onerror>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
+    open var onsuccess // org.w3c.indexeddb/IDBRequest.onsuccess|{}onsuccess[0]
+        open fun <get-onsuccess>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.indexeddb/IDBRequest.onsuccess.<get-onsuccess>|<get-onsuccess>(){}[0]
+        open fun <set-onsuccess>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.indexeddb/IDBRequest.onsuccess.<set-onsuccess>|<set-onsuccess>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
 }
 
 // Targets: [js]
@@ -29205,6 +29213,56 @@ abstract class org.w3c.workers/NavigationPreloadManager { // org.w3c.workers/Nav
 }
 
 // Targets: [js]
+open class <#A: out kotlin/Any?> org.w3c.dom/CustomEvent : org.w3c.dom/Event { // org.w3c.dom/CustomEvent|null[0]
+    constructor <init>(kotlin/String, org.w3c.dom/CustomEventInit<#A> = ...) // org.w3c.dom/CustomEvent.<init>|<init>(kotlin.String;org.w3c.dom.CustomEventInit<1:0>){}[0]
+
+    open val detail // org.w3c.dom/CustomEvent.detail|{}detail[0]
+        open fun <get-detail>(): #A // org.w3c.dom/CustomEvent.detail.<get-detail>|<get-detail>(){}[0]
+
+    open fun initCustomEvent(kotlin/String, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Any? = ...) // org.w3c.dom/CustomEvent.initCustomEvent|initCustomEvent(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Any?){}[0]
+
+    final object Companion { // org.w3c.dom/CustomEvent.Companion|null[0]
+        final val AT_TARGET // org.w3c.dom/CustomEvent.Companion.AT_TARGET|{}AT_TARGET[0]
+            final fun <get-AT_TARGET>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.AT_TARGET.<get-AT_TARGET>|<get-AT_TARGET>(){}[0]
+        final val BUBBLING_PHASE // org.w3c.dom/CustomEvent.Companion.BUBBLING_PHASE|{}BUBBLING_PHASE[0]
+            final fun <get-BUBBLING_PHASE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.BUBBLING_PHASE.<get-BUBBLING_PHASE>|<get-BUBBLING_PHASE>(){}[0]
+        final val CAPTURING_PHASE // org.w3c.dom/CustomEvent.Companion.CAPTURING_PHASE|{}CAPTURING_PHASE[0]
+            final fun <get-CAPTURING_PHASE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.CAPTURING_PHASE.<get-CAPTURING_PHASE>|<get-CAPTURING_PHASE>(){}[0]
+        final val NONE // org.w3c.dom/CustomEvent.Companion.NONE|{}NONE[0]
+            final fun <get-NONE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
+    }
+}
+
+// Targets: [js]
+open class <#A: out kotlin/Any?> org.w3c.dom/MessageEvent : org.w3c.dom/Event { // org.w3c.dom/MessageEvent|null[0]
+    constructor <init>(kotlin/String, org.w3c.dom/MessageEventInit<#A> = ...) // org.w3c.dom/MessageEvent.<init>|<init>(kotlin.String;org.w3c.dom.MessageEventInit<1:0>){}[0]
+
+    open val data // org.w3c.dom/MessageEvent.data|{}data[0]
+        open fun <get-data>(): #A // org.w3c.dom/MessageEvent.data.<get-data>|<get-data>(){}[0]
+    open val lastEventId // org.w3c.dom/MessageEvent.lastEventId|{}lastEventId[0]
+        open fun <get-lastEventId>(): kotlin/String // org.w3c.dom/MessageEvent.lastEventId.<get-lastEventId>|<get-lastEventId>(){}[0]
+    open val origin // org.w3c.dom/MessageEvent.origin|{}origin[0]
+        open fun <get-origin>(): kotlin/String // org.w3c.dom/MessageEvent.origin.<get-origin>|<get-origin>(){}[0]
+    open val ports // org.w3c.dom/MessageEvent.ports|{}ports[0]
+        open fun <get-ports>(): kotlin/Array<org.w3c.dom/MessagePort> // org.w3c.dom/MessageEvent.ports.<get-ports>|<get-ports>(){}[0]
+    open val source // org.w3c.dom/MessageEvent.source|{}source[0]
+        open fun <get-source>(): org.w3c.dom/MessageEventSource? // org.w3c.dom/MessageEvent.source.<get-source>|<get-source>(){}[0]
+
+    open fun initMessageEvent(kotlin/String, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Any? = ..., kotlin/String = ..., kotlin/String = ..., org.w3c.dom/MessageEventSource? = ..., kotlin/Array<org.w3c.dom/MessagePort> = ...) // org.w3c.dom/MessageEvent.initMessageEvent|initMessageEvent(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Any?;kotlin.String;kotlin.String;org.w3c.dom.MessageEventSource?;kotlin.Array<org.w3c.dom.MessagePort>){}[0]
+
+    final object Companion { // org.w3c.dom/MessageEvent.Companion|null[0]
+        final val AT_TARGET // org.w3c.dom/MessageEvent.Companion.AT_TARGET|{}AT_TARGET[0]
+            final fun <get-AT_TARGET>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.AT_TARGET.<get-AT_TARGET>|<get-AT_TARGET>(){}[0]
+        final val BUBBLING_PHASE // org.w3c.dom/MessageEvent.Companion.BUBBLING_PHASE|{}BUBBLING_PHASE[0]
+            final fun <get-BUBBLING_PHASE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.BUBBLING_PHASE.<get-BUBBLING_PHASE>|<get-BUBBLING_PHASE>(){}[0]
+        final val CAPTURING_PHASE // org.w3c.dom/MessageEvent.Companion.CAPTURING_PHASE|{}CAPTURING_PHASE[0]
+            final fun <get-CAPTURING_PHASE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.CAPTURING_PHASE.<get-CAPTURING_PHASE>|<get-CAPTURING_PHASE>(){}[0]
+        final val NONE // org.w3c.dom/MessageEvent.Companion.NONE|{}NONE[0]
+            final fun <get-NONE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
+    }
+}
+
+// Targets: [js]
 open class kotlinx.browser.typedarrays/ArrayBuffer : kotlinx.browser.typedarrays/BufferDataSource { // kotlinx.browser.typedarrays/ArrayBuffer|null[0]
     constructor <init>(kotlin/Int) // kotlinx.browser.typedarrays/ArrayBuffer.<init>|<init>(kotlin.Int){}[0]
 
@@ -30268,6 +30326,12 @@ final fun (org.w3c.dom/Window).org.w3c.dom/get(kotlin/String): kotlin/Any? // or
 final fun <#A: kotlin/Any?> (org.w3c.dom/ItemArrayLike<#A>).org.w3c.dom/asList(): kotlin.collections/List<#A> // org.w3c.dom/asList|asList@org.w3c.dom.ItemArrayLike<0:0>(){0§<kotlin.Any?>}[0]
 
 // Targets: [js]
+final fun <#A: kotlin/Any?> org.w3c.dom/CustomEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., #A? = ...): org.w3c.dom/CustomEventInit<#A> // org.w3c.dom/CustomEventInit|CustomEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;0:0?){0§<kotlin.Any?>}[0]
+
+// Targets: [js]
+final fun <#A: kotlin/Any?> org.w3c.dom/MessageEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., #A? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.dom/MessageEventSource? = ..., kotlin/Array<org.w3c.dom/MessagePort>? = ...): org.w3c.dom/MessageEventInit<#A> // org.w3c.dom/MessageEventInit|MessageEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;0:0?;kotlin.String?;kotlin.String?;org.w3c.dom.MessageEventSource?;kotlin.Array<org.w3c.dom.MessagePort>?){0§<kotlin.Any?>}[0]
+
+// Targets: [js]
 final fun kotlinx.browser.typedarrays/Float32Array(kotlin/Array<kotlin/Float>): kotlinx.browser.typedarrays/Float32Array // kotlinx.browser.typedarrays/Float32Array|Float32Array(kotlin.Array<kotlin.Float>){}[0]
 
 // Targets: [js]
@@ -30343,16 +30407,10 @@ final fun org.w3c.dom.pointerevents/PointerEventInit(kotlin/Boolean? = ..., kotl
 final fun org.w3c.dom/CaretPositionFromPointOptions(kotlin/Array<org.w3c.dom/ShadowRoot>? = ...): org.w3c.dom/CaretPositionFromPointOptions // org.w3c.dom/CaretPositionFromPointOptions|CaretPositionFromPointOptions(kotlin.Array<org.w3c.dom.ShadowRoot>?){}[0]
 
 // Targets: [js]
-final fun org.w3c.dom/CustomEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Any? = ...): org.w3c.dom/CustomEventInit // org.w3c.dom/CustomEventInit|CustomEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Any?){}[0]
-
-// Targets: [js]
 final fun org.w3c.dom/ErrorEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/Any? = ...): org.w3c.dom/ErrorEventInit // org.w3c.dom/ErrorEventInit|ErrorEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.String?;kotlin.String?;kotlin.Int?;kotlin.Int?;kotlin.Any?){}[0]
 
 // Targets: [js]
 final fun org.w3c.dom/GetHTMLOptions(kotlin/Boolean? = ..., kotlin/Array<org.w3c.dom/ShadowRoot>? = ...): org.w3c.dom/GetHTMLOptions // org.w3c.dom/GetHTMLOptions|GetHTMLOptions(kotlin.Boolean?;kotlin.Array<org.w3c.dom.ShadowRoot>?){}[0]
-
-// Targets: [js]
-final fun org.w3c.dom/MessageEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Any? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.dom/MessageEventSource? = ..., kotlin/Array<org.w3c.dom/MessagePort>? = ...): org.w3c.dom/MessageEventInit // org.w3c.dom/MessageEventInit|MessageEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Any?;kotlin.String?;kotlin.String?;org.w3c.dom.MessageEventSource?;kotlin.Array<org.w3c.dom.MessagePort>?){}[0]
 
 // Targets: [js]
 final fun org.w3c.dom/MutationObserverInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Array<kotlin/String>? = ...): org.w3c.dom/MutationObserverInit // org.w3c.dom/MutationObserverInit|MutationObserverInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Array<kotlin.String>?){}[0]
@@ -30548,6 +30606,32 @@ final inline fun (kotlinx.browser.typedarrays/Uint8Array).kotlinx.browser.typeda
 
 // Targets: [js]
 final inline fun (kotlinx.browser.typedarrays/Uint8ClampedArray).kotlinx.browser.typedarrays/toUByteArray(): kotlin/UByteArray // kotlinx.browser.typedarrays/toUByteArray|toUByteArray@kotlinx.browser.typedarrays.Uint8ClampedArray(){}[0]
+
+// Targets: [wasmJs]
+abstract interface <#A: kotlin.js/JsAny?> org.w3c.dom/CustomEventInit : org.w3c.dom/EventInit { // org.w3c.dom/CustomEventInit|null[0]
+    abstract var detail // org.w3c.dom/CustomEventInit.detail|{}detail[0]
+        abstract fun <get-detail>(): #A? // org.w3c.dom/CustomEventInit.detail.<get-detail>|<get-detail>(){}[0]
+        abstract fun <set-detail>(#A?) // org.w3c.dom/CustomEventInit.detail.<set-detail>|<set-detail>(1:0?){}[0]
+}
+
+// Targets: [wasmJs]
+abstract interface <#A: kotlin.js/JsAny?> org.w3c.dom/MessageEventInit : org.w3c.dom/EventInit { // org.w3c.dom/MessageEventInit|null[0]
+    abstract var data // org.w3c.dom/MessageEventInit.data|{}data[0]
+        abstract fun <get-data>(): #A? // org.w3c.dom/MessageEventInit.data.<get-data>|<get-data>(){}[0]
+        abstract fun <set-data>(#A?) // org.w3c.dom/MessageEventInit.data.<set-data>|<set-data>(1:0?){}[0]
+    abstract var lastEventId // org.w3c.dom/MessageEventInit.lastEventId|{}lastEventId[0]
+        abstract fun <get-lastEventId>(): kotlin/String? // org.w3c.dom/MessageEventInit.lastEventId.<get-lastEventId>|<get-lastEventId>(){}[0]
+        abstract fun <set-lastEventId>(kotlin/String?) // org.w3c.dom/MessageEventInit.lastEventId.<set-lastEventId>|<set-lastEventId>(kotlin.String?){}[0]
+    abstract var origin // org.w3c.dom/MessageEventInit.origin|{}origin[0]
+        abstract fun <get-origin>(): kotlin/String? // org.w3c.dom/MessageEventInit.origin.<get-origin>|<get-origin>(){}[0]
+        abstract fun <set-origin>(kotlin/String?) // org.w3c.dom/MessageEventInit.origin.<set-origin>|<set-origin>(kotlin.String?){}[0]
+    abstract var ports // org.w3c.dom/MessageEventInit.ports|{}ports[0]
+        abstract fun <get-ports>(): kotlin.js/JsArray<org.w3c.dom/MessagePort>? // org.w3c.dom/MessageEventInit.ports.<get-ports>|<get-ports>(){}[0]
+        abstract fun <set-ports>(kotlin.js/JsArray<org.w3c.dom/MessagePort>?) // org.w3c.dom/MessageEventInit.ports.<set-ports>|<set-ports>(kotlin.js.JsArray<org.w3c.dom.MessagePort>?){}[0]
+    abstract var source // org.w3c.dom/MessageEventInit.source|{}source[0]
+        abstract fun <get-source>(): org.w3c.dom/MessageEventSource? // org.w3c.dom/MessageEventInit.source.<get-source>|<get-source>(){}[0]
+        abstract fun <set-source>(org.w3c.dom/MessageEventSource?) // org.w3c.dom/MessageEventInit.source.<set-source>|<set-source>(org.w3c.dom.MessageEventSource?){}[0]
+}
 
 // Targets: [wasmJs]
 abstract interface <#A: kotlinx.browser.typedarrays/TypedArray<#A>> kotlinx.browser.typedarrays/TypedArray : kotlin.js/JsAny, kotlinx.browser.typedarrays/ArrayBufferView { // kotlinx.browser.typedarrays/TypedArray|null[0]
@@ -32895,11 +32979,11 @@ abstract interface org.w3c.dom/MessageEventSource : kotlin.js/JsAny // org.w3c.d
 // Targets: [wasmJs]
 abstract interface org.w3c.dom/MessageEventTarget : kotlin.js/JsAny { // org.w3c.dom/MessageEventTarget|null[0]
     abstract var onmessage // org.w3c.dom/MessageEventTarget.onmessage|{}onmessage[0]
-        abstract fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/MessageEventTarget.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        abstract fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/MessageEventTarget.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        abstract fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/MessageEventTarget.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+        abstract fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/MessageEventTarget.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
     abstract var onmessageerror // org.w3c.dom/MessageEventTarget.onmessageerror|{}onmessageerror[0]
-        abstract fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/MessageEventTarget.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
-        abstract fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/MessageEventTarget.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        abstract fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/MessageEventTarget.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+        abstract fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/MessageEventTarget.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
 }
 
 // Targets: [wasmJs]
@@ -33486,11 +33570,11 @@ abstract interface org.w3c.dom/WindowEventHandlers : kotlin.js/JsAny { // org.w3
         abstract fun <get-onlanguagechange>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onlanguagechange.<get-onlanguagechange>|<get-onlanguagechange>(){}[0]
         abstract fun <set-onlanguagechange>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onlanguagechange.<set-onlanguagechange>|<set-onlanguagechange>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
     abstract var onmessage // org.w3c.dom/WindowEventHandlers.onmessage|{}onmessage[0]
-        abstract fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
-        abstract fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        abstract fun <get-onmessage>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onmessage.<get-onmessage>|<get-onmessage>(){}[0]
+        abstract fun <set-onmessage>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onmessage.<set-onmessage>|<set-onmessage>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
     abstract var onmessageerror // org.w3c.dom/WindowEventHandlers.onmessageerror|{}onmessageerror[0]
-        abstract fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
-        abstract fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent,kotlin.Unit>?){}[0]
+        abstract fun <get-onmessageerror>(): kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onmessageerror.<get-onmessageerror>|<get-onmessageerror>(){}[0]
+        abstract fun <set-onmessageerror>(kotlin/Function1<org.w3c.dom/MessageEvent<kotlin.js/JsAny?>, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onmessageerror.<set-onmessageerror>|<set-onmessageerror>(kotlin.Function1<org.w3c.dom.MessageEvent<kotlin.js.JsAny?>,kotlin.Unit>?){}[0]
     abstract var onoffline // org.w3c.dom/WindowEventHandlers.onoffline|{}onoffline[0]
         abstract fun <get-onoffline>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.dom/WindowEventHandlers.onoffline.<get-onoffline>|<get-onoffline>(){}[0]
         abstract fun <set-onoffline>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.dom/WindowEventHandlers.onoffline.<set-onoffline>|<set-onoffline>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
@@ -34689,6 +34773,29 @@ abstract interface org.w3c.workers/UnionClientOrMessagePortOrServiceWorker : kot
 // Targets: [wasmJs]
 abstract interface org.w3c.xhr/XMLHttpRequestResponseType : kotlin.js/JsAny { // org.w3c.xhr/XMLHttpRequestResponseType|null[0]
     final object Companion // org.w3c.xhr/XMLHttpRequestResponseType.Companion|null[0]
+}
+
+// Targets: [wasmJs]
+abstract class <#A: out kotlin.js/JsAny?> org.w3c.indexeddb/IDBRequest : org.w3c.dom/EventTarget { // org.w3c.indexeddb/IDBRequest|null[0]
+    constructor <init>() // org.w3c.indexeddb/IDBRequest.<init>|<init>(){}[0]
+
+    open val error // org.w3c.indexeddb/IDBRequest.error|{}error[0]
+        open fun <get-error>(): org.w3c.dom/DOMException? // org.w3c.indexeddb/IDBRequest.error.<get-error>|<get-error>(){}[0]
+    open val readyState // org.w3c.indexeddb/IDBRequest.readyState|{}readyState[0]
+        open fun <get-readyState>(): org.w3c.indexeddb/IDBRequestReadyState // org.w3c.indexeddb/IDBRequest.readyState.<get-readyState>|<get-readyState>(){}[0]
+    open val result // org.w3c.indexeddb/IDBRequest.result|{}result[0]
+        open fun <get-result>(): #A // org.w3c.indexeddb/IDBRequest.result.<get-result>|<get-result>(){}[0]
+    open val source // org.w3c.indexeddb/IDBRequest.source|{}source[0]
+        open fun <get-source>(): org.w3c.indexeddb/UnionIDBCursorOrIDBIndexOrIDBObjectStore? // org.w3c.indexeddb/IDBRequest.source.<get-source>|<get-source>(){}[0]
+    open val transaction // org.w3c.indexeddb/IDBRequest.transaction|{}transaction[0]
+        open fun <get-transaction>(): org.w3c.indexeddb/IDBTransaction? // org.w3c.indexeddb/IDBRequest.transaction.<get-transaction>|<get-transaction>(){}[0]
+
+    open var onerror // org.w3c.indexeddb/IDBRequest.onerror|{}onerror[0]
+        open fun <get-onerror>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.indexeddb/IDBRequest.onerror.<get-onerror>|<get-onerror>(){}[0]
+        open fun <set-onerror>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.indexeddb/IDBRequest.onerror.<set-onerror>|<set-onerror>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
+    open var onsuccess // org.w3c.indexeddb/IDBRequest.onsuccess|{}onsuccess[0]
+        open fun <get-onsuccess>(): kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>? // org.w3c.indexeddb/IDBRequest.onsuccess.<get-onsuccess>|<get-onsuccess>(){}[0]
+        open fun <set-onsuccess>(kotlin/Function1<org.w3c.dom/Event, kotlin/Unit>?) // org.w3c.indexeddb/IDBRequest.onsuccess.<set-onsuccess>|<set-onsuccess>(kotlin.Function1<org.w3c.dom.Event,kotlin.Unit>?){}[0]
 }
 
 // Targets: [wasmJs]
@@ -36443,6 +36550,56 @@ abstract class org.w3c.workers/NavigationPreloadManager : kotlin.js/JsAny { // o
 }
 
 // Targets: [wasmJs]
+open class <#A: out kotlin.js/JsAny?> org.w3c.dom/CustomEvent : org.w3c.dom/Event { // org.w3c.dom/CustomEvent|null[0]
+    constructor <init>(kotlin/String, org.w3c.dom/CustomEventInit<#A> = ...) // org.w3c.dom/CustomEvent.<init>|<init>(kotlin.String;org.w3c.dom.CustomEventInit<1:0>){}[0]
+
+    open val detail // org.w3c.dom/CustomEvent.detail|{}detail[0]
+        open fun <get-detail>(): #A // org.w3c.dom/CustomEvent.detail.<get-detail>|<get-detail>(){}[0]
+
+    open fun initCustomEvent(kotlin/String, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin.js/JsAny? = ...) // org.w3c.dom/CustomEvent.initCustomEvent|initCustomEvent(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.js.JsAny?){}[0]
+
+    final object Companion { // org.w3c.dom/CustomEvent.Companion|null[0]
+        final val AT_TARGET // org.w3c.dom/CustomEvent.Companion.AT_TARGET|{}AT_TARGET[0]
+            final fun <get-AT_TARGET>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.AT_TARGET.<get-AT_TARGET>|<get-AT_TARGET>(){}[0]
+        final val BUBBLING_PHASE // org.w3c.dom/CustomEvent.Companion.BUBBLING_PHASE|{}BUBBLING_PHASE[0]
+            final fun <get-BUBBLING_PHASE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.BUBBLING_PHASE.<get-BUBBLING_PHASE>|<get-BUBBLING_PHASE>(){}[0]
+        final val CAPTURING_PHASE // org.w3c.dom/CustomEvent.Companion.CAPTURING_PHASE|{}CAPTURING_PHASE[0]
+            final fun <get-CAPTURING_PHASE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.CAPTURING_PHASE.<get-CAPTURING_PHASE>|<get-CAPTURING_PHASE>(){}[0]
+        final val NONE // org.w3c.dom/CustomEvent.Companion.NONE|{}NONE[0]
+            final fun <get-NONE>(): kotlin/Short // org.w3c.dom/CustomEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
+    }
+}
+
+// Targets: [wasmJs]
+open class <#A: out kotlin.js/JsAny?> org.w3c.dom/MessageEvent : org.w3c.dom/Event { // org.w3c.dom/MessageEvent|null[0]
+    constructor <init>(kotlin/String, org.w3c.dom/MessageEventInit<#A> = ...) // org.w3c.dom/MessageEvent.<init>|<init>(kotlin.String;org.w3c.dom.MessageEventInit<1:0>){}[0]
+
+    open val data // org.w3c.dom/MessageEvent.data|{}data[0]
+        open fun <get-data>(): #A // org.w3c.dom/MessageEvent.data.<get-data>|<get-data>(){}[0]
+    open val lastEventId // org.w3c.dom/MessageEvent.lastEventId|{}lastEventId[0]
+        open fun <get-lastEventId>(): kotlin/String // org.w3c.dom/MessageEvent.lastEventId.<get-lastEventId>|<get-lastEventId>(){}[0]
+    open val origin // org.w3c.dom/MessageEvent.origin|{}origin[0]
+        open fun <get-origin>(): kotlin/String // org.w3c.dom/MessageEvent.origin.<get-origin>|<get-origin>(){}[0]
+    open val ports // org.w3c.dom/MessageEvent.ports|{}ports[0]
+        open fun <get-ports>(): kotlin.js/JsArray<org.w3c.dom/MessagePort> // org.w3c.dom/MessageEvent.ports.<get-ports>|<get-ports>(){}[0]
+    open val source // org.w3c.dom/MessageEvent.source|{}source[0]
+        open fun <get-source>(): org.w3c.dom/MessageEventSource? // org.w3c.dom/MessageEvent.source.<get-source>|<get-source>(){}[0]
+
+    open fun initMessageEvent(kotlin/String, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin.js/JsAny? = ..., kotlin/String = ..., kotlin/String = ..., org.w3c.dom/MessageEventSource? = ..., kotlin.js/JsArray<org.w3c.dom/MessagePort> = ...) // org.w3c.dom/MessageEvent.initMessageEvent|initMessageEvent(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.js.JsAny?;kotlin.String;kotlin.String;org.w3c.dom.MessageEventSource?;kotlin.js.JsArray<org.w3c.dom.MessagePort>){}[0]
+
+    final object Companion { // org.w3c.dom/MessageEvent.Companion|null[0]
+        final val AT_TARGET // org.w3c.dom/MessageEvent.Companion.AT_TARGET|{}AT_TARGET[0]
+            final fun <get-AT_TARGET>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.AT_TARGET.<get-AT_TARGET>|<get-AT_TARGET>(){}[0]
+        final val BUBBLING_PHASE // org.w3c.dom/MessageEvent.Companion.BUBBLING_PHASE|{}BUBBLING_PHASE[0]
+            final fun <get-BUBBLING_PHASE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.BUBBLING_PHASE.<get-BUBBLING_PHASE>|<get-BUBBLING_PHASE>(){}[0]
+        final val CAPTURING_PHASE // org.w3c.dom/MessageEvent.Companion.CAPTURING_PHASE|{}CAPTURING_PHASE[0]
+            final fun <get-CAPTURING_PHASE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.CAPTURING_PHASE.<get-CAPTURING_PHASE>|<get-CAPTURING_PHASE>(){}[0]
+        final val NONE // org.w3c.dom/MessageEvent.Companion.NONE|{}NONE[0]
+            final fun <get-NONE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
+    }
+}
+
+// Targets: [wasmJs]
 open class kotlinx.browser.typedarrays/ArrayBuffer : kotlin.js/JsAny, kotlinx.browser.typedarrays/BufferDataSource { // kotlinx.browser.typedarrays/ArrayBuffer|null[0]
     constructor <init>(kotlin/Int) // kotlinx.browser.typedarrays/ArrayBuffer.<init>|<init>(kotlin.Int){}[0]
 
@@ -37548,6 +37705,12 @@ final fun (org.w3c.dom/Window).org.w3c.dom/get(kotlin/String): kotlin.js/JsAny? 
 final fun <#A: kotlin.js/JsAny?> (org.w3c.dom/ItemArrayLike<#A>).org.w3c.dom/asList(): kotlin.collections/List<#A> // org.w3c.dom/asList|asList@org.w3c.dom.ItemArrayLike<0:0>(){0§<kotlin.js.JsAny?>}[0]
 
 // Targets: [wasmJs]
+final fun <#A: kotlin.js/JsAny?> org.w3c.dom/CustomEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., #A? = ...): org.w3c.dom/CustomEventInit<#A> // org.w3c.dom/CustomEventInit|CustomEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;0:0?){0§<kotlin.js.JsAny?>}[0]
+
+// Targets: [wasmJs]
+final fun <#A: kotlin.js/JsAny?> org.w3c.dom/MessageEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., #A? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.dom/MessageEventSource? = ..., kotlin.js/JsArray<org.w3c.dom/MessagePort>? = ...): org.w3c.dom/MessageEventInit<#A> // org.w3c.dom/MessageEventInit|MessageEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;0:0?;kotlin.String?;kotlin.String?;org.w3c.dom.MessageEventSource?;kotlin.js.JsArray<org.w3c.dom.MessagePort>?){0§<kotlin.js.JsAny?>}[0]
+
+// Targets: [wasmJs]
 final fun org.w3c.animations/BasePropertyIndexedKeyframe(kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ...): org.w3c.animations/BasePropertyIndexedKeyframe // org.w3c.animations/BasePropertyIndexedKeyframe|BasePropertyIndexedKeyframe(kotlin.js.JsAny?;kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
 
 // Targets: [wasmJs]
@@ -37611,16 +37774,10 @@ final fun org.w3c.dom.pointerevents/PointerEventInit(kotlin/Boolean? = ..., kotl
 final fun org.w3c.dom/CaretPositionFromPointOptions(kotlin.js/JsArray<org.w3c.dom/ShadowRoot>? = ...): org.w3c.dom/CaretPositionFromPointOptions // org.w3c.dom/CaretPositionFromPointOptions|CaretPositionFromPointOptions(kotlin.js.JsArray<org.w3c.dom.ShadowRoot>?){}[0]
 
 // Targets: [wasmJs]
-final fun org.w3c.dom/CustomEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.js/JsAny? = ...): org.w3c.dom/CustomEventInit // org.w3c.dom/CustomEventInit|CustomEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.js.JsAny?){}[0]
-
-// Targets: [wasmJs]
 final fun org.w3c.dom/ErrorEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.js/JsAny? = ...): org.w3c.dom/ErrorEventInit // org.w3c.dom/ErrorEventInit|ErrorEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.String?;kotlin.String?;kotlin.Int?;kotlin.Int?;kotlin.js.JsAny?){}[0]
 
 // Targets: [wasmJs]
 final fun org.w3c.dom/GetHTMLOptions(kotlin/Boolean? = ..., kotlin.js/JsArray<org.w3c.dom/ShadowRoot>? = ...): org.w3c.dom/GetHTMLOptions // org.w3c.dom/GetHTMLOptions|GetHTMLOptions(kotlin.Boolean?;kotlin.js.JsArray<org.w3c.dom.ShadowRoot>?){}[0]
-
-// Targets: [wasmJs]
-final fun org.w3c.dom/MessageEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.js/JsAny? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.dom/MessageEventSource? = ..., kotlin.js/JsArray<org.w3c.dom/MessagePort>? = ...): org.w3c.dom/MessageEventInit // org.w3c.dom/MessageEventInit|MessageEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.js.JsAny?;kotlin.String?;kotlin.String?;org.w3c.dom.MessageEventSource?;kotlin.js.JsArray<org.w3c.dom.MessagePort>?){}[0]
 
 // Targets: [wasmJs]
 final fun org.w3c.dom/MutationObserverInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.js/JsArray<kotlin.js/JsString>? = ...): org.w3c.dom/MutationObserverInit // org.w3c.dom/MutationObserverInit|MutationObserverInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.js.JsArray<kotlin.js.JsString>?){}[0]

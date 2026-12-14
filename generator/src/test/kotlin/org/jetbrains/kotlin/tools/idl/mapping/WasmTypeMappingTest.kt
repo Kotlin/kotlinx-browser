@@ -36,6 +36,22 @@ class WasmTypeMappingTest {
     }
 
     @Test
+    fun genericDefinitionsKeepTheirTypeArguments() {
+        assertEquals(
+            KotlinType.Reference(
+                "IDBRequest",
+                nullable = true,
+                typeArguments = listOf(named("kotlin.js.JsNumber")),
+            ),
+            value(IdlGenericType("IDBRequest", listOf(t("unsigned long")), nullable = true)),
+        )
+        assertEquals(KotlinType.TypeParameter("T", nullable = true), value(t("T", nullable = true)))
+        assertFailsWith<UnmappableTypeException> {
+            value(IdlGenericType("IDBRequest", listOf(t("any"), t("any"))))
+        }
+    }
+
+    @Test
     fun aNamedUnionIsAReferenceInAnyPosition() {
         val source = IdlUnionType(listOf(t("HTMLImageElement"), t("HTMLCanvasElement")))
         val name = { u: IdlUnionType -> if (u == source) "CanvasImageSource" else null }
@@ -149,7 +165,8 @@ class WasmTypeMappingTest {
 
     private fun KotlinType.allNamed(): List<KotlinType.Named> = when (this) {
         is KotlinType.Named -> listOf(this) + typeArguments.flatMap { it.allNamed() }
-        is KotlinType.Reference -> emptyList()
+        is KotlinType.Reference -> typeArguments.flatMap { it.allNamed() }
         is KotlinType.Union -> alternatives.flatMap { it.allNamed() }
+        is KotlinType.TypeParameter -> emptyList()
     }
 }

@@ -333,7 +333,7 @@ public abstract external class ServiceWorkerContainer : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onmessage: ((MessageEvent) -> Unit)?
+    public open var onmessage: ((MessageEvent<JsAny?>) -> Unit)?
 
     /**
      * The messageerror event is fired to the ServiceWorkerContainer when an incoming message sent to the associated
@@ -343,7 +343,7 @@ public abstract external class ServiceWorkerContainer : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open var onmessageerror: ((MessageEvent) -> Unit)?
+    public open var onmessageerror: ((MessageEvent<JsAny?>) -> Unit)?
 }
 
 public external interface RegistrationOptions : JsAny {
