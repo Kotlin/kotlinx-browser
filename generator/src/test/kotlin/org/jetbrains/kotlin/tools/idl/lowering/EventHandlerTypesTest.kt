@@ -19,7 +19,22 @@ import org.jetbrains.kotlin.tools.idl.lowering.Idl.t
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.union
 import kotlin.test.*
 
+/** The narrowed event type of [owner]`.`[attribute] in [ir], by names, for assertions. */
+internal fun EventHandlerTypes.at(ir: IdlIR, owner: String, attribute: String): String? {
+    val o = ir.definitions.filterIsInstance<IdlInterface>().single { it.name == owner }
+    return this[o, o.members.filterIsInstance<IdlAttribute>().single { it.name == attribute }]?.name
+}
+
 class EventHandlerTypesTest {
+    /** [EventHandlerTypes] of a small IR, read by names. */
+    private class Narrowed(private val ir: IdlIR, private val types: EventHandlerTypes) {
+        operator fun get(owner: String, attribute: String): String? = types.at(ir, owner, attribute)
+
+        fun of(owner: String): Map<String, String> =
+            types.of(ir.definitions.filterIsInstance<IdlInterface>().single { it.name == owner })
+                .entries.associate { it.key.name to it.value.name }
+    }
+
 
     private val handler = IdlCallback("EventHandlerNonNull", t("any"), listOf(arg("event", t("Event"))), emptyList())
     private val onError = IdlCallback("OnErrorEventHandlerNonNull", t("any"), listOf(arg("event", union(t("Event"), t("DOMString")))), emptyList())
@@ -42,8 +57,9 @@ class EventHandlerTypesTest {
     private fun ev(type: String, eventInterface: String, vararg targets: String, bubblingPath: List<String> = emptyList()) =
         WebrefEvent(type, eventInterface, targets.map { WebrefEventTarget(it, bubblingPath) })
 
-    private fun events(vararg definitions: IdlDefinition, events: List<WebrefEvent>): EventHandlerTypes {
-        return EventHandlerTypes.of(ir(spec("s", handler, onError, *eventInterfaces.toTypedArray(), *definitions)), events)
+    private fun events(vararg definitions: IdlDefinition, events: List<WebrefEvent>): Narrowed {
+        val ir = ir(spec("s", handler, onError, *eventInterfaces.toTypedArray(), *definitions))
+        return Narrowed(ir, EventHandlerTypes.of(ir, events))
     }
 
     @Test
@@ -126,8 +142,8 @@ class EventHandlerTypesTest {
     }
 
     @Test
-    fun handlersWithoutEventDataAreListed() {
+    fun handlersWithoutEventDataStayEvent() {
         val e = events(iface("X", attr("onwebkitanimationend", h())), events = emptyList())
-        assertEquals(listOf("X" to "onwebkitanimationend"), e.withoutEventData)
+        assertNull(e["X", "onwebkitanimationend"])
     }
 }

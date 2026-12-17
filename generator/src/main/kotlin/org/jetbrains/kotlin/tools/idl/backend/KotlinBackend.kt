@@ -6,11 +6,13 @@
 package org.jetbrains.kotlin.tools.idl.backend
 
 import org.jetbrains.kotlin.generators.helpers.generatedFileHeader
+import org.jetbrains.kotlin.tools.idl.MemberRef
 import org.jetbrains.kotlin.tools.idl.SUPPORTED_DESPITE_BCD
 import org.jetbrains.kotlin.tools.idl.TypeParameter
 import org.jetbrains.kotlin.tools.idl.Variance
 import org.jetbrains.kotlin.tools.idl.frontend.WebDoc
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
+import org.jetbrains.kotlin.tools.idl.frontend.WebrefEvent
 import org.jetbrains.kotlin.tools.idl.ir.*
 import org.jetbrains.kotlin.tools.idl.lowering.*
 import org.jetbrains.kotlin.tools.idl.mapping.KotlinType
@@ -29,7 +31,12 @@ import org.jetbrains.kotlin.tools.idl.mapping.WasmTypeMapping
  * `open` from [LoweredIR.overrides]. `iterable`/`maplike`/`setlike` and deleters are not printed yet; each leaves a
  * `// not printed yet:` line, so the golden file shows what is missing.
  */
-class KotlinBackend(internal val lowered: LoweredIR, docs: WebDocs = WebDocs.EMPTY) {
+/** [events] is `@webref/events`, for the support of event handlers (see [WebSupport]). */
+class KotlinBackend(
+    internal val lowered: LoweredIR,
+    docs: WebDocs = WebDocs.EMPTY,
+    events: List<WebrefEvent> = emptyList(),
+) {
 
     /** The KDoc of the declarations: MDN summaries and links (see [DocLookup]). */
     internal val docs = DocLookup(docs, lowered.ir)
@@ -39,7 +46,7 @@ class KotlinBackend(internal val lowered: LoweredIR, docs: WebDocs = WebDocs.EMP
         docs,
         this@KotlinBackend.docs,
         lowered.ir,
-        lowered.eventHandlerTypes,
+        events,
         SUPPORTED_DESPITE_BCD
     )
 
@@ -162,9 +169,9 @@ private const val ITEM_ARRAY_LIKE = "ItemArrayLike"
 private val INDEXERS = setOf(IdlOperationSpecial.GETTER, IdlOperationSpecial.SETTER)
 
 /** Operations adding a listener, and the operation removing it: printed as extensions returning the removal. */
-internal val LISTENER_REGISTRATIONS = mapOf(
-    "EventTarget.addEventListener" to "removeEventListener",
-    "MediaQueryList.addListener" to "removeListener",
+internal val LISTENER_REGISTRATIONS: Map<MemberRef, String> = mapOf(
+    MemberRef("EventTarget", "addEventListener") to "removeEventListener",
+    MemberRef("MediaQueryList", "addListener") to "removeListener",
 )
 
 /**
@@ -174,7 +181,7 @@ internal val LISTENER_REGISTRATIONS = mapOf(
  *   engine exposes modifier keys as named properties (`touchEvent["Shift"]` is `undefined`). `UIEvent`-style
  *   `getModifierState` elsewhere is a regular operation.
  */
-internal val NOT_INDEXERS = setOf("TouchEvent.getModifierState")
+internal val NOT_INDEXERS: Set<MemberRef> = setOf(MemberRef("TouchEvent", "getModifierState"))
 
 /** `internal fun <T : JsAny> newJsObject(): T = js("({})")`, in `JsObjects.kt` next to [ITEM_ARRAY_LIKE]. */
 private const val NEW_JS_OBJECT = "newJsObject"
@@ -510,7 +517,7 @@ private class SpecFile(
     private fun printIndexers(i: IdlInterface) {
         val indexers = i.members
             .filterIsInstance<IdlOperation>()
-            .filter { it.special in INDEXERS && "${i.name}.${it.name}" !in NOT_INDEXERS }
+            .filter { it.special in INDEXERS && MemberRef(i.name, it.name.orEmpty()) !in NOT_INDEXERS }
             .distinctBy { memberKey(it.copy(name = null)) }
         // On a generic interface the extensions are generic too: `fun <T : Node> NodeList<T>.get(index: Int): T?`.
         val typeParameters = generics.typeParameters(i.name)
@@ -548,7 +555,7 @@ private class SpecFile(
      */
     private fun printListenerRegistrations(i: IdlInterface) {
         for (op in i.members.filterIsInstance<IdlOperation>()) {
-            val remove = LISTENER_REGISTRATIONS["${i.name}.${op.name}"] ?: continue
+            val remove = LISTENER_REGISTRATIONS[MemberRef(i.name, op.name ?: continue)] ?: continue
             val callback = op.arguments.single { callbackInterface(it.type) != null }
             val callbackInterface = callbackInterface(callback.type)!!
             check(op.arguments.none { it.optional || it.variadic } && op.arguments.none { it.name == "listener" }) {
@@ -695,7 +702,7 @@ private class SpecFile(
                     header(member.extAttrs)
                     line("$signature(${parameters(arguments, defaults, polarity = -1)})$returnType")
                     if (member.arguments.any { callbackInterface(it.type) != null } &&
-                        "${m.declaredIn}.${member.name}" !in LISTENER_REGISTRATIONS
+                        MemberRef(m.declaredIn, member.name) !in LISTENER_REGISTRATIONS
                     ) {
                         header(member.extAttrs)
                         line("$signature(${parameters(arguments, defaults, lambdas = true, polarity = -1)})$returnType")
@@ -766,7 +773,7 @@ private class SpecFile(
     }
 
     private fun attributeType(a: IdlAttribute, owner: String, declaredIn: String): String {
-        val eventType = kotlinBackend.lowered.eventHandlerTypes[declaredIn, a.name]
+        val eventType = kotlinBackend.lowered.eventHandlerTypes[kotlinBackend.definitions[declaredIn] as IdlInterface, a]
         val callback = (a.type as? IdlNamedType)?.let { kotlinBackend.definitions[it.name] as? IdlCallback }
         return if (eventType != null && callback != null) {
             functionType(callback, a.type.nullable, eventType)
@@ -938,11 +945,11 @@ private class SpecFile(
      * (`img.onerror` gets only the event). Event handler callbacks return `Unit` rather than `any`, as in the legacy API, so a Kotlin lambda
      * whose last expression is not a `JsAny?` can be assigned.
      */
-    private fun functionType(callback: IdlCallback, nullable: Boolean, eventType: String?): String {
+    private fun functionType(callback: IdlCallback, nullable: Boolean, eventType: IdlInterface?): String {
         val parameters = callback.arguments
             .mapIndexed { i, a ->
                 when {
-                    i == 0 && eventType != null -> type(KotlinType.Reference(eventType))
+                    i == 0 && eventType != null -> type(KotlinType.Reference(eventType.name))
                     // JS calls the callback: an optional argument it does not pass arrives as `undefined`.
                     a.optional -> type(map(a.type, TypePosition.VALUE).withNullable())
                     else -> type(map(a.type, TypePosition.VALUE))

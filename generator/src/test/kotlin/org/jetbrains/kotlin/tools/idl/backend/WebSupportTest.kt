@@ -12,7 +12,6 @@ import org.jetbrains.kotlin.tools.idl.frontend.WebrefEventTarget
 import org.jetbrains.kotlin.tools.idl.ir.IdlInterfaceKind
 import org.jetbrains.kotlin.tools.idl.ir.IdlNamedDefinition
 import org.jetbrains.kotlin.tools.idl.ir.IdlNamespace
-import org.jetbrains.kotlin.tools.idl.lowering.EventHandlerTypes
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.attr
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.const
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.iface
@@ -65,10 +64,7 @@ class WebSupportTest {
         ),
     )
 
-    private val events = EventHandlerTypes.of(
-        corpus,
-        listOf(WebrefEvent("play", "Event", listOf(WebrefEventTarget("HTMLMediaElement")))),
-    )
+    private val events = listOf(WebrefEvent("play", "Event", listOf(WebrefEventTarget("HTMLMediaElement"))))
 
     private fun support(exceptions: List<SupportedDespiteBcd> = emptyList(), webDocs: WebDocs = docs) =
         WebSupport(webDocs, DocLookup(webDocs, corpus), corpus, events, exceptions)
@@ -112,13 +108,13 @@ class WebSupportTest {
 
     @Test
     fun exceptionsKeepDeclarationsStableAndMustApply() {
-        val exceptions = listOf(SupportedDespiteBcd("Sanitizer", "r"), SupportedDespiteBcd("Element.chromeOnly", "r"))
+        val exceptions = listOf(SupportedDespiteBcd("Sanitizer", reason = "r"), SupportedDespiteBcd("Element", "chromeOnly", "r"))
         val s = support(exceptions)
         assertNull(s.ofDefinition(definition("Sanitizer")))
         assertNull(s.ofMember("Element", "Element", attr("chromeOnly")))
 
         val stale = assertFailsWith<IllegalStateException> {
-            support(listOf(SupportedDespiteBcd("Element", "r"), SupportedDespiteBcd("Element.shipped", "r")))
+            support(listOf(SupportedDespiteBcd("Element", reason = "r"), SupportedDespiteBcd("Element", "shipped", "r")))
         }
         assertEquals(
             "SUPPORTED_DESPITE_BCD entries that keep nothing from being marked (remove them): [Element, Element.shipped]",

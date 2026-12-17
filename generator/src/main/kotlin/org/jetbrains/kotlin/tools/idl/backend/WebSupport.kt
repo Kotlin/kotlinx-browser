@@ -5,11 +5,12 @@
 
 package org.jetbrains.kotlin.tools.idl.backend
 
+import org.jetbrains.kotlin.tools.idl.MemberRef
 import org.jetbrains.kotlin.tools.idl.SupportedDespiteBcd
 import org.jetbrains.kotlin.tools.idl.frontend.BcdEntry
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
 import org.jetbrains.kotlin.tools.idl.ir.*
-import org.jetbrains.kotlin.tools.idl.lowering.EventHandlerTypes
+import org.jetbrains.kotlin.tools.idl.frontend.WebrefEvent
 
 /** The browsers a declaration must ship in to be stable, by BCD key, with the names the KDoc uses. */
 internal val BROWSERS: Map<String, String> = mapOf("chrome" to "Chrome", "firefox" to "Firefox", "safari" to "Safari")
@@ -61,11 +62,15 @@ internal class WebSupport(
     private val docs: WebDocs,
     private val lookup: DocLookup,
     ir: IdlIR,
-    private val events: EventHandlerTypes,
+    events: List<WebrefEvent>,
     exceptions: List<SupportedDespiteBcd>,
 ) {
+    /** The `@webref/events` entries by event type (`play`), for event handlers BCD has no entry of their own for. */
+    private val eventsByType = events.groupBy { it.type }
+
     private val enabled = docs.hasSupportData
-    private val exempt = exceptions.map { it.name }.toSet()
+    private val exemptDefinitions = exceptions.filter { it.member == null }.map { it.owner }.toSet()
+    private val exemptMembers = exceptions.mapNotNull { e -> e.member?.let { MemberRef(e.owner, it) } }.toSet()
 
     /** Callback interfaces: their members are implemented by the user, not shipped by browsers. */
     private val callbackInterfaces = ir.definitions
@@ -81,15 +86,13 @@ internal class WebSupport(
                 .associateBy { it.name }
 
             val stale = exceptions.filter { e ->
-                val owner = e.name.substringBefore('.')
-                val memberName = e.name.substringAfter('.', "")
-                val definition = definitions[owner]
+                val definition = definitions[e.owner]
                 when {
                     definition == null -> true
-                    memberName.isEmpty() -> rawOfDefinition(owner) == null
+                    e.member == null -> rawOfDefinition(e.owner) == null
                     else -> membersOf(definition)
-                        .filter { nameOf(it) == memberName }
-                        .none { rawOfMember(owner, owner, it) != null }
+                        .filter { nameOf(it) == e.member }
+                        .none { rawOfMember(e.owner, e.owner, it) != null }
                 }
             }
 
@@ -101,7 +104,7 @@ internal class WebSupport(
 
     /** Whether [d] is marked: an interface (not a mixin or callback interface) or a namespace. */
     fun ofDefinition(d: IdlNamedDefinition): Experimental? = when {
-        !enabled || d.name in exempt -> null
+        !enabled || d.name in exemptDefinitions -> null
         d is IdlInterface && d.kind == IdlInterfaceKind.INTERFACE -> rawOfDefinition(d.name)
         d is IdlNamespace -> rawOfDefinition(d.name)
         else -> null
@@ -114,7 +117,7 @@ internal class WebSupport(
     fun ofMember(owner: String, declaredIn: String, member: IdlMember): Experimental? {
         if (!enabled || member is IdlConstant || declaredIn in callbackInterfaces) return null
         val name = nameOf(member)
-        if ("$owner.$name" in exempt || "$declaredIn.$name" in exempt) return null
+        if (name != null && (MemberRef(owner, name) in exemptMembers || MemberRef(declaredIn, name) in exemptMembers)) return null
         return rawOfMember(owner, declaredIn, member)
     }
 
@@ -128,7 +131,12 @@ internal class WebSupport(
         val entries = (lookup.entries(owner, member) + lookup.entries(declaredIn, member)).distinct()
         val type = (member as? IdlAttribute)?.name?.takeIf { it.startsWith("on") }?.removePrefix("on")
         if (entries.isNotEmpty() || type == null) return experimental(entries)
-        return experimental(events.targetsOf(type).mapNotNull { docs.memberEntry(it, "${type}_event") })
+        val targets = eventsByType[type]
+            .orEmpty()
+            .flatMap { e ->
+                e.targets
+            }.distinct()
+        return experimental(targets.mapNotNull { docs.memberEntry(it.target, "${type}_event") })
     }
 
     /** Marked unless one of [entries] lists every browser; the missing browsers are those of the best entry. */

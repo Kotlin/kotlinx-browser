@@ -6,6 +6,7 @@
 package org.jetbrains.kotlin.tools.idl.backend
 
 import org.jetbrains.kotlin.tools.idl.Golden
+import org.jetbrains.kotlin.tools.idl.MemberRef
 import org.jetbrains.kotlin.tools.idl.GoldenSliceTest.Companion.GOLDEN_SLICE
 import org.jetbrains.kotlin.tools.idl.GoldenSliceTest.Companion.slice
 import org.jetbrains.kotlin.tools.idl.loadEvents
@@ -24,7 +25,7 @@ class KotlinBackendTest {
     /** The Kotlin printed for the golden slice; lookups (packages, shapes, overrides) use the whole surface. */
     @Test
     fun goldenKotlinSlice() {
-        val backend = KotlinBackend(lowered, loadWebDocs())
+        val backend = KotlinBackend(lowered, loadWebDocs(), loadEvents())
         val printed = lowered.ir
             .slice(GOLDEN_SLICE)
             .specs
@@ -35,7 +36,7 @@ class KotlinBackendTest {
     /** Fails on anything the backend cannot print, such as two enum values with the same Kotlin name. */
     @Test
     fun everySpecPrints() {
-        val backend = KotlinBackend(lowered, loadWebDocs())
+        val backend = KotlinBackend(lowered, loadWebDocs(), loadEvents())
         lowered.ir.specs.forEach { backend.file(it) }
     }
 
@@ -48,7 +49,7 @@ class KotlinBackendTest {
                 i.members
                     .filterIsInstance<IdlOperation>()
                     .filter { it.special == IdlOperationSpecial.GETTER || it.special == IdlOperationSpecial.SETTER }
-                    .map { "${i.name}.${it.name}" }
+                    .map { MemberRef(i.name, it.name.orEmpty()) }
             }
         assertEquals(emptySet(), NOT_INDEXERS - specials.toSet())
     }
@@ -58,9 +59,9 @@ class KotlinBackendTest {
     fun listenerRegistrationsExist() {
         val operations = lowered.ir.definitions
             .filterIsInstance<IdlInterface>()
-            .flatMap { i -> i.members.filterIsInstance<IdlOperation>().map { "${i.name}.${it.name}" } }
+            .flatMap { i -> i.members.filterIsInstance<IdlOperation>().map { MemberRef(i.name, it.name.orEmpty()) } }
             .toSet()
-        val missing = LISTENER_REGISTRATIONS.flatMap { (add, remove) -> listOf(add, add.substringBefore('.') + "." + remove) }
+        val missing = LISTENER_REGISTRATIONS.flatMap { (add, remove) -> listOf(add, add.copy(member = remove)) }
         assertEquals(emptySet(), missing.toSet() - operations)
     }
 

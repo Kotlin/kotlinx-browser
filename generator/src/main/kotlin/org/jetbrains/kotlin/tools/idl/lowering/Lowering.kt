@@ -79,10 +79,10 @@ fun LoweredIR.render(): String = buildString {
                     append(it.render())
                 }
                 renderOverrides(overrides[d.name])
-                val events = eventHandlerTypes.of(d.name)
+                val events = (d as? IdlInterface)?.let { eventHandlerTypes.of(it) }.orEmpty()
                 if (events.isNotEmpty()) {
                     append("//   event types: ")
-                    append(events.entries.sortedBy { it.key }.joinToString(", ") { "${it.key}=${it.value}" })
+                    append(events.entries.sortedBy { it.key.name }.joinToString(", ") { "${it.key.name}=${it.value.name}" })
                     append('\n')
                 }
                 genericTypes.render(d.name).forEach { append("//   generic ").append(it).append('\n') }

@@ -110,6 +110,11 @@ val EXCLUDED_TYPES: List<ExcludedType> = listOf(
     ),
 )
 
+/** A member of a definition, as the curated tables name it: `EventTarget.addEventListener`. */
+data class MemberRef(val owner: String, val member: String) {
+    override fun toString(): String = "$owner.$member"
+}
+
 /**
  * A member whose IDL type browsers do not follow: the attribute or dictionary field [member] of [owner] is generated
  * with the IDL type [type] instead. Each entry must change exactly one member, or the build fails.
@@ -142,19 +147,23 @@ val TYPE_CORRECTIONS: List<TypeCorrection> = listOf("screenX", "screenY", "clien
 
 /**
  * A declaration that browser-compat-data does not list as shipped by all of Chrome, Firefox and Safari, generated
- * without `@ExperimentalWebApi` anyway: [name] is an interface (`CSSStyleProperties`) or a member
- * (`Interface.member`). Each entry must keep a declaration from being marked, or the build fails.
+ * without `@ExperimentalWebApi` anyway: the interface [owner] (`CSSStyleProperties`), or its [member]. Each entry must
+ * keep a declaration from being marked, or the build fails.
  */
 data class SupportedDespiteBcd(
-    val name: String,
+    val owner: String,
+    val member: String? = null,
     val reason: String,
-)
+) {
+    /** As an error message names it: `CSSStyleProperties`, `Element.setHTML`. */
+    val name: String get() = if (member == null) owner else MemberRef(owner, member).toString()
+}
 
 /** See [SupportedDespiteBcd]. */
 val SUPPORTED_DESPITE_BCD: List<SupportedDespiteBcd> = listOf(
     SupportedDespiteBcd(
         "CSSStyleProperties",
-        "Chrome returns these properties on a CSSStyleDeclaration (element.style); only the interface name is missing."
+        reason = "Chrome returns these properties on a CSSStyleDeclaration (element.style); only the interface name is missing."
     ),
 )
 

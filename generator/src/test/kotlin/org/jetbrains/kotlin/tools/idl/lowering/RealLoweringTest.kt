@@ -203,7 +203,10 @@ class RealLoweringTest {
 
     @Test
     fun eventHandlerTypes() {
-        val events = lowered.eventHandlerTypes
+        val types = lowered.eventHandlerTypes
+        val events = object {
+            operator fun get(owner: String, attribute: String) = types.at(lowered.ir, owner, attribute)
+        }
         assertEquals("PointerEvent", events["GlobalEventHandlers", "onclick"])
         assertEquals("FocusEvent", events["GlobalEventHandlers", "onfocus"], "HTML's plain-Event index entry is covered by UI Events")
         assertEquals("SubmitEvent", events["GlobalEventHandlers", "onsubmit"])
@@ -216,7 +219,7 @@ class RealLoweringTest {
         assertEquals(null, events["Notification", "onclick"])
         assertEquals("MediaKeyMessageEvent", events["MediaKeySession", "onmessage"])
         assertEquals("ExtendableMessageEvent", events["ServiceWorkerGlobalScope", "onmessage"])
-        assertTrue("GlobalEventHandlers" to "onwebkitanimationend" in events.withoutEventData)
+        assertEquals(null, events["GlobalEventHandlers", "onwebkitanimationend"], "no @webref/events entry reaches it")
     }
 
     @Test

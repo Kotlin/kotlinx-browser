@@ -32,21 +32,14 @@ import org.jetbrains.kotlin.tools.idl.ir.*
  * because media elements fire `progress` as a plain `Event` and XHR as `ProgressEvent`.
  */
 class EventHandlerTypes private constructor(
-    private val byAttribute: Map<Pair<String, String>, String>,
-    /** Handlers no `@webref/events` entry reaches (e.g. `onwebkitanimationend`), as `owner` to `attribute`. */
-    val withoutEventData: List<Pair<String, String>>,
-    private val targetsByType: Map<String, List<String>> = emptyMap(),
+    /** The narrowed handlers of each interface or mixin that declares some: attribute → event interface. */
+    private val byOwner: Map<IdlInterface, Map<IdlAttribute, IdlInterface>>,
 ) {
-
-    /** The interfaces `@webref/events` says events of [type] are fired at (`play`: `HTMLMediaElement`). */
-    fun targetsOf(type: String): List<String> = targetsByType[type].orEmpty()
-
     /** The narrowed event type of [attribute] declared on [owner] (an interface or mixin), or `null` for `Event`. */
-    operator fun get(owner: String, attribute: String): String? = byAttribute[owner to attribute]
+    operator fun get(owner: IdlInterface, attribute: IdlAttribute): IdlInterface? = byOwner[owner]?.get(attribute)
 
-    /** All narrowed attributes of [owner], in no particular order. */
-    fun of(owner: String): Map<String, String> =
-        byAttribute.filterKeys { it.first == owner }.mapKeys { it.key.second }
+    /** The narrowed handlers [owner] declares, in declaration order. */
+    fun of(owner: IdlInterface): Map<IdlAttribute, IdlInterface> = byOwner[owner].orEmpty()
 
     companion object {
         fun of(ir: IdlIR, events: List<WebrefEvent>): EventHandlerTypes {
@@ -82,33 +75,27 @@ class EventHandlerTypes private constructor(
             fun commonAncestor(names: Collection<String>): String? =
                 names.map { ancestors(it) }.reduce { acc, chain -> acc.filter { it in chain } }.firstOrNull()
 
-            val byAttribute = mutableMapOf<Pair<String, String>, String>()
-            val withoutEventData = mutableListOf<Pair<String, String>>()
+            val byOwner = mutableMapOf<IdlInterface, Map<IdlAttribute, IdlInterface>>()
             for (owner in interfaces.values) {
                 val hosts =
                     if (owner.kind == IdlInterfaceKind.MIXIN) includedBy[owner.name].orEmpty() else listOf(owner.name)
+                val narrowed = mutableMapOf<IdlAttribute, IdlInterface>()
                 for (a in owner.members.filterIsInstance<IdlAttribute>()) {
                     if (!a.name.startsWith("on") || !takesEvent(a.type)) continue
-                    val handler = "${owner.name}.${a.name}"
-                    val found = candidates(a.name.removePrefix("on"), hosts)
-                    if (found.isEmpty()) {
-                        withoutEventData += owner.name to a.name
-                        continue
-                    }
+                    // No `@webref/events` entry reaches it (`onwebkitanimationend`): it stays `Event`.
+                    val found = candidates(a.name.removePrefix("on"), hosts).ifEmpty { continue }
                     val types = found.map { if (it.eventInterface in interfaces) it.eventInterface else EVENT }.toSet()
                     val type = commonAncestor(types)
                         ?: let {
-                            problems += "$handler: events $types have no common ancestor"
+                            problems += "${owner.name}.${a.name}: events $types have no common ancestor"
                             continue
                         }
-                    if (type != EVENT) byAttribute[owner.name to a.name] = type
+                    if (type != EVENT) narrowed[a] = interfaces.getValue(type)
                 }
+                if (narrowed.isNotEmpty()) byOwner[owner] = narrowed
             }
             if (problems.isNotEmpty()) throw LoweringException(problems)
-            val targetsByType = eventsByType.mapValues { [_, sameType] ->
-                sameType.flatMap { e -> e.targets.map { it.target } }.distinct()
-            }
-            return EventHandlerTypes(byAttribute, withoutEventData, targetsByType)
+            return EventHandlerTypes(byOwner)
         }
 
         private const val EVENT = "Event"
