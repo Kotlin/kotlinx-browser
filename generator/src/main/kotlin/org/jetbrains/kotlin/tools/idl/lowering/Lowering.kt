@@ -39,7 +39,8 @@ fun IdlIR.lower(events: List<WebrefEvent>): LoweredIR {
     val ir = resolved
         .expandUnionOverloads(markers)
 
-    val shapes = Shapes.of(ir, markers)
+    val genericTypes = GenericTypes.of(ir)
+    val shapes = Shapes.of(ir, markers, genericTypes::implements)
 
     return LoweredIR(
         ir,
@@ -47,7 +48,7 @@ fun IdlIR.lower(events: List<WebrefEvent>): LoweredIR {
         EventHandlerTypes.of(ir, events),
         markers,
         Overrides.of(ir, shapes, markers),
-        GenericTypes.of(ir),
+        genericTypes,
     )
 }
 

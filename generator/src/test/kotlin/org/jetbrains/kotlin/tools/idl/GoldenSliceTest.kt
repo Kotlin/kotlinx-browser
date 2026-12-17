@@ -60,6 +60,12 @@ class GoldenSliceTest {
             // a bounded type parameter (HTMLCollection<out T : Element>), generic indexers, an inherited member with
             // the type parameter replaced (HTMLFormControlsCollection.namedItem)
             "HTMLCollection", "HTMLOptionsCollection", "HTMLFormControlsCollection",
+            // in/out type parameters, use-site projections (tee, read), a generic operation (pipeThrough), a generic
+            // mixin included with type arguments (TextDecoderStream) and implemented (TransformStream)
+            "ReadableStream", "ReadableStreamDefaultReader", "ReadableStreamReadResult", "WritableStream",
+            "WritableStreamDefaultWriter", "TransformStream", "GenericTransformStream", "TextDecoderStream",
+            // a dictionary implementing a generic mixin, its fields overriding the mixin's attributes
+            "ReadableWritablePair",
             // [LegacyFactoryFunction=Image(...)]
             "HTMLImageElement",
             // [Exposed=*], constructor()

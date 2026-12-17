@@ -128,7 +128,7 @@ public external interface Body : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public val body: ReadableStream?
+    public val body: ReadableStream<Uint8Array>?
 
     /**
      * The bodyUsed read-only property of the Request interface is a boolean value that indicates whether the request
@@ -211,7 +211,7 @@ public external interface Body : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public fun textStream(): ReadableStream
+    public fun textStream(): ReadableStream<JsString>
 }
 
 /**
@@ -425,7 +425,7 @@ public open external class Request : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val body: ReadableStream?
+    override val body: ReadableStream<Uint8Array>?
 
     /**
      * The bodyUsed read-only property of the Request interface is a boolean value that indicates whether the request
@@ -508,7 +508,7 @@ public open external class Request : Body {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    override fun textStream(): ReadableStream
+    override fun textStream(): ReadableStream<JsString>
 }
 
 public external interface RequestInit : JsAny {
@@ -655,7 +655,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(body: ReadableStream?, init: ResponseInit = definedExternally)
+    public constructor(body: ReadableStream<JsAny?>?, init: ResponseInit = definedExternally)
 
     /**
      * The Response() constructor creates a new Response object.
@@ -797,7 +797,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val body: ReadableStream?
+    override val body: ReadableStream<Uint8Array>?
 
     /**
      * The bodyUsed read-only property of the Response interface is a boolean value that indicates whether the body has
@@ -880,7 +880,7 @@ public open external class Response : Body {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    override fun textStream(): ReadableStream
+    override fun textStream(): ReadableStream<JsString>
 
     public companion object {
         /**

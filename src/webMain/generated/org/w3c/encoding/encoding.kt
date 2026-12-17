@@ -212,7 +212,7 @@ public open external class TextEncoder : TextEncoderCommon {
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class TextDecoderStream : TextDecoderCommon, GenericTransformStream {
+public open external class TextDecoderStream : TextDecoderCommon, GenericTransformStream<BufferDataSource, JsString> {
     /**
      * The TextDecoderStream() constructor creates a new TextDecoderStream object which is used to convert a stream of
      * text in a binary encoding into strings.
@@ -261,7 +261,7 @@ public open external class TextDecoderStream : TextDecoderCommon, GenericTransfo
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val readable: ReadableStream
+    override val readable: ReadableStream<JsString>
 
     /**
      * The writable read-only property of the TextDecoderStream interface returns a WritableStream that accepts binary
@@ -272,7 +272,7 @@ public open external class TextDecoderStream : TextDecoderCommon, GenericTransfo
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val writable: WritableStream
+    override val writable: WritableStream<BufferDataSource>
 }
 
 /**
@@ -284,7 +284,7 @@ public open external class TextDecoderStream : TextDecoderCommon, GenericTransfo
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class TextEncoderStream : TextEncoderCommon, GenericTransformStream {
+public open external class TextEncoderStream : TextEncoderCommon, GenericTransformStream<JsString, Uint8Array> {
     /**
      * The TextEncoderStream() constructor creates a new TextEncoderStream object which is used to convert a stream of
      * strings into bytes using UTF-8 encoding.
@@ -313,7 +313,7 @@ public open external class TextEncoderStream : TextEncoderCommon, GenericTransfo
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val readable: ReadableStream
+    override val readable: ReadableStream<Uint8Array>
 
     /**
      * The writable read-only property of the TextEncoderStream interface returns a WritableStream that accepts strings
@@ -323,5 +323,5 @@ public open external class TextEncoderStream : TextEncoderCommon, GenericTransfo
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val writable: WritableStream
+    override val writable: WritableStream<JsString>
 }

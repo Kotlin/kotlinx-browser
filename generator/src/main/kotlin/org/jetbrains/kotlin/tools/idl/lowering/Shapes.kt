@@ -82,7 +82,11 @@ class Shapes private constructor(
     operator fun get(name: String): Shape = byName[name] ?: error("no shape for '$name'")
 
     companion object {
-        fun of(ir: IdlIR, markers: UnionMarkers): Shapes {
+        /**
+         * [implements]: the mixins an interface implements although the IDL does not include them, see
+         * [GenericTypes.implements]; they follow the included ones.
+         */
+        fun of(ir: IdlIR, markers: UnionMarkers, implements: (String) -> List<String> = { emptyList() }): Shapes {
             val interfaces = mutableMapOf<String, IdlInterface>()
             val namespaces = mutableListOf<IdlNamespace>()
             val problems = mutableListOf<String>()
@@ -244,6 +248,7 @@ class Shapes private constructor(
                         supertypes = buildList {
                             i.inheritance?.let(::add)
                             addAll(includes[i.name].orEmpty())
+                            addAll(implements(i.name))
                             addAll(ownMarkers(i))
                         },
                         constants = if (kind == ShapeKind.INTERFACE) {

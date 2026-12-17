@@ -8,16 +8,21 @@ package org.jetbrains.kotlin.tools.idl.lowering
 import org.jetbrains.kotlin.tools.idl.GenericDefinition
 import org.jetbrains.kotlin.tools.idl.GenericMembers
 import org.jetbrains.kotlin.tools.idl.TypeParameter
+import org.jetbrains.kotlin.tools.idl.`in`
 import org.jetbrains.kotlin.tools.idl.idl
 import org.jetbrains.kotlin.tools.idl.invariant
 import org.jetbrains.kotlin.tools.idl.members
 import org.jetbrains.kotlin.tools.idl.out
+import org.jetbrains.kotlin.tools.idl.ir.IdlDictionary
+import org.jetbrains.kotlin.tools.idl.ir.IdlField
 import org.jetbrains.kotlin.tools.idl.ir.IdlGenericType
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.arg
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.attr
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.ctor
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.iface
+import org.jetbrains.kotlin.tools.idl.lowering.Idl.includes
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.ir
+import org.jetbrains.kotlin.tools.idl.lowering.Idl.mixin
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.op
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.spec
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.t
@@ -40,6 +45,12 @@ class GenericTypesTest {
                 op("cursor", t("Request", nullable = true)),
             ),
             iface("Ev", ctor(arg("type", t("DOMString")), arg("init", t("EvInit"), optional = true))),
+            iface("Stream", op("pipe", t("Stream"), arg("transform", t("Pair")))),
+            mixin("Transform", attr("readable", t("Stream"))),
+            iface("Decoder"),
+            includes("Decoder", "Transform"),
+            iface("Identity", attr("readable", t("Stream"))),
+            IdlDictionary("Pair", false, null, listOf(IdlField("readable", t("Stream"), true, null, emptyList())), emptyList()),
         ),
     )
     private val request = GenericDefinition("Request", out("T"), reason = "test") { (T) -> member("result", T) }
@@ -62,7 +73,7 @@ class GenericTypesTest {
         assertEquals(listOf(out("T")), types.typeParameters("Request"))
         assertEquals(emptyList<TypeParameter>(), types.typeParameters("Store"))
         assertEquals(t("T"), types.member("Request", "result", t("any")))
-        assertEquals(IdlGenericType("Request", listOf(t("OpenRequest"))), types.parent("OpenRequest"))
+        assertEquals(listOf(IdlGenericType("Request", listOf(t("OpenRequest")))), types.supertypes("OpenRequest"))
         assertEquals(IdlGenericType("Request", listOf(t("unsigned long"))), types.member("Store", "count", t("Request")))
         assertEquals(
             IdlGenericType("Request", listOf(t("Cursor", nullable = true)), nullable = true),
@@ -95,6 +106,7 @@ class GenericTypesTest {
         fails(members("Store") { parent(request.of(idl("any"))) })
         fails(members("OpenRequest") { parent(init.of(idl("any"))) })
         fails(GenericDefinition("Missing", out("T"), reason = "test"))
+        assertFailsWith<LoweringException> { of(request, members("Request") { member("result", idl("long")) }) }
     }
 
     @Test
@@ -104,8 +116,70 @@ class GenericTypesTest {
             members("Store") {
                 member("count", idl("long"))
                 member("count", idl("double"))
+            }.members
+        }
+    }
+
+    /** `pipeThrough<T>(transform: GenericTransformStream<R, T>): ReadableStream<T>`, in miniature. */
+    @Test
+    fun operationsGetTypeParametersAndArgumentTypes() {
+        lateinit var stream: GenericDefinition
+        lateinit var transform: GenericDefinition
+        stream = GenericDefinition("Stream", out("R"), reason = "test") { (R) ->
+            operation("pipe", invariant("T")) { (T) ->
+                result(stream.of(T))
+                argument("transform", transform.of(R, T))
             }
         }
+        transform = GenericDefinition("Transform", `in`("I"), out("O"), reason = "test") { (_, O) ->
+            member("readable", stream.of(O))
+        }
+        val types = of(
+            stream, transform,
+            members("Decoder") { includes(transform.of(idl("any"), idl("DOMString"))) },
+            GenericDefinition("Identity", invariant("X"), reason = "test") { (X) ->
+                implements(transform.of(X, X))
+                member("readable", stream.of(X))
+            },
+        )
+        assertEquals(listOf(invariant("T")), types.typeParameters("Stream", "pipe"))
+        assertEquals(IdlGenericType("Stream", listOf(t("T"))), types.member("Stream", "pipe", t("Stream")))
+        assertEquals(
+            IdlGenericType("Transform", listOf(t("R"), t("T"))),
+            types.argument("Stream", "Stream", "pipe", "transform", t("Pair")),
+        )
+        assertEquals(t("Pair"), types.argument("Stream", "Stream", "pipe", "other", t("Pair")))
+        // The mixin's member in a class that includes it, with the type arguments it gives.
+        assertEquals(
+            IdlGenericType("Stream", listOf(t("DOMString"))),
+            types.inherited("Decoder", "Transform", "readable", t("Stream")),
+        )
+        assertEquals(listOf("Transform"), types.implements("Identity"))
+        // A dictionary can implement a mixin too (`ReadableWritablePair`).
+        val pair = of(
+            stream, transform,
+            GenericDefinition("Pair", invariant("R"), reason = "test") { (R) ->
+                implements(transform.of(idl("any"), R))
+                member("readable", stream.of(R))
+            },
+        )
+        assertEquals(listOf("Transform"), pair.implements("Pair"))
+        assertEquals(emptyList(), types.implements("Decoder"))
+        assertEquals(
+            listOf("type parameters: X", "implements: Transform<X, X>", "readable: Stream<X>"),
+            types.render("Identity"),
+        )
+    }
+
+    @Test
+    fun supertypesMustMatchTheIdl() {
+        val transform = GenericDefinition("Transform", out("O"), reason = "test")
+        fun fails(generic: GenericDefinition) = assertFailsWith<LoweringException> { of(transform, generic) }
+        fails(members("Identity") { includes(transform.of(idl("any"))) })
+        fails(members("Decoder") { implements(transform.of(idl("any"))) })
+        fails(members("Identity") { implements(request.of(idl("any"))) })
+        fails(members("Stream") { operation("missing", invariant("T")) {} })
+        fails(members("Stream") { operation("pipe") { argument("missing", idl("any")) } })
     }
 
     @Test

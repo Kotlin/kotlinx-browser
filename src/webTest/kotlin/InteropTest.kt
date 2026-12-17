@@ -3,10 +3,14 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file.
  */
 
+import kotlinx.browser.typedarrays.*
 import org.khronos.webgl.*
 import org.w3c.dom.*
 import org.w3c.dom.css.*
+import org.w3c.encoding.*
 import org.w3c.fetch.*
+import org.w3c.streams.*
+import kotlin.js.Promise
 import kotlin.test.*
 
 private fun keys(o: JsAny): String = js("Object.keys(o).join(',')")
@@ -34,6 +38,26 @@ class InteropTest {
         val handler: (MessageEvent<JsAny?>) -> Int = { it.data!!.unsafeCast<JsNumber>().toInt() }
         assertEquals(1, handler(message))
         assertNull(CustomEvent<JsAny?>("x").detail)
+    }
+
+    /**
+     * A body's bytes through a `TextDecoderStream` (a `GenericTransformStream<BufferDataSource, JsString>`), an
+     * identity `TransformStream` and a `ReadableWritablePair` of another one's ends, which `pipeThrough` all takes as
+     * transforms, then read as typed chunks (Node: `Response`, `TextDecoderStream` and `TransformStream` are global).
+     */
+    @Test
+    fun streamsPipeThroughTransforms(): Promise<JsAny?> {
+        val bytes: ReadableStream<Uint8Array> = Response("héllo").body!!
+        val text: ReadableStream<JsString> = bytes
+            .pipeThrough(TextDecoderStream())
+            .pipeThrough(TransformStream<JsString, JsString>())
+            .pipeThrough(TransformStream<JsString, JsString>().let { ReadableWritablePair(it.readable, it.writable) })
+        val [first, _] = text.tee().let { it[0]!! to it[1]!! }
+        return ReadableStreamDefaultReader(first).read().then { result ->
+            assertEquals(false, result.done)
+            assertEquals("héllo", str(result.value!!))
+            null
+        }
     }
 
     @Test

@@ -8,6 +8,7 @@ package org.jetbrains.kotlin.tools.idl.backend
 import org.jetbrains.kotlin.generators.helpers.generatedFileHeader
 import org.jetbrains.kotlin.tools.idl.SUPPORTED_DESPITE_BCD
 import org.jetbrains.kotlin.tools.idl.TypeParameter
+import org.jetbrains.kotlin.tools.idl.Variance
 import org.jetbrains.kotlin.tools.idl.frontend.WebDoc
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
 import org.jetbrains.kotlin.tools.idl.ir.*
@@ -179,6 +180,9 @@ internal val NOT_INDEXERS = setOf("TouchEvent.getModifierState")
 private const val NEW_JS_OBJECT = "newJsObject"
 private const val JS_ANY = "kotlin.js.JsAny"
 private val JS_ANY_NULLABLE = KotlinType.Named(JS_ANY, nullable = true)
+
+/** The Kotlin types of the type mapping whose type parameter is `out`; any other is invariant (`JsArray`). */
+private val COVARIANT_TYPES = setOf("kotlin.js.Promise")
 private const val UNIT = "kotlin.Unit"
 private const val STRING = "kotlin.String"
 private val INDEXER_KEY_TYPES = setOf("kotlin.Int", STRING)
@@ -264,6 +268,7 @@ private class SpecFile(
         kdoc(docs.ofDefinition(i.name), i.extAttrs, experimental)
         annotate(experimental)
         if (!isClass && i.members.any { it is IdlConstant }) line(JS_NAME_FOR_COMPANION)
+        variances = generics.typeParameters(i.name).associate { it.name to it.variance }
         block("public ${modifier}external $keyword ${i.name}${typeParameters(i.name)} : ${supertypes(shape)}", experimental) {
             if (shape.kind == ShapeKind.OPEN_CLASS) {
                 i.members
@@ -317,6 +322,7 @@ private class SpecFile(
                 }
             }
         }
+        variances = emptyMap()
 
         if (!isClass) printInterfaceConstants(i)
     }
@@ -414,9 +420,18 @@ private class SpecFile(
      */
     private fun printDictionary(d: IdlDictionary) {
         kdoc(docs.ofDefinition(d.name), d.extAttrs)
-        block("public external interface ${d.name}${typeParameters(d.name)} : ${supertypes(listOfNotNull(d.inheritance))}") {
+        // Generic mixins a dictionary implements (`ReadableWritablePair<R, W> : GenericTransformStream<W, R>`), whose
+        // attributes its fields override.
+        val implements = generics.implements(d.name)
+        val arguments = generics.supertypes(d.name)
+            .associate { it.generic to it.arguments.map { a -> map(a, TypePosition.TYPE_ARGUMENT) } }
+        val overridden = implements.flatMap { mixin ->
+            (kotlinBackend.definitions[mixin] as IdlInterface).members.filterIsInstance<IdlAttribute>().map { it.name }
+        }.toSet()
+        block("public external interface ${d.name}${typeParameters(d.name)} : ${supertypes(listOfNotNull(d.inheritance) + implements, typeArguments = arguments)}") {
             for (f in d.members) {
-                line("public var ${name(f.name)}: ${fieldType(d.name, f)}")
+                val modifier = if (f.name in overridden) "override" else "public"
+                line("$modifier var ${name(f.name)}: ${fieldType(d.name, f)}")
             }
         }
 
@@ -667,17 +682,23 @@ private class SpecFile(
                         // Must match ItemArrayLike<T>.item(): T?, where T is a type argument (JsString, not String).
                         ": " + type(map(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), TypePosition.TYPE_ARGUMENT))
                     } else {
-                        returnType(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!))
+                        returnType(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), polarity = 1)
+                    }
+                    val arguments = member.arguments.map { a ->
+                        a.copy(type = generics.argument(owner, m.declaredIn, member.name, a.name, a.type))
                     }
                     val defaults = modifier != "override "
-                    val signature = "$visibility${modifier}fun ${name(member.name)}"
+                    // A generic operation: `fun <T : JsAny?> pipeThrough(…)`.
+                    val own = generics.typeParameters(m.declaredIn, member.name)
+                    val generic = if (own.isEmpty()) "" else typeParameters(own, variance = false) + " "
+                    val signature = "$visibility${modifier}fun $generic${name(member.name)}"
                     header(member.extAttrs)
-                    line("$signature(${parameters(member.arguments, defaults)})$returnType")
+                    line("$signature(${parameters(arguments, defaults, polarity = -1)})$returnType")
                     if (member.arguments.any { callbackInterface(it.type) != null } &&
                         "${m.declaredIn}.${member.name}" !in LISTENER_REGISTRATIONS
                     ) {
                         header(member.extAttrs)
-                        line("$signature(${parameters(member.arguments, defaults, lambdas = true)})$returnType")
+                        line("$signature(${parameters(arguments, defaults, lambdas = true, polarity = -1)})$returnType")
                     }
                 }
             }
@@ -702,7 +723,12 @@ private class SpecFile(
      * function is a valid callback interface value). The function is required and not nullable, so a call that omits
      * it, or passes `null`, still resolves to the original (`createNodeIterator(root)`).
      */
-    private fun parameters(arguments: List<IdlArgument>, defaults: Boolean, lambdas: Boolean = false): String =
+    private fun parameters(
+        arguments: List<IdlArgument>,
+        defaults: Boolean,
+        lambdas: Boolean = false,
+        polarity: Int? = null,
+    ): String =
         arguments.joinToString(", ") { a ->
             buildString {
                 if (a.variadic) append("vararg ")
@@ -711,7 +737,7 @@ private class SpecFile(
                     append(name(a.name)).append(": ").append(lambdaType(callbackInterface))
                     return@buildString
                 }
-                append(name(a.name)).append(": ").append(type(map(a.type, TypePosition.VALUE)))
+                append(name(a.name)).append(": ").append(type(map(a.type, TypePosition.VALUE), polarity = polarity))
                 if (a.optional && !a.variadic && defaults) {
                     append(" = definedExternally")
                 }
@@ -734,9 +760,9 @@ private class SpecFile(
         )
     }
 
-    private fun returnType(t: IdlType): String {
+    private fun returnType(t: IdlType, polarity: Int? = null): String {
         val kotlin = map(t, TypePosition.RETURN)
-        return if (kotlin is KotlinType.Named && kotlin.fqName == UNIT) "" else ": ${type(kotlin)}"
+        return if (kotlin is KotlinType.Named && kotlin.fqName == UNIT) "" else ": ${type(kotlin, polarity = polarity)}"
     }
 
     private fun attributeType(a: IdlAttribute, owner: String, declaredIn: String): String {
@@ -745,7 +771,8 @@ private class SpecFile(
         return if (eventType != null && callback != null) {
             functionType(callback, a.type.nullable, eventType)
         } else {
-            type(map(generics.inherited(owner, declaredIn, a.name, a.type), TypePosition.VALUE))
+            // A `val` only produces its value; a `var` also takes it, so nothing can be projected there.
+            type(map(generics.inherited(owner, declaredIn, a.name, a.type), TypePosition.VALUE), polarity = if (a.readonly) 1 else null)
         }
     }
 
@@ -763,9 +790,10 @@ private class SpecFile(
         val itemArrayLike = shape.itemArrayLike?.let {
             "${reference(ITEM_ARRAY_LIKE)}<${type(map(generics.member(shape.name, "item", it), TypePosition.TYPE_ARGUMENT))}>"
         }
-        // A generic parent with its type arguments (`IDBOpenDBRequest : IDBRequest<IDBDatabase>`).
-        val parent = generics.parent(shape.name)?.let { it.generic to it.arguments.map { a -> map(a, TypePosition.TYPE_ARGUMENT) } }
-        return supertypes(shape.supertypes, listOfNotNull(itemArrayLike), listOfNotNull(parent).toMap())
+        // Generic supertypes with their type arguments (`IDBOpenDBRequest : IDBRequest<IDBDatabase>`).
+        val arguments = generics.supertypes(shape.name)
+            .associate { it.generic to it.arguments.map { a -> map(a, TypePosition.TYPE_ARGUMENT) } }
+        return supertypes(shape.supertypes, listOfNotNull(itemArrayLike), arguments)
     }
 
     /** [names] (references, with [typeArguments] if any), then [printed] (already spelled); `JsAny` if there are none. */
@@ -786,14 +814,15 @@ private class SpecFile(
      * [typeArgument]: [t] is a type argument, bounded by `JsAny?`. A function type is not a `JsAny`, so a callback
      * there is a `JsAny` (`Promise<CustomElementConstructor>` → `Promise<JsAny>`).
      */
-    private fun type(t: KotlinType, typeArgument: Boolean = false): String = when (t) {
+    private fun type(t: KotlinType, typeArgument: Boolean = false, polarity: Int? = null): String = when (t) {
         is KotlinType.Named -> {
             val packageName = t.fqName.substringBeforeLast('.')
             if (packageName != "kotlin") use(packageName)
             val arguments = if (t.typeArguments.isEmpty()) {
                 ""
             } else {
-                t.typeArguments.joinToString(", ", "<", ">") { type(it, typeArgument = true) }
+                val slot = if (t.fqName in COVARIANT_TYPES) Variance.OUT else Variance.INVARIANT
+                t.typeArguments.joinToString(", ", "<", ">") { argument(it, slot, polarity) }
             }
             t.fqName.substringAfterLast('.') + arguments + nullability(t)
         }
@@ -801,7 +830,7 @@ private class SpecFile(
         is KotlinType.Reference -> {
             val callback = kotlinBackend.definitions[t.idlName] as? IdlCallback
             when {
-                callback == null -> reference(t.idlName) + typeArguments(t) + nullability(t)
+                callback == null -> reference(t.idlName) + typeArguments(t, polarity) + nullability(t)
                 typeArgument -> type(KotlinType.Named(JS_ANY, nullable = t.nullable))
                 else -> functionType(callback, t.nullable, eventType = null)
             }
@@ -818,10 +847,53 @@ private class SpecFile(
      * The type arguments of a reference to a generic definition: its own, or `JsAny?` for each, as Kotlin has no
      * default type arguments (`onmessage: ((MessageEvent<JsAny?>) -> Unit)?`).
      */
-    private fun typeArguments(t: KotlinType.Reference): String {
+    private fun typeArguments(t: KotlinType.Reference, polarity: Int?): String {
         val parameters = generics.typeParameters(t.idlName).ifEmpty { return "" }
         val arguments = t.typeArguments.ifEmpty { parameters.map(::bound) }
-        return arguments.joinToString(", ", "<", ">") { type(it, typeArgument = true) }
+        return arguments.zip(parameters).joinToString(", ", "<", ">") { [a, p] -> argument(a, p.variance, polarity) }
+    }
+
+    /**
+     * The type parameters of the class or interface being printed, which Kotlin checks are only used where their
+     * variance allows: an `out R` only where a value is produced, an `in W` only where one is taken.
+     */
+    private var variances: Map<String, Variance> = emptyMap()
+
+    /**
+     * The type argument [t] for a type parameter of variance [slot], at [polarity]: `1` where a value is produced (a
+     * result, a `val`), `-1` where one is taken (an argument), `null` where variance is not checked (a constructor, a
+     * `var`) or the slot is already invariant. An invariant slot is projected so that [variances] hold, where TypeScript
+     * needs no projection as it does not check variance: in `ReadableStream<out R>`, `tee()` returns
+     * `JsArray<out ReadableStream<R>>` (a `JsArray` is invariant), and `pipeThrough` takes a
+     * `ReadableWritablePair<T, in R>`.
+     */
+    private fun argument(t: KotlinType, slot: Variance, polarity: Int?): String {
+        if (polarity == null) return type(t, typeArgument = true)
+        if (slot != Variance.INVARIANT) return type(t, typeArgument = true, polarity = polarity * slot.sign)
+        val directions = occurrences(t, 1).map { it * polarity }.toSet()
+        check(directions.size <= 1) { "${type(t, typeArgument = true)}: cannot project, its type parameters are both taken and produced" }
+        return when (directions.singleOrNull()) {
+            1 -> "out " + type(t, typeArgument = true, polarity = polarity)
+            -1 -> "in " + type(t, typeArgument = true, polarity = -polarity)
+            else -> type(t, typeArgument = true)
+        }
+    }
+
+    /**
+     * The polarities, relative to [t] at [polarity], at which a variant type parameter of [variances] must appear in
+     * [t] to keep its variance. An invariant slot inside counts as produced: [argument] projects it in turn.
+     */
+    private fun occurrences(t: KotlinType, polarity: Int): Set<Int> = when (t) {
+        is KotlinType.TypeParameter -> setOfNotNull(variances[t.name]?.sign?.takeIf { it != 0 }?.let { it * polarity })
+        // Promise is covariant; a JsArray is invariant, which counts as produced.
+        is KotlinType.Named -> t.typeArguments.flatMap { occurrences(it, polarity) }.toSet()
+        is KotlinType.Reference -> {
+            val parameters = generics.typeParameters(t.idlName)
+            t.typeArguments.zip(parameters).flatMap { [a, p] ->
+                occurrences(a, polarity * (p.variance.sign.takeIf { it != 0 } ?: 1))
+            }.toSet()
+        }
+        is KotlinType.Union -> t.alternatives.flatMap { occurrences(it, polarity) }.toSet()
     }
 
     /** The bound of [p]: the IDL definition it names, or `JsAny?`. */

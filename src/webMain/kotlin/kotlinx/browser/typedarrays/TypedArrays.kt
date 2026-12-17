@@ -404,4 +404,8 @@ internal fun setUint32ImplForDataView(view: DataView, byteOffset: Int, value: In
 public fun DataView.setUint32(byteOffset: Int, value: UInt, littleEndian: Boolean = false): Unit =
     setUint32ImplForDataView(this, byteOffset, value.toInt(), littleEndian)
 
-public external interface BufferDataSource
+/**
+ * Web IDL's `BufferSource`: an [ArrayBuffer] or an [ArrayBufferView]. A [JsAny], so it can be a type argument
+ * (`WritableStream<BufferDataSource>`).
+ */
+public external interface BufferDataSource : JsAny

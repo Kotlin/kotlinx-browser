@@ -225,6 +225,71 @@ private fun GenericMembers.labels() {
     member("labels", nodeList.of(idl("HTMLLabelElement")))
 }
 
+private val readableStream: GenericDefinition = GenericDefinition(
+    "ReadableStream", out("R"),
+    reason = "The chunks it produces: bytes from a response body, strings from a TextDecoderStream.",
+) { (R) ->
+    operation("pipeThrough", invariant("T")) { (T) ->
+        result(readableStream.of(T))
+        // Instead of the ReadableWritablePair dictionary, whose `var`s a transform stream's `val`s cannot implement.
+        argument("transform", genericTransformStream.of(R, T))
+    }
+    operation("pipeTo") { argument("destination", writableStream.of(R)) }
+    member("tee", sequence(readableStream.of(R)))
+}
+
+private val readableStreamReadResult = GenericDefinition(
+    "ReadableStreamReadResult", invariant("T"),
+    reason = "The chunk a read returns.",
+) { (T) ->
+    member("value", T)
+}
+
+private val readableStreamDefaultReader = GenericDefinition(
+    "ReadableStreamDefaultReader", out("R"),
+    reason = "It reads the chunks of its stream.",
+) { (R) ->
+    constructorArgument("stream", readableStream.of(R))
+    member("read", promise(readableStreamReadResult.of(R)))
+}
+
+private val writableStream: GenericDefinition = GenericDefinition(
+    "WritableStream", `in`("W"),
+    reason = "The chunks it accepts: whatever its sink writes.",
+) { (W) ->
+    member("getWriter", writableStreamDefaultWriter.of(W))
+}
+
+private val writableStreamDefaultWriter = GenericDefinition(
+    "WritableStreamDefaultWriter", `in`("W"),
+    reason = "It writes the chunks of its stream.",
+) { (W) ->
+    constructorArgument("stream", writableStream.of(W))
+    operation("write") { argument("chunk", W) }
+}
+
+private val genericTransformStream: GenericDefinition = GenericDefinition(
+    "GenericTransformStream", `in`("I"), out("O"),
+    reason = "What a transform stream takes and what it produces; ReadableStream.pipeThrough takes one.",
+) { (I, O) ->
+    member("readable", readableStream.of(O))
+    member("writable", writableStream.of(I))
+}
+
+private val readableWritablePair = GenericDefinition(
+    "ReadableWritablePair", invariant("R"), invariant("W"),
+    reason = "A readable and a writable stream piped through as one transform; pipeThrough reads only the two.",
+) { (R, W) ->
+    implements(genericTransformStream.of(W, R))
+    member("readable", readableStream.of(R))
+    member("writable", writableStream.of(W))
+}
+
+/** A transform stream from [input] chunks to [output] chunks. */
+private fun GenericMembers.transforms(input: String, output: String) {
+    includes(genericTransformStream.of(idl(input), idl(output)))
+}
+
 /**
  * Kotlin type parameters, which Web IDL does not have, and the members that use them: see [GenericDefinition].
  * Curated after TypeScript's DOM library. Every definition, member and argument named must exist and every type
@@ -282,5 +347,33 @@ val GENERICS: List<GenericDefinition> = listOf(
     },
     members("HTMLTableRowElement", reason = "Its cells.") {
         member("cells", htmlCollection.of(idl("HTMLTableCellElement")))
+    },
+    readableStream,
+    readableStreamReadResult,
+    readableStreamDefaultReader,
+    members("ReadableStreamBYOBReader", reason = "It reads into the view it is given.") {
+        member("read", promise(readableStreamReadResult.of(idl("ArrayBufferView"))))
+    },
+    writableStream,
+    writableStreamDefaultWriter,
+    genericTransformStream,
+    readableWritablePair,
+    GenericDefinition(
+        "TransformStream", `in`("I"), out("O"),
+        reason = "What its transformer takes and produces.",
+    ) { (I, O) ->
+        implements(genericTransformStream.of(I, O))
+        member("readable", readableStream.of(O))
+        member("writable", writableStream.of(I))
+    },
+    members("TextDecoderStream", reason = "Bytes to strings.") { transforms("BufferSource", "DOMString") },
+    members("TextEncoderStream", reason = "Strings to bytes.") { transforms("DOMString", "Uint8Array") },
+    members("Blob", reason = "Its bytes, or its text.") {
+        member("stream", readableStream.of(idl("Uint8Array")))
+        member("textStream", readableStream.of(idl("DOMString")))
+    },
+    members("Body", reason = "Its bytes, or its text.") {
+        member("body", readableStream.of(idl("Uint8Array")))
+        member("textStream", readableStream.of(idl("DOMString")))
     },
 )

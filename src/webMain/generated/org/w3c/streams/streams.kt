@@ -28,7 +28,7 @@ public external interface ReadableStreamController : JsAny
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class ReadableStream : JsAny {
+public open external class ReadableStream<out R : JsAny?> : JsAny {
     /**
      * The ReadableStream() constructor creates and returns a readable stream object from the given handlers.
      *
@@ -75,7 +75,7 @@ public open external class ReadableStream : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun pipeThrough(transform: ReadableWritablePair, options: StreamPipeOptions = definedExternally): ReadableStream
+    public open fun <T : JsAny?> pipeThrough(transform: GenericTransformStream<R, T>, options: StreamPipeOptions = definedExternally): ReadableStream<T>
 
     /**
      * The pipeTo() method of the ReadableStream interface pipes the current ReadableStream to a given WritableStream
@@ -86,7 +86,7 @@ public open external class ReadableStream : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun pipeTo(destination: WritableStream, options: StreamPipeOptions = definedExternally): Promise<JsAny?>
+    public open fun pipeTo(destination: WritableStream<R>, options: StreamPipeOptions = definedExternally): Promise<JsAny?>
 
     /**
      * The tee() method of the ReadableStream interface tees the current readable stream, returning a two-element array
@@ -96,7 +96,7 @@ public open external class ReadableStream : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun tee(): JsArray<ReadableStream>
+    public open fun tee(): JsArray<out ReadableStream<R>>
     // not printed yet: async_iterable
 
     public companion object {
@@ -111,7 +111,7 @@ public open external class ReadableStream : JsAny {
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
         @ExperimentalWebApi(missingIn = [Browser.CHROME])
-        public fun from(asyncIterable: JsAny): ReadableStream
+        public fun from(asyncIterable: JsAny): ReadableStream<JsAny?>
     }
 }
 
@@ -143,13 +143,13 @@ public fun ReadableStreamIteratorOptions(preventCancel: Boolean? = null): Readab
     return dictionary
 }
 
-public external interface ReadableWritablePair : JsAny {
-    public var readable: ReadableStream
-    public var writable: WritableStream
+public external interface ReadableWritablePair<R : JsAny?, W : JsAny?> : GenericTransformStream<W, R> {
+    override var readable: ReadableStream<R>
+    override var writable: WritableStream<W>
 }
 
-public fun ReadableWritablePair(readable: ReadableStream, writable: WritableStream): ReadableWritablePair {
-    val dictionary = newJsObject<ReadableWritablePair>()
+public fun <R : JsAny?, W : JsAny?> ReadableWritablePair(readable: ReadableStream<R>, writable: WritableStream<W>): ReadableWritablePair<R, W> {
+    val dictionary = newJsObject<ReadableWritablePair<R, W>>()
     dictionary.readable = readable
     dictionary.writable = writable
     return dictionary
@@ -228,7 +228,7 @@ public external interface ReadableStreamGenericReader : JsAny {
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class ReadableStreamDefaultReader : ReadableStreamGenericReader, ReadableStreamReader {
+public open external class ReadableStreamDefaultReader<out R : JsAny?> : ReadableStreamGenericReader, ReadableStreamReader {
     /**
      * The ReadableStreamDefaultReader() constructor creates and returns a ReadableStreamDefaultReader object instance.
      *
@@ -237,7 +237,7 @@ public open external class ReadableStreamDefaultReader : ReadableStreamGenericRe
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(stream: ReadableStream)
+    public constructor(stream: ReadableStream<R>)
 
     /**
      * The read() method of the ReadableStreamDefaultReader interface returns a Promise providing access to the next
@@ -247,7 +247,7 @@ public open external class ReadableStreamDefaultReader : ReadableStreamGenericRe
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun read(): Promise<ReadableStreamReadResult>
+    public open fun read(): Promise<ReadableStreamReadResult<out R>>
 
     /**
      * The releaseLock() method of the ReadableStreamDefaultReader interface releases the reader's lock on the stream.
@@ -280,13 +280,13 @@ public open external class ReadableStreamDefaultReader : ReadableStreamGenericRe
     override fun cancel(reason: JsAny?): Promise<JsAny?>
 }
 
-public external interface ReadableStreamReadResult : JsAny {
-    public var value: JsAny?
+public external interface ReadableStreamReadResult<T : JsAny?> : JsAny {
+    public var value: T?
     public var done: Boolean?
 }
 
-public fun ReadableStreamReadResult(value: JsAny? = null, done: Boolean? = null): ReadableStreamReadResult {
-    val dictionary = newJsObject<ReadableStreamReadResult>()
+public fun <T : JsAny?> ReadableStreamReadResult(value: T? = null, done: Boolean? = null): ReadableStreamReadResult<T> {
+    val dictionary = newJsObject<ReadableStreamReadResult<T>>()
     if (value != null) dictionary.value = value
     if (done != null) dictionary.done = done
     return dictionary
@@ -309,7 +309,7 @@ public open external class ReadableStreamBYOBReader : ReadableStreamGenericReade
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(stream: ReadableStream)
+    public constructor(stream: ReadableStream<JsAny?>)
 
     /**
      * The read() method of the ReadableStreamBYOBReader interface is used to read data into a view on a user-supplied
@@ -321,7 +321,7 @@ public open external class ReadableStreamBYOBReader : ReadableStreamGenericReade
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun read(view: ArrayBufferView, options: ReadableStreamBYOBReaderReadOptions = definedExternally): Promise<ReadableStreamReadResult>
+    public open fun read(view: ArrayBufferView, options: ReadableStreamBYOBReaderReadOptions = definedExternally): Promise<ReadableStreamReadResult<ArrayBufferView>>
 
     /**
      * The releaseLock() method of the ReadableStreamBYOBReader interface releases the reader's lock on the stream.
@@ -521,7 +521,7 @@ public abstract external class ReadableStreamBYOBRequest : JsAny {
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class WritableStream : JsAny {
+public open external class WritableStream<in W : JsAny?> : JsAny {
     /**
      * The WritableStream() constructor creates a new WritableStream object instance.
      *
@@ -571,7 +571,7 @@ public open external class WritableStream : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getWriter(): WritableStreamDefaultWriter
+    public open fun getWriter(): WritableStreamDefaultWriter<W>
 }
 
 public external interface UnderlyingSink : JsAny {
@@ -600,7 +600,7 @@ public fun UnderlyingSink(start: ((WritableStreamDefaultController) -> JsAny?)? 
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class WritableStreamDefaultWriter : JsAny {
+public open external class WritableStreamDefaultWriter<in W : JsAny?> : JsAny {
     /**
      * The WritableStreamDefaultWriter() constructor creates a new WritableStreamDefaultWriter object instance.
      *
@@ -609,7 +609,7 @@ public open external class WritableStreamDefaultWriter : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(stream: WritableStream)
+    public constructor(stream: WritableStream<W>)
 
     /**
      * The closed read-only property of the WritableStreamDefaultWriter interface returns a Promise that fulfills if the
@@ -683,7 +683,7 @@ public open external class WritableStreamDefaultWriter : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun write(chunk: JsAny? = definedExternally): Promise<JsAny?>
+    public open fun write(chunk: W = definedExternally): Promise<JsAny?>
 }
 
 /**
@@ -725,7 +725,7 @@ public abstract external class WritableStreamDefaultController : JsAny {
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public open external class TransformStream : JsAny {
+public open external class TransformStream<in I : JsAny?, out O : JsAny?> : GenericTransformStream<I, O> {
     /**
      * The TransformStream() constructor creates a new TransformStream object which represents a pair of streams: a
      * WritableStream representing the writable side, and a ReadableStream representing the readable side.
@@ -744,7 +744,7 @@ public open external class TransformStream : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val readable: ReadableStream
+    override val readable: ReadableStream<O>
 
     /**
      * The writable read-only property of the TransformStream interface returns the WritableStream instance controlled
@@ -755,7 +755,7 @@ public open external class TransformStream : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val writable: WritableStream
+    override val writable: WritableStream<I>
 }
 
 public external interface Transformer : JsAny {
@@ -927,7 +927,7 @@ public open external class CountQueuingStrategy : JsAny {
     public open val size: (JsAny?) -> JsAny?
 }
 
-public external interface GenericTransformStream : JsAny {
+public external interface GenericTransformStream<in I : JsAny?, out O : JsAny?> : JsAny {
     /**
      * The readable read-only property of the TextDecoderStream interface returns a ReadableStream that emits decoded
      * strings.
@@ -936,7 +936,7 @@ public external interface GenericTransformStream : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public val readable: ReadableStream
+    public val readable: ReadableStream<O>
 
     /**
      * The writable read-only property of the TextDecoderStream interface returns a WritableStream that accepts binary
@@ -947,5 +947,5 @@ public external interface GenericTransformStream : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public val writable: WritableStream
+    public val writable: WritableStream<I>
 }

@@ -101,7 +101,7 @@ All generator code is under `generator/src/main/kotlin/org/jetbrains/kotlin/tool
 | | `frontend/WebDocs.kt` | The KDoc inputs: MDN page, deprecation and supporting browsers per declaration (BCD), MDN summaries |
 | | `frontend/WebrefCss.kt` | Adds the CSS property attributes of `CSSStyleProperties`, which CSSOM defines in prose rather than IDL, as a partial interface |
 | Surface | `surface/Surface.kt`, `surface/Builtins.kt` | Starts from the whole corpus. Keeps the allowlisted specs and prunes references into excluded specs and types (recorded in `surface-report.txt`). Any reference left unresolved fails generation |
-| Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `UnionMarkers`, `expandUnionOverloads`, `Shapes`, `EventHandlerTypes`, `Overrides`, `GenericTypes` |
+| Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `UnionMarkers`, `expandUnionOverloads`, `GenericTypes`, `Shapes`, `EventHandlerTypes`, `Overrides` |
 | Type mapping | `mapping/WasmTypeMapping.kt` | IDL type → Kotlin type, depending on position (`String` in a signature, `JsString` as a type argument) |
 | Backend | `backend/KotlinBackend.kt` | Prints one Kotlin file per spec |
 
@@ -133,7 +133,8 @@ The lowerings, briefly:
   them (`IDBObjectStore.count` returns `IDBRequest<unsigned long>`) are curated in `GENERICS`, after TypeScript's DOM library. Like `EventHandlerTypes`, it is a table beside the IR, which stays plain
   IDL; the backend asks it for the types it prints, and the lowered golden shows it as `// generic` comments. Any
   other reference to a generic definition gets `JsAny?` for each type parameter, as Kotlin has no default type
-  arguments.
+  arguments. It is built before `Shapes`, which adds the generic mixins an interface implements although the IDL
+  does not include them (`TransformStream : GenericTransformStream<I, O>`).
 
 ### What the backend prints
 
@@ -171,7 +172,19 @@ the golden file.
   Prefer `out` for what the API only produces. A type parameter can have a bound (`out("T", bound = "Node")`); a
   reference without type arguments then gets the bound (`NodeList` is `NodeList<Node>`), and a member inherited from
   the generic definition gets the subclass's type argument (`HTMLFormControlsCollection.namedItem` returns
-  `Element?`). A type parameter costs callers inference: a constructor
+  `Element?`). Use `` `in` `` for what it only takes (`WritableStream<in W>`). An operation can take type arguments
+  and type parameters of its own, and a class can give type arguments to a generic mixin it includes, or implement
+  one the IDL does not include (a dictionary too, its fields overriding the mixin's attributes):
+  ```kotlin
+  operation("pipeThrough", invariant("T")) { (T) ->
+      result(readableStream.of(T))
+      argument("transform", genericTransformStream.of(R, T))
+  }
+  members("TextDecoderStream", reason = "…") { includes(genericTransformStream.of(idl("BufferSource"), idl("DOMString"))) }
+  ```
+  Kotlin checks that a type parameter is only used where its variance allows, which TypeScript does not; where an
+  invariant type (a `JsArray`, a dictionary) holds one, the backend projects it (`tee(): JsArray<out
+  ReadableStream<R>>`). A type parameter costs callers inference: a constructor
   call that passes nothing of type `T` needs it spelled (`CustomEvent<JsAny?>("x")`). An entry that matches nothing,
   or no longer changes a type, fails generation.
 - **Packages:** every definition goes into its spec's package; there are no per-definition overrides.

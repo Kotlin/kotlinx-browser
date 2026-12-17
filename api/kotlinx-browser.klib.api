@@ -27,8 +27,6 @@ final enum class kotlinx.browser/Browser : kotlin/Enum<kotlinx.browser/Browser> 
     final fun values(): kotlin/Array<kotlinx.browser/Browser> // kotlinx.browser/Browser.values|values#static(){}[0]
 }
 
-abstract interface kotlinx.browser.typedarrays/BufferDataSource // kotlinx.browser.typedarrays/BufferDataSource|null[0]
-
 abstract interface org.khronos.webgl/TexImageSource : org.w3c.dom/ImageBitmapSource // org.khronos.webgl/TexImageSource|null[0]
 
 abstract interface org.khronos.webgl/WebGLContextEventInit : org.w3c.dom/EventInit { // org.khronos.webgl/WebGLContextEventInit|null[0]
@@ -20045,21 +20043,6 @@ open class org.w3c.encoding/TextDecoder : org.w3c.encoding/TextDecoderCommon { /
     open fun decode(kotlinx.browser.typedarrays/BufferDataSource = ..., org.w3c.encoding/TextDecodeOptions = ...): kotlin/String // org.w3c.encoding/TextDecoder.decode|decode(kotlinx.browser.typedarrays.BufferDataSource;org.w3c.encoding.TextDecodeOptions){}[0]
 }
 
-open class org.w3c.encoding/TextDecoderStream : org.w3c.encoding/TextDecoderCommon, org.w3c.streams/GenericTransformStream { // org.w3c.encoding/TextDecoderStream|null[0]
-    constructor <init>(kotlin/String = ..., org.w3c.encoding/TextDecoderOptions = ...) // org.w3c.encoding/TextDecoderStream.<init>|<init>(kotlin.String;org.w3c.encoding.TextDecoderOptions){}[0]
-
-    open val encoding // org.w3c.encoding/TextDecoderStream.encoding|{}encoding[0]
-        open fun <get-encoding>(): kotlin/String // org.w3c.encoding/TextDecoderStream.encoding.<get-encoding>|<get-encoding>(){}[0]
-    open val fatal // org.w3c.encoding/TextDecoderStream.fatal|{}fatal[0]
-        open fun <get-fatal>(): kotlin/Boolean // org.w3c.encoding/TextDecoderStream.fatal.<get-fatal>|<get-fatal>(){}[0]
-    open val ignoreBOM // org.w3c.encoding/TextDecoderStream.ignoreBOM|{}ignoreBOM[0]
-        open fun <get-ignoreBOM>(): kotlin/Boolean // org.w3c.encoding/TextDecoderStream.ignoreBOM.<get-ignoreBOM>|<get-ignoreBOM>(){}[0]
-    open val readable // org.w3c.encoding/TextDecoderStream.readable|{}readable[0]
-        open fun <get-readable>(): org.w3c.streams/ReadableStream // org.w3c.encoding/TextDecoderStream.readable.<get-readable>|<get-readable>(){}[0]
-    open val writable // org.w3c.encoding/TextDecoderStream.writable|{}writable[0]
-        open fun <get-writable>(): org.w3c.streams/WritableStream // org.w3c.encoding/TextDecoderStream.writable.<get-writable>|<get-writable>(){}[0]
-}
-
 open class org.w3c.encoding/TextEncoder : org.w3c.encoding/TextEncoderCommon { // org.w3c.encoding/TextEncoder|null[0]
     constructor <init>() // org.w3c.encoding/TextEncoder.<init>|<init>(){}[0]
 
@@ -20070,23 +20053,12 @@ open class org.w3c.encoding/TextEncoder : org.w3c.encoding/TextEncoderCommon { /
     open fun encodeInto(kotlin/String, kotlinx.browser.typedarrays/Uint8Array): org.w3c.encoding/TextEncoderEncodeIntoResult // org.w3c.encoding/TextEncoder.encodeInto|encodeInto(kotlin.String;kotlinx.browser.typedarrays.Uint8Array){}[0]
 }
 
-open class org.w3c.encoding/TextEncoderStream : org.w3c.encoding/TextEncoderCommon, org.w3c.streams/GenericTransformStream { // org.w3c.encoding/TextEncoderStream|null[0]
-    constructor <init>() // org.w3c.encoding/TextEncoderStream.<init>|<init>(){}[0]
-
-    open val encoding // org.w3c.encoding/TextEncoderStream.encoding|{}encoding[0]
-        open fun <get-encoding>(): kotlin/String // org.w3c.encoding/TextEncoderStream.encoding.<get-encoding>|<get-encoding>(){}[0]
-    open val readable // org.w3c.encoding/TextEncoderStream.readable|{}readable[0]
-        open fun <get-readable>(): org.w3c.streams/ReadableStream // org.w3c.encoding/TextEncoderStream.readable.<get-readable>|<get-readable>(){}[0]
-    open val writable // org.w3c.encoding/TextEncoderStream.writable|{}writable[0]
-        open fun <get-writable>(): org.w3c.streams/WritableStream // org.w3c.encoding/TextEncoderStream.writable.<get-writable>|<get-writable>(){}[0]
-}
-
 open class org.w3c.fetch/Request : org.w3c.fetch/Body { // org.w3c.fetch/Request|null[0]
     constructor <init>(kotlin/String, org.w3c.fetch/RequestInit = ...) // org.w3c.fetch/Request.<init>|<init>(kotlin.String;org.w3c.fetch.RequestInit){}[0]
     constructor <init>(org.w3c.fetch/Request, org.w3c.fetch/RequestInit = ...) // org.w3c.fetch/Request.<init>|<init>(org.w3c.fetch.Request;org.w3c.fetch.RequestInit){}[0]
 
     open val body // org.w3c.fetch/Request.body|{}body[0]
-        open fun <get-body>(): org.w3c.streams/ReadableStream? // org.w3c.fetch/Request.body.<get-body>|<get-body>(){}[0]
+        open fun <get-body>(): org.w3c.streams/ReadableStream<kotlinx.browser.typedarrays/Uint8Array>? // org.w3c.fetch/Request.body.<get-body>|<get-body>(){}[0]
     open val bodyUsed // org.w3c.fetch/Request.bodyUsed|{}bodyUsed[0]
         open fun <get-bodyUsed>(): kotlin/Boolean // org.w3c.fetch/Request.bodyUsed.<get-bodyUsed>|<get-bodyUsed>(){}[0]
     open val cache // org.w3c.fetch/Request.cache|{}cache[0]
@@ -20127,7 +20099,6 @@ open class org.w3c.fetch/Request : org.w3c.fetch/Body { // org.w3c.fetch/Request
     open fun bytes(): kotlin.js/Promise<kotlinx.browser.typedarrays/Uint8Array> // org.w3c.fetch/Request.bytes|bytes(){}[0]
     open fun clone(): org.w3c.fetch/Request // org.w3c.fetch/Request.clone|clone(){}[0]
     open fun formData(): kotlin.js/Promise<org.w3c.xhr/FormData> // org.w3c.fetch/Request.formData|formData(){}[0]
-    open fun textStream(): org.w3c.streams/ReadableStream // org.w3c.fetch/Request.textStream|textStream(){}[0]
 
     // Targets: [js]
     open fun json(): kotlin.js/Promise<kotlin/Any?> // org.w3c.fetch/Request.json|json(){}[0]
@@ -20135,11 +20106,17 @@ open class org.w3c.fetch/Request : org.w3c.fetch/Body { // org.w3c.fetch/Request
     // Targets: [js]
     open fun text(): kotlin.js/Promise<kotlin/String> // org.w3c.fetch/Request.text|text(){}[0]
 
+    // Targets: [js]
+    open fun textStream(): org.w3c.streams/ReadableStream<kotlin/String> // org.w3c.fetch/Request.textStream|textStream(){}[0]
+
     // Targets: [wasmJs]
     open fun json(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.fetch/Request.json|json(){}[0]
 
     // Targets: [wasmJs]
     open fun text(): kotlin.js/Promise<kotlin.js/JsString> // org.w3c.fetch/Request.text|text(){}[0]
+
+    // Targets: [wasmJs]
+    open fun textStream(): org.w3c.streams/ReadableStream<kotlin.js/JsString> // org.w3c.fetch/Request.textStream|textStream(){}[0]
 }
 
 open class org.w3c.fetch/Response : org.w3c.fetch/Body { // org.w3c.fetch/Response|null[0]
@@ -20148,11 +20125,10 @@ open class org.w3c.fetch/Response : org.w3c.fetch/Body { // org.w3c.fetch/Respon
     constructor <init>(kotlinx.browser.typedarrays/BufferDataSource?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(kotlinx.browser.typedarrays.BufferDataSource?;org.w3c.fetch.ResponseInit){}[0]
     constructor <init>(org.w3c.dom.url/URLSearchParams?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.dom.url.URLSearchParams?;org.w3c.fetch.ResponseInit){}[0]
     constructor <init>(org.w3c.files/Blob?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.files.Blob?;org.w3c.fetch.ResponseInit){}[0]
-    constructor <init>(org.w3c.streams/ReadableStream?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.streams.ReadableStream?;org.w3c.fetch.ResponseInit){}[0]
     constructor <init>(org.w3c.xhr/FormData?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.xhr.FormData?;org.w3c.fetch.ResponseInit){}[0]
 
     open val body // org.w3c.fetch/Response.body|{}body[0]
-        open fun <get-body>(): org.w3c.streams/ReadableStream? // org.w3c.fetch/Response.body.<get-body>|<get-body>(){}[0]
+        open fun <get-body>(): org.w3c.streams/ReadableStream<kotlinx.browser.typedarrays/Uint8Array>? // org.w3c.fetch/Response.body.<get-body>|<get-body>(){}[0]
     open val bodyUsed // org.w3c.fetch/Response.bodyUsed|{}bodyUsed[0]
         open fun <get-bodyUsed>(): kotlin/Boolean // org.w3c.fetch/Response.bodyUsed.<get-bodyUsed>|<get-bodyUsed>(){}[0]
     open val headers // org.w3c.fetch/Response.headers|{}headers[0]
@@ -20175,7 +20151,6 @@ open class org.w3c.fetch/Response : org.w3c.fetch/Body { // org.w3c.fetch/Respon
     open fun bytes(): kotlin.js/Promise<kotlinx.browser.typedarrays/Uint8Array> // org.w3c.fetch/Response.bytes|bytes(){}[0]
     open fun clone(): org.w3c.fetch/Response // org.w3c.fetch/Response.clone|clone(){}[0]
     open fun formData(): kotlin.js/Promise<org.w3c.xhr/FormData> // org.w3c.fetch/Response.formData|formData(){}[0]
-    open fun textStream(): org.w3c.streams/ReadableStream // org.w3c.fetch/Response.textStream|textStream(){}[0]
 
     final object Companion { // org.w3c.fetch/Response.Companion|null[0]
         final fun error(): org.w3c.fetch/Response // org.w3c.fetch/Response.Companion.error|error(){}[0]
@@ -20189,16 +20164,28 @@ open class org.w3c.fetch/Response : org.w3c.fetch/Body { // org.w3c.fetch/Respon
     }
 
     // Targets: [js]
+    constructor <init>(org.w3c.streams/ReadableStream<kotlin/Any?>?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.streams.ReadableStream<kotlin.Any?>?;org.w3c.fetch.ResponseInit){}[0]
+
+    // Targets: [js]
     open fun json(): kotlin.js/Promise<kotlin/Any?> // org.w3c.fetch/Response.json|json(){}[0]
 
     // Targets: [js]
     open fun text(): kotlin.js/Promise<kotlin/String> // org.w3c.fetch/Response.text|text(){}[0]
+
+    // Targets: [js]
+    open fun textStream(): org.w3c.streams/ReadableStream<kotlin/String> // org.w3c.fetch/Response.textStream|textStream(){}[0]
+
+    // Targets: [wasmJs]
+    constructor <init>(org.w3c.streams/ReadableStream<kotlin.js/JsAny?>?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.streams.ReadableStream<kotlin.js.JsAny?>?;org.w3c.fetch.ResponseInit){}[0]
 
     // Targets: [wasmJs]
     open fun json(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.fetch/Response.json|json(){}[0]
 
     // Targets: [wasmJs]
     open fun text(): kotlin.js/Promise<kotlin.js/JsString> // org.w3c.fetch/Response.text|text(){}[0]
+
+    // Targets: [wasmJs]
+    open fun textStream(): org.w3c.streams/ReadableStream<kotlin.js/JsString> // org.w3c.fetch/Response.textStream|textStream(){}[0]
 }
 
 open class org.w3c.files/Blob : org.w3c.dom.url/UnionBlobOrMediaSource, org.w3c.dom/ImageBitmapSource { // org.w3c.files/Blob|null[0]
@@ -20210,8 +20197,7 @@ open class org.w3c.files/Blob : org.w3c.dom.url/UnionBlobOrMediaSource, org.w3c.
     open fun arrayBuffer(): kotlin.js/Promise<kotlinx.browser.typedarrays/ArrayBuffer> // org.w3c.files/Blob.arrayBuffer|arrayBuffer(){}[0]
     open fun bytes(): kotlin.js/Promise<kotlinx.browser.typedarrays/Uint8Array> // org.w3c.files/Blob.bytes|bytes(){}[0]
     open fun slice(kotlin/Double = ..., kotlin/Double = ..., kotlin/String = ...): org.w3c.files/Blob // org.w3c.files/Blob.slice|slice(kotlin.Double;kotlin.Double;kotlin.String){}[0]
-    open fun stream(): org.w3c.streams/ReadableStream // org.w3c.files/Blob.stream|stream(){}[0]
-    open fun textStream(): org.w3c.streams/ReadableStream // org.w3c.files/Blob.textStream|textStream(){}[0]
+    open fun stream(): org.w3c.streams/ReadableStream<kotlinx.browser.typedarrays/Uint8Array> // org.w3c.files/Blob.stream|stream(){}[0]
 
     // Targets: [js]
     constructor <init>(kotlin/Array<kotlin/Any> = ..., org.w3c.files/BlobPropertyBag = ...) // org.w3c.files/Blob.<init>|<init>(kotlin.Array<kotlin.Any>;org.w3c.files.BlobPropertyBag){}[0]
@@ -20219,11 +20205,17 @@ open class org.w3c.files/Blob : org.w3c.dom.url/UnionBlobOrMediaSource, org.w3c.
     // Targets: [js]
     open fun text(): kotlin.js/Promise<kotlin/String> // org.w3c.files/Blob.text|text(){}[0]
 
+    // Targets: [js]
+    open fun textStream(): org.w3c.streams/ReadableStream<kotlin/String> // org.w3c.files/Blob.textStream|textStream(){}[0]
+
     // Targets: [wasmJs]
     constructor <init>(kotlin.js/JsArray<kotlin.js/JsAny> = ..., org.w3c.files/BlobPropertyBag = ...) // org.w3c.files/Blob.<init>|<init>(kotlin.js.JsArray<kotlin.js.JsAny>;org.w3c.files.BlobPropertyBag){}[0]
 
     // Targets: [wasmJs]
     open fun text(): kotlin.js/Promise<kotlin.js/JsString> // org.w3c.files/Blob.text|text(){}[0]
+
+    // Targets: [wasmJs]
+    open fun textStream(): org.w3c.streams/ReadableStream<kotlin.js/JsString> // org.w3c.files/Blob.textStream|textStream(){}[0]
 }
 
 open class org.w3c.files/File : org.w3c.files/Blob { // org.w3c.files/File|null[0]
@@ -20414,8 +20406,6 @@ open class org.w3c.notifications/NotificationEvent : org.w3c.workers/ExtendableE
 }
 
 open class org.w3c.streams/ReadableStreamBYOBReader : org.w3c.streams/ReadableStreamGenericReader, org.w3c.streams/ReadableStreamReader { // org.w3c.streams/ReadableStreamBYOBReader|null[0]
-    constructor <init>(org.w3c.streams/ReadableStream) // org.w3c.streams/ReadableStreamBYOBReader.<init>|<init>(org.w3c.streams.ReadableStream){}[0]
-
     open val closed // org.w3c.streams/ReadableStreamBYOBReader.closed|{}closed[0]
         // Targets: [js]
         open fun <get-closed>(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStreamBYOBReader.closed.<get-closed>|<get-closed>(){}[0]
@@ -20423,34 +20413,20 @@ open class org.w3c.streams/ReadableStreamBYOBReader : org.w3c.streams/ReadableSt
         // Targets: [wasmJs]
         open fun <get-closed>(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStreamBYOBReader.closed.<get-closed>|<get-closed>(){}[0]
 
-    open fun read(kotlinx.browser.typedarrays/ArrayBufferView, org.w3c.streams/ReadableStreamBYOBReaderReadOptions = ...): kotlin.js/Promise<org.w3c.streams/ReadableStreamReadResult> // org.w3c.streams/ReadableStreamBYOBReader.read|read(kotlinx.browser.typedarrays.ArrayBufferView;org.w3c.streams.ReadableStreamBYOBReaderReadOptions){}[0]
+    open fun read(kotlinx.browser.typedarrays/ArrayBufferView, org.w3c.streams/ReadableStreamBYOBReaderReadOptions = ...): kotlin.js/Promise<org.w3c.streams/ReadableStreamReadResult<kotlinx.browser.typedarrays/ArrayBufferView>> // org.w3c.streams/ReadableStreamBYOBReader.read|read(kotlinx.browser.typedarrays.ArrayBufferView;org.w3c.streams.ReadableStreamBYOBReaderReadOptions){}[0]
     open fun releaseLock() // org.w3c.streams/ReadableStreamBYOBReader.releaseLock|releaseLock(){}[0]
+
+    // Targets: [js]
+    constructor <init>(org.w3c.streams/ReadableStream<kotlin/Any?>) // org.w3c.streams/ReadableStreamBYOBReader.<init>|<init>(org.w3c.streams.ReadableStream<kotlin.Any?>){}[0]
 
     // Targets: [js]
     open fun cancel(kotlin/Any?): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStreamBYOBReader.cancel|cancel(kotlin.Any?){}[0]
 
     // Targets: [wasmJs]
-    open fun cancel(kotlin.js/JsAny?): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStreamBYOBReader.cancel|cancel(kotlin.js.JsAny?){}[0]
-}
-
-open class org.w3c.streams/ReadableStreamDefaultReader : org.w3c.streams/ReadableStreamGenericReader, org.w3c.streams/ReadableStreamReader { // org.w3c.streams/ReadableStreamDefaultReader|null[0]
-    constructor <init>(org.w3c.streams/ReadableStream) // org.w3c.streams/ReadableStreamDefaultReader.<init>|<init>(org.w3c.streams.ReadableStream){}[0]
-
-    open val closed // org.w3c.streams/ReadableStreamDefaultReader.closed|{}closed[0]
-        // Targets: [js]
-        open fun <get-closed>(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStreamDefaultReader.closed.<get-closed>|<get-closed>(){}[0]
-
-        // Targets: [wasmJs]
-        open fun <get-closed>(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStreamDefaultReader.closed.<get-closed>|<get-closed>(){}[0]
-
-    open fun read(): kotlin.js/Promise<org.w3c.streams/ReadableStreamReadResult> // org.w3c.streams/ReadableStreamDefaultReader.read|read(){}[0]
-    open fun releaseLock() // org.w3c.streams/ReadableStreamDefaultReader.releaseLock|releaseLock(){}[0]
-
-    // Targets: [js]
-    open fun cancel(kotlin/Any?): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStreamDefaultReader.cancel|cancel(kotlin.Any?){}[0]
+    constructor <init>(org.w3c.streams/ReadableStream<kotlin.js/JsAny?>) // org.w3c.streams/ReadableStreamBYOBReader.<init>|<init>(org.w3c.streams.ReadableStream<kotlin.js.JsAny?>){}[0]
 
     // Targets: [wasmJs]
-    open fun cancel(kotlin.js/JsAny?): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStreamDefaultReader.cancel|cancel(kotlin.js.JsAny?){}[0]
+    open fun cancel(kotlin.js/JsAny?): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStreamBYOBReader.cancel|cancel(kotlin.js.JsAny?){}[0]
 }
 
 open class org.w3c.webaudio/AnalyserNode : org.w3c.webaudio/AudioNode { // org.w3c.webaudio/AnalyserNode|null[0]
@@ -23203,7 +23179,6 @@ final fun org.w3c.streams/QueuingStrategyInit(kotlin/Double): org.w3c.streams/Qu
 final fun org.w3c.streams/ReadableStreamBYOBReaderReadOptions(kotlin/Double? = ...): org.w3c.streams/ReadableStreamBYOBReaderReadOptions // org.w3c.streams/ReadableStreamBYOBReaderReadOptions|ReadableStreamBYOBReaderReadOptions(kotlin.Double?){}[0]
 final fun org.w3c.streams/ReadableStreamGetReaderOptions(org.w3c.streams/ReadableStreamReaderMode? = ...): org.w3c.streams/ReadableStreamGetReaderOptions // org.w3c.streams/ReadableStreamGetReaderOptions|ReadableStreamGetReaderOptions(org.w3c.streams.ReadableStreamReaderMode?){}[0]
 final fun org.w3c.streams/ReadableStreamIteratorOptions(kotlin/Boolean? = ...): org.w3c.streams/ReadableStreamIteratorOptions // org.w3c.streams/ReadableStreamIteratorOptions|ReadableStreamIteratorOptions(kotlin.Boolean?){}[0]
-final fun org.w3c.streams/ReadableWritablePair(org.w3c.streams/ReadableStream, org.w3c.streams/WritableStream): org.w3c.streams/ReadableWritablePair // org.w3c.streams/ReadableWritablePair|ReadableWritablePair(org.w3c.streams.ReadableStream;org.w3c.streams.WritableStream){}[0]
 final fun org.w3c.streams/StreamPipeOptions(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., org.w3c.dom/AbortSignal? = ...): org.w3c.streams/StreamPipeOptions // org.w3c.streams/StreamPipeOptions|StreamPipeOptions(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;org.w3c.dom.AbortSignal?){}[0]
 final fun org.w3c.webaudio/AnalyserOptions(kotlin/Int? = ..., org.w3c.webaudio/ChannelCountMode? = ..., org.w3c.webaudio/ChannelInterpretation? = ..., kotlin/Int? = ..., kotlin/Double? = ..., kotlin/Double? = ..., kotlin/Double? = ...): org.w3c.webaudio/AnalyserOptions // org.w3c.webaudio/AnalyserOptions|AnalyserOptions(kotlin.Int?;org.w3c.webaudio.ChannelCountMode?;org.w3c.webaudio.ChannelInterpretation?;kotlin.Int?;kotlin.Double?;kotlin.Double?;kotlin.Double?){}[0]
 final fun org.w3c.webaudio/AudioBufferOptions(kotlin/Int, kotlin/Float, kotlin/Int? = ...): org.w3c.webaudio/AudioBufferOptions // org.w3c.webaudio/AudioBufferOptions|AudioBufferOptions(kotlin.Int;kotlin.Float;kotlin.Int?){}[0]
@@ -23271,6 +23246,24 @@ final fun org.w3c.workers/RouterSourceDict(kotlin/String? = ...): org.w3c.worker
 final fun org.w3c.xhr/ProgressEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Double? = ..., kotlin/Double? = ...): org.w3c.xhr/ProgressEventInit // org.w3c.xhr/ProgressEventInit|ProgressEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Double?;kotlin.Double?){}[0]
 
 // Targets: [js]
+abstract interface <#A: in kotlin/Any?, #B: out kotlin/Any?> org.w3c.streams/GenericTransformStream { // org.w3c.streams/GenericTransformStream|null[0]
+    abstract val readable // org.w3c.streams/GenericTransformStream.readable|{}readable[0]
+        abstract fun <get-readable>(): org.w3c.streams/ReadableStream<#B> // org.w3c.streams/GenericTransformStream.readable.<get-readable>|<get-readable>(){}[0]
+    abstract val writable // org.w3c.streams/GenericTransformStream.writable|{}writable[0]
+        abstract fun <get-writable>(): org.w3c.streams/WritableStream<#A> // org.w3c.streams/GenericTransformStream.writable.<get-writable>|<get-writable>(){}[0]
+}
+
+// Targets: [js]
+abstract interface <#A: kotlin/Any?, #B: kotlin/Any?> org.w3c.streams/ReadableWritablePair : org.w3c.streams/GenericTransformStream<#B, #A> { // org.w3c.streams/ReadableWritablePair|null[0]
+    abstract var readable // org.w3c.streams/ReadableWritablePair.readable|{}readable[0]
+        abstract fun <get-readable>(): org.w3c.streams/ReadableStream<#A> // org.w3c.streams/ReadableWritablePair.readable.<get-readable>|<get-readable>(){}[0]
+        abstract fun <set-readable>(org.w3c.streams/ReadableStream<#A>) // org.w3c.streams/ReadableWritablePair.readable.<set-readable>|<set-readable>(org.w3c.streams.ReadableStream<1:0>){}[0]
+    abstract var writable // org.w3c.streams/ReadableWritablePair.writable|{}writable[0]
+        abstract fun <get-writable>(): org.w3c.streams/WritableStream<#B> // org.w3c.streams/ReadableWritablePair.writable.<get-writable>|<get-writable>(){}[0]
+        abstract fun <set-writable>(org.w3c.streams/WritableStream<#B>) // org.w3c.streams/ReadableWritablePair.writable.<set-writable>|<set-writable>(org.w3c.streams.WritableStream<1:1>){}[0]
+}
+
+// Targets: [js]
 abstract interface <#A: kotlin/Any?> org.w3c.dom/CustomEventInit : org.w3c.dom/EventInit { // org.w3c.dom/CustomEventInit|null[0]
     abstract var detail // org.w3c.dom/CustomEventInit.detail|{}detail[0]
         abstract fun <get-detail>(): #A? // org.w3c.dom/CustomEventInit.detail.<get-detail>|<get-detail>(){}[0]
@@ -23294,6 +23287,16 @@ abstract interface <#A: kotlin/Any?> org.w3c.dom/MessageEventInit : org.w3c.dom/
     abstract var source // org.w3c.dom/MessageEventInit.source|{}source[0]
         abstract fun <get-source>(): org.w3c.dom/MessageEventSource? // org.w3c.dom/MessageEventInit.source.<get-source>|<get-source>(){}[0]
         abstract fun <set-source>(org.w3c.dom/MessageEventSource?) // org.w3c.dom/MessageEventInit.source.<set-source>|<set-source>(org.w3c.dom.MessageEventSource?){}[0]
+}
+
+// Targets: [js]
+abstract interface <#A: kotlin/Any?> org.w3c.streams/ReadableStreamReadResult { // org.w3c.streams/ReadableStreamReadResult|null[0]
+    abstract var done // org.w3c.streams/ReadableStreamReadResult.done|{}done[0]
+        abstract fun <get-done>(): kotlin/Boolean? // org.w3c.streams/ReadableStreamReadResult.done.<get-done>|<get-done>(){}[0]
+        abstract fun <set-done>(kotlin/Boolean?) // org.w3c.streams/ReadableStreamReadResult.done.<set-done>|<set-done>(kotlin.Boolean?){}[0]
+    abstract var value // org.w3c.streams/ReadableStreamReadResult.value|{}value[0]
+        abstract fun <get-value>(): #A? // org.w3c.streams/ReadableStreamReadResult.value.<get-value>|<get-value>(){}[0]
+        abstract fun <set-value>(#A?) // org.w3c.streams/ReadableStreamReadResult.value.<set-value>|<set-value>(1:0?){}[0]
 }
 
 // Targets: [js]
@@ -23323,6 +23326,9 @@ abstract interface kotlinx.browser.typedarrays/ArrayBufferView : kotlinx.browser
     abstract val byteOffset // kotlinx.browser.typedarrays/ArrayBufferView.byteOffset|{}byteOffset[0]
         abstract fun <get-byteOffset>(): kotlin/Int // kotlinx.browser.typedarrays/ArrayBufferView.byteOffset.<get-byteOffset>|<get-byteOffset>(){}[0]
 }
+
+// Targets: [js]
+abstract interface kotlinx.browser.typedarrays/BufferDataSource // kotlinx.browser.typedarrays/BufferDataSource|null[0]
 
 // Targets: [js]
 abstract interface org.khronos.webgl/WebGL2RenderingContextBase { // org.khronos.webgl/WebGL2RenderingContextBase|null[0]
@@ -26404,7 +26410,7 @@ abstract interface org.w3c.encoding/TextEncoderEncodeIntoResult { // org.w3c.enc
 // Targets: [js]
 abstract interface org.w3c.fetch/Body { // org.w3c.fetch/Body|null[0]
     abstract val body // org.w3c.fetch/Body.body|{}body[0]
-        abstract fun <get-body>(): org.w3c.streams/ReadableStream? // org.w3c.fetch/Body.body.<get-body>|<get-body>(){}[0]
+        abstract fun <get-body>(): org.w3c.streams/ReadableStream<kotlinx.browser.typedarrays/Uint8Array>? // org.w3c.fetch/Body.body.<get-body>|<get-body>(){}[0]
     abstract val bodyUsed // org.w3c.fetch/Body.bodyUsed|{}bodyUsed[0]
         abstract fun <get-bodyUsed>(): kotlin/Boolean // org.w3c.fetch/Body.bodyUsed.<get-bodyUsed>|<get-bodyUsed>(){}[0]
 
@@ -26414,7 +26420,7 @@ abstract interface org.w3c.fetch/Body { // org.w3c.fetch/Body|null[0]
     abstract fun formData(): kotlin.js/Promise<org.w3c.xhr/FormData> // org.w3c.fetch/Body.formData|formData(){}[0]
     abstract fun json(): kotlin.js/Promise<kotlin/Any?> // org.w3c.fetch/Body.json|json(){}[0]
     abstract fun text(): kotlin.js/Promise<kotlin/String> // org.w3c.fetch/Body.text|text(){}[0]
-    abstract fun textStream(): org.w3c.streams/ReadableStream // org.w3c.fetch/Body.textStream|textStream(){}[0]
+    abstract fun textStream(): org.w3c.streams/ReadableStream<kotlin/String> // org.w3c.fetch/Body.textStream|textStream(){}[0]
 }
 
 // Targets: [js]
@@ -26800,14 +26806,6 @@ abstract interface org.w3c.performance/RenderBlockingStatusType { // org.w3c.per
 }
 
 // Targets: [js]
-abstract interface org.w3c.streams/GenericTransformStream { // org.w3c.streams/GenericTransformStream|null[0]
-    abstract val readable // org.w3c.streams/GenericTransformStream.readable|{}readable[0]
-        abstract fun <get-readable>(): org.w3c.streams/ReadableStream // org.w3c.streams/GenericTransformStream.readable.<get-readable>|<get-readable>(){}[0]
-    abstract val writable // org.w3c.streams/GenericTransformStream.writable|{}writable[0]
-        abstract fun <get-writable>(): org.w3c.streams/WritableStream // org.w3c.streams/GenericTransformStream.writable.<get-writable>|<get-writable>(){}[0]
-}
-
-// Targets: [js]
 abstract interface org.w3c.streams/QueuingStrategy { // org.w3c.streams/QueuingStrategy|null[0]
     abstract var highWaterMark // org.w3c.streams/QueuingStrategy.highWaterMark|{}highWaterMark[0]
         abstract fun <get-highWaterMark>(): kotlin/Double? // org.w3c.streams/QueuingStrategy.highWaterMark.<get-highWaterMark>|<get-highWaterMark>(){}[0]
@@ -26857,16 +26855,6 @@ abstract interface org.w3c.streams/ReadableStreamIteratorOptions { // org.w3c.st
 }
 
 // Targets: [js]
-abstract interface org.w3c.streams/ReadableStreamReadResult { // org.w3c.streams/ReadableStreamReadResult|null[0]
-    abstract var done // org.w3c.streams/ReadableStreamReadResult.done|{}done[0]
-        abstract fun <get-done>(): kotlin/Boolean? // org.w3c.streams/ReadableStreamReadResult.done.<get-done>|<get-done>(){}[0]
-        abstract fun <set-done>(kotlin/Boolean?) // org.w3c.streams/ReadableStreamReadResult.done.<set-done>|<set-done>(kotlin.Boolean?){}[0]
-    abstract var value // org.w3c.streams/ReadableStreamReadResult.value|{}value[0]
-        abstract fun <get-value>(): kotlin/Any? // org.w3c.streams/ReadableStreamReadResult.value.<get-value>|<get-value>(){}[0]
-        abstract fun <set-value>(kotlin/Any?) // org.w3c.streams/ReadableStreamReadResult.value.<set-value>|<set-value>(kotlin.Any?){}[0]
-}
-
-// Targets: [js]
 abstract interface org.w3c.streams/ReadableStreamReader // org.w3c.streams/ReadableStreamReader|null[0]
 
 // Targets: [js]
@@ -26877,16 +26865,6 @@ abstract interface org.w3c.streams/ReadableStreamReaderMode { // org.w3c.streams
 // Targets: [js]
 abstract interface org.w3c.streams/ReadableStreamType { // org.w3c.streams/ReadableStreamType|null[0]
     final object Companion // org.w3c.streams/ReadableStreamType.Companion|null[0]
-}
-
-// Targets: [js]
-abstract interface org.w3c.streams/ReadableWritablePair { // org.w3c.streams/ReadableWritablePair|null[0]
-    abstract var readable // org.w3c.streams/ReadableWritablePair.readable|{}readable[0]
-        abstract fun <get-readable>(): org.w3c.streams/ReadableStream // org.w3c.streams/ReadableWritablePair.readable.<get-readable>|<get-readable>(){}[0]
-        abstract fun <set-readable>(org.w3c.streams/ReadableStream) // org.w3c.streams/ReadableWritablePair.readable.<set-readable>|<set-readable>(org.w3c.streams.ReadableStream){}[0]
-    abstract var writable // org.w3c.streams/ReadableWritablePair.writable|{}writable[0]
-        abstract fun <get-writable>(): org.w3c.streams/WritableStream // org.w3c.streams/ReadableWritablePair.writable.<get-writable>|<get-writable>(){}[0]
-        abstract fun <set-writable>(org.w3c.streams/WritableStream) // org.w3c.streams/ReadableWritablePair.writable.<set-writable>|<set-writable>(org.w3c.streams.WritableStream){}[0]
 }
 
 // Targets: [js]
@@ -29213,6 +29191,45 @@ abstract class org.w3c.workers/NavigationPreloadManager { // org.w3c.workers/Nav
 }
 
 // Targets: [js]
+open class <#A: in kotlin/Any?, #B: out kotlin/Any?> org.w3c.streams/TransformStream : org.w3c.streams/GenericTransformStream<#A, #B> { // org.w3c.streams/TransformStream|null[0]
+    constructor <init>(kotlin/Any = ..., org.w3c.streams/QueuingStrategy = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/TransformStream.<init>|<init>(kotlin.Any;org.w3c.streams.QueuingStrategy;org.w3c.streams.QueuingStrategy){}[0]
+
+    open val readable // org.w3c.streams/TransformStream.readable|{}readable[0]
+        open fun <get-readable>(): org.w3c.streams/ReadableStream<#B> // org.w3c.streams/TransformStream.readable.<get-readable>|<get-readable>(){}[0]
+    open val writable // org.w3c.streams/TransformStream.writable|{}writable[0]
+        open fun <get-writable>(): org.w3c.streams/WritableStream<#A> // org.w3c.streams/TransformStream.writable.<get-writable>|<get-writable>(){}[0]
+}
+
+// Targets: [js]
+open class <#A: in kotlin/Any?> org.w3c.streams/WritableStream { // org.w3c.streams/WritableStream|null[0]
+    constructor <init>(kotlin/Any = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/WritableStream.<init>|<init>(kotlin.Any;org.w3c.streams.QueuingStrategy){}[0]
+
+    open val locked // org.w3c.streams/WritableStream.locked|{}locked[0]
+        open fun <get-locked>(): kotlin/Boolean // org.w3c.streams/WritableStream.locked.<get-locked>|<get-locked>(){}[0]
+
+    open fun abort(kotlin/Any? = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStream.abort|abort(kotlin.Any?){}[0]
+    open fun close(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStream.close|close(){}[0]
+    open fun getWriter(): org.w3c.streams/WritableStreamDefaultWriter<#A> // org.w3c.streams/WritableStream.getWriter|getWriter(){}[0]
+}
+
+// Targets: [js]
+open class <#A: in kotlin/Any?> org.w3c.streams/WritableStreamDefaultWriter { // org.w3c.streams/WritableStreamDefaultWriter|null[0]
+    constructor <init>(org.w3c.streams/WritableStream<#A>) // org.w3c.streams/WritableStreamDefaultWriter.<init>|<init>(org.w3c.streams.WritableStream<1:0>){}[0]
+
+    open val closed // org.w3c.streams/WritableStreamDefaultWriter.closed|{}closed[0]
+        open fun <get-closed>(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.closed.<get-closed>|<get-closed>(){}[0]
+    open val desiredSize // org.w3c.streams/WritableStreamDefaultWriter.desiredSize|{}desiredSize[0]
+        open fun <get-desiredSize>(): kotlin/Double? // org.w3c.streams/WritableStreamDefaultWriter.desiredSize.<get-desiredSize>|<get-desiredSize>(){}[0]
+    open val ready // org.w3c.streams/WritableStreamDefaultWriter.ready|{}ready[0]
+        open fun <get-ready>(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.ready.<get-ready>|<get-ready>(){}[0]
+
+    open fun abort(kotlin/Any? = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.abort|abort(kotlin.Any?){}[0]
+    open fun close(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.close|close(){}[0]
+    open fun releaseLock() // org.w3c.streams/WritableStreamDefaultWriter.releaseLock|releaseLock(){}[0]
+    open fun write(#A = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.write|write(1:0){}[0]
+}
+
+// Targets: [js]
 open class <#A: out kotlin/Any?> org.w3c.dom/CustomEvent : org.w3c.dom/Event { // org.w3c.dom/CustomEvent|null[0]
     constructor <init>(kotlin/String, org.w3c.dom/CustomEventInit<#A> = ...) // org.w3c.dom/CustomEvent.<init>|<init>(kotlin.String;org.w3c.dom.CustomEventInit<1:0>){}[0]
 
@@ -29260,6 +29277,36 @@ open class <#A: out kotlin/Any?> org.w3c.dom/MessageEvent : org.w3c.dom/Event { 
         final val NONE // org.w3c.dom/MessageEvent.Companion.NONE|{}NONE[0]
             final fun <get-NONE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
     }
+}
+
+// Targets: [js]
+open class <#A: out kotlin/Any?> org.w3c.streams/ReadableStream { // org.w3c.streams/ReadableStream|null[0]
+    constructor <init>(kotlin/Any = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/ReadableStream.<init>|<init>(kotlin.Any;org.w3c.streams.QueuingStrategy){}[0]
+
+    open val locked // org.w3c.streams/ReadableStream.locked|{}locked[0]
+        open fun <get-locked>(): kotlin/Boolean // org.w3c.streams/ReadableStream.locked.<get-locked>|<get-locked>(){}[0]
+
+    open fun <#A1: kotlin/Any?> pipeThrough(org.w3c.streams/GenericTransformStream<#A, #A1>, org.w3c.streams/StreamPipeOptions = ...): org.w3c.streams/ReadableStream<#A1> // org.w3c.streams/ReadableStream.pipeThrough|pipeThrough(org.w3c.streams.GenericTransformStream<1:0,0:0>;org.w3c.streams.StreamPipeOptions){0§<kotlin.Any?>}[0]
+    open fun cancel(kotlin/Any? = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStream.cancel|cancel(kotlin.Any?){}[0]
+    open fun getReader(org.w3c.streams/ReadableStreamGetReaderOptions = ...): org.w3c.streams/ReadableStreamReader // org.w3c.streams/ReadableStream.getReader|getReader(org.w3c.streams.ReadableStreamGetReaderOptions){}[0]
+    open fun pipeTo(org.w3c.streams/WritableStream<#A>, org.w3c.streams/StreamPipeOptions = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStream.pipeTo|pipeTo(org.w3c.streams.WritableStream<1:0>;org.w3c.streams.StreamPipeOptions){}[0]
+    open fun tee(): kotlin/Array<out org.w3c.streams/ReadableStream<#A>> // org.w3c.streams/ReadableStream.tee|tee(){}[0]
+
+    final object Companion { // org.w3c.streams/ReadableStream.Companion|null[0]
+        final fun from(kotlin/Any): org.w3c.streams/ReadableStream<kotlin/Any?> // org.w3c.streams/ReadableStream.Companion.from|from(kotlin.Any){}[0]
+    }
+}
+
+// Targets: [js]
+open class <#A: out kotlin/Any?> org.w3c.streams/ReadableStreamDefaultReader : org.w3c.streams/ReadableStreamGenericReader, org.w3c.streams/ReadableStreamReader { // org.w3c.streams/ReadableStreamDefaultReader|null[0]
+    constructor <init>(org.w3c.streams/ReadableStream<#A>) // org.w3c.streams/ReadableStreamDefaultReader.<init>|<init>(org.w3c.streams.ReadableStream<1:0>){}[0]
+
+    open val closed // org.w3c.streams/ReadableStreamDefaultReader.closed|{}closed[0]
+        open fun <get-closed>(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStreamDefaultReader.closed.<get-closed>|<get-closed>(){}[0]
+
+    open fun cancel(kotlin/Any?): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStreamDefaultReader.cancel|cancel(kotlin.Any?){}[0]
+    open fun read(): kotlin.js/Promise<org.w3c.streams/ReadableStreamReadResult<out #A>> // org.w3c.streams/ReadableStreamDefaultReader.read|read(){}[0]
+    open fun releaseLock() // org.w3c.streams/ReadableStreamDefaultReader.releaseLock|releaseLock(){}[0]
 }
 
 // Targets: [js]
@@ -30145,6 +30192,34 @@ open class org.w3c.dom/XSLTProcessor { // org.w3c.dom/XSLTProcessor|null[0]
 }
 
 // Targets: [js]
+open class org.w3c.encoding/TextDecoderStream : org.w3c.encoding/TextDecoderCommon, org.w3c.streams/GenericTransformStream<kotlinx.browser.typedarrays/BufferDataSource, kotlin/String> { // org.w3c.encoding/TextDecoderStream|null[0]
+    constructor <init>(kotlin/String = ..., org.w3c.encoding/TextDecoderOptions = ...) // org.w3c.encoding/TextDecoderStream.<init>|<init>(kotlin.String;org.w3c.encoding.TextDecoderOptions){}[0]
+
+    open val encoding // org.w3c.encoding/TextDecoderStream.encoding|{}encoding[0]
+        open fun <get-encoding>(): kotlin/String // org.w3c.encoding/TextDecoderStream.encoding.<get-encoding>|<get-encoding>(){}[0]
+    open val fatal // org.w3c.encoding/TextDecoderStream.fatal|{}fatal[0]
+        open fun <get-fatal>(): kotlin/Boolean // org.w3c.encoding/TextDecoderStream.fatal.<get-fatal>|<get-fatal>(){}[0]
+    open val ignoreBOM // org.w3c.encoding/TextDecoderStream.ignoreBOM|{}ignoreBOM[0]
+        open fun <get-ignoreBOM>(): kotlin/Boolean // org.w3c.encoding/TextDecoderStream.ignoreBOM.<get-ignoreBOM>|<get-ignoreBOM>(){}[0]
+    open val readable // org.w3c.encoding/TextDecoderStream.readable|{}readable[0]
+        open fun <get-readable>(): org.w3c.streams/ReadableStream<kotlin/String> // org.w3c.encoding/TextDecoderStream.readable.<get-readable>|<get-readable>(){}[0]
+    open val writable // org.w3c.encoding/TextDecoderStream.writable|{}writable[0]
+        open fun <get-writable>(): org.w3c.streams/WritableStream<kotlinx.browser.typedarrays/BufferDataSource> // org.w3c.encoding/TextDecoderStream.writable.<get-writable>|<get-writable>(){}[0]
+}
+
+// Targets: [js]
+open class org.w3c.encoding/TextEncoderStream : org.w3c.encoding/TextEncoderCommon, org.w3c.streams/GenericTransformStream<kotlin/String, kotlinx.browser.typedarrays/Uint8Array> { // org.w3c.encoding/TextEncoderStream|null[0]
+    constructor <init>() // org.w3c.encoding/TextEncoderStream.<init>|<init>(){}[0]
+
+    open val encoding // org.w3c.encoding/TextEncoderStream.encoding|{}encoding[0]
+        open fun <get-encoding>(): kotlin/String // org.w3c.encoding/TextEncoderStream.encoding.<get-encoding>|<get-encoding>(){}[0]
+    open val readable // org.w3c.encoding/TextEncoderStream.readable|{}readable[0]
+        open fun <get-readable>(): org.w3c.streams/ReadableStream<kotlinx.browser.typedarrays/Uint8Array> // org.w3c.encoding/TextEncoderStream.readable.<get-readable>|<get-readable>(){}[0]
+    open val writable // org.w3c.encoding/TextEncoderStream.writable|{}writable[0]
+        open fun <get-writable>(): org.w3c.streams/WritableStream<kotlin/String> // org.w3c.encoding/TextEncoderStream.writable.<get-writable>|<get-writable>(){}[0]
+}
+
+// Targets: [js]
 open class org.w3c.fetch/Headers { // org.w3c.fetch/Headers|null[0]
     constructor <init>() // org.w3c.fetch/Headers.<init>|<init>(){}[0]
     constructor <init>(kotlin/Any) // org.w3c.fetch/Headers.<init>|<init>(kotlin.Any){}[0]
@@ -30200,63 +30275,6 @@ open class org.w3c.streams/CountQueuingStrategy { // org.w3c.streams/CountQueuin
         open fun <get-highWaterMark>(): kotlin/Double // org.w3c.streams/CountQueuingStrategy.highWaterMark.<get-highWaterMark>|<get-highWaterMark>(){}[0]
     open val size // org.w3c.streams/CountQueuingStrategy.size|{}size[0]
         open fun <get-size>(): kotlin/Function1<kotlin/Any?, kotlin/Any?> // org.w3c.streams/CountQueuingStrategy.size.<get-size>|<get-size>(){}[0]
-}
-
-// Targets: [js]
-open class org.w3c.streams/ReadableStream { // org.w3c.streams/ReadableStream|null[0]
-    constructor <init>(kotlin/Any = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/ReadableStream.<init>|<init>(kotlin.Any;org.w3c.streams.QueuingStrategy){}[0]
-
-    open val locked // org.w3c.streams/ReadableStream.locked|{}locked[0]
-        open fun <get-locked>(): kotlin/Boolean // org.w3c.streams/ReadableStream.locked.<get-locked>|<get-locked>(){}[0]
-
-    open fun cancel(kotlin/Any? = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStream.cancel|cancel(kotlin.Any?){}[0]
-    open fun getReader(org.w3c.streams/ReadableStreamGetReaderOptions = ...): org.w3c.streams/ReadableStreamReader // org.w3c.streams/ReadableStream.getReader|getReader(org.w3c.streams.ReadableStreamGetReaderOptions){}[0]
-    open fun pipeThrough(org.w3c.streams/ReadableWritablePair, org.w3c.streams/StreamPipeOptions = ...): org.w3c.streams/ReadableStream // org.w3c.streams/ReadableStream.pipeThrough|pipeThrough(org.w3c.streams.ReadableWritablePair;org.w3c.streams.StreamPipeOptions){}[0]
-    open fun pipeTo(org.w3c.streams/WritableStream, org.w3c.streams/StreamPipeOptions = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/ReadableStream.pipeTo|pipeTo(org.w3c.streams.WritableStream;org.w3c.streams.StreamPipeOptions){}[0]
-    open fun tee(): kotlin/Array<org.w3c.streams/ReadableStream> // org.w3c.streams/ReadableStream.tee|tee(){}[0]
-
-    final object Companion { // org.w3c.streams/ReadableStream.Companion|null[0]
-        final fun from(kotlin/Any): org.w3c.streams/ReadableStream // org.w3c.streams/ReadableStream.Companion.from|from(kotlin.Any){}[0]
-    }
-}
-
-// Targets: [js]
-open class org.w3c.streams/TransformStream { // org.w3c.streams/TransformStream|null[0]
-    constructor <init>(kotlin/Any = ..., org.w3c.streams/QueuingStrategy = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/TransformStream.<init>|<init>(kotlin.Any;org.w3c.streams.QueuingStrategy;org.w3c.streams.QueuingStrategy){}[0]
-
-    open val readable // org.w3c.streams/TransformStream.readable|{}readable[0]
-        open fun <get-readable>(): org.w3c.streams/ReadableStream // org.w3c.streams/TransformStream.readable.<get-readable>|<get-readable>(){}[0]
-    open val writable // org.w3c.streams/TransformStream.writable|{}writable[0]
-        open fun <get-writable>(): org.w3c.streams/WritableStream // org.w3c.streams/TransformStream.writable.<get-writable>|<get-writable>(){}[0]
-}
-
-// Targets: [js]
-open class org.w3c.streams/WritableStream { // org.w3c.streams/WritableStream|null[0]
-    constructor <init>(kotlin/Any = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/WritableStream.<init>|<init>(kotlin.Any;org.w3c.streams.QueuingStrategy){}[0]
-
-    open val locked // org.w3c.streams/WritableStream.locked|{}locked[0]
-        open fun <get-locked>(): kotlin/Boolean // org.w3c.streams/WritableStream.locked.<get-locked>|<get-locked>(){}[0]
-
-    open fun abort(kotlin/Any? = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStream.abort|abort(kotlin.Any?){}[0]
-    open fun close(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStream.close|close(){}[0]
-    open fun getWriter(): org.w3c.streams/WritableStreamDefaultWriter // org.w3c.streams/WritableStream.getWriter|getWriter(){}[0]
-}
-
-// Targets: [js]
-open class org.w3c.streams/WritableStreamDefaultWriter { // org.w3c.streams/WritableStreamDefaultWriter|null[0]
-    constructor <init>(org.w3c.streams/WritableStream) // org.w3c.streams/WritableStreamDefaultWriter.<init>|<init>(org.w3c.streams.WritableStream){}[0]
-
-    open val closed // org.w3c.streams/WritableStreamDefaultWriter.closed|{}closed[0]
-        open fun <get-closed>(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.closed.<get-closed>|<get-closed>(){}[0]
-    open val desiredSize // org.w3c.streams/WritableStreamDefaultWriter.desiredSize|{}desiredSize[0]
-        open fun <get-desiredSize>(): kotlin/Double? // org.w3c.streams/WritableStreamDefaultWriter.desiredSize.<get-desiredSize>|<get-desiredSize>(){}[0]
-    open val ready // org.w3c.streams/WritableStreamDefaultWriter.ready|{}ready[0]
-        open fun <get-ready>(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.ready.<get-ready>|<get-ready>(){}[0]
-
-    open fun abort(kotlin/Any? = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.abort|abort(kotlin.Any?){}[0]
-    open fun close(): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.close|close(){}[0]
-    open fun releaseLock() // org.w3c.streams/WritableStreamDefaultWriter.releaseLock|releaseLock(){}[0]
-    open fun write(kotlin/Any? = ...): kotlin.js/Promise<kotlin/Any?> // org.w3c.streams/WritableStreamDefaultWriter.write|write(kotlin.Any?){}[0]
 }
 
 // Targets: [js]
@@ -30323,6 +30341,9 @@ final fun (org.w3c.dom/Document).org.w3c.dom/get(kotlin/String): kotlin/Any? // 
 final fun (org.w3c.dom/Window).org.w3c.dom/get(kotlin/String): kotlin/Any? // org.w3c.dom/get|get@org.w3c.dom.Window(kotlin.String){}[0]
 
 // Targets: [js]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> org.w3c.streams/ReadableWritablePair(org.w3c.streams/ReadableStream<#A>, org.w3c.streams/WritableStream<#B>): org.w3c.streams/ReadableWritablePair<#A, #B> // org.w3c.streams/ReadableWritablePair|ReadableWritablePair(org.w3c.streams.ReadableStream<0:0>;org.w3c.streams.WritableStream<0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+
+// Targets: [js]
 final fun <#A: kotlin/Any?> (org.w3c.dom/ItemArrayLike<#A>).org.w3c.dom/asList(): kotlin.collections/List<#A> // org.w3c.dom/asList|asList@org.w3c.dom.ItemArrayLike<0:0>(){0§<kotlin.Any?>}[0]
 
 // Targets: [js]
@@ -30330,6 +30351,9 @@ final fun <#A: kotlin/Any?> org.w3c.dom/CustomEventInit(kotlin/Boolean? = ..., k
 
 // Targets: [js]
 final fun <#A: kotlin/Any?> org.w3c.dom/MessageEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., #A? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.dom/MessageEventSource? = ..., kotlin/Array<org.w3c.dom/MessagePort>? = ...): org.w3c.dom/MessageEventInit<#A> // org.w3c.dom/MessageEventInit|MessageEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;0:0?;kotlin.String?;kotlin.String?;org.w3c.dom.MessageEventSource?;kotlin.Array<org.w3c.dom.MessagePort>?){0§<kotlin.Any?>}[0]
+
+// Targets: [js]
+final fun <#A: kotlin/Any?> org.w3c.streams/ReadableStreamReadResult(#A? = ..., kotlin/Boolean? = ...): org.w3c.streams/ReadableStreamReadResult<#A> // org.w3c.streams/ReadableStreamReadResult|ReadableStreamReadResult(0:0?;kotlin.Boolean?){0§<kotlin.Any?>}[0]
 
 // Targets: [js]
 final fun kotlinx.browser.typedarrays/Float32Array(kotlin/Array<kotlin/Float>): kotlinx.browser.typedarrays/Float32Array // kotlinx.browser.typedarrays/Float32Array|Float32Array(kotlin.Array<kotlin.Float>){}[0]
@@ -30488,9 +30512,6 @@ final fun org.w3c.performance/PerformanceObserverInit(kotlin/Array<kotlin/String
 final fun org.w3c.streams/QueuingStrategy(kotlin/Double? = ..., kotlin/Function1<kotlin/Any?, kotlin/Double>? = ...): org.w3c.streams/QueuingStrategy // org.w3c.streams/QueuingStrategy|QueuingStrategy(kotlin.Double?;kotlin.Function1<kotlin.Any?,kotlin.Double>?){}[0]
 
 // Targets: [js]
-final fun org.w3c.streams/ReadableStreamReadResult(kotlin/Any? = ..., kotlin/Boolean? = ...): org.w3c.streams/ReadableStreamReadResult // org.w3c.streams/ReadableStreamReadResult|ReadableStreamReadResult(kotlin.Any?;kotlin.Boolean?){}[0]
-
-// Targets: [js]
 final fun org.w3c.streams/Transformer(kotlin/Function1<org.w3c.streams/TransformStreamDefaultController, kotlin/Any?>? = ..., kotlin/Function2<kotlin/Any?, org.w3c.streams/TransformStreamDefaultController, kotlin.js/Promise<kotlin/Any?>>? = ..., kotlin/Function1<org.w3c.streams/TransformStreamDefaultController, kotlin.js/Promise<kotlin/Any?>>? = ..., kotlin/Function1<kotlin/Any?, kotlin.js/Promise<kotlin/Any?>>? = ..., kotlin/Any? = ..., kotlin/Any? = ...): org.w3c.streams/Transformer // org.w3c.streams/Transformer|Transformer(kotlin.Function1<org.w3c.streams.TransformStreamDefaultController,kotlin.Any?>?;kotlin.Function2<kotlin.Any?,org.w3c.streams.TransformStreamDefaultController,kotlin.js.Promise<kotlin.Any?>>?;kotlin.Function1<org.w3c.streams.TransformStreamDefaultController,kotlin.js.Promise<kotlin.Any?>>?;kotlin.Function1<kotlin.Any?,kotlin.js.Promise<kotlin.Any?>>?;kotlin.Any?;kotlin.Any?){}[0]
 
 // Targets: [js]
@@ -30608,6 +30629,24 @@ final inline fun (kotlinx.browser.typedarrays/Uint8Array).kotlinx.browser.typeda
 final inline fun (kotlinx.browser.typedarrays/Uint8ClampedArray).kotlinx.browser.typedarrays/toUByteArray(): kotlin/UByteArray // kotlinx.browser.typedarrays/toUByteArray|toUByteArray@kotlinx.browser.typedarrays.Uint8ClampedArray(){}[0]
 
 // Targets: [wasmJs]
+abstract interface <#A: in kotlin.js/JsAny?, #B: out kotlin.js/JsAny?> org.w3c.streams/GenericTransformStream : kotlin.js/JsAny { // org.w3c.streams/GenericTransformStream|null[0]
+    abstract val readable // org.w3c.streams/GenericTransformStream.readable|{}readable[0]
+        abstract fun <get-readable>(): org.w3c.streams/ReadableStream<#B> // org.w3c.streams/GenericTransformStream.readable.<get-readable>|<get-readable>(){}[0]
+    abstract val writable // org.w3c.streams/GenericTransformStream.writable|{}writable[0]
+        abstract fun <get-writable>(): org.w3c.streams/WritableStream<#A> // org.w3c.streams/GenericTransformStream.writable.<get-writable>|<get-writable>(){}[0]
+}
+
+// Targets: [wasmJs]
+abstract interface <#A: kotlin.js/JsAny?, #B: kotlin.js/JsAny?> org.w3c.streams/ReadableWritablePair : org.w3c.streams/GenericTransformStream<#B, #A> { // org.w3c.streams/ReadableWritablePair|null[0]
+    abstract var readable // org.w3c.streams/ReadableWritablePair.readable|{}readable[0]
+        abstract fun <get-readable>(): org.w3c.streams/ReadableStream<#A> // org.w3c.streams/ReadableWritablePair.readable.<get-readable>|<get-readable>(){}[0]
+        abstract fun <set-readable>(org.w3c.streams/ReadableStream<#A>) // org.w3c.streams/ReadableWritablePair.readable.<set-readable>|<set-readable>(org.w3c.streams.ReadableStream<1:0>){}[0]
+    abstract var writable // org.w3c.streams/ReadableWritablePair.writable|{}writable[0]
+        abstract fun <get-writable>(): org.w3c.streams/WritableStream<#B> // org.w3c.streams/ReadableWritablePair.writable.<get-writable>|<get-writable>(){}[0]
+        abstract fun <set-writable>(org.w3c.streams/WritableStream<#B>) // org.w3c.streams/ReadableWritablePair.writable.<set-writable>|<set-writable>(org.w3c.streams.WritableStream<1:1>){}[0]
+}
+
+// Targets: [wasmJs]
 abstract interface <#A: kotlin.js/JsAny?> org.w3c.dom/CustomEventInit : org.w3c.dom/EventInit { // org.w3c.dom/CustomEventInit|null[0]
     abstract var detail // org.w3c.dom/CustomEventInit.detail|{}detail[0]
         abstract fun <get-detail>(): #A? // org.w3c.dom/CustomEventInit.detail.<get-detail>|<get-detail>(){}[0]
@@ -30631,6 +30670,16 @@ abstract interface <#A: kotlin.js/JsAny?> org.w3c.dom/MessageEventInit : org.w3c
     abstract var source // org.w3c.dom/MessageEventInit.source|{}source[0]
         abstract fun <get-source>(): org.w3c.dom/MessageEventSource? // org.w3c.dom/MessageEventInit.source.<get-source>|<get-source>(){}[0]
         abstract fun <set-source>(org.w3c.dom/MessageEventSource?) // org.w3c.dom/MessageEventInit.source.<set-source>|<set-source>(org.w3c.dom.MessageEventSource?){}[0]
+}
+
+// Targets: [wasmJs]
+abstract interface <#A: kotlin.js/JsAny?> org.w3c.streams/ReadableStreamReadResult : kotlin.js/JsAny { // org.w3c.streams/ReadableStreamReadResult|null[0]
+    abstract var done // org.w3c.streams/ReadableStreamReadResult.done|{}done[0]
+        abstract fun <get-done>(): kotlin/Boolean? // org.w3c.streams/ReadableStreamReadResult.done.<get-done>|<get-done>(){}[0]
+        abstract fun <set-done>(kotlin/Boolean?) // org.w3c.streams/ReadableStreamReadResult.done.<set-done>|<set-done>(kotlin.Boolean?){}[0]
+    abstract var value // org.w3c.streams/ReadableStreamReadResult.value|{}value[0]
+        abstract fun <get-value>(): #A? // org.w3c.streams/ReadableStreamReadResult.value.<get-value>|<get-value>(){}[0]
+        abstract fun <set-value>(#A?) // org.w3c.streams/ReadableStreamReadResult.value.<set-value>|<set-value>(1:0?){}[0]
 }
 
 // Targets: [wasmJs]
@@ -30660,6 +30709,9 @@ abstract interface kotlinx.browser.typedarrays/ArrayBufferView : kotlin.js/JsAny
     abstract val byteOffset // kotlinx.browser.typedarrays/ArrayBufferView.byteOffset|{}byteOffset[0]
         abstract fun <get-byteOffset>(): kotlin/Int // kotlinx.browser.typedarrays/ArrayBufferView.byteOffset.<get-byteOffset>|<get-byteOffset>(){}[0]
 }
+
+// Targets: [wasmJs]
+abstract interface kotlinx.browser.typedarrays/BufferDataSource : kotlin.js/JsAny // kotlinx.browser.typedarrays/BufferDataSource|null[0]
 
 // Targets: [wasmJs]
 abstract interface org.khronos.webgl/WebGL2RenderingContextBase : kotlin.js/JsAny { // org.khronos.webgl/WebGL2RenderingContextBase|null[0]
@@ -33741,7 +33793,7 @@ abstract interface org.w3c.encoding/TextEncoderEncodeIntoResult : kotlin.js/JsAn
 // Targets: [wasmJs]
 abstract interface org.w3c.fetch/Body : kotlin.js/JsAny { // org.w3c.fetch/Body|null[0]
     abstract val body // org.w3c.fetch/Body.body|{}body[0]
-        abstract fun <get-body>(): org.w3c.streams/ReadableStream? // org.w3c.fetch/Body.body.<get-body>|<get-body>(){}[0]
+        abstract fun <get-body>(): org.w3c.streams/ReadableStream<kotlinx.browser.typedarrays/Uint8Array>? // org.w3c.fetch/Body.body.<get-body>|<get-body>(){}[0]
     abstract val bodyUsed // org.w3c.fetch/Body.bodyUsed|{}bodyUsed[0]
         abstract fun <get-bodyUsed>(): kotlin/Boolean // org.w3c.fetch/Body.bodyUsed.<get-bodyUsed>|<get-bodyUsed>(){}[0]
 
@@ -33751,7 +33803,7 @@ abstract interface org.w3c.fetch/Body : kotlin.js/JsAny { // org.w3c.fetch/Body|
     abstract fun formData(): kotlin.js/Promise<org.w3c.xhr/FormData> // org.w3c.fetch/Body.formData|formData(){}[0]
     abstract fun json(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.fetch/Body.json|json(){}[0]
     abstract fun text(): kotlin.js/Promise<kotlin.js/JsString> // org.w3c.fetch/Body.text|text(){}[0]
-    abstract fun textStream(): org.w3c.streams/ReadableStream // org.w3c.fetch/Body.textStream|textStream(){}[0]
+    abstract fun textStream(): org.w3c.streams/ReadableStream<kotlin.js/JsString> // org.w3c.fetch/Body.textStream|textStream(){}[0]
 }
 
 // Targets: [wasmJs]
@@ -34137,14 +34189,6 @@ abstract interface org.w3c.performance/RenderBlockingStatusType : kotlin.js/JsAn
 }
 
 // Targets: [wasmJs]
-abstract interface org.w3c.streams/GenericTransformStream : kotlin.js/JsAny { // org.w3c.streams/GenericTransformStream|null[0]
-    abstract val readable // org.w3c.streams/GenericTransformStream.readable|{}readable[0]
-        abstract fun <get-readable>(): org.w3c.streams/ReadableStream // org.w3c.streams/GenericTransformStream.readable.<get-readable>|<get-readable>(){}[0]
-    abstract val writable // org.w3c.streams/GenericTransformStream.writable|{}writable[0]
-        abstract fun <get-writable>(): org.w3c.streams/WritableStream // org.w3c.streams/GenericTransformStream.writable.<get-writable>|<get-writable>(){}[0]
-}
-
-// Targets: [wasmJs]
 abstract interface org.w3c.streams/QueuingStrategy : kotlin.js/JsAny { // org.w3c.streams/QueuingStrategy|null[0]
     abstract var highWaterMark // org.w3c.streams/QueuingStrategy.highWaterMark|{}highWaterMark[0]
         abstract fun <get-highWaterMark>(): kotlin/Double? // org.w3c.streams/QueuingStrategy.highWaterMark.<get-highWaterMark>|<get-highWaterMark>(){}[0]
@@ -34194,16 +34238,6 @@ abstract interface org.w3c.streams/ReadableStreamIteratorOptions : kotlin.js/JsA
 }
 
 // Targets: [wasmJs]
-abstract interface org.w3c.streams/ReadableStreamReadResult : kotlin.js/JsAny { // org.w3c.streams/ReadableStreamReadResult|null[0]
-    abstract var done // org.w3c.streams/ReadableStreamReadResult.done|{}done[0]
-        abstract fun <get-done>(): kotlin/Boolean? // org.w3c.streams/ReadableStreamReadResult.done.<get-done>|<get-done>(){}[0]
-        abstract fun <set-done>(kotlin/Boolean?) // org.w3c.streams/ReadableStreamReadResult.done.<set-done>|<set-done>(kotlin.Boolean?){}[0]
-    abstract var value // org.w3c.streams/ReadableStreamReadResult.value|{}value[0]
-        abstract fun <get-value>(): kotlin.js/JsAny? // org.w3c.streams/ReadableStreamReadResult.value.<get-value>|<get-value>(){}[0]
-        abstract fun <set-value>(kotlin.js/JsAny?) // org.w3c.streams/ReadableStreamReadResult.value.<set-value>|<set-value>(kotlin.js.JsAny?){}[0]
-}
-
-// Targets: [wasmJs]
 abstract interface org.w3c.streams/ReadableStreamReader : kotlin.js/JsAny // org.w3c.streams/ReadableStreamReader|null[0]
 
 // Targets: [wasmJs]
@@ -34214,16 +34248,6 @@ abstract interface org.w3c.streams/ReadableStreamReaderMode : kotlin.js/JsAny { 
 // Targets: [wasmJs]
 abstract interface org.w3c.streams/ReadableStreamType : kotlin.js/JsAny { // org.w3c.streams/ReadableStreamType|null[0]
     final object Companion // org.w3c.streams/ReadableStreamType.Companion|null[0]
-}
-
-// Targets: [wasmJs]
-abstract interface org.w3c.streams/ReadableWritablePair : kotlin.js/JsAny { // org.w3c.streams/ReadableWritablePair|null[0]
-    abstract var readable // org.w3c.streams/ReadableWritablePair.readable|{}readable[0]
-        abstract fun <get-readable>(): org.w3c.streams/ReadableStream // org.w3c.streams/ReadableWritablePair.readable.<get-readable>|<get-readable>(){}[0]
-        abstract fun <set-readable>(org.w3c.streams/ReadableStream) // org.w3c.streams/ReadableWritablePair.readable.<set-readable>|<set-readable>(org.w3c.streams.ReadableStream){}[0]
-    abstract var writable // org.w3c.streams/ReadableWritablePair.writable|{}writable[0]
-        abstract fun <get-writable>(): org.w3c.streams/WritableStream // org.w3c.streams/ReadableWritablePair.writable.<get-writable>|<get-writable>(){}[0]
-        abstract fun <set-writable>(org.w3c.streams/WritableStream) // org.w3c.streams/ReadableWritablePair.writable.<set-writable>|<set-writable>(org.w3c.streams.WritableStream){}[0]
 }
 
 // Targets: [wasmJs]
@@ -36550,6 +36574,45 @@ abstract class org.w3c.workers/NavigationPreloadManager : kotlin.js/JsAny { // o
 }
 
 // Targets: [wasmJs]
+open class <#A: in kotlin.js/JsAny?, #B: out kotlin.js/JsAny?> org.w3c.streams/TransformStream : org.w3c.streams/GenericTransformStream<#A, #B> { // org.w3c.streams/TransformStream|null[0]
+    constructor <init>(kotlin.js/JsAny = ..., org.w3c.streams/QueuingStrategy = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/TransformStream.<init>|<init>(kotlin.js.JsAny;org.w3c.streams.QueuingStrategy;org.w3c.streams.QueuingStrategy){}[0]
+
+    open val readable // org.w3c.streams/TransformStream.readable|{}readable[0]
+        open fun <get-readable>(): org.w3c.streams/ReadableStream<#B> // org.w3c.streams/TransformStream.readable.<get-readable>|<get-readable>(){}[0]
+    open val writable // org.w3c.streams/TransformStream.writable|{}writable[0]
+        open fun <get-writable>(): org.w3c.streams/WritableStream<#A> // org.w3c.streams/TransformStream.writable.<get-writable>|<get-writable>(){}[0]
+}
+
+// Targets: [wasmJs]
+open class <#A: in kotlin.js/JsAny?> org.w3c.streams/WritableStream : kotlin.js/JsAny { // org.w3c.streams/WritableStream|null[0]
+    constructor <init>(kotlin.js/JsAny = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/WritableStream.<init>|<init>(kotlin.js.JsAny;org.w3c.streams.QueuingStrategy){}[0]
+
+    open val locked // org.w3c.streams/WritableStream.locked|{}locked[0]
+        open fun <get-locked>(): kotlin/Boolean // org.w3c.streams/WritableStream.locked.<get-locked>|<get-locked>(){}[0]
+
+    open fun abort(kotlin.js/JsAny? = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStream.abort|abort(kotlin.js.JsAny?){}[0]
+    open fun close(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStream.close|close(){}[0]
+    open fun getWriter(): org.w3c.streams/WritableStreamDefaultWriter<#A> // org.w3c.streams/WritableStream.getWriter|getWriter(){}[0]
+}
+
+// Targets: [wasmJs]
+open class <#A: in kotlin.js/JsAny?> org.w3c.streams/WritableStreamDefaultWriter : kotlin.js/JsAny { // org.w3c.streams/WritableStreamDefaultWriter|null[0]
+    constructor <init>(org.w3c.streams/WritableStream<#A>) // org.w3c.streams/WritableStreamDefaultWriter.<init>|<init>(org.w3c.streams.WritableStream<1:0>){}[0]
+
+    open val closed // org.w3c.streams/WritableStreamDefaultWriter.closed|{}closed[0]
+        open fun <get-closed>(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.closed.<get-closed>|<get-closed>(){}[0]
+    open val desiredSize // org.w3c.streams/WritableStreamDefaultWriter.desiredSize|{}desiredSize[0]
+        open fun <get-desiredSize>(): kotlin/Double? // org.w3c.streams/WritableStreamDefaultWriter.desiredSize.<get-desiredSize>|<get-desiredSize>(){}[0]
+    open val ready // org.w3c.streams/WritableStreamDefaultWriter.ready|{}ready[0]
+        open fun <get-ready>(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.ready.<get-ready>|<get-ready>(){}[0]
+
+    open fun abort(kotlin.js/JsAny? = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.abort|abort(kotlin.js.JsAny?){}[0]
+    open fun close(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.close|close(){}[0]
+    open fun releaseLock() // org.w3c.streams/WritableStreamDefaultWriter.releaseLock|releaseLock(){}[0]
+    open fun write(#A = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.write|write(1:0){}[0]
+}
+
+// Targets: [wasmJs]
 open class <#A: out kotlin.js/JsAny?> org.w3c.dom/CustomEvent : org.w3c.dom/Event { // org.w3c.dom/CustomEvent|null[0]
     constructor <init>(kotlin/String, org.w3c.dom/CustomEventInit<#A> = ...) // org.w3c.dom/CustomEvent.<init>|<init>(kotlin.String;org.w3c.dom.CustomEventInit<1:0>){}[0]
 
@@ -36597,6 +36660,36 @@ open class <#A: out kotlin.js/JsAny?> org.w3c.dom/MessageEvent : org.w3c.dom/Eve
         final val NONE // org.w3c.dom/MessageEvent.Companion.NONE|{}NONE[0]
             final fun <get-NONE>(): kotlin/Short // org.w3c.dom/MessageEvent.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
     }
+}
+
+// Targets: [wasmJs]
+open class <#A: out kotlin.js/JsAny?> org.w3c.streams/ReadableStream : kotlin.js/JsAny { // org.w3c.streams/ReadableStream|null[0]
+    constructor <init>(kotlin.js/JsAny = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/ReadableStream.<init>|<init>(kotlin.js.JsAny;org.w3c.streams.QueuingStrategy){}[0]
+
+    open val locked // org.w3c.streams/ReadableStream.locked|{}locked[0]
+        open fun <get-locked>(): kotlin/Boolean // org.w3c.streams/ReadableStream.locked.<get-locked>|<get-locked>(){}[0]
+
+    open fun <#A1: kotlin.js/JsAny?> pipeThrough(org.w3c.streams/GenericTransformStream<#A, #A1>, org.w3c.streams/StreamPipeOptions = ...): org.w3c.streams/ReadableStream<#A1> // org.w3c.streams/ReadableStream.pipeThrough|pipeThrough(org.w3c.streams.GenericTransformStream<1:0,0:0>;org.w3c.streams.StreamPipeOptions){0§<kotlin.js.JsAny?>}[0]
+    open fun cancel(kotlin.js/JsAny? = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStream.cancel|cancel(kotlin.js.JsAny?){}[0]
+    open fun getReader(org.w3c.streams/ReadableStreamGetReaderOptions = ...): org.w3c.streams/ReadableStreamReader // org.w3c.streams/ReadableStream.getReader|getReader(org.w3c.streams.ReadableStreamGetReaderOptions){}[0]
+    open fun pipeTo(org.w3c.streams/WritableStream<#A>, org.w3c.streams/StreamPipeOptions = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStream.pipeTo|pipeTo(org.w3c.streams.WritableStream<1:0>;org.w3c.streams.StreamPipeOptions){}[0]
+    open fun tee(): kotlin.js/JsArray<out org.w3c.streams/ReadableStream<#A>> // org.w3c.streams/ReadableStream.tee|tee(){}[0]
+
+    final object Companion { // org.w3c.streams/ReadableStream.Companion|null[0]
+        final fun from(kotlin.js/JsAny): org.w3c.streams/ReadableStream<kotlin.js/JsAny?> // org.w3c.streams/ReadableStream.Companion.from|from(kotlin.js.JsAny){}[0]
+    }
+}
+
+// Targets: [wasmJs]
+open class <#A: out kotlin.js/JsAny?> org.w3c.streams/ReadableStreamDefaultReader : org.w3c.streams/ReadableStreamGenericReader, org.w3c.streams/ReadableStreamReader { // org.w3c.streams/ReadableStreamDefaultReader|null[0]
+    constructor <init>(org.w3c.streams/ReadableStream<#A>) // org.w3c.streams/ReadableStreamDefaultReader.<init>|<init>(org.w3c.streams.ReadableStream<1:0>){}[0]
+
+    open val closed // org.w3c.streams/ReadableStreamDefaultReader.closed|{}closed[0]
+        open fun <get-closed>(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStreamDefaultReader.closed.<get-closed>|<get-closed>(){}[0]
+
+    open fun cancel(kotlin.js/JsAny?): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStreamDefaultReader.cancel|cancel(kotlin.js.JsAny?){}[0]
+    open fun read(): kotlin.js/Promise<org.w3c.streams/ReadableStreamReadResult<out #A>> // org.w3c.streams/ReadableStreamDefaultReader.read|read(){}[0]
+    open fun releaseLock() // org.w3c.streams/ReadableStreamDefaultReader.releaseLock|releaseLock(){}[0]
 }
 
 // Targets: [wasmJs]
@@ -37482,6 +37575,34 @@ open class org.w3c.dom/XSLTProcessor : kotlin.js/JsAny { // org.w3c.dom/XSLTProc
 }
 
 // Targets: [wasmJs]
+open class org.w3c.encoding/TextDecoderStream : org.w3c.encoding/TextDecoderCommon, org.w3c.streams/GenericTransformStream<kotlinx.browser.typedarrays/BufferDataSource, kotlin.js/JsString> { // org.w3c.encoding/TextDecoderStream|null[0]
+    constructor <init>(kotlin/String = ..., org.w3c.encoding/TextDecoderOptions = ...) // org.w3c.encoding/TextDecoderStream.<init>|<init>(kotlin.String;org.w3c.encoding.TextDecoderOptions){}[0]
+
+    open val encoding // org.w3c.encoding/TextDecoderStream.encoding|{}encoding[0]
+        open fun <get-encoding>(): kotlin/String // org.w3c.encoding/TextDecoderStream.encoding.<get-encoding>|<get-encoding>(){}[0]
+    open val fatal // org.w3c.encoding/TextDecoderStream.fatal|{}fatal[0]
+        open fun <get-fatal>(): kotlin/Boolean // org.w3c.encoding/TextDecoderStream.fatal.<get-fatal>|<get-fatal>(){}[0]
+    open val ignoreBOM // org.w3c.encoding/TextDecoderStream.ignoreBOM|{}ignoreBOM[0]
+        open fun <get-ignoreBOM>(): kotlin/Boolean // org.w3c.encoding/TextDecoderStream.ignoreBOM.<get-ignoreBOM>|<get-ignoreBOM>(){}[0]
+    open val readable // org.w3c.encoding/TextDecoderStream.readable|{}readable[0]
+        open fun <get-readable>(): org.w3c.streams/ReadableStream<kotlin.js/JsString> // org.w3c.encoding/TextDecoderStream.readable.<get-readable>|<get-readable>(){}[0]
+    open val writable // org.w3c.encoding/TextDecoderStream.writable|{}writable[0]
+        open fun <get-writable>(): org.w3c.streams/WritableStream<kotlinx.browser.typedarrays/BufferDataSource> // org.w3c.encoding/TextDecoderStream.writable.<get-writable>|<get-writable>(){}[0]
+}
+
+// Targets: [wasmJs]
+open class org.w3c.encoding/TextEncoderStream : org.w3c.encoding/TextEncoderCommon, org.w3c.streams/GenericTransformStream<kotlin.js/JsString, kotlinx.browser.typedarrays/Uint8Array> { // org.w3c.encoding/TextEncoderStream|null[0]
+    constructor <init>() // org.w3c.encoding/TextEncoderStream.<init>|<init>(){}[0]
+
+    open val encoding // org.w3c.encoding/TextEncoderStream.encoding|{}encoding[0]
+        open fun <get-encoding>(): kotlin/String // org.w3c.encoding/TextEncoderStream.encoding.<get-encoding>|<get-encoding>(){}[0]
+    open val readable // org.w3c.encoding/TextEncoderStream.readable|{}readable[0]
+        open fun <get-readable>(): org.w3c.streams/ReadableStream<kotlinx.browser.typedarrays/Uint8Array> // org.w3c.encoding/TextEncoderStream.readable.<get-readable>|<get-readable>(){}[0]
+    open val writable // org.w3c.encoding/TextEncoderStream.writable|{}writable[0]
+        open fun <get-writable>(): org.w3c.streams/WritableStream<kotlin.js/JsString> // org.w3c.encoding/TextEncoderStream.writable.<get-writable>|<get-writable>(){}[0]
+}
+
+// Targets: [wasmJs]
 open class org.w3c.fetch/Headers : kotlin.js/JsAny { // org.w3c.fetch/Headers|null[0]
     constructor <init>() // org.w3c.fetch/Headers.<init>|<init>(){}[0]
     constructor <init>(kotlin.js/JsAny) // org.w3c.fetch/Headers.<init>|<init>(kotlin.js.JsAny){}[0]
@@ -37537,63 +37658,6 @@ open class org.w3c.streams/CountQueuingStrategy : kotlin.js/JsAny { // org.w3c.s
         open fun <get-highWaterMark>(): kotlin/Double // org.w3c.streams/CountQueuingStrategy.highWaterMark.<get-highWaterMark>|<get-highWaterMark>(){}[0]
     open val size // org.w3c.streams/CountQueuingStrategy.size|{}size[0]
         open fun <get-size>(): kotlin/Function1<kotlin.js/JsAny?, kotlin.js/JsAny?> // org.w3c.streams/CountQueuingStrategy.size.<get-size>|<get-size>(){}[0]
-}
-
-// Targets: [wasmJs]
-open class org.w3c.streams/ReadableStream : kotlin.js/JsAny { // org.w3c.streams/ReadableStream|null[0]
-    constructor <init>(kotlin.js/JsAny = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/ReadableStream.<init>|<init>(kotlin.js.JsAny;org.w3c.streams.QueuingStrategy){}[0]
-
-    open val locked // org.w3c.streams/ReadableStream.locked|{}locked[0]
-        open fun <get-locked>(): kotlin/Boolean // org.w3c.streams/ReadableStream.locked.<get-locked>|<get-locked>(){}[0]
-
-    open fun cancel(kotlin.js/JsAny? = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStream.cancel|cancel(kotlin.js.JsAny?){}[0]
-    open fun getReader(org.w3c.streams/ReadableStreamGetReaderOptions = ...): org.w3c.streams/ReadableStreamReader // org.w3c.streams/ReadableStream.getReader|getReader(org.w3c.streams.ReadableStreamGetReaderOptions){}[0]
-    open fun pipeThrough(org.w3c.streams/ReadableWritablePair, org.w3c.streams/StreamPipeOptions = ...): org.w3c.streams/ReadableStream // org.w3c.streams/ReadableStream.pipeThrough|pipeThrough(org.w3c.streams.ReadableWritablePair;org.w3c.streams.StreamPipeOptions){}[0]
-    open fun pipeTo(org.w3c.streams/WritableStream, org.w3c.streams/StreamPipeOptions = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/ReadableStream.pipeTo|pipeTo(org.w3c.streams.WritableStream;org.w3c.streams.StreamPipeOptions){}[0]
-    open fun tee(): kotlin.js/JsArray<org.w3c.streams/ReadableStream> // org.w3c.streams/ReadableStream.tee|tee(){}[0]
-
-    final object Companion { // org.w3c.streams/ReadableStream.Companion|null[0]
-        final fun from(kotlin.js/JsAny): org.w3c.streams/ReadableStream // org.w3c.streams/ReadableStream.Companion.from|from(kotlin.js.JsAny){}[0]
-    }
-}
-
-// Targets: [wasmJs]
-open class org.w3c.streams/TransformStream : kotlin.js/JsAny { // org.w3c.streams/TransformStream|null[0]
-    constructor <init>(kotlin.js/JsAny = ..., org.w3c.streams/QueuingStrategy = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/TransformStream.<init>|<init>(kotlin.js.JsAny;org.w3c.streams.QueuingStrategy;org.w3c.streams.QueuingStrategy){}[0]
-
-    open val readable // org.w3c.streams/TransformStream.readable|{}readable[0]
-        open fun <get-readable>(): org.w3c.streams/ReadableStream // org.w3c.streams/TransformStream.readable.<get-readable>|<get-readable>(){}[0]
-    open val writable // org.w3c.streams/TransformStream.writable|{}writable[0]
-        open fun <get-writable>(): org.w3c.streams/WritableStream // org.w3c.streams/TransformStream.writable.<get-writable>|<get-writable>(){}[0]
-}
-
-// Targets: [wasmJs]
-open class org.w3c.streams/WritableStream : kotlin.js/JsAny { // org.w3c.streams/WritableStream|null[0]
-    constructor <init>(kotlin.js/JsAny = ..., org.w3c.streams/QueuingStrategy = ...) // org.w3c.streams/WritableStream.<init>|<init>(kotlin.js.JsAny;org.w3c.streams.QueuingStrategy){}[0]
-
-    open val locked // org.w3c.streams/WritableStream.locked|{}locked[0]
-        open fun <get-locked>(): kotlin/Boolean // org.w3c.streams/WritableStream.locked.<get-locked>|<get-locked>(){}[0]
-
-    open fun abort(kotlin.js/JsAny? = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStream.abort|abort(kotlin.js.JsAny?){}[0]
-    open fun close(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStream.close|close(){}[0]
-    open fun getWriter(): org.w3c.streams/WritableStreamDefaultWriter // org.w3c.streams/WritableStream.getWriter|getWriter(){}[0]
-}
-
-// Targets: [wasmJs]
-open class org.w3c.streams/WritableStreamDefaultWriter : kotlin.js/JsAny { // org.w3c.streams/WritableStreamDefaultWriter|null[0]
-    constructor <init>(org.w3c.streams/WritableStream) // org.w3c.streams/WritableStreamDefaultWriter.<init>|<init>(org.w3c.streams.WritableStream){}[0]
-
-    open val closed // org.w3c.streams/WritableStreamDefaultWriter.closed|{}closed[0]
-        open fun <get-closed>(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.closed.<get-closed>|<get-closed>(){}[0]
-    open val desiredSize // org.w3c.streams/WritableStreamDefaultWriter.desiredSize|{}desiredSize[0]
-        open fun <get-desiredSize>(): kotlin/Double? // org.w3c.streams/WritableStreamDefaultWriter.desiredSize.<get-desiredSize>|<get-desiredSize>(){}[0]
-    open val ready // org.w3c.streams/WritableStreamDefaultWriter.ready|{}ready[0]
-        open fun <get-ready>(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.ready.<get-ready>|<get-ready>(){}[0]
-
-    open fun abort(kotlin.js/JsAny? = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.abort|abort(kotlin.js.JsAny?){}[0]
-    open fun close(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.close|close(){}[0]
-    open fun releaseLock() // org.w3c.streams/WritableStreamDefaultWriter.releaseLock|releaseLock(){}[0]
-    open fun write(kotlin.js/JsAny? = ...): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.streams/WritableStreamDefaultWriter.write|write(kotlin.js.JsAny?){}[0]
 }
 
 // Targets: [wasmJs]
@@ -37702,6 +37766,9 @@ final fun (org.w3c.dom/Document).org.w3c.dom/get(kotlin/String): kotlin.js/JsAny
 final fun (org.w3c.dom/Window).org.w3c.dom/get(kotlin/String): kotlin.js/JsAny? // org.w3c.dom/get|get@org.w3c.dom.Window(kotlin.String){}[0]
 
 // Targets: [wasmJs]
+final fun <#A: kotlin.js/JsAny?, #B: kotlin.js/JsAny?> org.w3c.streams/ReadableWritablePair(org.w3c.streams/ReadableStream<#A>, org.w3c.streams/WritableStream<#B>): org.w3c.streams/ReadableWritablePair<#A, #B> // org.w3c.streams/ReadableWritablePair|ReadableWritablePair(org.w3c.streams.ReadableStream<0:0>;org.w3c.streams.WritableStream<0:1>){0§<kotlin.js.JsAny?>;1§<kotlin.js.JsAny?>}[0]
+
+// Targets: [wasmJs]
 final fun <#A: kotlin.js/JsAny?> (org.w3c.dom/ItemArrayLike<#A>).org.w3c.dom/asList(): kotlin.collections/List<#A> // org.w3c.dom/asList|asList@org.w3c.dom.ItemArrayLike<0:0>(){0§<kotlin.js.JsAny?>}[0]
 
 // Targets: [wasmJs]
@@ -37709,6 +37776,9 @@ final fun <#A: kotlin.js/JsAny?> org.w3c.dom/CustomEventInit(kotlin/Boolean? = .
 
 // Targets: [wasmJs]
 final fun <#A: kotlin.js/JsAny?> org.w3c.dom/MessageEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., #A? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.dom/MessageEventSource? = ..., kotlin.js/JsArray<org.w3c.dom/MessagePort>? = ...): org.w3c.dom/MessageEventInit<#A> // org.w3c.dom/MessageEventInit|MessageEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;0:0?;kotlin.String?;kotlin.String?;org.w3c.dom.MessageEventSource?;kotlin.js.JsArray<org.w3c.dom.MessagePort>?){0§<kotlin.js.JsAny?>}[0]
+
+// Targets: [wasmJs]
+final fun <#A: kotlin.js/JsAny?> org.w3c.streams/ReadableStreamReadResult(#A? = ..., kotlin/Boolean? = ...): org.w3c.streams/ReadableStreamReadResult<#A> // org.w3c.streams/ReadableStreamReadResult|ReadableStreamReadResult(0:0?;kotlin.Boolean?){0§<kotlin.js.JsAny?>}[0]
 
 // Targets: [wasmJs]
 final fun org.w3c.animations/BasePropertyIndexedKeyframe(kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ...): org.w3c.animations/BasePropertyIndexedKeyframe // org.w3c.animations/BasePropertyIndexedKeyframe|BasePropertyIndexedKeyframe(kotlin.js.JsAny?;kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
@@ -37853,9 +37923,6 @@ final fun org.w3c.performance/PerformanceObserverInit(kotlin.js/JsArray<kotlin.j
 
 // Targets: [wasmJs]
 final fun org.w3c.streams/QueuingStrategy(kotlin/Double? = ..., kotlin/Function1<kotlin.js/JsAny?, kotlin/Double>? = ...): org.w3c.streams/QueuingStrategy // org.w3c.streams/QueuingStrategy|QueuingStrategy(kotlin.Double?;kotlin.Function1<kotlin.js.JsAny?,kotlin.Double>?){}[0]
-
-// Targets: [wasmJs]
-final fun org.w3c.streams/ReadableStreamReadResult(kotlin.js/JsAny? = ..., kotlin/Boolean? = ...): org.w3c.streams/ReadableStreamReadResult // org.w3c.streams/ReadableStreamReadResult|ReadableStreamReadResult(kotlin.js.JsAny?;kotlin.Boolean?){}[0]
 
 // Targets: [wasmJs]
 final fun org.w3c.streams/Transformer(kotlin/Function1<org.w3c.streams/TransformStreamDefaultController, kotlin.js/JsAny?>? = ..., kotlin/Function2<kotlin.js/JsAny?, org.w3c.streams/TransformStreamDefaultController, kotlin.js/Promise<kotlin.js/JsAny?>>? = ..., kotlin/Function1<org.w3c.streams/TransformStreamDefaultController, kotlin.js/Promise<kotlin.js/JsAny?>>? = ..., kotlin/Function1<kotlin.js/JsAny?, kotlin.js/Promise<kotlin.js/JsAny?>>? = ..., kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ...): org.w3c.streams/Transformer // org.w3c.streams/Transformer|Transformer(kotlin.Function1<org.w3c.streams.TransformStreamDefaultController,kotlin.js.JsAny?>?;kotlin.Function2<kotlin.js.JsAny?,org.w3c.streams.TransformStreamDefaultController,kotlin.js.Promise<kotlin.js.JsAny?>>?;kotlin.Function1<org.w3c.streams.TransformStreamDefaultController,kotlin.js.Promise<kotlin.js.JsAny?>>?;kotlin.Function1<kotlin.js.JsAny?,kotlin.js.Promise<kotlin.js.JsAny?>>?;kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]

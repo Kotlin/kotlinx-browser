@@ -74,7 +74,7 @@ public open external class Blob : ImageBitmapSource, UnionBlobOrMediaSource {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun stream(): ReadableStream
+    public open fun stream(): ReadableStream<Uint8Array>
 
     /**
      * The text() method of the Blob interface returns a Promise that resolves with a string containing the contents of
@@ -107,7 +107,7 @@ public open external class Blob : ImageBitmapSource, UnionBlobOrMediaSource {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun textStream(): ReadableStream
+    public open fun textStream(): ReadableStream<JsString>
 
     /**
      * The bytes() method of the Blob interface returns a Promise that resolves with a Uint8Array containing the

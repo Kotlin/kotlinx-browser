@@ -832,6 +832,98 @@ enum RequestCredentials { "omit", "same-origin", "include" };
 Element includes ARIAMixin;
 Element includes ARIANotifyMixin;
 Document includes ARIANotifyMixin;
+// spec: streams (org.w3c.streams)
+// union marker ReadableStreamReader = ReadableStreamDefaultReader | ReadableStreamBYOBReader
+// shape: open class
+//   generic type parameters: out R
+//   generic <T> pipeThrough: ReadableStream<T>
+//   generic tee: sequence<ReadableStream<R>>
+//   generic pipeThrough(transform): GenericTransformStream<R, T>
+//   generic pipeTo(destination): WritableStream<R>
+[Exposed=*, Transferable]
+interface ReadableStream {
+  constructor(optional object underlyingSource, optional QueuingStrategy strategy = {});
+  static ReadableStream from(async_sequence<any> asyncIterable);
+  readonly attribute boolean locked;
+  Promise<undefined> cancel(optional any reason);
+  (ReadableStreamDefaultReader or ReadableStreamBYOBReader) getReader(optional ReadableStreamGetReaderOptions options = {});
+  ReadableStream pipeThrough(ReadableWritablePair transform, optional StreamPipeOptions options = {});
+  Promise<undefined> pipeTo(WritableStream destination, optional StreamPipeOptions options = {});
+  sequence<ReadableStream> tee();
+  async_iterable<any>(optional ReadableStreamIteratorOptions options = {});
+};
+//   generic type parameters: R, W
+//   generic implements: GenericTransformStream<W, R>
+//   generic readable: ReadableStream<R>
+//   generic writable: WritableStream<W>
+dictionary ReadableWritablePair {
+  required ReadableStream readable;
+  required WritableStream writable;
+};
+// shape: open class : ReadableStreamGenericReader, ReadableStreamReader
+//   adds: ReadableStreamGenericReader(2)
+//   generic type parameters: out R
+//   generic read: Promise<ReadableStreamReadResult<R>>
+//   generic constructor(stream): ReadableStream<R>
+[Exposed=*]
+interface ReadableStreamDefaultReader {
+  constructor(ReadableStream stream);
+  Promise<ReadableStreamReadResult> read();
+  undefined releaseLock();
+};
+ReadableStreamDefaultReader includes ReadableStreamGenericReader;
+//   generic type parameters: T
+//   generic value: T
+dictionary ReadableStreamReadResult {
+  any value;
+  boolean done;
+};
+// shape: open class
+//   generic type parameters: in W
+//   generic getWriter: WritableStreamDefaultWriter<W>
+[Exposed=*, Transferable]
+interface WritableStream {
+  constructor(optional object underlyingSink, optional QueuingStrategy strategy = {});
+  readonly attribute boolean locked;
+  Promise<undefined> abort(optional any reason);
+  Promise<undefined> close();
+  WritableStreamDefaultWriter getWriter();
+};
+// shape: open class
+//   generic type parameters: in W
+//   generic write(chunk): W
+//   generic constructor(stream): WritableStream<W>
+[Exposed=*]
+interface WritableStreamDefaultWriter {
+  constructor(WritableStream stream);
+  readonly attribute Promise<undefined> closed;
+  readonly attribute unrestricted double? desiredSize;
+  readonly attribute Promise<undefined> ready;
+  Promise<undefined> abort(optional any reason);
+  Promise<undefined> close();
+  undefined releaseLock();
+  Promise<undefined> write(optional any chunk);
+};
+// shape: open class : GenericTransformStream
+//   overrides: attribute readable, attribute writable
+//   generic type parameters: in I, out O
+//   generic implements: GenericTransformStream<I, O>
+//   generic readable: ReadableStream<O>
+//   generic writable: WritableStream<I>
+[Exposed=*, Transferable]
+interface TransformStream {
+  constructor(optional object transformer, optional QueuingStrategy writableStrategy = {}, optional QueuingStrategy readableStrategy = {});
+  readonly attribute ReadableStream readable;
+  readonly attribute WritableStream writable;
+};
+// shape: interface
+//   generic type parameters: in I, out O
+//   generic readable: ReadableStream<O>
+//   generic writable: WritableStream<I>
+interface mixin GenericTransformStream {
+  readonly attribute ReadableStream readable;
+  readonly attribute WritableStream writable;
+};
 // spec: web-animations (org.w3c.animations)
 Element includes Animatable;
 // spec: IndexedDB (org.w3c.indexeddb)
@@ -857,5 +949,15 @@ interface IDBOpenDBRequest : IDBRequest {
   attribute EventHandlerNonNull? onblocked;
   attribute EventHandlerNonNull? onupgradeneeded;
 };
+// spec: encoding (org.w3c.encoding)
+// shape: open class : TextDecoderCommon, GenericTransformStream
+//   adds: TextDecoderCommon(3); GenericTransformStream(2)
+//   generic includes: GenericTransformStream<BufferSource, DOMString>
+[Exposed=*]
+interface TextDecoderStream {
+  constructor(optional DOMString label = "utf-8", optional TextDecoderOptions options = {});
+};
+TextDecoderStream includes TextDecoderCommon;
+TextDecoderStream includes GenericTransformStream;
 // spec: css-font-loading (org.w3c.css.fonts)
 Document includes FontFaceSource;
