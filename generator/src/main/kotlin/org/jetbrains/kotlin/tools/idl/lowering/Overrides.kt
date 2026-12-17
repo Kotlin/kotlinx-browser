@@ -51,67 +51,64 @@ data class InterfaceOverrides(
  */
 class Overrides
 private constructor(
-    /** Only interfaces with something to say; see [get]. */
-    val byName: Map<String, InterfaceOverrides>,
+    /** Only declarations with something to say; see [get]. */
+    private val byDeclaration: Map<ShapedDeclaration, InterfaceOverrides>,
 ) {
-    operator fun get(name: String): InterfaceOverrides = byName[name] ?: InterfaceOverrides.NONE
+    operator fun get(declaration: ShapedDeclaration): InterfaceOverrides =
+        byDeclaration[declaration] ?: InterfaceOverrides.NONE
+
+    /** The declarations with something to say, for tests. */
+    internal val declarations: Set<ShapedDeclaration> get() = byDeclaration.keys
 
     companion object {
         fun of(
-            ir: IdlIR,
             shapes: Shapes,
             markers: UnionMarkers
         ): Overrides {
-            val analysis = OverrideAnalysis(ir, shapes, markers)
+            val analysis = OverrideAnalysis(shapes, markers)
 
-            val byName = shapes.byName
-                .filterValues { it.kind != ShapeKind.OBJECT }
-                .mapValues { [name, _] -> analysis.overridesOf(name) }
+            val byDeclaration = shapes.all
+                .filter { it.kind != ShapeKind.OBJECT }
+                .associate { it.declaration to analysis.overridesOf(it) }
                 .filterValues { it != InterfaceOverrides.NONE }
 
             if (analysis.problems.isNotEmpty()) {
                 throw LoweringException(analysis.problems)
             }
 
-            return Overrides(byName)
+            return Overrides(byDeclaration)
         }
     }
 }
 
 /** The facts [Overrides] is computed from, for one lowered IR. */
 private class OverrideAnalysis(
-    ir: IdlIR,
     private val shapes: Shapes,
     private val markers: UnionMarkers,
 ) {
     val problems = mutableListOf<String>()
 
-    private val interfaces = ir.definitions
-        .filterIsInstance<IdlInterface>()
-        .associateBy { it.name }
+    private val ancestorsCache = mutableMapOf<Declaration, Set<Declaration>>()
+    private val implementedCache = mutableMapOf<Declaration, Set<String>>()
 
-    private val ancestorsCache = mutableMapOf<String, Set<String>>()
-    private val implementedCache = mutableMapOf<String, Set<String>>()
-
-    fun overridesOf(name: String): InterfaceOverrides {
-        checkInheritedOnce(name)
-        val [overriding, dropped] = ownOverrides(name)
-        return InterfaceOverrides(overriding, dropped, membersToAdd(name))
+    fun overridesOf(shape: Shape): InterfaceOverrides {
+        checkInheritedOnce(shape)
+        return ownOverrides(shape).copy(added = membersToAdd(shape))
     }
 
     // ---------------------------------------------------------------------------------------------------------------
-    // The three questions, per interface
+    // The three questions, per interface or class: each has a shape
 
     /**
-     * The own members of [name] that redeclare an inherited member: those that can override it, and those that
-     * cannot.
+     * The own members of [shape] that redeclare an inherited member: those that can override it
+     * ([InterfaceOverrides.overriding]), and those that cannot ([InterfaceOverrides.dropped]).
      */
-    private fun ownOverrides(name: String): Pair<Set<IdlMember>, Map<IdlMember, InheritedMember>> {
-        val inheritedByKey = inheritedByKey(name)
+    private fun ownOverrides(shape: Shape): InterfaceOverrides {
+        val inheritedByKey = inheritedByKey(shape.declaration)
         val overriding = mutableSetOf<IdlMember>()
         val conflicting = mutableMapOf<IdlMember, InheritedMember>()
 
-        declared(name)
+        declared(shape.declaration)
             .filter { !it.member.isStatic() }
             .forEach { m ->
                 val parents = inheritedByKey[key(m.member)]
@@ -126,13 +123,13 @@ private class OverrideAnalysis(
                 }
             }
 
-        return overriding to conflicting
+        return InterfaceOverrides(overriding, conflicting)
     }
 
-    /** Reports a member [name] inherits from supertypes that do not inherit it from one another, unless redeclared. */
-    private fun checkInheritedOnce(name: String) {
-        val ownKeys = ownKeys(name)
-        for ([k, from] in inheritedByKey(name)) {
+    /** Reports a member [shape] inherits from supertypes that do not inherit it from one another, unless redeclared. */
+    private fun checkInheritedOnce(shape: Shape) {
+        val ownKeys = ownKeys(shape.declaration)
+        for ([k, from] in inheritedByKey(shape.declaration)) {
             if (k in ownKeys) {
                 continue
             }
@@ -148,25 +145,25 @@ private class OverrideAnalysis(
                 }
 
             if (nearest.size > 1) {
-                problems += "$name inherits '$k' from both ${nearest.joinToString(" and ")}"
+                problems += "${shape.name} inherits '$k' from both ${nearest.joinToString(" and ")}"
             }
         }
     }
 
     /**
-     * What open class [name] re-declares: the abstract members no class above it implements.
+     * What open class [shape] re-declares: the abstract members no class above it implements.
      */
-    private fun membersToAdd(name: String): List<InheritedMember> {
-        if (shapes[name].kind != ShapeKind.OPEN_CLASS) {
+    private fun membersToAdd(shape: Shape): List<InheritedMember> {
+        if (shape.kind != ShapeKind.OPEN_CLASS) {
             return emptyList()
         }
 
-        val ownKeys = ownKeys(name)
-        val alreadyImplemented = parentClass(name)
+        val ownKeys = ownKeys(shape.declaration)
+        val alreadyImplemented = parentClass(shape)
             ?.let { implemented(it) }
             .orEmpty()
 
-        return inherited(name)
+        return inherited(shape.declaration)
             .filter {
                 isAbstractMember(it) &&
                         key(it.member) !in alreadyImplemented &&
@@ -176,20 +173,26 @@ private class OverrideAnalysis(
     }
 
     // ---------------------------------------------------------------------------------------------------------------
-    // Members
+    // Members, of any declaration in the supertype graph: one without a shape (a union marker, ItemArrayLike) has
+    // none of its own
 
-    /** The members [name] declares that are functions or properties in Kotlin. */
-    private fun declared(name: String): List<InheritedMember> =
-        interfaces[name]
-            ?.members
-            .orEmpty()
+    /** The members [declaration] declares that are functions or properties in Kotlin. */
+    private fun declared(declaration: Declaration): List<InheritedMember> {
+        if (declaration !is DefinitionDeclaration) return emptyList()
+
+        if (declaration.definition !is IdlInterface) return emptyList()
+
+        return declaration
+            .definition
+            .members
             .filter { key(it) != null }
-            .map { InheritedMember(it, name) }
+            .map { InheritedMember(it, declaration) }
+    }
 
-    /** `ItemArrayLike<T>`'s members if [name] extends it, as the IDL members that override them are written. */
-    private fun itemArrayLike(name: String): List<InheritedMember> {
-        val itemType = shapes.byName[name]?.itemArrayLike
-            ?: return emptyList()
+    /** `ItemArrayLike<T>`'s members if [declaration] extends it, as the IDL members that override them are written. */
+    private fun itemArrayLike(declaration: Declaration): List<InheritedMember> {
+        if (declaration !is ShapedDeclaration) return emptyList()
+        val itemType = shapes[declaration].itemArrayLike ?: return emptyList()
 
         val index = IdlArgument(
             name = "index",
@@ -209,7 +212,7 @@ private class OverrideAnalysis(
                     null,
                     emptyList()
                 ),
-                ITEM_ARRAY_LIKE
+                ItemArrayLike
             ),
             InheritedMember(
                 IdlOperation(
@@ -219,24 +222,24 @@ private class OverrideAnalysis(
                     null,
                     emptyList()
                 ),
-                ITEM_ARRAY_LIKE
+                ItemArrayLike
             ),
         )
     }
 
-    private fun ownKeys(name: String): Set<String> =
-        declared(name)
+    private fun ownKeys(declaration: Declaration): Set<String> =
+        declared(declaration)
             .mapNotNull { key(it.member) }
             .toSet()
 
-    /** Every member of every supertype of [name], including `ItemArrayLike`'s. */
-    private fun inherited(name: String): List<InheritedMember> =
-        ancestors(name).flatMap {
+    /** Every member of every supertype of [declaration], including `ItemArrayLike`'s. */
+    private fun inherited(declaration: Declaration): List<InheritedMember> =
+        ancestors(declaration).flatMap {
             declared(it) + itemArrayLike(it)
-        } + itemArrayLike(name)
+        } + itemArrayLike(declaration)
 
-    private fun inheritedByKey(name: String): Map<String, List<InheritedMember>> =
-        inherited(name).groupBy { key(it.member)!! }
+    private fun inheritedByKey(declaration: Declaration): Map<String, List<InheritedMember>> =
+        inherited(declaration).groupBy { key(it.member)!! }
 
     /** The key Kotlin overrides by; `null` for members that are not functions or properties in Kotlin. */
     private fun key(m: IdlMember): String? = when (m) {
@@ -256,53 +259,63 @@ private class OverrideAnalysis(
 
     private fun isAbstractMember(m: InheritedMember) = !isClass(m.declaredIn) && !m.member.isStatic()
 
-    /** Keys of the non-static members class [name] has an implementation of: declared or added by it or a class above. */
-    private fun implemented(name: String): Set<String> = implementedCache.getOrPut(name) {
-        val own = ownKeys(name)
-        val addedHere = if (shapes[name].kind == ShapeKind.OPEN_CLASS) {
-            inherited(name)
+    /** Keys of the non-static members class [shape] has an implementation of: declared or added by it or a class above. */
+    private fun implemented(shape: Shape): Set<String> = implementedCache.getOrPut(shape.declaration) {
+        val own = ownKeys(shape.declaration)
+        val addedHere = if (shape.kind == ShapeKind.OPEN_CLASS) {
+            inherited(shape.declaration)
                 .filter(::isAbstractMember)
                 .mapNotNull { key(it.member) }
         } else {
             emptyList()
         }
-        own + addedHere + parentClass(name)?.let { implemented(it) }.orEmpty()
+        buildSet {
+            addAll(own)
+            addAll(addedHere)
+            parentClass(shape)?.let {
+                addAll(implemented(it))
+            }
+        }
     }
 
     // ---------------------------------------------------------------------------------------------------------------
     // Supertypes
 
-    /** Direct supertypes: [Shape.supertypes] plus `ItemArrayLike`, or a marker's supertypes. */
-    private fun supertypes(name: String): List<String> {
-        (val supertypes, val itemArrayLike) = shapes.byName[name]
-            ?: return markers.byName[name]?.supertypes.orEmpty()
-
-        return supertypes + listOfNotNull(ITEM_ARRAY_LIKE.takeIf { itemArrayLike != null })
+    /** Direct supertypes: [Shape.supertypes] plus `ItemArrayLike`, or a marker's supertypes; none for `ItemArrayLike`. */
+    private fun supertypes(declaration: Declaration): List<Declaration> = when (declaration) {
+        is UnionMarker -> declaration.supertypes
+        ItemArrayLike -> emptyList()
+        is ShapedDeclaration -> {
+            (val supertypes, val itemArrayLike) = shapes[declaration]
+            supertypes + listOfNotNull(ItemArrayLike.takeIf { itemArrayLike != null })
+        }
     }
 
-    /** All supertypes of [name], nearest first. */
-    private fun ancestors(name: String): Set<String> = ancestorsCache.getOrPut(name) {
-        val result = mutableSetOf<String>()
+    /** All supertypes of [declaration], nearest first. */
+    private fun ancestors(declaration: Declaration): Set<Declaration> = ancestorsCache.getOrPut(declaration) {
+        val result = mutableSetOf<Declaration>()
 
-        fun visit(n: String): Unit = supertypes(n)
+        fun visit(n: Declaration): Unit = supertypes(n)
             .forEach {
                 if (result.add(it)) {
                     visit(it)
                 }
             }
 
-        visit(name)
+        visit(declaration)
 
         result
     }
 
-    private fun isClass(name: String) =
-        shapes.byName[name]?.kind.let { it == ShapeKind.OPEN_CLASS || it == ShapeKind.ABSTRACT_CLASS }
+    /** Whether [declaration] is a Kotlin class; a mixin, a marker or `ItemArrayLike` is an interface. */
+    private fun isClass(declaration: Declaration) = declaration is ShapedDeclaration && shapes[declaration].isClass
 
-    private fun parentClass(name: String): String? =
-        shapes[name].supertypes
-            .firstOrNull()
-            ?.takeIf { isClass(it) }
+    private fun parentClass(shape: Shape): Shape? =
+        (shape.supertypes.firstOrNull() as? ShapedDeclaration)
+            ?.let { shapes[it] }
+            ?.takeIf { it.isClass }
+
+    private val Shape.isClass get() = kind == ShapeKind.OPEN_CLASS || kind == ShapeKind.ABSTRACT_CLASS
 
     // ---------------------------------------------------------------------------------------------------------------
     // Kotlin types
@@ -341,9 +354,19 @@ private class OverrideAnalysis(
 
         b is KotlinType.Named && b.fqName == JS_ANY -> true
 
-        a is KotlinType.Reference && b is KotlinType.Reference -> a.idlName == b.idlName || b.idlName in ancestors(a.idlName)
+        a is KotlinType.Reference && b is KotlinType.Reference ->
+            isSubtype(a, b)
 
         else -> a.withNullable(false) == b.withNullable(false)
+    }
+
+    private fun isSubtype(a: KotlinType.Reference, b: KotlinType.Reference): Boolean {
+        if (a.idlName == b.idlName) return true
+
+        val shapeDefinitionA = shapes.resolve(a.idlName) ?: return false
+        val shapeDefinitionB = shapes.resolve(b.idlName) ?: return false
+
+        return shapeDefinitionB in ancestors(shapeDefinitionA)
     }
 }
 
@@ -356,5 +379,4 @@ private fun KotlinType.withNullable(nullable: Boolean): KotlinType =
     }
 
 private const val JS_ANY = "kotlin.js.JsAny"
-private const val ITEM_ARRAY_LIKE = "ItemArrayLike"
 private val UNSIGNED_LONG = IdlNamedType("unsigned long")

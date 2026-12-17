@@ -62,12 +62,12 @@ class UnionMarkersTest {
             union(t("Text"), t("Element"), t("Document"), t("Node")).copy(typedef = "Any"),
             union(t("Element"), t("Text")).copy(typedef = "SameMembers"),
         )
-        assertEquals(listOf("GeometryNode"), m.byName.getValue("UnionElementOrText").supertypes, "not Any: it is implied")
-        assertEquals(listOf("Any"), m.byName.getValue("GeometryNode").supertypes)
-        assertEquals(listOf("GeometryNode"), m.byName.getValue("SameMembers").supertypes, "equal member sets are unrelated")
-        assertEquals(listOf("UnionElementOrText", "SameMembers"), m.of("Element"), "only the most specific markers")
-        assertEquals(listOf("GeometryNode"), m.of("Document"))
-        assertEquals(listOf("UnionElementOrText", "GeometryNode", "Any", "SameMembers"), m.allOf("Element"))
+        assertEquals(listOf("GeometryNode"), m.byName.getValue("UnionElementOrText").supertypes.names, "not Any: it is implied")
+        assertEquals(listOf("Any"), m.byName.getValue("GeometryNode").supertypes.names)
+        assertEquals(listOf("GeometryNode"), m.byName.getValue("SameMembers").supertypes.names, "equal member sets are unrelated")
+        assertEquals(listOf("UnionElementOrText", "SameMembers"), m.of(iface("Element")).names, "only the most specific markers")
+        assertEquals(listOf("GeometryNode"), m.of(iface("Document")).names)
+        assertEquals(listOf("UnionElementOrText", "GeometryNode", "Any", "SameMembers"), m.allOf(iface("Element")).names)
     }
 
     @Test

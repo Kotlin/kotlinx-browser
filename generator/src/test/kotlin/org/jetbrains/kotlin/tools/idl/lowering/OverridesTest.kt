@@ -21,11 +21,19 @@ import kotlin.test.*
 
 class OverridesTest {
 
-    private fun overrides(vararg definitions: IdlDefinition): Overrides {
+    /** [Overrides] of a small IR, read by names. */
+    private class Named(private val shapes: Shapes, private val overrides: Overrides) {
+        operator fun get(name: String): InterfaceOverrides = overrides.of(shapes, name)
+    }
+
+    private fun overrides(vararg definitions: IdlDefinition): Named {
         val ir = ir(spec("s", *definitions))
         val markers = UnionMarkers.of(ir)
-        return Overrides.of(ir, Shapes.of(ir, markers), markers)
+        val shapes = Shapes.of(ir, markers)
+        return Named(shapes, Overrides.of(shapes, markers))
     }
+
+    private val InterfaceOverrides.addedFrom get() = added.map { it.member to it.declaredIn.name }
 
     private fun readonly(name: String, type: IdlType) = attr(name, type).copy(readonly = true)
 
@@ -57,7 +65,7 @@ class OverridesTest {
             o["SVGElement"].dropped.keys.map { memberKey(it) },
             "another type; another type for a var; a val over a var",
         )
-        assertEquals(setOf("Element"), o["SVGElement"].dropped.values.map { it.declaredIn }.toSet(), "the conflicting member")
+        assertEquals(setOf("Element"), o["SVGElement"].dropped.values.map { it.declaredIn.name }.toSet(), "the conflicting member")
         assertFalse(o["SVGElement"].isOverride(className))
         assertTrue(o["SVGElement"].isDropped(className))
     }
@@ -78,8 +86,8 @@ class OverridesTest {
             includes("Element", "ParentNode"),
         )
         assertEquals(
-            listOf(InheritedMember(onclick, "GlobalEventHandlers"), InheritedMember(children, "ParentNode")),
-            o["Document"].added,
+            listOf(onclick to "GlobalEventHandlers", children to "ParentNode"),
+            o["Document"].addedFrom,
         )
         assertEquals(emptyList(), o["XMLDocument"].added, "Document already implements them")
         assertEquals(emptyList(), o["Element"].added, "an abstract class does not")
@@ -93,7 +101,7 @@ class OverridesTest {
             iface("HTMLImageElement", extAttrs = listOf(Idl.ext("LegacyFactoryFunction", "Image"))),
             includes("HTMLImageElement", "GlobalEventHandlers"),
         )
-        assertEquals(listOf(InheritedMember(onclick, "GlobalEventHandlers")), o["Image"].added)
+        assertEquals(listOf(onclick to "GlobalEventHandlers"), o["Image"].addedFrom)
         assertEquals(emptyList(), o["HTMLImageElement"].added)
     }
 

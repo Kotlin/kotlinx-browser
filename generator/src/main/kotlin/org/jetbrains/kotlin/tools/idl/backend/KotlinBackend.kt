@@ -69,12 +69,12 @@ class KotlinBackend(
                 name to packageName
             }
 
-        for ((val name, val spec) in lowered.unionMarkers.byName.values) {
-            put(name, packageOfSpec.getValue(spec))
+        for (marker in lowered.unionMarkers.byName.values) {
+            put(marker.name, packageOfSpec.getValue(marker.spec))
         }
 
-        for ((val name, val host) in lowered.shapes.factoryClasses) {
-            put(name, getValue(host))
+        for (factory in lowered.shapes.factoryClasses) {
+            put(factory.name, getValue(factory.host.name))
         }
 
         put(ITEM_ARRAY_LIKE, "org.w3c.dom")
@@ -212,16 +212,15 @@ private class SpecFile(
         val markers = kotlinBackend.lowered.unionMarkers.byName.values
             .filter { it.spec == spec.name }
         for (marker in markers) {
-            line("public external interface ${marker.name} : ${supertypes(marker.supertypes)}")
+            line("public external interface ${marker.name} : ${supertypes(marker.supertypes.map { it.name })}")
             line()
         }
 
-        val factoriesByHost = kotlinBackend.lowered.shapes.factoryClasses.groupBy { it.host }
         for (d in spec.definitions) {
             when (d) {
                 is IdlInterface -> {
                     printInterface(d)
-                    factoriesByHost[d.name].orEmpty().forEach(::printFactory)
+                    kotlinBackend.lowered.shapes.factoriesOf(d).forEach(::printFactory)
                     printIndexers(d)
                     printListenerRegistrations(d)
                 }
@@ -254,7 +253,7 @@ private class SpecFile(
     // Declarations
 
     private fun printInterface(i: IdlInterface) {
-        val shape = kotlinBackend.lowered.shapes[i.name]
+        val shape = kotlinBackend.lowered.shapes[i]
 
         val keyword = when (shape.kind) {
             ShapeKind.INTERFACE -> "interface"
@@ -268,7 +267,7 @@ private class SpecFile(
             ShapeKind.OPEN_CLASS -> "open "
         }
 
-        val overrides = kotlinBackend.lowered.overrides[i.name]
+        val overrides = kotlinBackend.lowered.overrides[shape.declaration]
         val isClass = shape.kind != ShapeKind.INTERFACE
 
         val experimental = support.ofDefinition(i)
@@ -300,7 +299,7 @@ private class SpecFile(
                     continue
                 }
                 member(
-                    InheritedMember(m, i.name),
+                    InheritedMember(m, shape.declaration),
                     owner = i.name,
                     modifier = when {
                         overrides.isOverride(m) -> "override "
@@ -317,7 +316,7 @@ private class SpecFile(
 
             when {
                 isClass -> {
-                    val statics = i.members.filter { it.isStatic() }.map { InheritedMember(it, i.name) } +
+                    val statics = i.members.filter { it.isStatic() }.map { InheritedMember(it, shape.declaration) } +
                             shape.inheritedStatics
                     companion(i.name, shape.constants.map { it.constant }, statics)
                 }
@@ -387,14 +386,14 @@ private class SpecFile(
     }
 
     private fun printFactory(factory: FactoryClass) {
-        val shape = kotlinBackend.lowered.shapes[factory.name]
+        val shape = kotlinBackend.lowered.shapes[factory]
         // `new Image()` ships where its interface does: BCD has it as the constructor `HTMLImageElement.Image`.
-        val experimental = kotlinBackend.definitions[factory.host]?.let { support.ofDefinition(it) }
+        val experimental = support.ofDefinition(factory.host)
         kdoc(null, emptyList(), experimental)
         annotate(experimental)
         block("public open external class ${factory.name} : ${supertypes(shape)}", experimental) {
             line("public constructor(${parameters(factory.arguments, defaults = true)})")
-            for (added in kotlinBackend.lowered.overrides[factory.name].added) {
+            for (added in kotlinBackend.lowered.overrides[factory].added) {
                 member(added, owner = factory.name, modifier = "override ", shape = shape)
             }
             companion(factory.name, shape.constants.map { it.constant }, shape.inheritedStatics)
@@ -410,7 +409,7 @@ private class SpecFile(
                 if (m is IdlConstant) {
                     constant(n.name, m)
                 } else {
-                    member(InheritedMember(m, n.name), owner = n.name, modifier = "", shape = null)
+                    member(InheritedMember(m, kotlinBackend.lowered.shapes[n].declaration), owner = n.name, modifier = "", shape = null)
                 }
             }
         }
@@ -663,8 +662,8 @@ private class SpecFile(
         // CSS property attributes have a dashed twin of each camel-case name (`margin-top` of `marginTop`), which
         // is not a Kotlin identifier; the camel-case one is enough.
         if (m.member is IdlAttribute && '-' in m.member.name) return
-        val doc = if (withDoc) docs.ofMember(owner, m.member) ?: docs.ofMember(m.declaredIn, m.member) else null
-        val experimental = memberSupport(owner, m.declaredIn, m.member)
+        val doc = if (withDoc) docs.ofMember(owner, m.member) ?: docs.ofMember(m.declaredIn.name, m.member) else null
+        val experimental = memberSupport(owner, m.declaredIn.name, m.member)
         fun header(extAttrs: List<IdlExtendedAttribute>) {
             kdoc(doc, extAttrs, experimental)
             annotations.forEach { line(it) }
@@ -675,7 +674,7 @@ private class SpecFile(
             is IdlAttribute -> {
                 val keyword = if (member.readonly) "val" else "var"
                 header(member.extAttrs)
-                line("$visibility$modifier$keyword ${name(member.name)}: ${attributeType(member, owner, m.declaredIn)}")
+                line("$visibility$modifier$keyword ${name(member.name)}: ${attributeType(member, owner, m.declaredIn.name)}")
             }
 
             is IdlOperation -> when {
@@ -687,22 +686,22 @@ private class SpecFile(
                 else -> {
                     val returnType = if (shape?.itemArrayLike != null && isItemGetter(member)) {
                         // Must match ItemArrayLike<T>.item(): T?, where T is a type argument (JsString, not String).
-                        ": " + type(map(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), TypePosition.TYPE_ARGUMENT))
+                        ": " + type(map(generics.inherited(owner, m.declaredIn.name, member.name, member.returnType!!), TypePosition.TYPE_ARGUMENT))
                     } else {
-                        returnType(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), polarity = 1)
+                        returnType(generics.inherited(owner, m.declaredIn.name, member.name, member.returnType!!), polarity = 1)
                     }
                     val arguments = member.arguments.map { a ->
-                        a.copy(type = generics.argument(owner, m.declaredIn, member.name, a.name, a.type))
+                        a.copy(type = generics.argument(owner, m.declaredIn.name, member.name, a.name, a.type))
                     }
                     val defaults = modifier != "override "
                     // A generic operation: `fun <T : JsAny?> pipeThrough(…)`.
-                    val own = generics.typeParameters(m.declaredIn, member.name)
+                    val own = generics.typeParameters(m.declaredIn.name, member.name)
                     val generic = if (own.isEmpty()) "" else typeParameters(own, variance = false) + " "
                     val signature = "$visibility${modifier}fun $generic${name(member.name)}"
                     header(member.extAttrs)
                     line("$signature(${parameters(arguments, defaults, polarity = -1)})$returnType")
                     if (member.arguments.any { callbackInterface(it.type) != null } &&
-                        MemberRef(m.declaredIn, member.name) !in LISTENER_REGISTRATIONS
+                        MemberRef(m.declaredIn.name, member.name) !in LISTENER_REGISTRATIONS
                     ) {
                         header(member.extAttrs)
                         line("$signature(${parameters(arguments, defaults, lambdas = true, polarity = -1)})$returnType")
@@ -800,7 +799,7 @@ private class SpecFile(
         // Generic supertypes with their type arguments (`IDBOpenDBRequest : IDBRequest<IDBDatabase>`).
         val arguments = generics.supertypes(shape.name)
             .associate { it.generic to it.arguments.map { a -> map(a, TypePosition.TYPE_ARGUMENT) } }
-        return supertypes(shape.supertypes, listOfNotNull(itemArrayLike), arguments)
+        return supertypes(shape.supertypes.map { it.name }, listOfNotNull(itemArrayLike), arguments)
     }
 
     /** [names] (references, with [typeArguments] if any), then [printed] (already spelled); `JsAny` if there are none. */

@@ -22,6 +22,8 @@ import org.jetbrains.kotlin.tools.idl.lowering.Idl.union
 import kotlin.test.*
 
 class ShapesTest {
+    private val Shape.statics get() = inheritedStatics.map { it.member to it.declaredIn.name }
+
 
     private fun shapes(vararg definitions: IdlDefinition): Shapes {
         val ir = ir(spec("s", *definitions))
@@ -61,7 +63,7 @@ class ShapesTest {
         assertEquals(ShapeKind.INTERFACE, s["GlobalEventHandlers"].kind)
         assertEquals(ShapeKind.INTERFACE, s["EventListener"].kind)
         assertEquals(ShapeKind.OBJECT, s["CSS"].kind)
-        assertEquals(listOf("GlobalEventHandlers"), s["HTMLElement"].supertypes)
+        assertEquals(listOf("GlobalEventHandlers"), s["HTMLElement"].supertypes.names)
     }
 
     @Test
@@ -78,11 +80,11 @@ class ShapesTest {
         )
         assertEquals(
             listOf("ELEMENT_NODE" to "Node"),
-            s["Node"].constants.map { it.constant.name to it.declaredIn },
+            s["Node"].constants.map { it.constant.name to it.declaredIn.name },
         )
         assertEquals(
             listOf("OWN" to "Element", "FROM_M" to "M", "ELEMENT_NODE" to "Node"),
-            s["HTMLElement"].constants.map { it.constant.name to it.declaredIn },
+            s["HTMLElement"].constants.map { it.constant.name to it.declaredIn.name },
             "nearest first: each ancestor, then its mixins",
         )
         assertEquals(listOf("COLOR_BUFFER_BIT"), s["GL"].constants.map { it.constant.name })
@@ -130,10 +132,10 @@ class ShapesTest {
             includes("Doc", "M"),
             iface("Uses", attr("a", union(t("Element"), t("Text"))), attr("b", union(t("HTMLElement"), t("Element"), t("M")))),
         )
-        assertEquals(listOf("Node", "UnionElementOrText", "UnionElementOrHTMLElementOrM"), s["Element"].supertypes)
-        assertEquals(listOf("Element"), s["HTMLElement"].supertypes, "inherited from Element")
-        assertEquals(listOf("Node", "M"), s["Doc"].supertypes, "inherited from mixin M")
-        assertEquals(listOf("UnionElementOrHTMLElementOrM"), s["M"].supertypes)
+        assertEquals(listOf("Node", "UnionElementOrText", "UnionElementOrHTMLElementOrM"), s["Element"].supertypes.names)
+        assertEquals(listOf("Element"), s["HTMLElement"].supertypes.names, "inherited from Element")
+        assertEquals(listOf("Node", "M"), s["Doc"].supertypes.names, "inherited from mixin M")
+        assertEquals(listOf("UnionElementOrHTMLElementOrM"), s["M"].supertypes.names)
     }
 
     @Test
@@ -151,10 +153,10 @@ class ShapesTest {
             iface("Doc", ctor(), extAttrs = listOf(ext("LegacyFactoryFunction", "Factory")), inheritance = "Document"),
         )
         assertEquals(emptyList(), s["Document"].inheritedStatics, "own statics are not copied")
-        assertEquals(listOf(InheritedMember(parseHTML, "Document")), s["XMLDocument"].inheritedStatics)
+        assertEquals(listOf(parseHTML to "Document"), s["XMLDocument"].statics)
         assertEquals(emptyList(), s["Own"].inheritedStatics, "declares its own")
-        assertEquals(listOf(InheritedMember(ownParseHTML, "Own")), s["OwnChild"].inheritedStatics, "nearest wins")
-        assertEquals(listOf(InheritedMember(parseHTML, "Document")), s["Factory"].inheritedStatics, "through the host")
+        assertEquals(listOf(ownParseHTML to "Own"), s["OwnChild"].statics, "nearest wins")
+        assertEquals(listOf(parseHTML to "Document"), s["Factory"].statics, "through the host")
         assertEquals(emptyList(), s["M"].inheritedStatics)
     }
 
@@ -163,8 +165,12 @@ class ShapesTest {
         val factory = ext("LegacyFactoryFunction", "Image", arg("width", t("unsigned long"), optional = true))
         val s = shapes(iface("Node", const("ELEMENT_NODE", "1")), iface("HTMLImageElement", inheritance = "Node", extAttrs = listOf(factory)))
         assertEquals(ShapeKind.ABSTRACT_CLASS, s["HTMLImageElement"].kind, "the host stays abstract")
-        assertEquals(listOf(FactoryClass("Image", "HTMLImageElement", factory.arguments)), s.factoryClasses)
-        assertEquals(Shape("Image", ShapeKind.OPEN_CLASS, listOf("HTMLImageElement"), s["HTMLImageElement"].constants), s["Image"])
+        val image = s.factoryClasses.single()
+        assertEquals(Triple("Image", "HTMLImageElement", factory.arguments), Triple(image.name, image.host.name, image.arguments))
+        assertEquals(
+            Shape(image, ShapeKind.OPEN_CLASS, listOf(s["HTMLImageElement"].declaration), s["HTMLImageElement"].constants),
+            s["Image"],
+        )
     }
 
     @Test

@@ -47,7 +47,7 @@ fun IdlIR.lower(events: List<WebrefEvent>): LoweredIR {
         shapes,
         EventHandlerTypes.of(ir, events),
         markers,
-        Overrides.of(ir, shapes, markers),
+        Overrides.of(shapes, markers),
         genericTypes,
     )
 }
@@ -75,10 +75,15 @@ fun LoweredIR.render(): String = buildString {
             }
         for (d in definitions) {
             if (d is IdlNamedDefinition) {
-                shapes.byName[d.name]?.let {
-                    append(it.render())
+                val shape = when (d) {
+                    is IdlInterface -> shapes[d]
+                    is IdlNamespace -> shapes[d]
+                    else -> null
                 }
-                renderOverrides(overrides[d.name])
+                shape?.let { append(it.render()) }
+
+                val overrides = shape?.declaration?.let { overrides[it] }
+                renderOverrides(overrides ?: InterfaceOverrides.NONE)
                 val events = (d as? IdlInterface)?.let { eventHandlerTypes.of(it) }.orEmpty()
                 if (events.isNotEmpty()) {
                     append("//   event types: ")
@@ -91,21 +96,20 @@ fun LoweredIR.render(): String = buildString {
             append(d.render()).append('\n')
 
             if (d is IdlInterface) {
-                shapes.factoryClasses
-                    .filter { it.host == d.name }
-                    .forEach { (val nameFactoryClass = name, val host, val arguments) ->
+                shapes.factoriesOf(d)
+                    .forEach { factory ->
                         append("// factory class ")
-                            .append(nameFactoryClass)
+                            .append(factory.name)
                             .append('(')
                             .append(
-                                arguments.joinToString(", ") {
+                                factory.arguments.joinToString(", ") {
                                     it.render()
                                 }
                             )
                             .append(") : ")
-                            .append(host)
+                            .append(factory.host.name)
                             .append('\n')
-                        append(shapes[nameFactoryClass].render())
+                        append(shapes[factory].render())
                     }
             }
         }
@@ -142,7 +146,7 @@ private fun Shape.render(): String = buildString {
     append('\n')
     if (constants.isNotEmpty()) {
         val inherited = constants
-            .filter { it.declaredIn != name }
+            .filter { it.declaredIn !== declaration }
 
         if (inherited.isNotEmpty()) {
             append("//   copied constants: ")

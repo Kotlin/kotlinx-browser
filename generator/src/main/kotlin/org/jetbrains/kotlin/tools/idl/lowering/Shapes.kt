@@ -26,22 +26,22 @@ enum class ShapeKind {
  * `[LegacyFactoryFunction=Image(...)]` on `HTMLImageElement`: a separate constructible class `Image` that extends the
  * host. The host itself keeps its own shape (usually abstract).
  */
-data class FactoryClass(val name: String, val host: String, val arguments: List<IdlArgument>)
+class FactoryClass(name: String, val host: IdlInterface, val arguments: List<IdlArgument>) : ShapedDeclaration(name)
 
 /** Where a constant shown on a class comes from: its own body, an ancestor, or an included mixin. */
-data class ResolvedConstant(val constant: IdlConstant, val declaredIn: String)
+data class ResolvedConstant(val constant: IdlConstant, val declaredIn: Declaration)
 
 /** A member as seen from a subtype, with the interface or mixin that declares it. */
-data class InheritedMember(val member: IdlMember, val declaredIn: String)
+data class InheritedMember(val member: IdlMember, val declaredIn: Declaration)
 
 data class Shape(
-    val name: String,
+    val declaration: ShapedDeclaration,
     val kind: ShapeKind,
     /**
      * Parent interface first (if any), then included mixins in `includes` order, then the [UnionMarker]s the interface
      * is a member of and does not already get from an ancestor or a mixin.
      */
-    val supertypes: List<String>,
+    val supertypes: List<Declaration>,
     /**
      * Constants a class exposes in its companion: own, then those of every ancestor and of every mixin included by
      * the class or an ancestor (Key Decision 13: copied, because a companion of an external interface is not usable
@@ -63,7 +63,9 @@ data class Shape(
      * [ShapeKind.INTERFACE].
      */
     val inheritedStatics: List<InheritedMember> = emptyList(),
-)
+) {
+    val name: String get() = declaration.name
+}
 
 /**
  * Port of dukat's `markAbstractOrOpen`, plus the mixin decision and constant and static copying, as a pure analysis over the
@@ -76,10 +78,33 @@ data class Shape(
  * does not make the host open either; it yields a separate [FactoryClass].
  */
 class Shapes private constructor(
-    val byName: Map<String, Shape>,
+    /** By the name of the declaration, to resolve references; see [resolve]. */
+    internal val byName: Map<String, Shape>,
     val factoryClasses: List<FactoryClass>,
+    private val markers: UnionMarkers,
 ) {
-    operator fun get(name: String): Shape = byName[name] ?: error("no shape for '$name'")
+    val all: Collection<Shape> get() = byName.values
+
+    private val byDeclaration: Map<ShapedDeclaration, Shape> = all.associateBy { it.declaration }
+
+    private val byDefinition: Map<IdlPartialable, Shape> =
+        all.mapNotNull { s -> (s.declaration as? DefinitionDeclaration)?.let { it.definition to s } }.toMap()
+
+    private val factoriesByHost: Map<IdlInterface, List<FactoryClass>> = factoryClasses.groupBy { it.host }
+
+    /** The shape of an interface, mixin or namespace; a dictionary, say, has none. */
+    operator fun get(definition: IdlPartialable): Shape = byDefinition[definition] ?: error("no shape for '${definition.name}'")
+
+    operator fun get(declaration: ShapedDeclaration): Shape = byDeclaration.getValue(declaration)
+
+    /** The factory classes of [host], in `[LegacyFactoryFunction]` order. */
+    fun factoriesOf(host: IdlInterface): List<FactoryClass> = factoriesByHost[host].orEmpty()
+
+    /**
+     * The declaration an IDL reference [name] (a type, a parent, an included mixin) resolves to: a definition with a
+     * shape, a factory class, or a union marker; `null` for anything else (a dictionary, an enum).
+     */
+    fun resolve(name: String): Declaration? = byName[name]?.declaration ?: markers.byName[name]
 
     companion object {
         /**
@@ -101,6 +126,11 @@ class Shapes private constructor(
                     else -> {}
                 }
             }
+            val declarations: Map<IdlPartialable, DefinitionDeclaration> =
+                (interfaces.values + namespaces).associateWith { DefinitionDeclaration(it) }
+
+            /** The declaration of an interface or mixin an IDL reference (a parent, an included mixin) names. */
+            fun declarationOf(name: String) = declarations.getValue(interfaces.getValue(name))
 
             val includes = ir.definitions
                 .filterIsInstance<IdlIncludes>()
@@ -173,18 +203,18 @@ class Shapes private constructor(
                 val seen = mutableMapOf<String, ResolvedConstant>()
 
                 constantSources(i)
-                    .forEach { (val name, val members) ->
-                        members
+                    .forEach { source ->
+                        source.members
                             .filterIsInstance<IdlConstant>()
                             .forEach { c ->
                                 val previous = seen[c.name]
 
                                 when {
-                                    previous == null -> seen[c.name] = ResolvedConstant(c, name)
+                                    previous == null -> seen[c.name] = ResolvedConstant(c, declarations.getValue(source))
 
                                     previous.constant.value != c.value -> problems +=
                                         "${i.name}: constant ${c.name} is ${previous.constant.value.render()} in ${previous.declaredIn} but " +
-                                                "${c.value.render()} in $name"
+                                                "${c.value.render()} in ${source.name}"
                                 }
                             }
                     }
@@ -207,10 +237,10 @@ class Shapes private constructor(
                 }
 
                 return ancestors
-                    .flatMap { (val name, val members) ->
-                        members
+                    .flatMap { ancestor ->
+                        ancestor.members
                             .filter { it.isStatic() }
-                            .map { InheritedMember(it, name) }
+                            .map { InheritedMember(it, declarations.getValue(ancestor)) }
                     }
                     .filter { memberKey(it.member) !in own }
                     .distinctBy { memberKey(it.member) }
@@ -218,22 +248,19 @@ class Shapes private constructor(
             }
 
             /** Markers [i] does not inherit: those of its ancestors and of their and its own mixins are inherited. */
-            fun ownMarkers(i: IdlInterface): List<String> {
+            fun ownMarkers(i: IdlInterface): List<UnionMarker> {
                 val chain = generateSequence(i) { c ->
                     c.inheritance?.let { interfaces[it] }
                 }.toList()
 
-                val chainWithIncludes = chain
-                    .drop(1)
-                    .map { it.name } +
-                        chain
-                            .flatMap { includes[it.name].orEmpty() }
+                val chainWithIncludes = chain.drop(1) +
+                        chain.flatMap { includes[it.name].orEmpty().mapNotNull { m -> interfaces[m] } }
 
                 val inherited = chainWithIncludes
                     .flatMap { markers.allOf(it) }
                     .toSet()
 
-                return markers.of(i.name) - inherited
+                return markers.of(i) - inherited
             }
 
             val shapes = mutableMapOf<String, Shape>()
@@ -243,12 +270,17 @@ class Shapes private constructor(
                     val kind = kindOf(i)
 
                     shapes[i.name] = Shape(
-                        name = i.name,
+                        declaration = declarations.getValue(i),
                         kind = kind,
                         supertypes = buildList {
-                            i.inheritance?.let(::add)
-                            addAll(includes[i.name].orEmpty())
-                            addAll(implements(i.name))
+                            // A parent outside the surface was pruned by the surface step, so each resolves.
+                            i.inheritance?.let { add(declarationOf(it)) }
+                            includes[i.name]
+                                ?.map(::declarationOf)
+                                ?.let {
+                                    addAll(it)
+                                }
+                            addAll(implements(i.name).map(::declarationOf))
                             addAll(ownMarkers(i))
                         },
                         constants = if (kind == ShapeKind.INTERFACE) {
@@ -267,7 +299,7 @@ class Shapes private constructor(
 
             namespaces.forEach { n ->
                 shapes[n.name] = Shape(
-                    n.name,
+                    declarations.getValue(n),
                     ShapeKind.OBJECT,
                     emptyList(),
                     emptyList()
@@ -276,39 +308,38 @@ class Shapes private constructor(
 
             val factories = interfaces
                 .values
-                .flatMap { (val interfaceName = name, val extAttrs) ->
-                    extAttrs
+                .flatMap { i ->
+                    i.extAttrs
                         .filter { it.name == "LegacyFactoryFunction" }
                         .mapNotNull { attr ->
                             val name = (attr.rhs as? IdlExtendedAttributeValue.Identifier)?.value
                             if (name == null) {
-                                problems += "$interfaceName: malformed ${attr.render()}"
+                                problems += "${i.name}: malformed ${attr.render()}"
                                 null
                             } else {
-                                FactoryClass(name, interfaceName, attr.arguments)
+                                FactoryClass(name, i, attr.arguments)
                             }
                         }
                 }
 
             factories
                 .filter { it.name in shapes }
-                .forEach { problems += "factory class ${it.name} (of ${it.host}) clashes with a definition" }
+                .forEach { problems += "factory class ${it.name} (of ${it.host.name}) clashes with a definition" }
 
             factories
-                .forEach { (val name, val factory = host) ->
-                    val host = interfaces.getValue(factory)
-                    shapes[name] = Shape(
-                        name,
+                .forEach { factory ->
+                    shapes[factory.name] = Shape(
+                        factory,
                         ShapeKind.OPEN_CLASS,
-                        listOf(factory),
-                        constantsOf(host),
-                        inheritedStatics = inheritedStaticsOf(host, includeSelf = true),
+                        listOf(declarations.getValue(factory.host)),
+                        constantsOf(factory.host),
+                        inheritedStatics = inheritedStaticsOf(factory.host, includeSelf = true),
                     )
                 }
 
             if (problems.isNotEmpty()) throw LoweringException(problems)
 
-            return Shapes(shapes, factories)
+            return Shapes(shapes, factories, markers)
         }
     }
 }

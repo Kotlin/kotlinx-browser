@@ -90,7 +90,7 @@ class RealLoweringTest {
         )
         assertEquals(
             listOf("HTMLImageElement"),
-            shapes["Image"].supertypes
+            shapes["Image"].supertypes.names
         )
         assertEquals(
             setOf("Image", "Audio", "Option"),
@@ -109,10 +109,10 @@ class RealLoweringTest {
             shapes["CSS"].kind
         )
         assertTrue(
-            "GlobalEventHandlers" in shapes["HTMLElement"].supertypes,
+            "GlobalEventHandlers" in shapes["HTMLElement"].supertypes.names,
             shapes["HTMLElement"].supertypes.toString()
         )
-        assertEquals("Element", shapes["HTMLElement"].supertypes.first())
+        assertEquals("Element", shapes["HTMLElement"].supertypes.first().name)
     }
 
     @Test
@@ -128,14 +128,14 @@ class RealLoweringTest {
     @Test
     fun unionMarkers() {
         val markers = lowered.unionMarkers.byName
-        assertEquals(listOf("ImageBitmapSource"), markers.getValue("CanvasImageSource").supertypes)
-        assertEquals(listOf("ImageBitmapSource"), markers.getValue("TexImageSource").supertypes)
+        assertEquals(listOf("ImageBitmapSource"), markers.getValue("CanvasImageSource").supertypes.names)
+        assertEquals(listOf("ImageBitmapSource"), markers.getValue("TexImageSource").supertypes.names)
         assertEquals(listOf("Window", "MessagePort", "ServiceWorker"), markers.getValue("MessageEventSource").members)
         assertTrue("UnionElementOrRadioNodeList" in markers)
         assertEquals("html", markers.getValue("CanvasImageSource").spec)
         assertEquals(
             listOf("HTMLElement", "CanvasImageSource", "TexImageSource"),
-            shapes["HTMLImageElement"].supertypes,
+            shapes["HTMLImageElement"].supertypes.names,
             "ImageBitmapSource comes through both",
         )
     }
@@ -179,16 +179,16 @@ class RealLoweringTest {
                 "BeforeUnloadEvent" to listOf("attribute returnValue (Event)"),
                 "SVGElement" to listOf("attribute className (Element)"),
             ),
-            overrides.byName
+            overrides.declarations.associate { it.name to overrides[it] }
                 .filterValues { it.dropped.isNotEmpty() }
                 .mapValues { [_, o] -> o.dropped.map { [own, inherited] -> "${memberKey(own)} (${inherited.declaredIn})" } },
         )
-        fun added(name: String) = overrides[name].added.map { "${it.declaredIn}.${memberKey(it.member)}" }
+        fun added(name: String) = overrides.of(lowered.shapes, name).added.map { "${it.declaredIn}.${memberKey(it.member)}" }
         assertTrue("GlobalEventHandlers.attribute onclick" in added("Document"))
         assertTrue("GlobalEventHandlers.attribute onclick" in added("Image"))
-        assertEquals(listOf("Body"), overrides["Request"].added.map { it.declaredIn }.distinct())
-        assertEquals(emptyList(), overrides["XMLDocument"].added, "abstract; statics are in Shape.inheritedStatics")
-        assertEquals(emptyList(), overrides["HTMLElement"].added, "abstract")
+        assertEquals(listOf("Body"), overrides.of(lowered.shapes, "Request").added.map { it.declaredIn.name }.distinct())
+        assertEquals(emptyList(), overrides.of(lowered.shapes, "XMLDocument").added, "abstract; statics are in Shape.inheritedStatics")
+        assertEquals(emptyList(), overrides.of(lowered.shapes, "HTMLElement").added, "abstract")
     }
 
     @Test

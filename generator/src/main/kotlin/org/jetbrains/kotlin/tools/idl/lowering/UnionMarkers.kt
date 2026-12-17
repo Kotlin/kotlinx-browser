@@ -12,17 +12,25 @@ import org.jetbrains.kotlin.tools.idl.surface.Builtins
  * An empty `external interface` standing for a union of interfaces. Every member extends it, so the union is a
  * Kotlin type: `drawImage(image: CanvasImageSource, …)` accepts an `HTMLImageElement`.
  *
+ * @property members the names of the interfaces it stands for: names, because markers are found before
+ *   [expandUnionOverloads] rewrites the interfaces.
  * @property spec the spec of the first use, where the marker is declared (allowlist order).
  * @property supertypes the markers whose members are a strict superset, nearest only: `CanvasImageSource` extends
  *   `ImageBitmapSource`, so a `CanvasImageSource` can be passed to `createImageBitmap`. Sound, because every member of
  *   the subset is a member of the superset.
  */
-data class UnionMarker(
-    val name: String,
+class UnionMarker internal constructor(
+    name: String,
     val members: List<String>,
     val spec: String,
-    val supertypes: List<String> = emptyList()
-)
+) : Declaration(name) {
+    var supertypes: List<UnionMarker> = emptyList()
+        private set
+
+    internal fun extend(supertypes: List<UnionMarker>) {
+        this.supertypes = supertypes
+    }
+}
 
 /**
  * Unions whose members are all interfaces or mixins (`WindowProxy` counts as `Window`), as dukat did in
@@ -46,23 +54,17 @@ private constructor(
     operator fun get(type: IdlUnionType): UnionMarker? =
         memberNames(type)?.let { byName[nameOf(type, it)] }
 
-    /** Every marker [interfaceName] is a member of, in order of first use. */
-    fun allOf(interfaceName: String): List<String> =
-        byName.values
-            .filter { interfaceName in it.members }
-            .map { it.name }
+    /** Every marker [i] is a member of, in order of first use. */
+    fun allOf(i: IdlInterface): List<UnionMarker> = byMember[i.name].orEmpty()
 
-    /** The markers [interfaceName] extends directly: those of [allOf] that are not a supertype of another of them. */
-    fun of(interfaceName: String): List<String> {
-        val all = allOf(interfaceName)
-            .map { byName.getValue(it) }
-
-        return all
-            .filter { m ->
-                all.none { it isStrictSubsetOf m }
-            }
-            .map { it.name }
+    /** The markers [i] extends directly: those of [allOf] that are not a supertype of another of them. */
+    fun of(i: IdlInterface): List<UnionMarker> {
+        val all = allOf(i)
+        return all.filter { m -> all.none { it isStrictSubsetOf m } }
     }
+
+    private val byMember: Map<String, List<UnionMarker>> =
+        byName.values.flatMap { m -> m.members.map { it to m } }.groupBy({ it.first }, { it.second })
 
     companion object {
         fun of(ir: IdlIR): UnionMarkers {
@@ -105,19 +107,12 @@ private constructor(
 
             if (problems.isNotEmpty()) throw LoweringException(problems)
 
-            val withSupertypes = markers
-                .mapValues { [_, m] ->
-                    val supersets = markers.values
-                        .filter { m isStrictSubsetOf it }
+            for (m in markers.values) {
+                val supersets = markers.values.filter { m isStrictSubsetOf it }
+                m.extend(supersets.filter { s -> supersets.none { it isStrictSubsetOf s } })
+            }
 
-                    m.copy(
-                        supertypes = supersets
-                            .filter { s -> supersets.none { it isStrictSubsetOf s } }
-                            .map { it.name }
-                    )
-                }
-
-            return UnionMarkers(withSupertypes)
+            return UnionMarkers(markers)
         }
 
         private infix fun UnionMarker.isStrictSubsetOf(other: UnionMarker) =
