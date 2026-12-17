@@ -146,24 +146,20 @@ val TYPE_CORRECTIONS: List<TypeCorrection> = listOf("screenX", "screenY", "clien
     }
 
 /**
- * A declaration that browser-compat-data does not list as shipped by all of Chrome, Firefox and Safari, generated
- * without `@ExperimentalWebApi` anyway: the interface [owner] (`CSSStyleProperties`), or its [member]. Each entry must
- * keep a declaration from being marked, or the build fails.
+ * An interface or namespace [name] (`CSSStyleProperties`) that browser-compat-data does not list as shipped by all of
+ * Chrome, Firefox and Safari, generated without `@ExperimentalWebApi` anyway. Each entry must keep it from being
+ * marked, or the build fails.
  */
 data class SupportedDespiteBcd(
-    val owner: String,
-    val member: String? = null,
+    val name: String,
     val reason: String,
-) {
-    /** As an error message names it: `CSSStyleProperties`, `Element.setHTML`. */
-    val name: String get() = if (member == null) owner else MemberRef(owner, member).toString()
-}
+)
 
 /** See [SupportedDespiteBcd]. */
 val SUPPORTED_DESPITE_BCD: List<SupportedDespiteBcd> = listOf(
     SupportedDespiteBcd(
         "CSSStyleProperties",
-        reason = "Chrome returns these properties on a CSSStyleDeclaration (element.style); only the interface name is missing."
+        "Chrome returns these properties on a CSSStyleDeclaration (element.style); only the interface name is missing."
     ),
 )
 

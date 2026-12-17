@@ -5,12 +5,13 @@
 
 package org.jetbrains.kotlin.tools.idl.backend
 
-import org.jetbrains.kotlin.tools.idl.MemberRef
 import org.jetbrains.kotlin.tools.idl.SupportedDespiteBcd
 import org.jetbrains.kotlin.tools.idl.frontend.BcdEntry
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
-import org.jetbrains.kotlin.tools.idl.ir.*
 import org.jetbrains.kotlin.tools.idl.frontend.WebrefEvent
+import org.jetbrains.kotlin.tools.idl.ir.*
+import org.jetbrains.kotlin.tools.idl.lowering.Declaration
+import org.jetbrains.kotlin.tools.idl.lowering.DefinitionDeclaration
 
 /** The browsers a declaration must ship in to be stable, by BCD key, with the names the KDoc uses. */
 internal val BROWSERS: Map<String, String> = mapOf("chrome" to "Chrome", "firefox" to "Firefox", "safari" to "Safari")
@@ -36,13 +37,15 @@ internal data class Experimental(val missing: List<String>?) {
     val note: String
         get() = when (missing) {
             null -> "Experimental: browser-compat-data has no support data for it."
-            else -> "Experimental: not available in ${missing.dropLast(1).joinToString(", ").let {
-                if (it.isEmpty()) {
-                    missing.last()
-                } else {
-                    "$it and ${missing.last()}"
+            else -> "Experimental: not available in ${
+                missing.dropLast(1).joinToString(", ").let {
+                    if (it.isEmpty()) {
+                        missing.last()
+                    } else {
+                        "$it and ${missing.last()}"
+                    }
                 }
-            }}, according to browser-compat-data."
+            }, according to browser-compat-data."
         }
 }
 
@@ -69,13 +72,7 @@ internal class WebSupport(
     private val eventsByType = events.groupBy { it.type }
 
     private val enabled = docs.hasSupportData
-    private val exemptDefinitions = exceptions.filter { it.member == null }.map { it.owner }.toSet()
-    private val exemptMembers = exceptions.mapNotNull { e -> e.member?.let { MemberRef(e.owner, it) } }.toSet()
-
-    /** Callback interfaces: their members are implemented by the user, not shipped by browsers. */
-    private val callbackInterfaces = ir.definitions
-        .filterIsInstance<IdlInterface>()
-        .filter { it.kind == IdlInterfaceKind.CALLBACK_INTERFACE }
+    private val exemptDefinitions: Set<String> = exceptions
         .map { it.name }
         .toSet()
 
@@ -86,14 +83,7 @@ internal class WebSupport(
                 .associateBy { it.name }
 
             val stale = exceptions.filter { e ->
-                val definition = definitions[e.owner]
-                when {
-                    definition == null -> true
-                    e.member == null -> rawOfDefinition(e.owner) == null
-                    else -> membersOf(definition)
-                        .filter { nameOf(it) == e.member }
-                        .none { rawOfMember(e.owner, e.owner, it) != null }
-                }
+                definitions[e.name] == null || rawOfDefinition(e.name) == null
             }
 
             check(stale.isEmpty()) {
@@ -114,11 +104,18 @@ internal class WebSupport(
      * Whether [member], printed on [owner] and declared by [declaredIn], is marked. Constants are not: BCD does not
      * track them, and their type is their interface's.
      */
-    fun ofMember(owner: String, declaredIn: String, member: IdlMember): Experimental? {
-        if (!enabled || member is IdlConstant || declaredIn in callbackInterfaces) return null
-        val name = nameOf(member)
-        if (name != null && (MemberRef(owner, name) in exemptMembers || MemberRef(declaredIn, name) in exemptMembers)) return null
-        return rawOfMember(owner, declaredIn, member)
+    fun ofMember(owner: Declaration, declaredIn: Declaration, member: IdlMember): Experimental? {
+        if (!enabled || member is IdlConstant || isCallbackInterface(declaredIn)) return null
+        return rawOfMember(owner.name, declaredIn.name, member)
+    }
+
+    /** Whether [d] is a callback interface: its members are implemented by the user, not shipped by browsers. */
+    private fun isCallbackInterface(d: Declaration): Boolean {
+        if (d !is DefinitionDeclaration) return false
+
+        if (d.definition !is IdlInterface) return false
+
+        return d.definition.kind == IdlInterfaceKind.CALLBACK_INTERFACE
     }
 
     private fun rawOfDefinition(name: String): Experimental? = experimental(listOfNotNull(docs.interfaceEntry(name)))
@@ -144,18 +141,5 @@ internal class WebSupport(
         val best = entries.maxByOrNull { e -> BROWSERS.keys.count { it in e.browsers } } ?: return Experimental(null)
         val missing = BROWSERS.filterKeys { it !in best.browsers }.values.toList()
         return if (missing.isEmpty()) null else Experimental(missing)
-    }
-
-    private fun membersOf(d: IdlNamedDefinition): List<IdlMember> = when (d) {
-        is IdlInterface -> d.members
-        is IdlNamespace -> d.members
-        else -> emptyList()
-    }
-
-    private fun nameOf(m: IdlMember): String? = when (m) {
-        is IdlAttribute -> m.name
-        is IdlOperation -> m.name
-        is IdlConstant -> m.name
-        else -> null
     }
 }

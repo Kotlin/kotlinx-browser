@@ -10,6 +10,8 @@ import org.jetbrains.kotlin.tools.idl.generateWebApi
 import org.jetbrains.kotlin.tools.idl.ir.IdlOperation
 import org.jetbrains.kotlin.tools.idl.ir.IdlOperationSpecial
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.attr
+import org.jetbrains.kotlin.tools.idl.lowering.NamedDeclarations
+import org.jetbrains.kotlin.tools.idl.lowering.definition
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.ctor
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.iface
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.includes
@@ -40,48 +42,47 @@ class DocCommentsTest {
         summaries = """{"Web/API/Element/append": "The append() method inserts nodes."}""",
     )
 
-    private val lookup = DocLookup(
-        docs,
-        ir(
-            spec(
-                "s",
-                iface("Element", ctor(), op("create", t("Element")).static(), inheritance = "Node"),
-                iface("HTMLElement", inheritance = "Element"),
-                mixin("ParentNode", op("append")),
-                mixin("GlobalEventHandlers", attr("onclick")),
-                includes("Element", "ParentNode"),
-                includes("HTMLElement", "GlobalEventHandlers"),
-            ),
+    private val corpus = ir(
+        spec(
+            "s",
+            iface("Element", ctor(), op("create", t("Element")).static(), inheritance = "Node"),
+            iface("HTMLElement", inheritance = "Element"),
+            mixin("ParentNode", op("append")),
+            mixin("GlobalEventHandlers", attr("onclick")),
+            includes("Element", "ParentNode"),
+            includes("HTMLElement", "GlobalEventHandlers"),
         ),
     )
+    private val lookup = DocLookup(docs, corpus)
+    private val declarations = NamedDeclarations(corpus)
 
     @Test
     fun mixinMemberIsDocumentedOnTheIncludingInterface() {
-        val doc = lookup.ofMember("ParentNode", op("append"))!!
+        val doc = lookup.ofMember(declarations["ParentNode"], op("append"))!!
         assertEquals("https://developer.mozilla.org/docs/Web/API/Element/append", doc.mdnUrl)
         assertEquals("The append() method inserts nodes.", doc.summary)
     }
 
     @Test
     fun eventHandlerIsDocumentedWithItsEventOnAnAncestorOfTheIncludingInterface() {
-        val doc = lookup.ofMember("GlobalEventHandlers", attr("onclick"))!!
+        val doc = lookup.ofMember(declarations["GlobalEventHandlers"], attr("onclick"))!!
         assertEquals("https://developer.mozilla.org/docs/Web/API/Element/click_event", doc.mdnUrl)
         assertNull(doc.summary)
     }
 
     @Test
     fun constructorsAndStatics() {
-        assertEquals("https://developer.mozilla.org/docs/Web/API/Element/Element", lookup.ofMember("Element", ctor())!!.mdnUrl)
-        val static = lookup.ofMember("Element", op("create", t("Element")).static())!!
+        assertEquals("https://developer.mozilla.org/docs/Web/API/Element/Element", lookup.ofMember(declarations["Element"], ctor())!!.mdnUrl)
+        val static = lookup.ofMember(declarations["Element"], op("create", t("Element")).static())!!
         assertEquals("https://developer.mozilla.org/docs/Web/API/Element/create_static", static.mdnUrl)
         assertEquals(true, static.deprecated)
     }
 
     @Test
     fun aMixinHasNoPageOfItsOwnAndAnInterfaceMemberIsNotLookedUpOnAncestors() {
-        assertNull(lookup.ofDefinition("ParentNode"))
-        assertNull(lookup.ofDefinition("HTMLElement"), "BCD has HTMLElement, but no MDN page")
-        assertNull(lookup.ofMember("HTMLElement", op("append")), "Element.append is not HTMLElement's own page")
+        assertNull(lookup.ofDefinition(corpus.definition("ParentNode")))
+        assertNull(lookup.ofDefinition(corpus.definition("HTMLElement")), "BCD has HTMLElement, but no MDN page")
+        assertNull(lookup.ofMember(declarations["HTMLElement"], op("append")), "Element.append is not HTMLElement's own page")
     }
 
     @Test

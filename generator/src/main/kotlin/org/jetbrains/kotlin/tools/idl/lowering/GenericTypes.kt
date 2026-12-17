@@ -18,21 +18,24 @@ import org.jetbrains.kotlin.tools.idl.ir.*
  * (`IDBRequest<unsigned long>`), a type parameter an [IdlNamedType] (`T`).
  */
 class GenericTypes private constructor(
-    /** The curated definitions by name. */
-    private val definitions: Map<String, GenericDefinition>,
-    /** The parent interface of each interface, to find the type arguments a subclass gives a generic ancestor. */
-    private val inheritance: Map<String, String>,
+    /** The curated definitions, by the IR definition they make generic. */
+    private val generic: Map<IdlNamedDefinition, GenericDefinition>,
+    /** The mixins each definition implements although the IDL does not include them. */
+    private val implemented: Map<IdlNamedDefinition, List<IdlInterface>>,
+    /** The parent of each interface, to find the type arguments a subclass gives a generic ancestor. */
+    private val parents: Map<IdlInterface, IdlInterface>,
 ) {
     /** The type parameters [definition] declares; empty if it is not generic. */
-    fun typeParameters(definition: String): List<TypeParameter> = definitions[definition]?.typeParameters.orEmpty()
+    fun typeParameters(definition: IdlNamedDefinition): List<TypeParameter> =
+        generic[definition]?.typeParameters.orEmpty()
 
-    /** The type parameters the operation [operation] of [owner] declares itself (`pipeThrough<T>`). */
-    fun typeParameters(owner: String, operation: String): List<TypeParameter> =
-        definitions[owner]?.operations?.get(operation)?.typeParameters.orEmpty()
+    /** The type parameters the operation [operation] of [declaredIn] declares itself (`pipeThrough<T>`). */
+    fun typeParameters(declaredIn: Declaration, operation: String): List<TypeParameter> =
+        genericOf(declaredIn)?.operations?.get(operation)?.typeParameters.orEmpty()
 
     /** The type of the attribute, dictionary field or operation result [member] of [owner], instead of [type]. */
-    fun member(owner: String, member: String, type: IdlType): IdlType =
-        curated(definitions[owner]?.members?.get(member), type)
+    fun member(owner: IdlNamedDefinition, member: String, type: IdlType): IdlType =
+        curated(generic[owner]?.members?.get(member), type)
 
     /**
      * As [member], for a member of [declaredIn] printed in [owner] (an override, or a member re-declared there):
@@ -40,55 +43,86 @@ class GenericTypes private constructor(
      * bounds. `HTMLCollection.namedItem` in `HTMLOptionsCollection : HTMLCollection<HTMLOptionElement>` returns
      * `HTMLOptionElement?`, not `T?`.
      */
-    fun inherited(owner: String, declaredIn: String, member: String, type: IdlType): IdlType =
-        substituted(owner, declaredIn, member(declaredIn, member, type))
+    fun inherited(owner: Declaration, declaredIn: Declaration, member: String, type: IdlType): IdlType =
+        substituted(owner, declaredIn, curated(genericOf(declaredIn)?.members?.get(member), type))
 
     /**
      * The type of the argument [argument] of the operation [operation], as [inherited]: the operation of a generic
      * mixin is printed in each class that includes it.
      */
-    fun argument(owner: String, declaredIn: String, operation: String, argument: String, type: IdlType): IdlType =
-        substituted(owner, declaredIn, curated(definitions[declaredIn]?.operations?.get(operation)?.arguments?.get(argument), type))
+    fun argument(
+        owner: Declaration,
+        declaredIn: Declaration,
+        operation: String,
+        argument: String,
+        type: IdlType
+    ): IdlType =
+        substituted(
+            owner,
+            declaredIn,
+            curated(genericOf(declaredIn)?.operations?.get(operation)?.arguments?.get(argument), type)
+        )
 
     /** The type of the constructor argument [argument] of [owner], instead of [type]. */
-    fun constructorArgument(owner: String, argument: String, type: IdlType): IdlType =
-        curated(definitions[owner]?.constructorArguments?.get(argument), type)
+    fun constructorArgument(owner: IdlInterface, argument: String, type: IdlType): IdlType =
+        curated(generic[owner]?.constructorArguments?.get(argument), type)
 
     /** The generic supertypes of [owner] with their type arguments: its parent (`IDBRequest<IDBDatabase>`), then mixins. */
-    fun supertypes(owner: String): List<IdlGenericType> = definitions[owner]?.let { d ->
-        buildList {
-            addAll(listOfNotNull(d.parent))
-            addAll(d.includes)
-            addAll(d.implements)
-        }.map { it.toIdl() as IdlGenericType }
-    }.orEmpty()
+    fun supertypes(owner: IdlNamedDefinition): List<IdlGenericType> =
+        generic[owner]?.let(::applied).orEmpty().map { it.toIdl() as IdlGenericType }
 
     /** The mixins [owner] implements although the IDL does not include them, see [GenericDefinition.implements]. */
-    fun implements(owner: String): List<String> = definitions[owner]?.implements.orEmpty().map { it.definition.name }
+    fun implements(owner: IdlNamedDefinition): List<IdlInterface> = implemented[owner].orEmpty()
 
-    /** [curated], nullable if [type] is, or [type] if nothing is curated. */
-    private fun curated(curated: CuratedType?, type: IdlType): IdlType = curated?.toIdl()?.keepingNullability(type) ?: type
+    /** The curated definition of [declaration]: only an IR definition can have one. */
+    private fun genericOf(declaration: Declaration): GenericDefinition? =
+        (declaration as? DefinitionDeclaration)?.let { generic[it.definition] }
 
-    private fun substituted(owner: String, declaredIn: String, type: IdlType): IdlType {
-        val parameters = definitions[declaredIn]?.typeParameters.orEmpty()
-        if (owner == declaredIn || parameters.isEmpty()) return type
-        val arguments = argumentsOf(owner, declaredIn) ?: parameters.map { IdlNamedType(it.bound ?: "any") }
-        return type.substitute(parameters.map { it.name }.zip(arguments).toMap())
+    private fun applied(g: GenericDefinition): List<CuratedType.Applied> = buildList {
+        addAll(listOfNotNull(g.parent))
+        addAll(g.includes)
+        addAll(g.implements)
     }
 
-    /** The type arguments [owner] gives its ancestor [ancestor] through a curated supertype, if any. */
-    private fun argumentsOf(owner: String, ancestor: String): List<IdlType>? {
-        var current = owner
-        while (current != ancestor) {
-            supertypes(current).firstOrNull { it.generic == ancestor }?.let { return it.arguments }
-            current = inheritance[current] ?: return null
+    /** [curated], nullable if [type] is, or [type] if nothing is curated. */
+    private fun curated(curated: CuratedType?, type: IdlType): IdlType =
+        curated?.toIdl()?.keepingNullability(type) ?: type
+
+    private fun substituted(owner: Declaration, declaredIn: Declaration, type: IdlType): IdlType {
+        val ancestor = genericOf(declaredIn)
+        if (owner === declaredIn || ancestor == null || ancestor.typeParameters.isEmpty()) return type
+        val arguments = argumentsOf(owner, ancestor) ?: ancestor.typeParameters.map { IdlNamedType(it.bound ?: "any") }
+        return type.substitute(ancestor.typeParameters.map { it.name }.zip(arguments).toMap())
+    }
+
+    /**
+     * The type arguments [owner] gives [ancestor] through a curated supertype of it or of one of its ancestors, if
+     * any. A factory class (`Image`) gives what its host gives.
+     */
+    private fun argumentsOf(owner: Declaration, ancestor: GenericDefinition): List<IdlType>? {
+        var current: IdlNamedDefinition = when (owner) {
+            is DefinitionDeclaration -> owner.definition
+            is FactoryClass -> owner.host
+            is UnionMarker, ItemArrayLike -> return null
         }
-        return null
+        while (true) {
+            val generic = generic[current]
+            if (generic === ancestor) return null
+            if (generic != null) {
+                applied(generic)
+                    .firstOrNull { it.definition === ancestor }
+                    ?.let { type ->
+                        return type.arguments.map { it.toIdl() }
+                    }
+            }
+
+            current = parents[current as? IdlInterface ?: return null] ?: return null
+        }
     }
 
     /** The curated facts about [definition], for the lowered golden. */
-    fun render(definition: String): List<String> = buildList {
-        val d = definitions[definition] ?: return@buildList
+    fun render(definition: IdlNamedDefinition): List<String> = buildList {
+        val d = generic[definition] ?: return@buildList
         if (d.typeParameters.isNotEmpty()) add("type parameters: ${d.typeParameters.joinToString(", ")}")
         fun supertype(how: String, type: CuratedType.Applied) =
             add("$how: ${type.definition.name}<${type.arguments.joinToString(", ") { it.toIdl().render() }}>")
@@ -153,7 +187,8 @@ class GenericTypes private constructor(
                     val overloads = operations.filter { it.name == name }
                     if (overloads.isEmpty()) problems += "${g.name}.$name is not an operation; fix GENERICS"
                     for ([argument, curated] in operation.arguments) {
-                        val current = overloads.flatMap { o -> o.arguments.filter { it.name == argument }.map { it.type } }
+                        val current =
+                            overloads.flatMap { o -> o.arguments.filter { it.name == argument }.map { it.type } }
                         check("${g.name}.$name($argument)", current, curated)
                     }
                 }
@@ -177,16 +212,32 @@ class GenericTypes private constructor(
                     when {
                         owner !is IdlDictionary && (owner !is IdlInterface || owner.kind != IdlInterfaceKind.INTERFACE) ->
                             problems += "${g.name} is not an interface or a dictionary; fix GENERICS"
+
                         (definitions[name] as? IdlInterface)?.kind != IdlInterfaceKind.MIXIN ->
                             problems += "${g.name} implements $name, which is not a mixin; fix GENERICS"
+
                         g.name to name in includes -> problems += "${g.name} includes $name already; use includes()"
                     }
                 }
             }
             if (problems.isNotEmpty()) throw LoweringException(problems)
-            val inheritance = ir.definitions.filterIsInstance<IdlInterface>()
-                .mapNotNull { i -> i.inheritance?.let { i.name to it } }.toMap()
-            return GenericTypes(generics.associateBy { it.name }, inheritance)
+            val parents = ir.definitions.filterIsInstance<IdlInterface>()
+                .mapNotNull { i ->
+                    if (i.inheritance == null) {
+                        null
+                    } else {
+                        (definitions[i.inheritance] as? IdlInterface)
+                            ?.let { i to it }
+                    }
+                }
+                .toMap()
+            return GenericTypes(
+                generics.associateBy { definitions.getValue(it.name) },
+                generics.associate { g ->
+                    definitions.getValue(g.name) to g.implements.map { definitions.getValue(it.definition.name) as IdlInterface }
+                },
+                parents,
+            )
         }
     }
 }

@@ -111,7 +111,7 @@ class Shapes private constructor(
          * [implements]: the mixins an interface implements although the IDL does not include them, see
          * [GenericTypes.implements]; they follow the included ones.
          */
-        fun of(ir: IdlIR, markers: UnionMarkers, implements: (String) -> List<String> = { emptyList() }): Shapes {
+        fun of(ir: IdlIR, markers: UnionMarkers, implements: (IdlInterface) -> List<IdlInterface> = { emptyList() }): Shapes {
             val interfaces = mutableMapOf<String, IdlInterface>()
             val namespaces = mutableListOf<IdlNamespace>()
             val problems = mutableListOf<String>()
@@ -280,7 +280,7 @@ class Shapes private constructor(
                                 ?.let {
                                     addAll(it)
                                 }
-                            addAll(implements(i.name).map(::declarationOf))
+                            addAll(implements(i).map { declarations.getValue(it) })
                             addAll(ownMarkers(i))
                         },
                         constants = if (kind == ShapeKind.INTERFACE) {

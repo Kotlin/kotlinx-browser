@@ -13,6 +13,8 @@ import org.jetbrains.kotlin.tools.idl.ir.IdlInterfaceKind
 import org.jetbrains.kotlin.tools.idl.ir.IdlNamedDefinition
 import org.jetbrains.kotlin.tools.idl.ir.IdlNamespace
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.attr
+import org.jetbrains.kotlin.tools.idl.lowering.NamedDeclarations
+import org.jetbrains.kotlin.tools.idl.lowering.definition
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.const
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.iface
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.includes
@@ -69,7 +71,8 @@ class WebSupportTest {
     private fun support(exceptions: List<SupportedDespiteBcd> = emptyList(), webDocs: WebDocs = docs) =
         WebSupport(webDocs, DocLookup(webDocs, corpus), corpus, events, exceptions)
 
-    private fun definition(name: String) = corpus.definitions.filterIsInstance<IdlNamedDefinition>().single { it.name == name }
+    private val declarations = NamedDeclarations(corpus)
+    private fun definition(name: String) = corpus.definition(name)
 
     @Test
     fun interfacesShippedEverywhereAreStable() {
@@ -84,40 +87,38 @@ class WebSupportTest {
         val s = support()
         assertNull(s.ofDefinition(definition("GlobalEventHandlers")))
         assertNull(s.ofDefinition(definition("NodeFilter")))
-        assertNull(s.ofMember("NodeFilter", "NodeFilter", op("acceptNode")), "implemented by the user")
+        assertNull(s.ofMember(declarations["NodeFilter"], declarations["NodeFilter"], op("acceptNode")), "implemented by the user")
     }
 
     @Test
     fun members() {
         val s = support()
-        assertNull(s.ofMember("Element", "Element", attr("shipped")))
-        assertEquals(Experimental(listOf("Firefox", "Safari")), s.ofMember("Element", "Element", attr("chromeOnly")))
-        assertEquals(Experimental(listOf("Chrome", "Firefox", "Safari")), s.ofMember("Element", "Element", attr("nowhere")))
-        assertEquals(Experimental(null), s.ofMember("Element", "Element", attr("unknown")))
-        assertNull(s.ofMember("Element", "Element", const("C", "1")), "constants are not tracked")
+        assertNull(s.ofMember(declarations["Element"], declarations["Element"], attr("shipped")))
+        assertEquals(Experimental(listOf("Firefox", "Safari")), s.ofMember(declarations["Element"], declarations["Element"], attr("chromeOnly")))
+        assertEquals(Experimental(listOf("Chrome", "Firefox", "Safari")), s.ofMember(declarations["Element"], declarations["Element"], attr("nowhere")))
+        assertEquals(Experimental(null), s.ofMember(declarations["Element"], declarations["Element"], attr("unknown")))
+        assertNull(s.ofMember(declarations["Element"], declarations["Element"], const("C", "1")), "constants are not tracked")
     }
 
     @Test
     fun membersAreFoundWhereBcdListsThem() {
         val s = support()
-        assertNull(s.ofMember("GlobalEventHandlers", "GlobalEventHandlers", attr("onclick")), "Element.click_event")
-        assertNull(s.ofMember("GlobalEventHandlers", "GlobalEventHandlers", attr("onplay")), "where play is fired")
-        assertNull(s.ofMember("WindowOrWorkerGlobalScope", "WindowOrWorkerGlobalScope", op("setTimeout")), "global")
-        assertNull(s.ofMember("CSS", "CSS", op("escape")), "a namespace member is static in BCD")
+        assertNull(s.ofMember(declarations["GlobalEventHandlers"], declarations["GlobalEventHandlers"], attr("onclick")), "Element.click_event")
+        assertNull(s.ofMember(declarations["GlobalEventHandlers"], declarations["GlobalEventHandlers"], attr("onplay")), "where play is fired")
+        assertNull(s.ofMember(declarations["WindowOrWorkerGlobalScope"], declarations["WindowOrWorkerGlobalScope"], op("setTimeout")), "global")
+        assertNull(s.ofMember(declarations["CSS"], declarations["CSS"], op("escape")), "a namespace member is static in BCD")
     }
 
     @Test
     fun exceptionsKeepDeclarationsStableAndMustApply() {
-        val exceptions = listOf(SupportedDespiteBcd("Sanitizer", reason = "r"), SupportedDespiteBcd("Element", "chromeOnly", "r"))
-        val s = support(exceptions)
+        val s = support(listOf(SupportedDespiteBcd("Sanitizer", "r")))
         assertNull(s.ofDefinition(definition("Sanitizer")))
-        assertNull(s.ofMember("Element", "Element", attr("chromeOnly")))
 
         val stale = assertFailsWith<IllegalStateException> {
-            support(listOf(SupportedDespiteBcd("Element", reason = "r"), SupportedDespiteBcd("Element", "shipped", "r")))
+            support(listOf(SupportedDespiteBcd("Element", "r"), SupportedDespiteBcd("Missing", "r")))
         }
         assertEquals(
-            "SUPPORTED_DESPITE_BCD entries that keep nothing from being marked (remove them): [Element, Element.shipped]",
+            "SUPPORTED_DESPITE_BCD entries that keep nothing from being marked (remove them): [Element, Missing]",
             stale.message,
         )
     }
@@ -126,7 +127,7 @@ class WebSupportTest {
     fun withoutBcdNothingIsMarked() {
         val s = support(webDocs = WebDocs.EMPTY)
         assertNull(s.ofDefinition(definition("GroupEffect")))
-        assertNull(s.ofMember("Element", "Element", attr("unknown")))
+        assertNull(s.ofMember(declarations["Element"], declarations["Element"], attr("unknown")))
     }
 
     @Test

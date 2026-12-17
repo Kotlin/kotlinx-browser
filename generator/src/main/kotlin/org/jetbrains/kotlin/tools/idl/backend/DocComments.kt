@@ -9,6 +9,7 @@ import org.jetbrains.kotlin.tools.idl.frontend.BcdEntry
 import org.jetbrains.kotlin.tools.idl.frontend.WebDoc
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
 import org.jetbrains.kotlin.tools.idl.ir.*
+import org.jetbrains.kotlin.tools.idl.lowering.Declaration
 import org.jetbrains.kotlin.tools.idl.lowering.isStatic
 
 /**
@@ -32,12 +33,15 @@ internal class DocLookup(private val docs: WebDocs, ir: IdlIR) {
         .mapNotNull { i -> i.inheritance?.let { i.name to it } }
         .toMap()
 
-    /** The interface, namespace, dictionary, … [name] itself. A mixin has no page of its own. */
-    fun ofDefinition(name: String): WebDoc? = docs.ofInterface(name)
+    /** The interface, namespace, dictionary, … [definition] itself. A mixin has no page of its own. */
+    fun ofDefinition(definition: IdlNamedDefinition): WebDoc? = docs.ofInterface(definition.name)
 
-    /** [member] as declared on, or inherited by, [owner]. */
-    fun ofMember(owner: String, member: IdlMember): WebDoc? {
-        for (candidate in candidates(owner)) {
+    /**
+     * [member] as declared on, or inherited by, [owner]. MDN and BCD know declarations by name, so this is where the
+     * name is taken.
+     */
+    fun ofMember(owner: Declaration, member: IdlMember): WebDoc? {
+        for (candidate in candidates(owner.name)) {
             for (key in keys(candidate, member)) {
                 docs.ofMember(candidate, key)?.let { return it }
             }
@@ -48,7 +52,7 @@ internal class DocLookup(private val docs: WebDocs, ir: IdlIR) {
     /**
      * Every BCD entry of [member] on [owner], looked up as [ofMember] does, for its browser support. If there is none:
      * `name_static` for a member of a namespace (`CSS.escape_static`), and the global feature (`api.setTimeout`) for a
-     * member of `Window` or of a worker's global scope.
+     * member of `Window` or of a worker's global scope. By name ([owner]): BCD's.
      */
     fun entries(owner: String, member: IdlMember): List<BcdEntry> {
         val candidates = candidates(owner)

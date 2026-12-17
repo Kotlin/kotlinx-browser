@@ -40,7 +40,7 @@ fun IdlIR.lower(events: List<WebrefEvent>): LoweredIR {
         .expandUnionOverloads(markers)
 
     val genericTypes = GenericTypes.of(ir)
-    val shapes = Shapes.of(ir, markers, genericTypes::implements)
+    val shapes = Shapes.of(ir, markers) { genericTypes.implements(it) }
 
     return LoweredIR(
         ir,
@@ -90,7 +90,7 @@ fun LoweredIR.render(): String = buildString {
                     append(events.entries.sortedBy { it.key.name }.joinToString(", ") { "${it.key.name}=${it.value.name}" })
                     append('\n')
                 }
-                genericTypes.render(d.name).forEach { append("//   generic ").append(it).append('\n') }
+                genericTypes.render(d).forEach { append("//   generic ").append(it).append('\n') }
             }
 
             append(d.render()).append('\n')

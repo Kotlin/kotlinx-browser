@@ -16,6 +16,7 @@ import org.jetbrains.kotlin.tools.idl.out
 import org.jetbrains.kotlin.tools.idl.ir.IdlDictionary
 import org.jetbrains.kotlin.tools.idl.ir.IdlField
 import org.jetbrains.kotlin.tools.idl.ir.IdlGenericType
+import org.jetbrains.kotlin.tools.idl.ir.IdlInterface
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.arg
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.attr
 import org.jetbrains.kotlin.tools.idl.lowering.Idl.ctor
@@ -57,6 +58,8 @@ class GenericTypesTest {
     private val init = GenericDefinition("EvInit", invariant("T"), reason = "test")
 
     private fun of(vararg generics: GenericDefinition) = GenericTypes.of(input, generics.toList())
+    private val declarations = NamedDeclarations(input)
+    private fun d(name: String) = input.definition(name)
     private fun members(name: String, block: GenericMembers.() -> Unit) = members(name, reason = "test", block)
 
     @Test
@@ -70,17 +73,17 @@ class GenericTypesTest {
             },
             GenericDefinition("Ev", out("T"), reason = "test") { (T) -> constructorArgument("init", init.of(T)) },
         )
-        assertEquals(listOf(out("T")), types.typeParameters("Request"))
-        assertEquals(emptyList<TypeParameter>(), types.typeParameters("Store"))
-        assertEquals(t("T"), types.member("Request", "result", t("any")))
-        assertEquals(listOf(IdlGenericType("Request", listOf(t("OpenRequest")))), types.supertypes("OpenRequest"))
-        assertEquals(IdlGenericType("Request", listOf(t("unsigned long"))), types.member("Store", "count", t("Request")))
+        assertEquals(listOf(out("T")), types.typeParameters(d("Request")))
+        assertEquals(emptyList<TypeParameter>(), types.typeParameters(d("Store")))
+        assertEquals(t("T"), types.member(d("Request"), "result", t("any")))
+        assertEquals(listOf(IdlGenericType("Request", listOf(t("OpenRequest")))), types.supertypes(d("OpenRequest")))
+        assertEquals(IdlGenericType("Request", listOf(t("unsigned long"))), types.member(d("Store"), "count", t("Request")))
         assertEquals(
             IdlGenericType("Request", listOf(t("Cursor", nullable = true)), nullable = true),
-            types.member("Store", "cursor", t("Request", nullable = true)),
+            types.member(d("Store"), "cursor", t("Request", nullable = true)),
         )
-        assertEquals(IdlGenericType("EvInit", listOf(t("T"))), types.constructorArgument("Ev", "init", t("EvInit")))
-        assertEquals(t("long"), types.member("Store", "other", t("long")))
+        assertEquals(IdlGenericType("EvInit", listOf(t("T"))), types.constructorArgument(d("Ev") as IdlInterface, "init", t("EvInit")))
+        assertEquals(t("long"), types.member(d("Store"), "other", t("long")))
     }
 
     /** A member inherited from a generic definition gets the type arguments of the subclass, or the bound. */
@@ -91,10 +94,10 @@ class GenericTypesTest {
         }
         val types = of(bounded, members("OpenRequest") { parent(bounded.of(idl("Special"))) })
         val result = t("any", nullable = true)
-        assertEquals(t("T", nullable = true), types.inherited("Request", "Request", "result", result))
-        assertEquals(t("Special", nullable = true), types.inherited("OpenRequest", "Request", "result", result))
-        assertEquals(t("Special", nullable = true), types.inherited("DeepRequest", "Request", "result", result))
-        assertEquals(t("Thing", nullable = true), types.inherited("OtherRequest", "Request", "result", result))
+        assertEquals(t("T", nullable = true), types.inherited(declarations["Request"], declarations["Request"], "result", result))
+        assertEquals(t("Special", nullable = true), types.inherited(declarations["OpenRequest"], declarations["Request"], "result", result))
+        assertEquals(t("Special", nullable = true), types.inherited(declarations["DeepRequest"], declarations["Request"], "result", result))
+        assertEquals(t("Thing", nullable = true), types.inherited(declarations["OtherRequest"], declarations["Request"], "result", result))
     }
 
     @Test
@@ -142,19 +145,19 @@ class GenericTypesTest {
                 member("readable", stream.of(X))
             },
         )
-        assertEquals(listOf(invariant("T")), types.typeParameters("Stream", "pipe"))
-        assertEquals(IdlGenericType("Stream", listOf(t("T"))), types.member("Stream", "pipe", t("Stream")))
+        assertEquals(listOf(invariant("T")), types.typeParameters(declarations["Stream"], "pipe"))
+        assertEquals(IdlGenericType("Stream", listOf(t("T"))), types.member(d("Stream"), "pipe", t("Stream")))
         assertEquals(
             IdlGenericType("Transform", listOf(t("R"), t("T"))),
-            types.argument("Stream", "Stream", "pipe", "transform", t("Pair")),
+            types.argument(declarations["Stream"], declarations["Stream"], "pipe", "transform", t("Pair")),
         )
-        assertEquals(t("Pair"), types.argument("Stream", "Stream", "pipe", "other", t("Pair")))
+        assertEquals(t("Pair"), types.argument(declarations["Stream"], declarations["Stream"], "pipe", "other", t("Pair")))
         // The mixin's member in a class that includes it, with the type arguments it gives.
         assertEquals(
             IdlGenericType("Stream", listOf(t("DOMString"))),
-            types.inherited("Decoder", "Transform", "readable", t("Stream")),
+            types.inherited(declarations["Decoder"], declarations["Transform"], "readable", t("Stream")),
         )
-        assertEquals(listOf("Transform"), types.implements("Identity"))
+        assertEquals(listOf("Transform"), types.implements(d("Identity")).map { it.name })
         // A dictionary can implement a mixin too (`ReadableWritablePair`).
         val pair = of(
             stream, transform,
@@ -163,11 +166,11 @@ class GenericTypesTest {
                 member("readable", stream.of(R))
             },
         )
-        assertEquals(listOf("Transform"), pair.implements("Pair"))
-        assertEquals(emptyList(), types.implements("Decoder"))
+        assertEquals(listOf("Transform"), pair.implements(d("Pair")).map { it.name })
+        assertEquals(emptyList(), types.implements(d("Decoder")).map { it.name })
         assertEquals(
             listOf("type parameters: X", "implements: Transform<X, X>", "readable: Stream<X>"),
-            types.render("Identity"),
+            types.render(d("Identity")),
         )
     }
 

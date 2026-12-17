@@ -271,21 +271,21 @@ private class SpecFile(
         val isClass = shape.kind != ShapeKind.INTERFACE
 
         val experimental = support.ofDefinition(i)
-        kdoc(docs.ofDefinition(i.name), i.extAttrs, experimental)
+        kdoc(docs.ofDefinition(i), i.extAttrs, experimental)
         annotate(experimental)
         if (!isClass && i.members.any { it is IdlConstant }) line(JS_NAME_FOR_COMPANION)
-        variances = generics.typeParameters(i.name).associate { it.name to it.variance }
-        block("public ${modifier}external $keyword ${i.name}${typeParameters(i.name)} : ${supertypes(shape)}", experimental) {
+        variances = generics.typeParameters(i).associate { it.name to it.variance }
+        block("public ${modifier}external $keyword ${i.name}${typeParameters(i)} : ${supertypes(shape)}", experimental) {
             if (shape.kind == ShapeKind.OPEN_CLASS) {
                 i.members
                     .filterIsInstance<IdlConstructor>()
                     .filter { !it.extAttrs.has("HTMLConstructor") }
                     .forEach {
-                        val constructor = memberSupport(i.name, i.name, it)
-                        kdoc(docs.ofMember(i.name, it), it.extAttrs, constructor)
+                        val constructor = memberSupport(shape.declaration, shape.declaration, it)
+                        kdoc(docs.ofMember(shape.declaration, it), it.extAttrs, constructor)
                         annotate(constructor)
                         val arguments = it.arguments.map { a ->
-                            a.copy(type = generics.constructorArgument(i.name, a.name, a.type))
+                            a.copy(type = generics.constructorArgument(i, a.name, a.type))
                         }
                         line("public constructor(${parameters(arguments, defaults = true)})")
                     }
@@ -295,12 +295,12 @@ private class SpecFile(
                 if (m is IdlConstructor || m is IdlConstant || m.isStatic()) continue
                 val conflict = overrides.dropped[m]
                 if (conflict != null) {
-                    deprecatedConflict(i.name, m, conflict, shape)
+                    deprecatedConflict(shape.declaration, m, conflict, shape)
                     continue
                 }
                 member(
                     InheritedMember(m, shape.declaration),
-                    owner = i.name,
+                    owner = shape.declaration,
                     modifier = when {
                         overrides.isOverride(m) -> "override "
                         isClass -> "open "
@@ -311,14 +311,14 @@ private class SpecFile(
             }
 
             for (added in overrides.added) {
-                member(added, owner = i.name, modifier = "override ", shape = shape)
+                member(added, owner = shape.declaration, modifier = "override ", shape = shape)
             }
 
             when {
                 isClass -> {
                     val statics = i.members.filter { it.isStatic() }.map { InheritedMember(it, shape.declaration) } +
                             shape.inheritedStatics
-                    companion(i.name, shape.constants.map { it.constant }, statics)
+                    companion(shape.declaration, shape.constants.map { it.constant }, statics)
                 }
 
                 i.members.any { it is IdlConstant } -> {
@@ -345,8 +345,9 @@ private class SpecFile(
     private fun printInterfaceConstants(i: IdlInterface) {
         val constants = i.members.filterIsInstance<IdlConstant>()
         if (constants.isEmpty()) return
+        val declaration = kotlinBackend.lowered.shapes[i].declaration
         for (c in constants) {
-            kdoc(docs.ofMember(i.name, c), c.extAttrs)
+            kdoc(docs.ofMember(declaration, c), c.extAttrs)
             val type = map(c.type, TypePosition.VALUE)
             val literal =
                 constantLiteral(c, type) ?: error("${i.name}.${c.name}: no Kotlin literal for ${c.value} as $type")
@@ -394,22 +395,23 @@ private class SpecFile(
         block("public open external class ${factory.name} : ${supertypes(shape)}", experimental) {
             line("public constructor(${parameters(factory.arguments, defaults = true)})")
             for (added in kotlinBackend.lowered.overrides[factory].added) {
-                member(added, owner = factory.name, modifier = "override ", shape = shape)
+                member(added, owner = factory, modifier = "override ", shape = shape)
             }
-            companion(factory.name, shape.constants.map { it.constant }, shape.inheritedStatics)
+            companion(factory, shape.constants.map { it.constant }, shape.inheritedStatics)
         }
     }
 
     private fun printNamespace(n: IdlNamespace) {
         val experimental = support.ofDefinition(n)
-        kdoc(docs.ofDefinition(n.name), n.extAttrs, experimental)
+        kdoc(docs.ofDefinition(n), n.extAttrs, experimental)
         annotate(experimental)
+        val declaration = kotlinBackend.lowered.shapes[n].declaration
         block("public external object ${n.name}", experimental) {
             for (m in n.members) {
                 if (m is IdlConstant) {
-                    constant(n.name, m)
+                    constant(declaration, m)
                 } else {
-                    member(InheritedMember(m, kotlinBackend.lowered.shapes[n].declaration), owner = n.name, modifier = "", shape = null)
+                    member(InheritedMember(m, declaration), owner = declaration, modifier = "", shape = null)
                 }
             }
         }
@@ -425,30 +427,31 @@ private class SpecFile(
      * function is converted to `Any` and back (KT-90953), which costs more than the object itself.
      */
     private fun printDictionary(d: IdlDictionary) {
-        kdoc(docs.ofDefinition(d.name), d.extAttrs)
+        kdoc(docs.ofDefinition(d), d.extAttrs)
         // Generic mixins a dictionary implements (`ReadableWritablePair<R, W> : GenericTransformStream<W, R>`), whose
         // attributes its fields override.
-        val implements = generics.implements(d.name)
-        val arguments = generics.supertypes(d.name)
+        val implements = generics.implements(d)
+        val arguments = generics.supertypes(d)
             .associate { it.generic to it.arguments.map { a -> map(a, TypePosition.TYPE_ARGUMENT) } }
         val overridden = implements.flatMap { mixin ->
-            (kotlinBackend.definitions[mixin] as IdlInterface).members.filterIsInstance<IdlAttribute>().map { it.name }
+            mixin.members.filterIsInstance<IdlAttribute>().map { it.name }
         }.toSet()
-        block("public external interface ${d.name}${typeParameters(d.name)} : ${supertypes(listOfNotNull(d.inheritance) + implements, typeArguments = arguments)}") {
+        val supertypes = listOfNotNull(d.inheritance) + implements.map { it.name }
+        block("public external interface ${d.name}${typeParameters(d)} : ${supertypes(supertypes, typeArguments = arguments)}") {
             for (f in d.members) {
                 val modifier = if (f.name in overridden) "override" else "public"
-                line("$modifier var ${name(f.name)}: ${fieldType(d.name, f)}")
+                line("$modifier var ${name(f.name)}: ${fieldType(d, f)}")
             }
         }
 
         val fields = kotlinBackend.fieldsWithInherited(d).sortedBy { !it.required }
         val chain = generateSequence(d) { it.inheritance?.let { n -> kotlinBackend.definitions[n] as? IdlDictionary } }
         val parameters = fields.joinToString(", ") { f ->
-            val owner = chain.first { f in it.members }.name
+            val owner = chain.first { f in it.members }
             "${name(f.name)}: ${fieldType(owner, f)}" + if (f.required) "" else " = null"
         }
         // A generic dictionary gets a generic factory: `fun <T : JsAny?> CustomEventInit(detail: T? = null, …)`.
-        val typeParameters = generics.typeParameters(d.name)
+        val typeParameters = generics.typeParameters(d)
 
         val self = d.name + if (typeParameters.isEmpty()) {
             ""
@@ -477,7 +480,7 @@ private class SpecFile(
         }
     }
 
-    private fun fieldType(owner: String, f: IdlField): String {
+    private fun fieldType(owner: IdlDictionary, f: IdlField): String {
         val kotlin = map(generics.member(owner, f.name, f.type), TypePosition.VALUE)
         return type(if (f.required) kotlin else kotlin.withNullable())
     }
@@ -488,7 +491,7 @@ private class SpecFile(
      * suppressed (Key Decision 13), and [JS_NAME_FOR_COMPANION].
      */
     private fun printEnum(e: IdlEnum) {
-        kdoc(docs.ofDefinition(e.name), e.extAttrs)
+        kdoc(docs.ofDefinition(e), e.extAttrs)
         line(JS_NAME_FOR_COMPANION)
         block("public external interface ${e.name} : ${type(KotlinType.Named(JS_ANY))}") {
             line("@Suppress(\"COMPANION_OBJECT_IN_EXTERNAL_INTERFACE\")")
@@ -519,7 +522,7 @@ private class SpecFile(
             .filter { it.special in INDEXERS && MemberRef(i.name, it.name.orEmpty()) !in NOT_INDEXERS }
             .distinctBy { memberKey(it.copy(name = null)) }
         // On a generic interface the extensions are generic too: `fun <T : Node> NodeList<T>.get(index: Int): T?`.
-        val typeParameters = generics.typeParameters(i.name)
+        val typeParameters = generics.typeParameters(i)
         val generic = if (typeParameters.isEmpty()) "" else typeParameters(typeParameters, variance = false) + " "
         val receiver = i.name + if (typeParameters.isEmpty()) "" else typeParameters.joinToString(", ", "<", ">") { it.name }
         for (op in indexers) {
@@ -527,7 +530,7 @@ private class SpecFile(
             val keyName = name(key.name)
             val keyType = indexerKeyType(i, key)
             if (op.special == IdlOperationSpecial.GETTER) {
-                val returnType = map(generics.member(i.name, op.name.orEmpty(), op.returnType!!), TypePosition.RETURN).withNullable()
+                val returnType = map(generics.member(i, op.name.orEmpty(), op.returnType!!), TypePosition.RETURN).withNullable()
                 val helper = reference(if (isString(returnType, i)) "getStringProperty" else "getProperty")
                 line("public operator fun $generic$receiver.get($keyName: $keyType): ${type(returnType)} = $helper(this, $keyName)")
             } else {
@@ -572,8 +575,9 @@ private class SpecFile(
 
             val arguments = op.arguments.joinToString(", ") { if (it == callback) "listener" else name(it.name) }
             // On an experimental interface the receiver type already warns.
-            val experimental = if (support.ofDefinition(i) != null) null else support.ofMember(i.name, i.name, op)
-            kdoc(docs.ofMember(i.name, op), op.extAttrs, experimental)
+            val declaration = kotlinBackend.lowered.shapes[i].declaration
+            val experimental = if (support.ofDefinition(i) != null) null else support.ofMember(declaration, declaration, op)
+            kdoc(docs.ofMember(declaration, op), op.extAttrs, experimental)
             annotate(experimental)
             block(
                 "public fun ${i.name}.${op.name}(${
@@ -613,7 +617,7 @@ private class SpecFile(
     }
 
     /** The companion of a class: its constants and static members, read from the JS class. */
-    private fun companion(owner: String, constants: List<IdlConstant>, statics: List<InheritedMember>) {
+    private fun companion(owner: ShapedDeclaration, constants: List<IdlConstant>, statics: List<InheritedMember>) {
         if (constants.isEmpty() && statics.isEmpty()) return
         line()
         block("public companion object") {
@@ -629,7 +633,7 @@ private class SpecFile(
      * as a deprecated override: on [owner] it has the wrong type (KT-16008), e.g. `svg.className` is an
      * `SVGAnimatedString` at runtime, which traps on Wasm when read as a `String`.
      */
-    private fun deprecatedConflict(owner: String, own: IdlMember, conflict: InheritedMember, shape: Shape) {
+    private fun deprecatedConflict(owner: ShapedDeclaration, own: IdlMember, conflict: InheritedMember, shape: Shape) {
         val [name, type] = when (own) {
             is IdlAttribute -> own.name to own.type
             is IdlOperation -> own.name to own.returnType!!
@@ -651,7 +655,7 @@ private class SpecFile(
      */
     private fun member(
         m: InheritedMember,
-        owner: String,
+        owner: ShapedDeclaration,
         modifier: String,
         shape: Shape?,
         annotations: List<String> = emptyList(),
@@ -662,8 +666,8 @@ private class SpecFile(
         // CSS property attributes have a dashed twin of each camel-case name (`margin-top` of `marginTop`), which
         // is not a Kotlin identifier; the camel-case one is enough.
         if (m.member is IdlAttribute && '-' in m.member.name) return
-        val doc = if (withDoc) docs.ofMember(owner, m.member) ?: docs.ofMember(m.declaredIn.name, m.member) else null
-        val experimental = memberSupport(owner, m.declaredIn.name, m.member)
+        val doc = if (withDoc) docs.ofMember(owner, m.member) ?: docs.ofMember(m.declaredIn, m.member) else null
+        val experimental = memberSupport(owner, m.declaredIn, m.member)
         fun header(extAttrs: List<IdlExtendedAttribute>) {
             kdoc(doc, extAttrs, experimental)
             annotations.forEach { line(it) }
@@ -674,7 +678,7 @@ private class SpecFile(
             is IdlAttribute -> {
                 val keyword = if (member.readonly) "val" else "var"
                 header(member.extAttrs)
-                line("$visibility$modifier$keyword ${name(member.name)}: ${attributeType(member, owner, m.declaredIn.name)}")
+                line("$visibility$modifier$keyword ${name(member.name)}: ${attributeType(member, owner, m.declaredIn)}")
             }
 
             is IdlOperation -> when {
@@ -686,16 +690,16 @@ private class SpecFile(
                 else -> {
                     val returnType = if (shape?.itemArrayLike != null && isItemGetter(member)) {
                         // Must match ItemArrayLike<T>.item(): T?, where T is a type argument (JsString, not String).
-                        ": " + type(map(generics.inherited(owner, m.declaredIn.name, member.name, member.returnType!!), TypePosition.TYPE_ARGUMENT))
+                        ": " + type(map(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), TypePosition.TYPE_ARGUMENT))
                     } else {
-                        returnType(generics.inherited(owner, m.declaredIn.name, member.name, member.returnType!!), polarity = 1)
+                        returnType(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), polarity = 1)
                     }
                     val arguments = member.arguments.map { a ->
-                        a.copy(type = generics.argument(owner, m.declaredIn.name, member.name, a.name, a.type))
+                        a.copy(type = generics.argument(owner, m.declaredIn, member.name, a.name, a.type))
                     }
                     val defaults = modifier != "override "
                     // A generic operation: `fun <T : JsAny?> pipeThrough(…)`.
-                    val own = generics.typeParameters(m.declaredIn.name, member.name)
+                    val own = generics.typeParameters(m.declaredIn, member.name)
                     val generic = if (own.isEmpty()) "" else typeParameters(own, variance = false) + " "
                     val signature = "$visibility${modifier}fun $generic${name(member.name)}"
                     header(member.extAttrs)
@@ -714,7 +718,7 @@ private class SpecFile(
         }
     }
 
-    private fun constant(owner: String, c: IdlConstant) {
+    private fun constant(owner: ShapedDeclaration, c: IdlConstant) {
         kdoc(docs.ofMember(owner, c), c.extAttrs)
         line("public val ${name(c.name)}: ${type(map(c.type, TypePosition.VALUE))}")
     }
@@ -771,8 +775,10 @@ private class SpecFile(
         return if (kotlin is KotlinType.Named && kotlin.fqName == UNIT) "" else ": ${type(kotlin, polarity = polarity)}"
     }
 
-    private fun attributeType(a: IdlAttribute, owner: String, declaredIn: String): String {
-        val eventType = kotlinBackend.lowered.eventHandlerTypes[kotlinBackend.definitions[declaredIn] as IdlInterface, a]
+    private fun attributeType(a: IdlAttribute, owner: Declaration, declaredIn: Declaration): String {
+        // Only an interface or mixin has event handlers; ItemArrayLike's `length` is not one.
+        val eventType = ((declaredIn as? DefinitionDeclaration)?.definition as? IdlInterface)
+            ?.let { kotlinBackend.lowered.eventHandlerTypes[it, a] }
         val callback = (a.type as? IdlNamedType)?.let { kotlinBackend.definitions[it.name] as? IdlCallback }
         return if (eventType != null && callback != null) {
             functionType(callback, a.type.nullable, eventType)
@@ -793,11 +799,14 @@ private class SpecFile(
         WasmTypeMapping.map(t, position) { kotlinBackend.lowered.unionMarkers[it]?.name }
 
     private fun supertypes(shape: Shape): String {
-        val itemArrayLike = shape.itemArrayLike?.let {
-            "${reference(ITEM_ARRAY_LIKE)}<${type(map(generics.member(shape.name, "item", it), TypePosition.TYPE_ARGUMENT))}>"
+        // A factory class is not generic itself.
+        val definition = (shape.declaration as? DefinitionDeclaration)?.definition
+        val itemArrayLike = shape.itemArrayLike?.let { item ->
+            val type = definition?.let { generics.member(it, "item", item) } ?: item
+            "${reference(ITEM_ARRAY_LIKE)}<${type(map(type, TypePosition.TYPE_ARGUMENT))}>"
         }
         // Generic supertypes with their type arguments (`IDBOpenDBRequest : IDBRequest<IDBDatabase>`).
-        val arguments = generics.supertypes(shape.name)
+        val arguments = definition?.let { generics.supertypes(it) }.orEmpty()
             .associate { it.generic to it.arguments.map { a -> map(a, TypePosition.TYPE_ARGUMENT) } }
         return supertypes(shape.supertypes.map { it.name }, listOfNotNull(itemArrayLike), arguments)
     }
@@ -854,7 +863,7 @@ private class SpecFile(
      * default type arguments (`onmessage: ((MessageEvent<JsAny?>) -> Unit)?`).
      */
     private fun typeArguments(t: KotlinType.Reference, polarity: Int?): String {
-        val parameters = generics.typeParameters(t.idlName).ifEmpty { return "" }
+        val parameters = typeParametersOf(t).ifEmpty { return "" }
         val arguments = t.typeArguments.ifEmpty { parameters.map(::bound) }
         return arguments.zip(parameters).joinToString(", ", "<", ">") { [a, p] -> argument(a, p.variance, polarity) }
     }
@@ -894,7 +903,7 @@ private class SpecFile(
         // Promise is covariant; a JsArray is invariant, which counts as produced.
         is KotlinType.Named -> t.typeArguments.flatMap { occurrences(it, polarity) }.toSet()
         is KotlinType.Reference -> {
-            val parameters = generics.typeParameters(t.idlName)
+            val parameters = typeParametersOf(t)
             t.typeArguments.zip(parameters).flatMap { [a, p] ->
                 occurrences(a, polarity * (p.variance.sign.takeIf { it != 0 } ?: 1))
             }.toSet()
@@ -907,8 +916,12 @@ private class SpecFile(
         p.bound?.let { KotlinType.Reference(it) } ?: JS_ANY_NULLABLE
 
     /** The type parameters a generic definition declares (`<out T : Node>`); empty for any other. */
-    private fun typeParameters(name: String): String =
-        generics.typeParameters(name).ifEmpty { return "" }.let { typeParameters(it, variance = true) }
+    private fun typeParameters(definition: IdlNamedDefinition): String =
+        generics.typeParameters(definition).ifEmpty { return "" }.let { typeParameters(it, variance = true) }
+
+    /** The type parameters of the definition [reference] names; none for a union marker or a factory class. */
+    private fun typeParametersOf(reference: KotlinType.Reference): List<TypeParameter> =
+        kotlinBackend.definitions[reference.idlName]?.let { generics.typeParameters(it) }.orEmpty()
 
     /** [parameters] with their bounds, and with their variance on a class (not on a function). */
     private fun typeParameters(parameters: List<TypeParameter>, variance: Boolean): String =
@@ -1000,7 +1013,7 @@ private class SpecFile(
     /** Whether the declaration being printed is `@ExperimentalWebApi`: its members then need no mark of their own. */
     private var insideExperimental = false
 
-    private fun memberSupport(owner: String, declaredIn: String, member: IdlMember): Experimental? =
+    private fun memberSupport(owner: Declaration, declaredIn: Declaration, member: IdlMember): Experimental? =
         if (insideExperimental) null else support.ofMember(owner, declaredIn, member)
 
     private fun annotate(experimental: Experimental?) {
