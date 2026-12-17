@@ -1,6 +1,27 @@
 // spec: html (org.w3c.dom)
+// union marker UnionElementOrRadioNodeList = RadioNodeList | Element
+// union marker UnionHTMLOptGroupElementOrHTMLOptionElement = HTMLOptionElement | HTMLOptGroupElement
 // union marker CanvasImageSource : ImageBitmapSource = HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas
 // union marker ImageBitmapSource = HTMLImageElement | SVGImageElement | HTMLVideoElement | HTMLCanvasElement | ImageBitmap | OffscreenCanvas | Blob | ImageData
+// shape: abstract class : HTMLCollection
+//   dropped: getter namedItem(DOMString) (HTMLCollection)
+[Exposed=Window]
+interface HTMLFormControlsCollection : HTMLCollection {
+  getter (RadioNodeList or Element)? namedItem(DOMString name);
+};
+// shape: abstract class : HTMLCollection
+//   overrides: attribute length
+//   generic parent: HTMLCollection<HTMLOptionElement>
+[Exposed=Window]
+interface HTMLOptionsCollection : HTMLCollection {
+  [CEReactions] attribute unsigned long length;
+  [CEReactions] setter undefined (unsigned long index, HTMLOptionElement? option);
+  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element, HTMLElement? before);
+  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element, long? before);
+  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element);
+  [CEReactions] undefined remove(long index);
+  [CEReactions] attribute long selectedIndex;
+};
 Document includes GlobalEventHandlers;
 // shape: abstract class : Element, GlobalEventHandlers, ElementContentEditable, HTMLOrSVGOrMathMLElement, ElementCSSInlineStyle
 //   copied constants: Node(18)
@@ -376,6 +397,7 @@ interface mixin DocumentOrShadowRoot {
 };
 Document includes DocumentOrShadowRoot;
 // shape: interface
+//   generic querySelectorAll: NodeList<Element>
 interface mixin ParentNode {
   [SameObject] readonly attribute HTMLCollection children;
   readonly attribute Element? firstElementChild;
@@ -401,11 +423,24 @@ Element includes ChildNode;
 Element includes Slottable;
 // shape: abstract class : ItemArrayLike<Node>
 //   overrides: getter item(unsigned long), attribute length
+//   generic type parameters: out T : Node
+//   generic item: T
 [Exposed=Window]
 interface NodeList {
   getter Node? item(unsigned long index);
   readonly attribute unsigned long length;
   iterable<Node>;
+};
+// shape: abstract class : UnionElementOrHTMLCollection, ItemArrayLike<Element>
+//   overrides: attribute length, getter item(unsigned long)
+//   generic type parameters: out T : Element
+//   generic item: T
+//   generic namedItem: T
+[Exposed=Window, LegacyUnenumerableNamedProperties]
+interface HTMLCollection {
+  readonly attribute unsigned long length;
+  getter Element? item(unsigned long index);
+  getter Element? namedItem(DOMString name);
 };
 // shape: abstract class : EventTarget
 [Exposed=Window]
@@ -461,6 +496,14 @@ interface Node : EventTarget {
 // shape: open class : Node, GlobalEventHandlers, NonElementParentNode, DocumentOrShadowRoot, ParentNode, XPathEvaluatorBase, GeometryUtils, ARIANotifyMixin, FontFaceSource, GeometryNode
 //   copied constants: Node(18)
 //   adds: GlobalEventHandlers(91); NonElementParentNode(1); DocumentOrShadowRoot(6); ParentNode(16); XPathEvaluatorBase(3); GeometryUtils(4); ARIANotifyMixin(1); FontFaceSource(1)
+//   generic getElementsByName: NodeList<HTMLElement>
+//   generic anchors: HTMLCollection<HTMLAnchorElement>
+//   generic embeds: HTMLCollection<HTMLEmbedElement>
+//   generic forms: HTMLCollection<HTMLFormElement>
+//   generic images: HTMLCollection<HTMLImageElement>
+//   generic links: HTMLCollection<HTMLElement>
+//   generic plugins: HTMLCollection<HTMLEmbedElement>
+//   generic scripts: HTMLCollection<HTMLScriptElement>
 [Exposed=Window, LegacyOverrideBuiltIns]
 interface Document : Node {
   constructor();

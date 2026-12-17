@@ -57,6 +57,9 @@ class GoldenSliceTest {
             "NodeList",
             // GENERICS: type parameters on a class and a dictionary, a curated parent with a type argument
             "CustomEvent", "CustomEventInit", "IDBRequest", "IDBOpenDBRequest",
+            // a bounded type parameter (HTMLCollection<out T : Element>), generic indexers, an inherited member with
+            // the type parameter replaced (HTMLFormControlsCollection.namedItem)
+            "HTMLCollection", "HTMLOptionsCollection", "HTMLFormControlsCollection",
             // [LegacyFactoryFunction=Image(...)]
             "HTMLImageElement",
             // [Exposed=*], constructor()

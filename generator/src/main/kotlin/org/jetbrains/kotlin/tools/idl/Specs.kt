@@ -205,6 +205,26 @@ private val messageEvent = GenericDefinition(
     constructorArgument("eventInitDict", messageEventInit.of(T))
 }
 
+private val nodeList = GenericDefinition(
+    "NodeList", out("T", bound = "Node"),
+    reason = "Which nodes a list holds depends on what made it (labels, getElementsByName).",
+) { (T) ->
+    member("item", T)
+}
+
+private val htmlCollection = GenericDefinition(
+    "HTMLCollection", out("T", bound = "Element"),
+    reason = "Which elements a collection holds depends on what made it (rows, selectedOptions, forms).",
+) { (T) ->
+    member("item", T)
+    member("namedItem", T)
+}
+
+/** `labels` of a labelable element: the `label`s associated with it. */
+private fun GenericMembers.labels() {
+    member("labels", nodeList.of(idl("HTMLLabelElement")))
+}
+
 /**
  * Kotlin type parameters, which Web IDL does not have, and the members that use them: see [GenericDefinition].
  * Curated after TypeScript's DOM library. Every definition, member and argument named must exist and every type
@@ -221,4 +241,46 @@ val GENERICS: List<GenericDefinition> = listOf(
     customEvent,
     messageEventInit,
     messageEvent,
+    nodeList,
+    htmlCollection,
+    members("HTMLOptionsCollection", reason = "It holds the options of a select.") {
+        parent(htmlCollection.of(idl("HTMLOptionElement")))
+    },
+    members("Document", reason = "The collections of a document, by the elements they hold.") {
+        member("getElementsByName", nodeList.of(idl("HTMLElement")))
+        member("anchors", htmlCollection.of(idl("HTMLAnchorElement")))
+        member("embeds", htmlCollection.of(idl("HTMLEmbedElement")))
+        member("forms", htmlCollection.of(idl("HTMLFormElement")))
+        member("images", htmlCollection.of(idl("HTMLImageElement")))
+        // `a` and `area` elements; their closest common supertype.
+        member("links", htmlCollection.of(idl("HTMLElement")))
+        member("plugins", htmlCollection.of(idl("HTMLEmbedElement")))
+        member("scripts", htmlCollection.of(idl("HTMLScriptElement")))
+    },
+    members("ParentNode", reason = "Only elements match a selector.") {
+        member("querySelectorAll", nodeList.of(idl("Element")))
+    },
+    members("HTMLButtonElement", reason = "Labels.") { labels() },
+    members("HTMLInputElement", reason = "Labels.") { labels() },
+    members("HTMLMeterElement", reason = "Labels.") { labels() },
+    members("HTMLOutputElement", reason = "Labels.") { labels() },
+    members("HTMLProgressElement", reason = "Labels.") { labels() },
+    members("HTMLSelectElement", reason = "Labels and the selected options.") {
+        labels()
+        member("selectedOptions", htmlCollection.of(idl("HTMLOptionElement")))
+    },
+    members("HTMLTextAreaElement", reason = "Labels.") { labels() },
+    members("HTMLDataListElement", reason = "Its options.") {
+        member("options", htmlCollection.of(idl("HTMLOptionElement")))
+    },
+    members("HTMLTableElement", reason = "Its rows and bodies.") {
+        member("rows", htmlCollection.of(idl("HTMLTableRowElement")))
+        member("tBodies", htmlCollection.of(idl("HTMLTableSectionElement")))
+    },
+    members("HTMLTableSectionElement", reason = "Its rows.") {
+        member("rows", htmlCollection.of(idl("HTMLTableRowElement")))
+    },
+    members("HTMLTableRowElement", reason = "Its cells.") {
+        member("cells", htmlCollection.of(idl("HTMLTableCellElement")))
+    },
 )

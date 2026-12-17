@@ -18,17 +18,43 @@ import org.jetbrains.kotlin.tools.idl.ir.*
  * (`IDBRequest<unsigned long>`), a type parameter an [IdlNamedType] (`T`).
  */
 class GenericTypes private constructor(
-    private val typeParameters: Map<String, List<String>>,
+    private val typeParameters: Map<String, List<TypeParameter>>,
     private val members: Map<Pair<String, String>, IdlType>,
     private val constructorArguments: Map<Pair<String, String>, IdlType>,
     private val parents: Map<String, IdlGenericType>,
+    /** The parent interface of each interface, to find the type arguments a subclass gives a generic ancestor. */
+    private val inheritance: Map<String, String>,
 ) {
-    /** The type parameters [definition] declares, as Kotlin writes them (`out T`); empty if it is not generic. */
-    fun typeParameters(definition: String): List<String> = typeParameters[definition].orEmpty()
+    /** The type parameters [definition] declares; empty if it is not generic. */
+    fun typeParameters(definition: String): List<TypeParameter> = typeParameters[definition].orEmpty()
 
     /** The type of the attribute, dictionary field or operation result [member] of [owner], instead of [type]. */
     fun member(owner: String, member: String, type: IdlType): IdlType =
         members[owner to member]?.keepingNullability(type) ?: type
+
+    /**
+     * As [member], for a member of [declaredIn] printed in [owner] (an override, or a member re-declared there):
+     * [declaredIn]'s type parameters become the type arguments [owner] gives it through its parents, or their bounds.
+     * `HTMLCollection.namedItem` in `HTMLOptionsCollection : HTMLCollection<HTMLOptionElement>` returns
+     * `HTMLOptionElement?`, not `T?`.
+     */
+    fun inherited(owner: String, declaredIn: String, member: String, type: IdlType): IdlType {
+        val result = member(declaredIn, member, type)
+        val parameters = typeParameters[declaredIn]
+        if (owner == declaredIn || parameters == null) return result
+        val arguments = argumentsOf(owner, declaredIn) ?: parameters.map { IdlNamedType(it.bound ?: "any") }
+        return result.substitute(parameters.map { it.name }.zip(arguments).toMap())
+    }
+
+    /** The type arguments [owner] gives its ancestor [ancestor] through a curated parent, if any. */
+    private fun argumentsOf(owner: String, ancestor: String): List<IdlType>? {
+        var current = owner
+        while (current != ancestor) {
+            parents[current]?.takeIf { it.generic == ancestor }?.let { return it.arguments }
+            current = inheritance[current] ?: return null
+        }
+        return null
+    }
 
     /** The type of the constructor argument [argument] of [owner], instead of [type]. */
     fun constructorArgument(owner: String, argument: String, type: IdlType): IdlType =
@@ -106,8 +132,10 @@ class GenericTypes private constructor(
             }
             if (problems.isNotEmpty()) throw LoweringException(problems)
             val typeParameters = generics.filter { it.typeParameters.isNotEmpty() }
-                .associate { g -> g.name to g.typeParameters.map(TypeParameter::toString) }
-            return GenericTypes(typeParameters, members, constructorArguments, parents)
+                .associate { g -> g.name to g.typeParameters }
+            val inheritance = ir.definitions.filterIsInstance<IdlInterface>()
+                .mapNotNull { i -> i.inheritance?.let { i.name to it } }.toMap()
+            return GenericTypes(typeParameters, members, constructorArguments, parents, inheritance)
         }
     }
 }
@@ -116,6 +144,13 @@ private fun CuratedType.toIdl(): IdlType = when (this) {
     is CuratedType.Idl -> parseCuratedType(text)
     is TypeParameter -> IdlNamedType(name)
     is CuratedType.Applied -> IdlGenericType(definition.name, arguments.map { it.toIdl() })
+}
+
+/** [this] with each type parameter named in [arguments] replaced, keeping the nullability written at the use. */
+private fun IdlType.substitute(arguments: Map<String, IdlType>): IdlType = when (this) {
+    is IdlNamedType -> arguments[name]?.keepingNullability(this) ?: this
+    is IdlGenericType -> copy(arguments = this.arguments.map { it.substitute(arguments) })
+    is IdlUnionType -> copy(members = members.map { it.substitute(arguments) })
 }
 
 /** This curated type, nullable if [original] is, with [original]'s type-level extended attributes. */

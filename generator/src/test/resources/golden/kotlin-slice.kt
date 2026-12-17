@@ -51,6 +51,100 @@ public external interface ImageBitmapSource : JsAny
 public external interface MessageEventSource : JsAny
 
 /**
+ * The HTMLFormControlsCollection interface represents a collection of HTML form control elements, returned by the
+ * HTMLFormElement interface's elements property.
+ *
+ * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLFormControlsCollection)
+ *
+ * © Mozilla Contributors, licensed under CC BY-SA 2.5
+ */
+public abstract external class HTMLFormControlsCollection : HTMLCollection<Element> {
+    @Deprecated(
+        "On HTMLFormControlsCollection, Web IDL types namedItem as `(RadioNodeList or Element)?`, which this inherited member does not match.",
+        level = DeprecationLevel.ERROR,
+    )
+    override fun namedItem(name: String): Element?
+}
+
+public operator fun HTMLFormControlsCollection.get(name: String): UnionElementOrRadioNodeList? = getProperty(this, name)
+
+/**
+ * The HTMLOptionsCollection interface represents a collection of &lt;option&gt; HTML elements (in document order) and
+ * offers methods and properties for selecting from the list as well as optionally altering its items. This object is
+ * returned only by the options property of select.
+ *
+ * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLOptionsCollection)
+ *
+ * © Mozilla Contributors, licensed under CC BY-SA 2.5
+ */
+public abstract external class HTMLOptionsCollection : HTMLCollection<HTMLOptionElement> {
+    /**
+     * The length property of the HTMLOptionsCollection interface returns the number of &lt;option&gt; elements in the
+     * collection. The property can get or set the size of the collection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLOptionsCollection/length)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    override var length: Int
+
+    /**
+     * The add() method of the HTMLOptionsCollection interface adds an HTMLOptionElement or HTMLOptGroupElement to this
+     * HTMLOptionsCollection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLOptionsCollection/add)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: HTMLElement?)
+
+    /**
+     * The add() method of the HTMLOptionsCollection interface adds an HTMLOptionElement or HTMLOptGroupElement to this
+     * HTMLOptionsCollection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLOptionsCollection/add)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: Int?)
+
+    /**
+     * The add() method of the HTMLOptionsCollection interface adds an HTMLOptionElement or HTMLOptGroupElement to this
+     * HTMLOptionsCollection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLOptionsCollection/add)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement)
+
+    /**
+     * The remove() method of the HTMLOptionsCollection interface removes the &lt;option&gt; element specified by the
+     * index from this collection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLOptionsCollection/remove)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun remove(index: Int)
+
+    /**
+     * The selectedIndex property of the HTMLOptionsCollection interface is the numeric index of the first selected
+     * &lt;option&gt; element, if any, or −1 if no &lt;option&gt; is selected. Setting this property selects the option
+     * at that index and deselects all other options in this collection, while setting it to -1 deselects any currently
+     * selected elements. It is exactly equivalent to the selectedIndex property of the HTMLSelectElement that owns this
+     * collection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLOptionsCollection/selectedIndex)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open var selectedIndex: Int
+}
+
+public operator fun HTMLOptionsCollection.set(index: Int, option: HTMLOptionElement?) { setProperty(this, index, option) }
+
+/**
  * The HTMLElement interface represents any HTML element. Some elements directly implement this interface, while others
  * implement it via an interface that inherits it.
  *
@@ -853,7 +947,7 @@ public open external class Image : HTMLImageElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val children: HTMLCollection
+    override val children: HTMLCollection<Element>
 
     /**
      * The Document.firstElementChild read-only property returns the document's first child Element, or null if there
@@ -1005,7 +1099,7 @@ public open external class Image : HTMLImageElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun querySelectorAll(selectors: String): NodeList
+    override fun querySelectorAll(selectors: String): NodeList<Element>
 
     /**
      * The Element.previousElementSibling read-only property returns the Element immediately prior to the specified one
@@ -4113,7 +4207,7 @@ public external interface ParentNode : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public val children: HTMLCollection
+    public val children: HTMLCollection<Element>
 
     /**
      * The Document.firstElementChild read-only property returns the document's first child Element, or null if there
@@ -4265,7 +4359,7 @@ public external interface ParentNode : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun querySelectorAll(selectors: String): NodeList
+    public fun querySelectorAll(selectors: String): NodeList<Element>
 }
 
 /**
@@ -4276,7 +4370,7 @@ public external interface ParentNode : JsAny {
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public abstract external class NodeList : ItemArrayLike<Node> {
+public abstract external class NodeList<out T : Node> : ItemArrayLike<T> {
     /**
      * Returns a node from a NodeList by index. This method doesn't throw exceptions as long as you provide arguments. A
      * value of null is returned if the index is out of range, and a TypeError is thrown if no argument is provided.
@@ -4285,7 +4379,7 @@ public abstract external class NodeList : ItemArrayLike<Node> {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun item(index: Int): Node?
+    override fun item(index: Int): T?
 
     /**
      * The NodeList.length property returns the number of items in a NodeList.
@@ -4298,7 +4392,49 @@ public abstract external class NodeList : ItemArrayLike<Node> {
     // not printed yet: iterable
 }
 
-public operator fun NodeList.get(index: Int): Node? = getProperty(this, index)
+public operator fun <T : Node> NodeList<T>.get(index: Int): T? = getProperty(this, index)
+
+/**
+ * The HTMLCollection interface represents a generic collection (array-like object similar to arguments) of elements (in
+ * document order) and offers methods and properties for selecting from the list.
+ *
+ * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCollection)
+ *
+ * © Mozilla Contributors, licensed under CC BY-SA 2.5
+ */
+public abstract external class HTMLCollection<out T : Element> : UnionElementOrHTMLCollection, ItemArrayLike<T> {
+    /**
+     * The HTMLCollection.length property returns the number of items in a HTMLCollection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCollection/length)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    override val length: Int
+
+    /**
+     * The HTMLCollection method item() returns the element located at the specified offset into the collection.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCollection/item)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    override fun item(index: Int): T?
+
+    /**
+     * The namedItem() method of the HTMLCollection interface returns the first Element in the collection whose id or
+     * name attribute match the specified name, or null if no element matches.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCollection/namedItem)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun namedItem(name: String): T?
+}
+
+public operator fun <T : Element> HTMLCollection<T>.get(index: Int): T? = getProperty(this, index)
+
+public operator fun <T : Element> HTMLCollection<T>.get(name: String): T? = getProperty(this, name)
 
 /**
  * The DOM Node interface is an abstract base class upon which many other DOM API objects are based, thus letting those
@@ -4407,7 +4543,7 @@ public abstract external class Node : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val childNodes: NodeList
+    public open val childNodes: NodeList<Node>
 
     /**
      * The read-only firstChild property of the Node interface returns the node's first child in the tree, or null if
@@ -4730,7 +4866,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getElementsByTagName(qualifiedName: String): HTMLCollection
+    public open fun getElementsByTagName(qualifiedName: String): HTMLCollection<Element>
 
     /**
      * Returns a list of elements with the given tag name belonging to the given namespace. The complete document is
@@ -4740,7 +4876,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getElementsByTagNameNS(namespace: String?, localName: String): HTMLCollection
+    public open fun getElementsByTagNameNS(namespace: String?, localName: String): HTMLCollection<Element>
 
     /**
      * The getElementsByClassName method of Document interface returns an array-like object of all child elements which
@@ -4750,7 +4886,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getElementsByClassName(classNames: String): HTMLCollection
+    public open fun getElementsByClassName(classNames: String): HTMLCollection<Element>
 
     /**
      * The createElement() method of the Document interface creates a new HTMLElement that has the specified localName.
@@ -5081,7 +5217,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val images: HTMLCollection
+    public open val images: HTMLCollection<HTMLImageElement>
 
     /**
      * The embeds read-only property of the Document interface returns a list of the embedded &lt;embed&gt; elements
@@ -5091,7 +5227,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val embeds: HTMLCollection
+    public open val embeds: HTMLCollection<HTMLEmbedElement>
 
     /**
      * The plugins read-only property of the Document interface returns an HTMLCollection object containing one or more
@@ -5101,7 +5237,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val plugins: HTMLCollection
+    public open val plugins: HTMLCollection<HTMLEmbedElement>
 
     /**
      * The links read-only property of the Document interface returns a collection of all &lt;area&gt; elements and
@@ -5111,7 +5247,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val links: HTMLCollection
+    public open val links: HTMLCollection<HTMLElement>
 
     /**
      * The forms read-only property of the Document interface returns an HTMLCollection listing all the &lt;form&gt;
@@ -5121,7 +5257,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val forms: HTMLCollection
+    public open val forms: HTMLCollection<HTMLFormElement>
 
     /**
      * The scripts read-only property of the Document interface returns a list of the &lt;script&gt; elements in the
@@ -5131,7 +5267,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val scripts: HTMLCollection
+    public open val scripts: HTMLCollection<HTMLScriptElement>
 
     /**
      * The getElementsByName() method of the Document object returns a NodeList Collection of elements with a given name
@@ -5141,7 +5277,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getElementsByName(elementName: String): NodeList
+    public open fun getElementsByName(elementName: String): NodeList<HTMLElement>
 
     /**
      * The currentScript read-only property of the Document interface returns the &lt;script&gt; element whose script is
@@ -5394,7 +5530,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val anchors: HTMLCollection
+    public open val anchors: HTMLCollection<HTMLAnchorElement>
 
     /**
      * The applets read-only property of the Document interface returns an empty HTMLCollection. This property is kept
@@ -5407,7 +5543,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val applets: HTMLCollection
+    public open val applets: HTMLCollection<Element>
 
     /**
      * The Document.clear() method does nothing, but doesn't raise any error.
@@ -6254,7 +6390,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val children: HTMLCollection
+    override val children: HTMLCollection<Element>
 
     /**
      * The Document.firstElementChild read-only property returns the document's first child Element, or null if there
@@ -6406,7 +6542,7 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun querySelectorAll(selectors: String): NodeList
+    override fun querySelectorAll(selectors: String): NodeList<Element>
 
     /**
      * This method compiles an XPathExpression which can then be used for (repeated) evaluations.
@@ -6861,7 +6997,7 @@ public abstract external class Element : Node, ParentNode, NonDocumentTypeChildN
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getElementsByTagName(qualifiedName: String): HTMLCollection
+    public open fun getElementsByTagName(qualifiedName: String): HTMLCollection<Element>
 
     /**
      * The Element.getElementsByTagNameNS() method returns a live HTMLCollection of elements with the given tag name
@@ -6872,7 +7008,7 @@ public abstract external class Element : Node, ParentNode, NonDocumentTypeChildN
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getElementsByTagNameNS(namespace: String?, localName: String): HTMLCollection
+    public open fun getElementsByTagNameNS(namespace: String?, localName: String): HTMLCollection<Element>
 
     /**
      * The Element method getElementsByClassName() returns a live HTMLCollection which contains every descendant element
@@ -6882,7 +7018,7 @@ public abstract external class Element : Node, ParentNode, NonDocumentTypeChildN
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getElementsByClassName(classNames: String): HTMLCollection
+    public open fun getElementsByClassName(classNames: String): HTMLCollection<Element>
 
     /**
      * The insertAdjacentElement() method of the Element interface inserts a given element node at a given position

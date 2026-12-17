@@ -7,6 +7,7 @@ package org.jetbrains.kotlin.tools.idl.lowering
 
 import org.jetbrains.kotlin.tools.idl.GenericDefinition
 import org.jetbrains.kotlin.tools.idl.GenericMembers
+import org.jetbrains.kotlin.tools.idl.TypeParameter
 import org.jetbrains.kotlin.tools.idl.idl
 import org.jetbrains.kotlin.tools.idl.invariant
 import org.jetbrains.kotlin.tools.idl.members
@@ -30,6 +31,8 @@ class GenericTypesTest {
             "s",
             iface("Request", attr("result", t("any"))),
             iface("OpenRequest", inheritance = "Request"),
+            iface("OtherRequest", inheritance = "Request"),
+            iface("DeepRequest", inheritance = "OpenRequest"),
             iface(
                 "Store",
                 op("count", t("Request")),
@@ -56,8 +59,8 @@ class GenericTypesTest {
             },
             GenericDefinition("Ev", out("T"), reason = "test") { (T) -> constructorArgument("init", init.of(T)) },
         )
-        assertEquals(listOf("out T"), types.typeParameters("Request"))
-        assertEquals(emptyList(), types.typeParameters("Store"))
+        assertEquals(listOf(out("T")), types.typeParameters("Request"))
+        assertEquals(emptyList<TypeParameter>(), types.typeParameters("Store"))
         assertEquals(t("T"), types.member("Request", "result", t("any")))
         assertEquals(IdlGenericType("Request", listOf(t("OpenRequest"))), types.parent("OpenRequest"))
         assertEquals(IdlGenericType("Request", listOf(t("unsigned long"))), types.member("Store", "count", t("Request")))
@@ -67,6 +70,20 @@ class GenericTypesTest {
         )
         assertEquals(IdlGenericType("EvInit", listOf(t("T"))), types.constructorArgument("Ev", "init", t("EvInit")))
         assertEquals(t("long"), types.member("Store", "other", t("long")))
+    }
+
+    /** A member inherited from a generic definition gets the type arguments of the subclass, or the bound. */
+    @Test
+    fun inheritedMembersReplaceTypeParameters() {
+        val bounded = GenericDefinition("Request", out("T", bound = "Thing"), reason = "test") { (T) ->
+            member("result", T)
+        }
+        val types = of(bounded, members("OpenRequest") { parent(bounded.of(idl("Special"))) })
+        val result = t("any", nullable = true)
+        assertEquals(t("T", nullable = true), types.inherited("Request", "Request", "result", result))
+        assertEquals(t("Special", nullable = true), types.inherited("OpenRequest", "Request", "result", result))
+        assertEquals(t("Special", nullable = true), types.inherited("DeepRequest", "Request", "result", result))
+        assertEquals(t("Thing", nullable = true), types.inherited("OtherRequest", "Request", "result", result))
     }
 
     @Test

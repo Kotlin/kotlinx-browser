@@ -168,7 +168,10 @@ the golden file.
   private val idbRequest = GenericDefinition("IDBRequest", out("T"), reason = "…") { (T) -> member("result", T) }
   members("IDBObjectStore", reason = "…") { member("count", idbRequest.of(idl("unsigned long"))) }
   ```
-  Prefer `out` for what the API only produces. A type parameter costs callers inference: a constructor
+  Prefer `out` for what the API only produces. A type parameter can have a bound (`out("T", bound = "Node")`); a
+  reference without type arguments then gets the bound (`NodeList` is `NodeList<Node>`), and a member inherited from
+  the generic definition gets the subclass's type argument (`HTMLFormControlsCollection.namedItem` returns
+  `Element?`). A type parameter costs callers inference: a constructor
   call that passes nothing of type `T` needs it spelled (`CustomEvent<JsAny?>("x")`). An entry that matches nothing,
   or no longer changes a type, fails generation.
 - **Packages:** every definition goes into its spec's package; there are no per-definition overrides.

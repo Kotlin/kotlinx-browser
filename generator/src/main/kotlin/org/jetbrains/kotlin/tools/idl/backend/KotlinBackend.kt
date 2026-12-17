@@ -7,6 +7,7 @@ package org.jetbrains.kotlin.tools.idl.backend
 
 import org.jetbrains.kotlin.generators.helpers.generatedFileHeader
 import org.jetbrains.kotlin.tools.idl.SUPPORTED_DESPITE_BCD
+import org.jetbrains.kotlin.tools.idl.TypeParameter
 import org.jetbrains.kotlin.tools.idl.frontend.WebDoc
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
 import org.jetbrains.kotlin.tools.idl.ir.*
@@ -426,19 +427,15 @@ private class SpecFile(
             "${name(f.name)}: ${fieldType(owner, f)}" + if (f.required) "" else " = null"
         }
         // A generic dictionary gets a generic factory: `fun <T : JsAny?> CustomEventInit(detail: T? = null, …)`.
-        val typeParameters = generics.typeParameters(d.name).map { it.substringAfterLast(' ') }
+        val typeParameters = generics.typeParameters(d.name)
 
         val self = d.name + if (typeParameters.isEmpty()) {
             ""
         } else {
-            typeParameters.joinToString(", ", "<", ">")
+            typeParameters.joinToString(", ", "<", ">") { it.name }
         }
 
-        val generic = if (typeParameters.isEmpty()) {
-            ""
-        } else {
-            typeParameters.joinToString(", ", "<", "> ") { "$it : ${type(JS_ANY_NULLABLE)}" }
-        }
+        val generic = if (typeParameters.isEmpty()) "" else typeParameters(typeParameters, variance = false) + " "
 
         val header = "public fun $generic${d.name}($parameters): $self"
         val newObject = "${reference(NEW_JS_OBJECT)}<$self>()"
@@ -500,20 +497,24 @@ private class SpecFile(
             .filterIsInstance<IdlOperation>()
             .filter { it.special in INDEXERS && "${i.name}.${it.name}" !in NOT_INDEXERS }
             .distinctBy { memberKey(it.copy(name = null)) }
+        // On a generic interface the extensions are generic too: `fun <T : Node> NodeList<T>.get(index: Int): T?`.
+        val typeParameters = generics.typeParameters(i.name)
+        val generic = if (typeParameters.isEmpty()) "" else typeParameters(typeParameters, variance = false) + " "
+        val receiver = i.name + if (typeParameters.isEmpty()) "" else typeParameters.joinToString(", ", "<", ">") { it.name }
         for (op in indexers) {
             val key = op.arguments[0]
             val keyName = name(key.name)
             val keyType = indexerKeyType(i, key)
             if (op.special == IdlOperationSpecial.GETTER) {
-                val returnType = map(op.returnType!!, TypePosition.RETURN).withNullable()
+                val returnType = map(generics.member(i.name, op.name.orEmpty(), op.returnType!!), TypePosition.RETURN).withNullable()
                 val helper = reference(if (isString(returnType, i)) "getStringProperty" else "getProperty")
-                line("public operator fun ${i.name}.get($keyName: $keyType): ${type(returnType)} = $helper(this, $keyName)")
+                line("public operator fun $generic$receiver.get($keyName: $keyType): ${type(returnType)} = $helper(this, $keyName)")
             } else {
                 val value = op.arguments[1]
                 val valueName = name(value.name)
                 val valueType = map(value.type, TypePosition.VALUE)
                 val helper = reference(if (isString(valueType, i)) "setStringProperty" else "setProperty")
-                line("public operator fun ${i.name}.set($keyName: $keyType, $valueName: ${type(valueType)}) { $helper(this, $keyName, $valueName) }")
+                line("public operator fun $generic$receiver.set($keyName: $keyType, $valueName: ${type(valueType)}) { $helper(this, $keyName, $valueName) }")
             }
             line()
         }
@@ -586,6 +587,7 @@ private class SpecFile(
         value is KotlinType.Named && value.fqName == STRING -> true
         value is KotlinType.Named && value.fqName == JS_ANY -> false
         value is KotlinType.Reference && kotlinBackend.definitions[value.idlName] !is IdlCallback -> false
+        value is KotlinType.TypeParameter -> false
         else -> error("${i.name}: indexer value $value has no helper")
     }
 
@@ -651,7 +653,7 @@ private class SpecFile(
             is IdlAttribute -> {
                 val keyword = if (member.readonly) "val" else "var"
                 header(member.extAttrs)
-                line("$visibility$modifier$keyword ${name(member.name)}: ${attributeType(member, m.declaredIn)}")
+                line("$visibility$modifier$keyword ${name(member.name)}: ${attributeType(member, owner, m.declaredIn)}")
             }
 
             is IdlOperation -> when {
@@ -663,9 +665,9 @@ private class SpecFile(
                 else -> {
                     val returnType = if (shape?.itemArrayLike != null && isItemGetter(member)) {
                         // Must match ItemArrayLike<T>.item(): T?, where T is a type argument (JsString, not String).
-                        ": " + type(map(member.returnType!!, TypePosition.TYPE_ARGUMENT))
+                        ": " + type(map(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), TypePosition.TYPE_ARGUMENT))
                     } else {
-                        returnType(generics.member(m.declaredIn, member.name, member.returnType!!))
+                        returnType(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!))
                     }
                     val defaults = modifier != "override "
                     val signature = "$visibility${modifier}fun ${name(member.name)}"
@@ -737,13 +739,13 @@ private class SpecFile(
         return if (kotlin is KotlinType.Named && kotlin.fqName == UNIT) "" else ": ${type(kotlin)}"
     }
 
-    private fun attributeType(a: IdlAttribute, declaredIn: String): String {
+    private fun attributeType(a: IdlAttribute, owner: String, declaredIn: String): String {
         val eventType = kotlinBackend.lowered.eventHandlerTypes[declaredIn, a.name]
         val callback = (a.type as? IdlNamedType)?.let { kotlinBackend.definitions[it.name] as? IdlCallback }
         return if (eventType != null && callback != null) {
             functionType(callback, a.type.nullable, eventType)
         } else {
-            type(map(generics.member(declaredIn, a.name, a.type), TypePosition.VALUE))
+            type(map(generics.inherited(owner, declaredIn, a.name, a.type), TypePosition.VALUE))
         }
     }
 
@@ -759,7 +761,7 @@ private class SpecFile(
 
     private fun supertypes(shape: Shape): String {
         val itemArrayLike = shape.itemArrayLike?.let {
-            "${reference(ITEM_ARRAY_LIKE)}<${type(map(it, TypePosition.TYPE_ARGUMENT))}>"
+            "${reference(ITEM_ARRAY_LIKE)}<${type(map(generics.member(shape.name, "item", it), TypePosition.TYPE_ARGUMENT))}>"
         }
         // A generic parent with its type arguments (`IDBOpenDBRequest : IDBRequest<IDBDatabase>`).
         val parent = generics.parent(shape.name)?.let { it.generic to it.arguments.map { a -> map(a, TypePosition.TYPE_ARGUMENT) } }
@@ -818,13 +820,23 @@ private class SpecFile(
      */
     private fun typeArguments(t: KotlinType.Reference): String {
         val parameters = generics.typeParameters(t.idlName).ifEmpty { return "" }
-        val arguments = t.typeArguments.ifEmpty { parameters.map { JS_ANY_NULLABLE } }
+        val arguments = t.typeArguments.ifEmpty { parameters.map(::bound) }
         return arguments.joinToString(", ", "<", ">") { type(it, typeArgument = true) }
     }
 
-    /** The type parameters a generic definition declares (`<out T : JsAny?>`); empty for any other. */
+    /** The bound of [p]: the IDL definition it names, or `JsAny?`. */
+    private fun bound(p: TypeParameter): KotlinType =
+        p.bound?.let { KotlinType.Reference(it) } ?: JS_ANY_NULLABLE
+
+    /** The type parameters a generic definition declares (`<out T : Node>`); empty for any other. */
     private fun typeParameters(name: String): String =
-        generics.typeParameters(name).ifEmpty { return "" }.joinToString(", ", "<", ">") { "$it : ${type(JS_ANY_NULLABLE)}" }
+        generics.typeParameters(name).ifEmpty { return "" }.let { typeParameters(it, variance = true) }
+
+    /** [parameters] with their bounds, and with their variance on a class (not on a function). */
+    private fun typeParameters(parameters: List<TypeParameter>, variance: Boolean): String =
+        parameters.joinToString(", ", "<", ">") {
+            (if (variance) it.variance.keyword else "") + it.name + " : " + type(bound(it), typeArgument = true)
+        }
 
     private val generics get() = kotlinBackend.lowered.genericTypes
 

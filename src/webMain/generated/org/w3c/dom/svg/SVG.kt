@@ -1193,13 +1193,13 @@ public abstract external class SVGSVGElement : SVGGraphicsElement, SVGFitToViewB
      * Experimental: not available in Firefox, according to browser-compat-data.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
-    public open fun getIntersectionList(rect: DOMRect, referenceElement: SVGElement?): NodeList
+    public open fun getIntersectionList(rect: DOMRect, referenceElement: SVGElement?): NodeList<Node>
 
     /**
      * Experimental: not available in Firefox, according to browser-compat-data.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX])
-    public open fun getEnclosureList(rect: DOMRect, referenceElement: SVGElement?): NodeList
+    public open fun getEnclosureList(rect: DOMRect, referenceElement: SVGElement?): NodeList<Node>
 
     /**
      * The checkIntersection() method of the SVGSVGElement interface checks if the rendered content of the given element

@@ -39,6 +39,48 @@ class DomTest {
         assertFalse(document.createElement("span") is HTMLDivElement)
     }
 
+    /**
+     * Typed collections hold what their type argument says, read through members, the generic indexers and `asList`.
+     * `assertIs` checks the runtime class (an `instanceof` on Wasm), so the type arguments are not only promises.
+     */
+    @Test
+    fun typedCollections() {
+        if (!isBrowser()) return
+        val select = document.createElement("select") as HTMLSelectElement
+        select.multiple = true
+        repeat(2) { i ->
+            val option = document.createElement("option") as HTMLOptionElement
+            option.value = "o$i"
+            option.selected = true
+            select.appendChild(option)
+        }
+        val selected: HTMLCollection<HTMLOptionElement> = select.selectedOptions
+        assertEquals(listOf("o0", "o1"), selected.asList().map { it.value })
+        assertIs<HTMLOptionElement>(select.options[1], "options")
+        assertEquals("o1", select.options[1]?.value)
+
+        val table = document.createElement("table") as HTMLTableElement
+        table.insertRow().insertCell()
+        assertIs<HTMLTableRowElement>(table.rows[0], "rows")
+        assertIs<HTMLTableCellElement>(table.rows[0]?.cells?.get(0), "cells")
+
+        val parent = div()
+        parent.appendChild(document.createElement("span"))
+        val matched: NodeList<Element> = parent.querySelectorAll("span")
+        assertEquals("SPAN", matched[0]?.tagName)
+
+        val label = document.createElement("label") as HTMLLabelElement
+        val input = document.createElement("input") as HTMLInputElement
+        label.appendChild(input)
+        // Chromium finds the labels of a connected element only.
+        document.body!!.appendChild(label)
+        try {
+            assertIs<HTMLLabelElement>(input.labels?.get(0), "labels")
+        } finally {
+            label.remove()
+        }
+    }
+
     @Test
     fun collectionsIndexAndAsList() {
         if (!isBrowser()) return

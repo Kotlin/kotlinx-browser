@@ -77,17 +77,20 @@ fun idl(text: String): CuratedType.Idl = CuratedType.Idl(text)
 
 enum class Variance(val keyword: String) { INVARIANT(""), OUT("out ") }
 
-/** A type parameter, bounded by `JsAny?`. */
-data class TypeParameter(val name: String, val variance: Variance) : CuratedType {
-    /** As Kotlin declares it, without the bound: `out T`. */
-    override fun toString(): String = variance.keyword + name
+/**
+ * A type parameter, bounded by the IDL definition [bound] (`NodeList<out T : Node>`), or by `JsAny?` if it is `null`.
+ * The bound is also the type argument of a reference that gives none: a plain `NodeList` is a `NodeList<Node>`.
+ */
+data class TypeParameter(val name: String, val variance: Variance, val bound: String? = null) : CuratedType {
+    /** As the lowered golden shows it: `out T : Node`. */
+    override fun toString(): String = variance.keyword + name + if (bound == null) "" else " : $bound"
 }
 
 /** A type parameter for what the API only produces (`IDBRequest<out T>.result`). */
-fun out(name: String): TypeParameter = TypeParameter(name, Variance.OUT)
+fun out(name: String, bound: String? = null): TypeParameter = TypeParameter(name, Variance.OUT, bound)
 
 /** A type parameter the API both takes and produces (a dictionary field). */
-fun invariant(name: String): TypeParameter = TypeParameter(name, Variance.INVARIANT)
+fun invariant(name: String, bound: String? = null): TypeParameter = TypeParameter(name, Variance.INVARIANT, bound)
 
 /**
  * The type parameters of each generic definition in [GENERICS], for the type mapping. Lazy: building [GENERICS] calls

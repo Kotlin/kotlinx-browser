@@ -116,7 +116,7 @@ public operator fun HTMLAllCollection.get(name: String): UnionElementOrHTMLColle
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public abstract external class HTMLFormControlsCollection : HTMLCollection {
+public abstract external class HTMLFormControlsCollection : HTMLCollection<Element> {
     @Deprecated(
         "On HTMLFormControlsCollection, Web IDL types namedItem as `(RadioNodeList or Element)?`, which this inherited member does not match.",
         level = DeprecationLevel.ERROR,
@@ -134,7 +134,7 @@ public operator fun HTMLFormControlsCollection.get(name: String): UnionElementOr
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public abstract external class RadioNodeList : NodeList, UnionElementOrRadioNodeList {
+public abstract external class RadioNodeList : NodeList<Node>, UnionElementOrRadioNodeList {
     /**
      * If the underlying element collection contains radio buttons, the RadioNodeList.value property represents the
      * checked radio button. On retrieving the value property, the value of the currently checked radio button is
@@ -158,7 +158,7 @@ public abstract external class RadioNodeList : NodeList, UnionElementOrRadioNode
  *
  * © Mozilla Contributors, licensed under CC BY-SA 2.5
  */
-public abstract external class HTMLOptionsCollection : HTMLCollection {
+public abstract external class HTMLOptionsCollection : HTMLCollection<HTMLOptionElement> {
     /**
      * The length property of the HTMLOptionsCollection interface returns the number of &lt;option&gt; elements in the
      * collection. The property can get or set the size of the collection.
@@ -2716,7 +2716,7 @@ public open external class Image : HTMLImageElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val children: HTMLCollection
+    override val children: HTMLCollection<Element>
 
     /**
      * The Document.firstElementChild read-only property returns the document's first child Element, or null if there
@@ -2868,7 +2868,7 @@ public open external class Image : HTMLImageElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun querySelectorAll(selectors: String): NodeList
+    override fun querySelectorAll(selectors: String): NodeList<Element>
 
     /**
      * The Element.previousElementSibling read-only property returns the Element immediately prior to the specified one
@@ -5025,7 +5025,7 @@ public open external class Audio : HTMLAudioElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val children: HTMLCollection
+    override val children: HTMLCollection<Element>
 
     /**
      * The Document.firstElementChild read-only property returns the document's first child Element, or null if there
@@ -5177,7 +5177,7 @@ public open external class Audio : HTMLAudioElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun querySelectorAll(selectors: String): NodeList
+    override fun querySelectorAll(selectors: String): NodeList<Element>
 
     /**
      * The Element.previousElementSibling read-only property returns the Element immediately prior to the specified one
@@ -8068,7 +8068,7 @@ public abstract external class HTMLMapElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val areas: HTMLCollection
+    public open val areas: HTMLCollection<Element>
 
     public companion object {
         public val ELEMENT_NODE: Short
@@ -8320,7 +8320,7 @@ public abstract external class HTMLTableElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val tBodies: HTMLCollection
+    public open val tBodies: HTMLCollection<HTMLTableSectionElement>
 
     /**
      * The createTBody() method of the HTMLTableElement interface creates a &lt;tbody&gt; element, inserts it
@@ -8344,7 +8344,7 @@ public abstract external class HTMLTableElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val rows: HTMLCollection
+    public open val rows: HTMLCollection<HTMLTableRowElement>
 
     /**
      * The insertRow() method of the HTMLTableElement interface creates a &lt;tr&gt; element, inserts it at the
@@ -8642,7 +8642,7 @@ public abstract external class HTMLTableSectionElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val rows: HTMLCollection
+    public open val rows: HTMLCollection<HTMLTableRowElement>
 
     /**
      * The insertRow() method of the HTMLTableSectionElement interface creates a &lt;tr&gt; element, inserts it at the
@@ -8772,7 +8772,7 @@ public abstract external class HTMLTableRowElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val cells: HTMLCollection
+    public open val cells: HTMLCollection<HTMLTableCellElement>
 
     /**
      * The insertCell() method of the HTMLTableRowElement interface creates a &lt;td&gt; element, inserts it at the
@@ -9827,7 +9827,7 @@ public abstract external class HTMLInputElement : HTMLElement, PopoverTargetAttr
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val labels: NodeList?
+    public open val labels: NodeList<HTMLLabelElement>?
 
     /**
      * The select() method of the HTMLInputElement interface selects all the text in an &lt;input&gt; element that
@@ -10153,7 +10153,7 @@ public abstract external class HTMLButtonElement : HTMLElement, PopoverTargetAtt
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val labels: NodeList
+    public open val labels: NodeList<HTMLLabelElement>
 
     public companion object {
         public val ELEMENT_NODE: Short
@@ -10363,7 +10363,7 @@ public abstract external class HTMLSelectElement : HTMLElement, ItemArrayLike<HT
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val selectedOptions: HTMLCollection
+    public open val selectedOptions: HTMLCollection<HTMLOptionElement>
 
     /**
      * The selectedIndex property of the HTMLSelectElement interface is the numeric index of the first selected
@@ -10473,7 +10473,7 @@ public abstract external class HTMLSelectElement : HTMLElement, ItemArrayLike<HT
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val labels: NodeList
+    public open val labels: NodeList<HTMLLabelElement>
 
     public companion object {
         public val ELEMENT_NODE: Short
@@ -10519,7 +10519,7 @@ public abstract external class HTMLDataListElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val options: HTMLCollection
+    public open val options: HTMLCollection<HTMLOptionElement>
 
     public companion object {
         public val ELEMENT_NODE: Short
@@ -10722,7 +10722,7 @@ public open external class Option : HTMLOptionElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override val children: HTMLCollection
+    override val children: HTMLCollection<Element>
 
     /**
      * The Document.firstElementChild read-only property returns the document's first child Element, or null if there
@@ -10874,7 +10874,7 @@ public open external class Option : HTMLOptionElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun querySelectorAll(selectors: String): NodeList
+    override fun querySelectorAll(selectors: String): NodeList<Element>
 
     /**
      * The Element.previousElementSibling read-only property returns the Element immediately prior to the specified one
@@ -12687,7 +12687,7 @@ public abstract external class HTMLTextAreaElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val labels: NodeList
+    public open val labels: NodeList<HTMLLabelElement>
 
     /**
      * The select() method of the HTMLTextAreaElement interface selects all the text in a &lt;textarea&gt; element.
@@ -12923,7 +12923,7 @@ public abstract external class HTMLOutputElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val labels: NodeList
+    public open val labels: NodeList<HTMLLabelElement>
 
     public companion object {
         public val ELEMENT_NODE: Short
@@ -12995,7 +12995,7 @@ public abstract external class HTMLProgressElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val labels: NodeList
+    public open val labels: NodeList<HTMLLabelElement>
 
     public companion object {
         public val ELEMENT_NODE: Short
@@ -13102,7 +13102,7 @@ public abstract external class HTMLMeterElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val labels: NodeList
+    public open val labels: NodeList<HTMLLabelElement>
 
     public companion object {
         public val ELEMENT_NODE: Short
@@ -13184,7 +13184,7 @@ public abstract external class HTMLFieldSetElement : HTMLElement {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val elements: HTMLCollection
+    public open val elements: HTMLCollection<Element>
 
     /**
      * The willValidate read-only property of the HTMLFieldSetElement interface returns false, because &lt;fieldset&gt;
@@ -16187,7 +16187,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open val labels: NodeList
+    public open val labels: NodeList<Node>
 
     /**
      * The states read-only property of the ElementInternals interface returns a CustomStateSet representing the
