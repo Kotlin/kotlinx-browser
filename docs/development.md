@@ -124,7 +124,7 @@ The lowerings, briefly:
   them nullable. A nullable union, and an optional one followed by more arguments, also keeps a fallback overload
   taking the union itself: `null` resolves to it without ambiguity, and named arguments can skip it
   (`Response(init = …)`). Elsewhere a union becomes `JsAny`, followed by a comment with its alternatives as Kotlin
-  types (`JsAny? /* Double | String */`).
+  types (`JsAny? /* Double | String */`), inside a type argument too (`JsArray<JsAny /* JsNumber | DOMPointInit */>`).
 - **`Shapes`:** decides each Kotlin shape:
   - an interface with its own constructor → `open class`, without one → `abstract class`
   - mixins, callback interfaces and `[LegacyNoInterfaceObject]` interfaces (`SVGPathSegment`, no JS global) →

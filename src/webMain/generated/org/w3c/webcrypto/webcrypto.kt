@@ -258,7 +258,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun generateKey(algorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<JsAny>
+    public open fun generateKey(algorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<JsAny /* CryptoKey | CryptoKeyPair */>
 
     /**
      * The generateKey() method of the SubtleCrypto interface is used to generate a new key (for symmetric algorithms)
@@ -268,7 +268,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun generateKey(algorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<JsAny>
+    public open fun generateKey(algorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<JsAny /* CryptoKey | CryptoKeyPair */>
 
     /**
      * The deriveKey() method of the SubtleCrypto interface can be used to derive a secret key from a master key.
@@ -372,7 +372,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun exportKey(format: KeyFormat, key: CryptoKey): Promise<JsAny>
+    public open fun exportKey(format: KeyFormat, key: CryptoKey): Promise<JsAny /* ArrayBuffer | JsonWebKey */>
 
     /**
      * The wrapKey() method of the SubtleCrypto interface "wraps" a key. This means that it exports the key in an

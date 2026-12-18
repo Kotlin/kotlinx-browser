@@ -38,7 +38,10 @@ sealed interface KotlinType {
     /** A type parameter of a generic definition (`T` in `IDBRequest<out T>`), bounded by `JsAny?`. */
     data class TypeParameter(val name: String, override val nullable: Boolean = false) : KotlinType
 
-    /** A Web IDL union. The backend expands it into a (name-aware) overload set; it is never printed as a type. */
+    /**
+     * A Web IDL union. In an argument, the lowerings expand it into overloads; anywhere else (an attribute, a result, a
+     * type argument) the backend prints it as `JsAny`, with its alternatives in a comment.
+     */
     data class Union(val alternatives: List<KotlinType>, override val nullable: Boolean = false) : KotlinType
 }
 
@@ -83,7 +86,7 @@ class UnmappableTypeException(message: String) : IllegalArgumentException(messag
  * | `async_sequence<T>`                       | `JsAny`             | `JsAny`              |
  * | `ArrayBuffer`, `ArrayBufferView`, `DataView`, typed arrays | `kotlinx.browser.typedarrays.*` | same |
  * | `BufferSource`, `AllowSharedBufferSource` | `kotlinx.browser.typedarrays.BufferDataSource` | same |
- * | union                                     | [KotlinType.Union]  | `JsAny`              |
+ * | union                                     | [KotlinType.Union]  | [KotlinType.Union] of type arguments |
  * | `(undefined or T)`                        | `T?`                | `T?`                 |
  * | `WindowProxy`                              | `Window` reference  | same                 |
  * | union named by `unionName` (a marker)     | [KotlinType.Reference] to it | same        |
@@ -130,10 +133,11 @@ object WasmTypeMapping {
             members.size == 1 -> map(members.single(), position, unionName)
                 .withNullability(nullable || members.single().nullable)
 
-            // A union inside a generic cannot become an overload set; the closest JsAny-bounded type is JsAny.
+            // A union inside a generic cannot become an overload set: the backend prints it as `JsAny`, with its
+            // alternatives, as type arguments, in a comment (`JsArray<JsAny /* JsNumber | DOMPointInit */>`).
             position == TypePosition.TYPE_ARGUMENT ->
-                KotlinType.Named(
-                    JS_ANY,
+                KotlinType.Union(
+                    members.map { map(it, TypePosition.TYPE_ARGUMENT, unionName) },
                     nullable = nullable || members.any { it.nullable }
                 )
 

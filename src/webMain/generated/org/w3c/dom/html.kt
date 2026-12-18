@@ -15285,7 +15285,7 @@ public external interface CanvasPath : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<JsAny>)
+    public fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<JsAny /* JsNumber | DOMPointInit */>)
 
     /**
      * The CanvasRenderingContext2D.roundRect() method of the Canvas 2D API adds a rounded rectangle to the current
@@ -15658,7 +15658,7 @@ public open external class Path2D : CanvasPath {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<JsAny>)
+    override fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<JsAny /* JsNumber | DOMPointInit */>)
 
     /**
      * The CanvasRenderingContext2D.roundRect() method of the Canvas 2D API adds a rounded rectangle to the current
@@ -20491,11 +20491,11 @@ public fun SanitizerElementNamespace(name: String, namespace: String? = null): S
 }
 
 public external interface SanitizerElementNamespaceWithAttributes : SanitizerElementNamespace {
-    public var attributes: JsArray<JsAny>?
-    public var removeAttributes: JsArray<JsAny>?
+    public var attributes: JsArray<JsAny /* JsString | SanitizerAttributeNamespace */>?
+    public var removeAttributes: JsArray<JsAny /* JsString | SanitizerAttributeNamespace */>?
 }
 
-public fun SanitizerElementNamespaceWithAttributes(name: String, namespace: String? = null, attributes: JsArray<JsAny>? = null, removeAttributes: JsArray<JsAny>? = null): SanitizerElementNamespaceWithAttributes {
+public fun SanitizerElementNamespaceWithAttributes(name: String, namespace: String? = null, attributes: JsArray<JsAny /* JsString | SanitizerAttributeNamespace */>? = null, removeAttributes: JsArray<JsAny /* JsString | SanitizerAttributeNamespace */>? = null): SanitizerElementNamespaceWithAttributes {
     val dictionary = newJsObject<SanitizerElementNamespaceWithAttributes>()
     dictionary.name = name
     if (namespace != null) dictionary.namespace = namespace
@@ -20527,19 +20527,19 @@ public fun SanitizerProcessingInstruction(target: String): SanitizerProcessingIn
 }
 
 public external interface SanitizerConfig : JsAny {
-    public var elements: JsArray<JsAny>?
-    public var removeElements: JsArray<JsAny>?
-    public var replaceWithChildrenElements: JsArray<JsAny>?
-    public var processingInstructions: JsArray<JsAny>?
-    public var removeProcessingInstructions: JsArray<JsAny>?
-    public var attributes: JsArray<JsAny>?
-    public var removeAttributes: JsArray<JsAny>?
+    public var elements: JsArray<JsAny /* JsString | SanitizerElementNamespaceWithAttributes */>?
+    public var removeElements: JsArray<JsAny /* JsString | SanitizerElementNamespace */>?
+    public var replaceWithChildrenElements: JsArray<JsAny /* JsString | SanitizerElementNamespace */>?
+    public var processingInstructions: JsArray<JsAny /* JsString | SanitizerProcessingInstruction */>?
+    public var removeProcessingInstructions: JsArray<JsAny /* JsString | SanitizerProcessingInstruction */>?
+    public var attributes: JsArray<JsAny /* JsString | SanitizerAttributeNamespace */>?
+    public var removeAttributes: JsArray<JsAny /* JsString | SanitizerAttributeNamespace */>?
     public var comments: Boolean?
     public var dataAttributes: Boolean?
     public var javascriptURLs: Boolean?
 }
 
-public fun SanitizerConfig(elements: JsArray<JsAny>? = null, removeElements: JsArray<JsAny>? = null, replaceWithChildrenElements: JsArray<JsAny>? = null, processingInstructions: JsArray<JsAny>? = null, removeProcessingInstructions: JsArray<JsAny>? = null, attributes: JsArray<JsAny>? = null, removeAttributes: JsArray<JsAny>? = null, comments: Boolean? = null, dataAttributes: Boolean? = null, javascriptURLs: Boolean? = null): SanitizerConfig {
+public fun SanitizerConfig(elements: JsArray<JsAny /* JsString | SanitizerElementNamespaceWithAttributes */>? = null, removeElements: JsArray<JsAny /* JsString | SanitizerElementNamespace */>? = null, replaceWithChildrenElements: JsArray<JsAny /* JsString | SanitizerElementNamespace */>? = null, processingInstructions: JsArray<JsAny /* JsString | SanitizerProcessingInstruction */>? = null, removeProcessingInstructions: JsArray<JsAny /* JsString | SanitizerProcessingInstruction */>? = null, attributes: JsArray<JsAny /* JsString | SanitizerAttributeNamespace */>? = null, removeAttributes: JsArray<JsAny /* JsString | SanitizerAttributeNamespace */>? = null, comments: Boolean? = null, dataAttributes: Boolean? = null, javascriptURLs: Boolean? = null): SanitizerConfig {
     val dictionary = newJsObject<SanitizerConfig>()
     if (elements != null) dictionary.elements = elements
     if (removeElements != null) dictionary.removeElements = removeElements

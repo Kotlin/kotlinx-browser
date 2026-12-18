@@ -411,7 +411,7 @@ public open external class FormData : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun getAll(name: String): JsArray<JsAny>
+    public open fun getAll(name: String): JsArray<JsAny /* File | JsString */>
 
     /**
      * The has() method of the FormData interface returns whether a FormData object contains a certain key.

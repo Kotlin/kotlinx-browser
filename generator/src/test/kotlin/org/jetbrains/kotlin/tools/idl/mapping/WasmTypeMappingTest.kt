@@ -104,7 +104,7 @@ class WasmTypeMappingTest {
         assertEquals(named("kotlin.js.JsArray", false, named("kotlin.js.JsString", nullable = true)), seq(t("DOMString", nullable = true)))
         assertEquals(named("kotlin.js.JsArray", false, KotlinType.Reference("Node")), seq(t("Node")))
         assertEquals(
-            named("kotlin.js.JsArray", false, named("kotlin.js.JsAny")),
+            named("kotlin.js.JsArray", false, KotlinType.Union(listOf(KotlinType.Reference("Node"), named("kotlin.js.JsString")))),
             seq(IdlUnionType(listOf(t("Node"), t("DOMString")))),
         )
         assertEquals(

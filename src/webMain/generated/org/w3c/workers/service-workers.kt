@@ -1256,7 +1256,7 @@ public abstract external class Cache : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun addAll(requests: JsArray<JsAny>): Promise<JsAny?>
+    public open fun addAll(requests: JsArray<JsAny /* Request | JsString */>): Promise<JsAny?>
 
     /**
      * The put() method of the Cache interface allows key/value pairs to be added to the current Cache object.

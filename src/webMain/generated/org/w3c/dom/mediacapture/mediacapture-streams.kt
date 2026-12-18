@@ -387,7 +387,7 @@ public external interface MediaTrackCapabilities : JsAny {
     public var resizeMode: JsArray<JsString>?
     public var sampleRate: ULongRange?
     public var sampleSize: ULongRange?
-    public var echoCancellation: JsArray<JsAny>?
+    public var echoCancellation: JsArray<JsAny /* JsBoolean | JsString */>?
     public var autoGainControl: JsArray<JsBoolean>?
     public var noiseSuppression: JsArray<JsBoolean>?
     public var latency: DoubleRange?
@@ -397,7 +397,7 @@ public external interface MediaTrackCapabilities : JsAny {
     public var backgroundBlur: JsArray<JsBoolean>?
 }
 
-public fun MediaTrackCapabilities(width: ULongRange? = null, height: ULongRange? = null, aspectRatio: DoubleRange? = null, frameRate: DoubleRange? = null, facingMode: JsArray<JsString>? = null, resizeMode: JsArray<JsString>? = null, sampleRate: ULongRange? = null, sampleSize: ULongRange? = null, echoCancellation: JsArray<JsAny>? = null, autoGainControl: JsArray<JsBoolean>? = null, noiseSuppression: JsArray<JsBoolean>? = null, latency: DoubleRange? = null, channelCount: ULongRange? = null, deviceId: String? = null, groupId: String? = null, backgroundBlur: JsArray<JsBoolean>? = null): MediaTrackCapabilities {
+public fun MediaTrackCapabilities(width: ULongRange? = null, height: ULongRange? = null, aspectRatio: DoubleRange? = null, frameRate: DoubleRange? = null, facingMode: JsArray<JsString>? = null, resizeMode: JsArray<JsString>? = null, sampleRate: ULongRange? = null, sampleSize: ULongRange? = null, echoCancellation: JsArray<JsAny /* JsBoolean | JsString */>? = null, autoGainControl: JsArray<JsBoolean>? = null, noiseSuppression: JsArray<JsBoolean>? = null, latency: DoubleRange? = null, channelCount: ULongRange? = null, deviceId: String? = null, groupId: String? = null, backgroundBlur: JsArray<JsBoolean>? = null): MediaTrackCapabilities {
     val dictionary = newJsObject<MediaTrackCapabilities>()
     if (width != null) dictionary.width = width
     if (height != null) dictionary.height = height
