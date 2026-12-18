@@ -8,7 +8,6 @@ package org.jetbrains.kotlin.tools.idl.lowering
 import org.jetbrains.kotlin.tools.idl.CuratedType
 import org.jetbrains.kotlin.tools.idl.GENERICS
 import org.jetbrains.kotlin.tools.idl.GenericDefinition
-import org.jetbrains.kotlin.tools.idl.TypeParameter
 import org.jetbrains.kotlin.tools.idl.ir.*
 
 /**
@@ -26,11 +25,11 @@ class GenericTypes private constructor(
     private val parents: Map<IdlInterface, IdlInterface>,
 ) {
     /** The type parameters [definition] declares; empty if it is not generic. */
-    fun typeParameters(definition: IdlNamedDefinition): List<TypeParameter> =
+    fun typeParameters(definition: IdlNamedDefinition): List<CuratedType.TypeParameter> =
         generic[definition]?.typeParameters.orEmpty()
 
     /** The type parameters the operation [operation] of [declaredIn] declares itself (`pipeThrough<T>`). */
-    fun typeParameters(declaredIn: Declaration, operation: String): List<TypeParameter> =
+    fun typeParameters(declaredIn: Declaration, operation: String): List<CuratedType.TypeParameter> =
         genericOf(declaredIn)?.operations?.get(operation)?.typeParameters.orEmpty()
 
     /** The type of the attribute, dictionary field or operation result [member] of [owner], instead of [type]. */
@@ -244,7 +243,7 @@ class GenericTypes private constructor(
 
 private fun CuratedType.toIdl(): IdlType = when (this) {
     is CuratedType.Idl -> parseCuratedType(text)
-    is TypeParameter -> IdlNamedType(name)
+    is CuratedType.TypeParameter -> IdlNamedType(name)
     is CuratedType.Applied -> IdlGenericType(definition.name, arguments.map { it.toIdl() })
     is CuratedType.IdlGeneric -> IdlGenericType(name, arguments.map { it.toIdl() })
 }

@@ -14,11 +14,11 @@ package org.jetbrains.kotlin.tools.idl
  */
 class GenericDefinition(
     val name: String,
-    vararg typeParameters: TypeParameter,
+    vararg typeParameters: CuratedType.TypeParameter,
     val reason: String,
-    block: GenericMembers.(typeParameters: List<TypeParameter>) -> Unit = {},
+    block: GenericMembers.(typeParameters: List<CuratedType.TypeParameter>) -> Unit = {},
 ) {
-    val typeParameters: List<TypeParameter> = typeParameters.toList()
+    val typeParameters: List<CuratedType.TypeParameter> = typeParameters.toList()
 
     /**
      * Lazy, so that definitions can refer to one another (`ReadableStream.pipeThrough` takes a
@@ -62,7 +62,7 @@ class GenericDefinition(
 fun members(name: String, reason: String, block: GenericMembers.() -> Unit): GenericDefinition =
     GenericDefinition(name, reason = reason) { block() }
 
-class GenericMembers internal constructor(private val definitionTypeParameters: List<TypeParameter>) {
+class GenericMembers internal constructor(private val definitionTypeParameters: List<CuratedType.TypeParameter>) {
     internal val members = mutableMapOf<String, CuratedType>()
     internal val operations = mutableMapOf<String, CuratedOperation>()
     internal val constructorArguments = mutableMapOf<String, CuratedType>()
@@ -80,8 +80,8 @@ class GenericMembers internal constructor(private val definitionTypeParameters: 
      */
     fun operation(
         name: String,
-        vararg typeParameters: TypeParameter,
-        block: OperationMembers.(typeParameters: List<TypeParameter>) -> Unit,
+        vararg typeParameters: CuratedType.TypeParameter,
+        block: OperationMembers.(typeParameters: List<CuratedType.TypeParameter>) -> Unit,
     ) {
         val own = typeParameters.toList()
         check(own.none { p -> definitionTypeParameters.any { it.name == p.name } }) {
@@ -126,7 +126,7 @@ class GenericMembers internal constructor(private val definitionTypeParameters: 
 }
 
 /** An operation's own type parameters (`pipeThrough<T>`) and its curated arguments, by name, in every overload. */
-class CuratedOperation(val typeParameters: List<TypeParameter>, val arguments: Map<String, CuratedType>)
+class CuratedOperation(val typeParameters: List<CuratedType.TypeParameter>, val arguments: Map<String, CuratedType>)
 
 /** A type in [GENERICS]: plain Web IDL, a type parameter, or a generic definition with type arguments. */
 sealed interface CuratedType {
@@ -138,6 +138,15 @@ sealed interface CuratedType {
 
     /** A Web IDL generic type (`sequence`, `Promise`) of curated types, made by [sequence] and [promise]. */
     data class IdlGeneric(val name: String, val arguments: List<CuratedType>) : CuratedType
+
+    /**
+     * A type parameter, bounded by the IDL definition [bound] (`NodeList<out T : Node>`), or by `JsAny?` if it is `null`.
+     * The bound is also the type argument of a reference that gives none: a plain `NodeList` is a `NodeList<Node>`.
+     */
+    data class TypeParameter(val name: String, val variance: Variance, val bound: String? = null) : CuratedType {
+        /** As the lowered golden shows it: `out T : Node`. */
+        override fun toString(): String = variance.keyword + name + if (bound == null) "" else " : $bound"
+    }
 }
 
 /** Plain Web IDL, see [CuratedType.Idl]. */
@@ -152,29 +161,21 @@ fun promise(of: CuratedType): CuratedType.IdlGeneric = CuratedType.IdlGeneric("P
 /** Where a type parameter may be used: [OUT] only where a value is produced, [IN] only where one is taken. */
 enum class Variance(val keyword: String) { INVARIANT(""), OUT("out "), IN("in ") }
 
-/**
- * A type parameter, bounded by the IDL definition [bound] (`NodeList<out T : Node>`), or by `JsAny?` if it is `null`.
- * The bound is also the type argument of a reference that gives none: a plain `NodeList` is a `NodeList<Node>`.
- */
-data class TypeParameter(val name: String, val variance: Variance, val bound: String? = null) : CuratedType {
-    /** As the lowered golden shows it: `out T : Node`. */
-    override fun toString(): String = variance.keyword + name + if (bound == null) "" else " : $bound"
-}
-
 /** A type parameter for what the API only produces (`IDBRequest<out T>.result`). */
-fun out(name: String, bound: String? = null): TypeParameter = TypeParameter(name, Variance.OUT, bound)
+fun out(name: String, bound: String? = null): CuratedType.TypeParameter =
+    CuratedType.TypeParameter(name, Variance.OUT, bound)
 
 /** A type parameter for what the API only takes (`WritableStream<in W>.getWriter().write(chunk)`). */
-fun `in`(name: String, bound: String? = null): TypeParameter = TypeParameter(name, Variance.IN, bound)
+fun `in`(name: String, bound: String? = null): CuratedType.TypeParameter = CuratedType.TypeParameter(name, Variance.IN, bound)
 
 /** A type parameter the API both takes and produces (a dictionary field). */
-fun invariant(name: String, bound: String? = null): TypeParameter = TypeParameter(name, Variance.INVARIANT, bound)
+fun invariant(name: String, bound: String? = null): CuratedType.TypeParameter = CuratedType.TypeParameter(name, Variance.INVARIANT, bound)
 
 /**
  * The type parameters of each generic definition in [GENERICS], for the type mapping. Lazy: building [GENERICS] calls
  * the functions of this file, and an eager value here would read [GENERICS] before it is set.
  */
-val GENERIC_TYPE_PARAMETERS: Map<String, List<TypeParameter>> by lazy {
+val GENERIC_TYPE_PARAMETERS: Map<String, List<CuratedType.TypeParameter>> by lazy {
     GENERICS.filter { it.typeParameters.isNotEmpty() }.associate { it.name to it.typeParameters }
 }
 

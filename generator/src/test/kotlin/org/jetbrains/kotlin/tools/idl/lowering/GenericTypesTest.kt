@@ -7,7 +7,6 @@ package org.jetbrains.kotlin.tools.idl.lowering
 
 import org.jetbrains.kotlin.tools.idl.GenericDefinition
 import org.jetbrains.kotlin.tools.idl.GenericMembers
-import org.jetbrains.kotlin.tools.idl.TypeParameter
 import org.jetbrains.kotlin.tools.idl.`in`
 import org.jetbrains.kotlin.tools.idl.idl
 import org.jetbrains.kotlin.tools.idl.invariant
@@ -74,7 +73,7 @@ class GenericTypesTest {
             GenericDefinition("Ev", out("T"), reason = "test") { (T) -> constructorArgument("init", init.of(T)) },
         )
         assertEquals(listOf(out("T")), types.typeParameters(d("Request")))
-        assertEquals(emptyList<TypeParameter>(), types.typeParameters(d("Store")))
+        assertEquals(emptyList(), types.typeParameters(d("Store")))
         assertEquals(t("T"), types.member(d("Request"), "result", t("any")))
         assertEquals(listOf(IdlGenericType("Request", listOf(t("OpenRequest")))), types.supertypes(d("OpenRequest")))
         assertEquals(IdlGenericType("Request", listOf(t("unsigned long"))), types.member(d("Store"), "count", t("Request")))

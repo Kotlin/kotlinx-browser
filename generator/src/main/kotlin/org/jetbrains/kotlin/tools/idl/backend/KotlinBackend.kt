@@ -6,9 +6,9 @@
 package org.jetbrains.kotlin.tools.idl.backend
 
 import org.jetbrains.kotlin.generators.helpers.generatedFileHeader
+import org.jetbrains.kotlin.tools.idl.CuratedType
 import org.jetbrains.kotlin.tools.idl.MemberRef
 import org.jetbrains.kotlin.tools.idl.SUPPORTED_DESPITE_BCD
-import org.jetbrains.kotlin.tools.idl.TypeParameter
 import org.jetbrains.kotlin.tools.idl.Variance
 import org.jetbrains.kotlin.tools.idl.frontend.WebDoc
 import org.jetbrains.kotlin.tools.idl.frontend.WebDocs
@@ -1010,7 +1010,7 @@ private class SpecFile(
     }
 
     /** The bound of [p]: the IDL definition it names, or `JsAny?`. */
-    private fun bound(p: TypeParameter): KotlinType =
+    private fun bound(p: CuratedType.TypeParameter): KotlinType =
         p.bound?.let { KotlinType.Reference(it) } ?: JS_ANY_NULLABLE
 
     /** The type parameters a generic definition declares (`<out T : Node>`); empty for any other. */
@@ -1018,11 +1018,11 @@ private class SpecFile(
         generics.typeParameters(definition).ifEmpty { return "" }.let { typeParameters(it, variance = true) }
 
     /** The type parameters of the definition [reference] names; none for a union marker or a factory class. */
-    private fun typeParametersOf(reference: KotlinType.Reference): List<TypeParameter> =
+    private fun typeParametersOf(reference: KotlinType.Reference): List<CuratedType.TypeParameter> =
         kotlinBackend.definitions[reference.idlName]?.let { generics.typeParameters(it) }.orEmpty()
 
     /** [parameters] with their bounds, and with their variance on a class (not on a function). */
-    private fun typeParameters(parameters: List<TypeParameter>, variance: Boolean): String =
+    private fun typeParameters(parameters: List<CuratedType.TypeParameter>, variance: Boolean): String =
         parameters.joinToString(", ", "<", ">") {
             (if (variance) it.variance.keyword else "") + it.name + " : " + type(bound(it), typeArgument = true)
         }
