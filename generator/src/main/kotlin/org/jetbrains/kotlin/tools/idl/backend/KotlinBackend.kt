@@ -254,6 +254,7 @@ private class SpecFile(
 
     private fun printInterface(i: IdlInterface) {
         val shape = kotlinBackend.lowered.shapes[i]
+        val types = TypesIn(shape.declaration)
 
         val keyword = when (shape.kind) {
             ShapeKind.INTERFACE -> "interface"
@@ -274,8 +275,10 @@ private class SpecFile(
         kdoc(docs.ofDefinition(i), i.extAttrs, experimental)
         annotate(experimental)
         if (!isClass && i.members.any { it is IdlConstant }) line(JS_NAME_FOR_COMPANION)
-        variances = generics.typeParameters(i).associate { it.name to it.variance }
-        block("public ${modifier}external $keyword ${i.name}${typeParameters(i)} : ${supertypes(shape)}", experimental) {
+        block(
+            "public ${modifier}external $keyword ${i.name}${typeParameters(i)} : ${supertypes(shape)}",
+            experimental
+        ) {
             if (shape.kind == ShapeKind.OPEN_CLASS) {
                 i.members
                     .filterIsInstance<IdlConstructor>()
@@ -295,12 +298,13 @@ private class SpecFile(
                 if (m is IdlConstructor || m is IdlConstant || m.isStatic()) continue
                 val conflict = overrides.dropped[m]
                 if (conflict != null) {
-                    deprecatedConflict(shape.declaration, m, conflict, shape)
+                    deprecatedConflict(shape.declaration, types, m, conflict, shape)
                     continue
                 }
                 member(
                     InheritedMember(m, shape.declaration),
                     owner = shape.declaration,
+                    types = types,
                     modifier = when {
                         overrides.isOverride(m) -> "override "
                         isClass -> "open "
@@ -311,14 +315,14 @@ private class SpecFile(
             }
 
             for (added in overrides.added) {
-                member(added, owner = shape.declaration, modifier = "override ", shape = shape)
+                member(added, owner = shape.declaration, types = types, modifier = "override ", shape = shape)
             }
 
             when {
                 isClass -> {
                     val statics = i.members.filter { it.isStatic() }.map { InheritedMember(it, shape.declaration) } +
                             shape.inheritedStatics
-                    companion(shape.declaration, shape.constants.map { it.constant }, statics)
+                    companion(shape.declaration, types, shape.constants.map { it.constant }, statics)
                 }
 
                 i.members.any { it is IdlConstant } -> {
@@ -328,8 +332,6 @@ private class SpecFile(
                 }
             }
         }
-        variances = emptyMap()
-
         if (!isClass) printInterfaceConstants(i)
     }
 
@@ -394,10 +396,11 @@ private class SpecFile(
         annotate(experimental)
         block("public open external class ${factory.name} : ${supertypes(shape)}", experimental) {
             line("public constructor(${parameters(factory.arguments, defaults = true)})")
+            val types = TypesIn(factory)
             for (added in kotlinBackend.lowered.overrides[factory].added) {
-                member(added, owner = factory, modifier = "override ", shape = shape)
+                member(added, owner = factory, types = types, modifier = "override ", shape = shape)
             }
-            companion(factory, shape.constants.map { it.constant }, shape.inheritedStatics)
+            companion(factory, types, shape.constants.map { it.constant }, shape.inheritedStatics)
         }
     }
 
@@ -406,12 +409,19 @@ private class SpecFile(
         kdoc(docs.ofDefinition(n), n.extAttrs, experimental)
         annotate(experimental)
         val declaration = kotlinBackend.lowered.shapes[n].declaration
+        val types = TypesIn(declaration)
         block("public external object ${n.name}", experimental) {
             for (m in n.members) {
                 if (m is IdlConstant) {
                     constant(declaration, m)
                 } else {
-                    member(InheritedMember(m, declaration), owner = declaration, modifier = "", shape = null)
+                    member(
+                        InheritedMember(m, declaration),
+                        owner = declaration,
+                        types = types,
+                        modifier = "",
+                        shape = null
+                    )
                 }
             }
         }
@@ -437,7 +447,14 @@ private class SpecFile(
             mixin.members.filterIsInstance<IdlAttribute>().map { it.name }
         }.toSet()
         val supertypes = listOfNotNull(d.inheritance) + implements.map { it.name }
-        block("public external interface ${d.name}${typeParameters(d)} : ${supertypes(supertypes, typeArguments = arguments)}") {
+        block(
+            "public external interface ${d.name}${typeParameters(d)} : ${
+                supertypes(
+                    supertypes,
+                    typeArguments = arguments
+                )
+            }"
+        ) {
             for (f in d.members) {
                 val modifier = if (f.name in overridden) "override" else "public"
                 line("$modifier var ${name(f.name)}: ${fieldType(d, f)}")
@@ -524,13 +541,15 @@ private class SpecFile(
         // On a generic interface the extensions are generic too: `fun <T : Node> NodeList<T>.get(index: Int): T?`.
         val typeParameters = generics.typeParameters(i)
         val generic = if (typeParameters.isEmpty()) "" else typeParameters(typeParameters, variance = false) + " "
-        val receiver = i.name + if (typeParameters.isEmpty()) "" else typeParameters.joinToString(", ", "<", ">") { it.name }
+        val receiver =
+            i.name + if (typeParameters.isEmpty()) "" else typeParameters.joinToString(", ", "<", ">") { it.name }
         for (op in indexers) {
             val key = op.arguments[0]
             val keyName = name(key.name)
             val keyType = indexerKeyType(i, key)
             if (op.special == IdlOperationSpecial.GETTER) {
-                val returnType = map(generics.member(i, op.name.orEmpty(), op.returnType!!), TypePosition.RETURN).withNullable()
+                val returnType =
+                    map(generics.member(i, op.name.orEmpty(), op.returnType!!), TypePosition.RETURN).withNullable()
                 val helper = reference(if (isString(returnType, i)) "getStringProperty" else "getProperty")
                 line("public operator fun $generic$receiver.get($keyName: $keyType): ${type(returnType)} = $helper(this, $keyName)")
             } else {
@@ -576,7 +595,8 @@ private class SpecFile(
             val arguments = op.arguments.joinToString(", ") { if (it == callback) "listener" else name(it.name) }
             // On an experimental interface the receiver type already warns.
             val declaration = kotlinBackend.lowered.shapes[i].declaration
-            val experimental = if (support.ofDefinition(i) != null) null else support.ofMember(declaration, declaration, op)
+            val experimental =
+                if (support.ofDefinition(i) != null) null else support.ofMember(declaration, declaration, op)
             kdoc(docs.ofMember(declaration, op), op.extAttrs, experimental)
             annotate(experimental)
             block(
@@ -617,12 +637,17 @@ private class SpecFile(
     }
 
     /** The companion of a class: its constants and static members, read from the JS class. */
-    private fun companion(owner: ShapedDeclaration, constants: List<IdlConstant>, statics: List<InheritedMember>) {
+    private fun companion(
+        owner: ShapedDeclaration,
+        types: TypesIn,
+        constants: List<IdlConstant>,
+        statics: List<InheritedMember>
+    ) {
         if (constants.isEmpty() && statics.isEmpty()) return
         line()
         block("public companion object") {
             constants.forEach { constant(owner, it) }
-            statics.forEach { member(it, owner = owner, modifier = "", shape = null) }
+            statics.forEach { member(it, owner = owner, types = types, modifier = "", shape = null) }
         }
     }
 
@@ -633,7 +658,13 @@ private class SpecFile(
      * as a deprecated override: on [owner] it has the wrong type (KT-16008), e.g. `svg.className` is an
      * `SVGAnimatedString` at runtime, which traps on Wasm when read as a `String`.
      */
-    private fun deprecatedConflict(owner: ShapedDeclaration, own: IdlMember, conflict: InheritedMember, shape: Shape) {
+    private fun deprecatedConflict(
+        owner: ShapedDeclaration,
+        types: TypesIn,
+        own: IdlMember,
+        conflict: InheritedMember,
+        shape: Shape
+    ) {
         val [name, type] = when (own) {
             is IdlAttribute -> own.name to own.type
             is IdlOperation -> own.name to own.returnType!!
@@ -642,7 +673,7 @@ private class SpecFile(
         val message =
             "On $owner, Web IDL types $name as `${type.render()}`, which this inherited member does not match."
         member(
-            conflict, owner, "override ", shape,
+            conflict, owner, types, "override ", shape,
             annotations = listOf("@Deprecated(", "    \"$message\",", "    level = DeprecationLevel.ERROR,", ")"),
             withDoc = false,
         )
@@ -656,6 +687,7 @@ private class SpecFile(
     private fun member(
         m: InheritedMember,
         owner: ShapedDeclaration,
+        types: TypesIn,
         modifier: String,
         shape: Shape?,
         annotations: List<String> = emptyList(),
@@ -678,7 +710,16 @@ private class SpecFile(
             is IdlAttribute -> {
                 val keyword = if (member.readonly) "val" else "var"
                 header(member.extAttrs)
-                line("$visibility$modifier$keyword ${name(member.name)}: ${attributeType(member, owner, m.declaredIn)}")
+                line(
+                    "$visibility$modifier$keyword ${name(member.name)}: ${
+                        attributeType(
+                            member,
+                            owner,
+                            m.declaredIn,
+                            types
+                        )
+                    }"
+                )
             }
 
             is IdlOperation -> when {
@@ -690,9 +731,14 @@ private class SpecFile(
                 else -> {
                     val returnType = if (shape?.itemArrayLike != null && isItemGetter(member)) {
                         // Must match ItemArrayLike<T>.item(): T?, where T is a type argument (JsString, not String).
-                        ": " + type(map(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), TypePosition.TYPE_ARGUMENT))
+                        ": " + type(
+                            map(
+                                generics.inherited(owner, m.declaredIn, member.name, member.returnType!!),
+                                TypePosition.TYPE_ARGUMENT
+                            )
+                        )
                     } else {
-                        returnType(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), polarity = 1)
+                        returnType(generics.inherited(owner, m.declaredIn, member.name, member.returnType!!), types)
                     }
                     val arguments = member.arguments.map { a ->
                         a.copy(type = generics.argument(owner, m.declaredIn, member.name, a.name, a.type))
@@ -703,12 +749,12 @@ private class SpecFile(
                     val generic = if (own.isEmpty()) "" else typeParameters(own, variance = false) + " "
                     val signature = "$visibility${modifier}fun $generic${name(member.name)}"
                     header(member.extAttrs)
-                    line("$signature(${parameters(arguments, defaults, polarity = -1)})$returnType")
+                    line("$signature(${parameters(arguments, defaults, types = types)})$returnType")
                     if (member.arguments.any { callbackInterface(it.type) != null } &&
                         MemberRef(m.declaredIn.name, member.name) !in LISTENER_REGISTRATIONS
                     ) {
                         header(member.extAttrs)
-                        line("$signature(${parameters(arguments, defaults, lambdas = true, polarity = -1)})$returnType")
+                        line("$signature(${parameters(arguments, defaults, lambdas = true, types = types)})$returnType")
                     }
                 }
             }
@@ -737,7 +783,7 @@ private class SpecFile(
         arguments: List<IdlArgument>,
         defaults: Boolean,
         lambdas: Boolean = false,
-        polarity: Int? = null,
+        types: TypesIn? = null,
     ): String =
         arguments.joinToString(", ") { a ->
             buildString {
@@ -747,7 +793,14 @@ private class SpecFile(
                     append(name(a.name)).append(": ").append(lambdaType(callbackInterface))
                     return@buildString
                 }
-                append(name(a.name)).append(": ").append(type(map(a.type, TypePosition.VALUE), polarity = polarity))
+                append(name(a.name)).append(": ").append(
+                    if (types == null) type(map(a.type, TypePosition.VALUE)) else types.type(
+                        map(
+                            a.type,
+                            TypePosition.VALUE
+                        ), position = Position.IN
+                    )
+                )
                 if (a.optional && !a.variadic && defaults) {
                     append(" = definedExternally")
                 }
@@ -770,12 +823,17 @@ private class SpecFile(
         )
     }
 
-    private fun returnType(t: IdlType, polarity: Int? = null): String {
+    private fun returnType(t: IdlType, types: TypesIn): String {
         val kotlin = map(t, TypePosition.RETURN)
-        return if (kotlin is KotlinType.Named && kotlin.fqName == UNIT) "" else ": ${type(kotlin, polarity = polarity)}"
+        return if (kotlin is KotlinType.Named && kotlin.fqName == UNIT) "" else ": ${
+            types.type(
+                kotlin,
+                position = Position.OUT
+            )
+        }"
     }
 
-    private fun attributeType(a: IdlAttribute, owner: Declaration, declaredIn: Declaration): String {
+    private fun attributeType(a: IdlAttribute, owner: Declaration, declaredIn: Declaration, types: TypesIn): String {
         // Only an interface or mixin has event handlers; ItemArrayLike's `length` is not one.
         val eventType = ((declaredIn as? DefinitionDeclaration)?.definition as? IdlInterface)
             ?.let { kotlinBackend.lowered.eventHandlerTypes[it, a] }
@@ -783,8 +841,11 @@ private class SpecFile(
         return if (eventType != null && callback != null) {
             functionType(callback, a.type.nullable, eventType)
         } else {
-            // A `val` only produces its value; a `var` also takes it, so nothing can be projected there.
-            type(map(generics.inherited(owner, declaredIn, a.name, a.type), TypePosition.VALUE), polarity = if (a.readonly) 1 else null)
+            // A `val` only produces its value; a `var` also takes it.
+            types.type(
+                map(generics.inherited(owner, declaredIn, a.name, a.type), TypePosition.VALUE),
+                position = if (a.readonly) Position.OUT else Position.INVARIANT,
+            )
         }
     }
 
@@ -825,90 +886,127 @@ private class SpecFile(
         }
     }
 
+    /** Types outside the members of a generic class: there is no variance to keep. */
+    private val unchecked = TypesIn(null)
+
+    private fun type(t: KotlinType, typeArgument: Boolean = false): String = unchecked.type(t, typeArgument)
+
     /**
-     * [typeArgument]: [t] is a type argument, bounded by `JsAny?`. A function type is not a `JsAny`, so a callback
-     * there is a `JsAny` (`Promise<CustomElementConstructor>` → `Promise<JsAny>`).
+     * Prints the types used in the members of [owner] (`null`: outside any) so that they keep its type parameters'
+     * variances, which Kotlin checks: an `out R` only at an [Position.OUT] (a result, a `val`), an `in W` only at an
+     * [Position.IN] (an argument). TypeScript does not check variance, so where its DOM lib uses a type parameter
+     * where its variance does not allow, the invariant slot around it is projected: in `ReadableStream<out R>`,
+     * `tee()` returns `JsArray<out ReadableStream<R>>` (a `JsArray` is invariant). See [projections].
      */
-    private fun type(t: KotlinType, typeArgument: Boolean = false, polarity: Int? = null): String = when (t) {
-        is KotlinType.Named -> {
-            val packageName = t.fqName.substringBeforeLast('.')
-            if (packageName != "kotlin") use(packageName)
-            val arguments = if (t.typeArguments.isEmpty()) {
-                ""
-            } else {
-                val slot = if (t.fqName in COVARIANT_TYPES) Variance.OUT else Variance.INVARIANT
-                t.typeArguments.joinToString(", ", "<", ">") { argument(it, slot, polarity) }
+    private inner class TypesIn(owner: Declaration?) {
+        private val variances: Map<String, Variance> = (owner as? DefinitionDeclaration)
+            ?.let { generics.typeParameters(it.definition) }
+            .orEmpty()
+            .associate { it.name to it.variance }
+
+        /**
+         * [typeArgument]: [t] is a type argument, bounded by `JsAny?`. A function type is not a `JsAny`, so a
+         * callback there is a `JsAny` (`Promise<CustomElementConstructor>` → `Promise<JsAny>`). [position]: where [t]
+         * is used; `null` where Kotlin does not check variance (a constructor).
+         */
+        fun type(t: KotlinType, typeArgument: Boolean = false, position: Position? = null): String = when (t) {
+            is KotlinType.Named -> {
+                val packageName = t.fqName.substringBeforeLast('.')
+                if (packageName != "kotlin") use(packageName)
+                val arguments = if (t.typeArguments.isEmpty()) {
+                    ""
+                } else {
+                    val slot = if (t.fqName in COVARIANT_TYPES) Variance.OUT else Variance.INVARIANT
+                    t.typeArguments.joinToString(", ", "<", ">") { argument(it, slot, position) }
+                }
+                t.fqName.substringAfterLast('.') + arguments + nullability(t)
             }
-            t.fqName.substringAfterLast('.') + arguments + nullability(t)
-        }
 
-        is KotlinType.Reference -> {
-            val callback = kotlinBackend.definitions[t.idlName] as? IdlCallback
-            when {
-                callback == null -> reference(t.idlName) + typeArguments(t, polarity) + nullability(t)
-                typeArgument -> type(KotlinType.Named(JS_ANY, nullable = t.nullable))
-                else -> functionType(callback, t.nullable, eventType = null)
+            is KotlinType.Reference -> {
+                val callback = kotlinBackend.definitions[t.idlName] as? IdlCallback
+                when {
+                    callback == null -> reference(t.idlName) + typeArguments(t, position) + nullability(t)
+                    typeArgument -> type(KotlinType.Named(JS_ANY, nullable = t.nullable))
+                    else -> functionType(callback, t.nullable, eventType = null)
+                }
             }
+
+            // A union without a marker outside an argument (an attribute, a return type): the overload expansion
+            // does not apply, and JsAny is the closest common supertype. The comment says what it can be.
+            is KotlinType.Union -> type(KotlinType.Named(JS_ANY, nullable = t.nullable)) + " /* ${alternatives(t)} */"
+
+            is KotlinType.TypeParameter -> t.name + nullability(t)
         }
 
-        // A union without a marker outside an argument (an attribute, a return type): the overload expansion
-        // does not apply, and JsAny is the closest common supertype. The comment says what it can be.
-        is KotlinType.Union -> type(KotlinType.Named(JS_ANY, nullable = t.nullable)) + " /* ${alternatives(t)} */"
-
-        is KotlinType.TypeParameter -> t.name + nullability(t)
-    }
-
-    /**
-     * The type arguments of a reference to a generic definition: its own, or `JsAny?` for each, as Kotlin has no
-     * default type arguments (`onmessage: ((MessageEvent<JsAny?>) -> Unit)?`).
-     */
-    private fun typeArguments(t: KotlinType.Reference, polarity: Int?): String {
-        val parameters = typeParametersOf(t).ifEmpty { return "" }
-        val arguments = t.typeArguments.ifEmpty { parameters.map(::bound) }
-        return arguments.zip(parameters).joinToString(", ", "<", ">") { [a, p] -> argument(a, p.variance, polarity) }
-    }
-
-    /**
-     * The type parameters of the class or interface being printed, which Kotlin checks are only used where their
-     * variance allows: an `out R` only where a value is produced, an `in W` only where one is taken.
-     */
-    private var variances: Map<String, Variance> = emptyMap()
-
-    /**
-     * The type argument [t] for a type parameter of variance [slot], at [polarity]: `1` where a value is produced (a
-     * result, a `val`), `-1` where one is taken (an argument), `null` where variance is not checked (a constructor, a
-     * `var`) or the slot is already invariant. An invariant slot is projected so that [variances] hold, where TypeScript
-     * needs no projection as it does not check variance: in `ReadableStream<out R>`, `tee()` returns
-     * `JsArray<out ReadableStream<R>>` (a `JsArray` is invariant), and `pipeThrough` takes a
-     * `ReadableWritablePair<T, in R>`.
-     */
-    private fun argument(t: KotlinType, slot: Variance, polarity: Int?): String {
-        if (polarity == null) return type(t, typeArgument = true)
-        if (slot != Variance.INVARIANT) return type(t, typeArgument = true, polarity = polarity * slot.sign)
-        val directions = occurrences(t, 1).map { it * polarity }.toSet()
-        check(directions.size <= 1) { "${type(t, typeArgument = true)}: cannot project, its type parameters are both taken and produced" }
-        return when (directions.singleOrNull()) {
-            1 -> "out " + type(t, typeArgument = true, polarity = polarity)
-            -1 -> "in " + type(t, typeArgument = true, polarity = -polarity)
-            else -> type(t, typeArgument = true)
+        /**
+         * The type arguments of a reference to a generic definition: its own, or `JsAny?` for each, as Kotlin has no
+         * default type arguments (`onmessage: ((MessageEvent<JsAny?>) -> Unit)?`).
+         */
+        private fun typeArguments(t: KotlinType.Reference, position: Position?): String {
+            val parameters = typeParametersOf(t).ifEmpty { return "" }
+            val arguments = t.typeArguments.ifEmpty { parameters.map(::bound) }
+            return arguments.zip(parameters)
+                .joinToString(", ", "<", ">") { [a, p] -> argument(a, p.variance, position) }
         }
-    }
 
-    /**
-     * The polarities, relative to [t] at [polarity], at which a variant type parameter of [variances] must appear in
-     * [t] to keep its variance. An invariant slot inside counts as produced: [argument] projects it in turn.
-     */
-    private fun occurrences(t: KotlinType, polarity: Int): Set<Int> = when (t) {
-        is KotlinType.TypeParameter -> setOfNotNull(variances[t.name]?.sign?.takeIf { it != 0 }?.let { it * polarity })
-        // Promise is covariant; a JsArray is invariant, which counts as produced.
-        is KotlinType.Named -> t.typeArguments.flatMap { occurrences(it, polarity) }.toSet()
-        is KotlinType.Reference -> {
-            val parameters = typeParametersOf(t)
-            t.typeArguments.zip(parameters).flatMap { [a, p] ->
-                occurrences(a, polarity * (p.variance.sign.takeIf { it != 0 } ?: 1))
-            }.toSet()
+        /** The type argument [t] for a type parameter of variance [slot], at [position]; projected if it must be. */
+        private fun argument(t: KotlinType, slot: Variance, position: Position?): String {
+            if (position == null) return type(t, typeArgument = true)
+            if (slot != Variance.INVARIANT) return type(t, typeArgument = true, position = position.inside(slot))
+            val projection = projection(t, position) ?: return type(t, typeArgument = true)
+            return projection.keyword + type(t, typeArgument = true, position = position.inside(projection))
         }
-        is KotlinType.Union -> t.alternatives.flatMap { occurrences(it, polarity) }.toSet()
+
+        /**
+         * The projection [t] needs as the argument of an invariant slot at [position], to keep [variances]; `null` if
+         * it needs none. A projection makes the slot variant at the use site (`JsArray<out X>` is only read,
+         * `JsArray<in X>` only written). Each variant type parameter in [t] asks for the one whose position allows it
+         * ([Position.inside]): `out`, which keeps the position, or `in`, which flips it. A nested variant slot moves
+         * the position as [Position.inside] does; a nested invariant slot keeps it, as [argument] projects it in
+         * turn. Fails if a parameter fits neither (a `var`), or if two need different ones. In `ReadableStream<out R>`
+         * (only `tee` is on the surface):
+         *
+         * | Member                                | At          | Projection     | Printed                          |
+         * |---------------------------------------|-------------|----------------|----------------------------------|
+         * | `tee(): JsArray<ReadableStream<R>>`   | `OUT`       | `out`          | `JsArray<out ReadableStream<R>>` |
+         * | `f(): JsArray<JsArray<R>>`            | `OUT`       | `out`          | `JsArray<out JsArray<out R>>`    |
+         * | `g(p: JsArray<R>)`                    | `IN`        | `in`           | `JsArray<in R>`                  |
+         * | `var x: JsArray<R>`                   | `INVARIANT` | none works     | fails                            |
+         * | `h(): JsArray<TransformStream<R, R>>` | `OUT`       | `in` and `out` | fails                            |
+         *
+         * `At` is where the `JsArray` is used. In `f`, the inner `JsArray` keeps `OUT` and is projected when [argument]
+         * reaches it. In `g`, `R` is only allowed at the flipped position. In `h`, `R` sits in `TransformStream`'s
+         * `in I` slot (needs `in`) and its `out O` slot (needs `out`).
+         */
+        private fun projection(t: KotlinType, position: Position): Variance? = when (t) {
+            is KotlinType.TypeParameter -> {
+                val variance = variances[t.name]
+                when {
+                    variance == null || variance == Variance.INVARIANT -> null
+                    position.inside(Variance.OUT).allows(variance) -> Variance.OUT
+                    position.inside(Variance.IN).allows(variance) -> Variance.IN
+                    else -> error("${t.name} is `${variance.keyword.trim()}`, but a `var` both produces and takes it")
+                }
+            }
+
+            // Promise is covariant; a JsArray is invariant, which keeps the position.
+            is KotlinType.Named -> common(t, t.typeArguments.map { projection(it, position) })
+            is KotlinType.Reference -> common(
+                t,
+                t.typeArguments.zip(typeParametersOf(t)).map { [a, p] ->
+                    projection(a, if (p.variance == Variance.INVARIANT) position else position.inside(p.variance))
+                },
+            )
+
+            is KotlinType.Union -> common(t, t.alternatives.map { projection(it, position) })
+        }
+
+        /** The projection all [parts] of [t] agree on; `null` if none needs one. */
+        private fun common(t: KotlinType, parts: List<Variance?>): Variance? {
+            val needed = parts.filterNotNull().toSet()
+            check(needed.size <= 1) { "${type(t, typeArgument = true)}: cannot project, it needs both `out` and `in`" }
+            return needed.singleOrNull()
+        }
     }
 
     /** The bound of [p]: the IDL definition it names, or `JsAny?`. */
@@ -938,13 +1036,15 @@ private class SpecFile(
     private fun alternatives(union: KotlinType.Union): String {
         fun name(t: KotlinType): String = when (t) {
             is KotlinType.Named -> t.fqName.substringAfterLast('.') +
-                if (t.typeArguments.isEmpty()) "" else t.typeArguments.joinToString(", ", "<", ">") { name(it) }
+                    if (t.typeArguments.isEmpty()) "" else t.typeArguments.joinToString(", ", "<", ">") { name(it) }
+
             is KotlinType.Reference -> t.idlName +
-                if (t.typeArguments.isEmpty()) {
-                    ""
-                } else {
-                    t.typeArguments.joinToString(", ", "<", ">") { name(it) }
-                }
+                    if (t.typeArguments.isEmpty()) {
+                        ""
+                    } else {
+                        t.typeArguments.joinToString(", ", "<", ">") { name(it) }
+                    }
+
             is KotlinType.Union -> alternatives(t)
             is KotlinType.TypeParameter -> t.name
         }
@@ -1066,3 +1166,45 @@ private class SpecFile(
  * reads members from it, since every value is an inline extension. Wasm ignores it. Verified by `InteropTest`.
  */
 private const val JS_NAME_FOR_COMPANION = "@JsName(\"Object\")"
+
+/**
+ * Where a type is used, as Kotlin checks variance: [OUT] where a value is produced (a result, a `val`), [IN] where one
+ * is taken (an argument), [INVARIANT] where both (a `var`).
+ */
+internal enum class Position {
+    OUT, IN, INVARIANT;
+
+    /**
+     * Where a type argument is used, when the type it is an argument of is used here and the argument sits in a slot
+     * of variance [slot] (declared, or a projection). It follows the values: an `out` slot (`Promise<out T>`) hands
+     * its values in the direction the container goes, so it keeps the position; an `in` slot (`WritableStream<in W>`)
+     * takes them against it, so it flips the position; an invariant slot (`JsArray<T>`) does both, so it is invariant.
+     *
+     * Like multiplying signs, `OUT` being `+` and `IN` being `-`. In `ReadableStream<out R>`, where `R` must be `OUT`:
+     *
+     * | Member                                   | Here  | Slot              | `R` is at               | Legal |
+     * |------------------------------------------|-------|-------------------|-------------------------|-------|
+     * | `read(): Promise<R>`                     | `OUT` | `out`             | `OUT.inside(OUT) = OUT` | yes   |
+     * | `pipeTo(destination: WritableStream<R>)` | `IN`  | `in`              | `IN.inside(IN) = OUT`   | yes   |
+     * | `f(p: Promise<R>)`                       | `IN`  | `out`             | `IN.inside(OUT) = IN`   | no    |
+     * | `g(): WritableStream<R>`                 | `OUT` | `in`              | `OUT.inside(IN) = IN`   | no    |
+     * | `tee(): JsArray<ReadableStream<R>>`      | `OUT` | invariant         | `INVARIANT`             | no    |
+     * | `tee(): JsArray<out ReadableStream<R>>`  | `OUT` | `out` (projected) | `OUT.inside(OUT) = OUT` | yes   |
+     *
+     * `pipeTo` is legal although `R` is inside an argument: we write our `R`s into the stream it is given, two flips.
+     * The last row is how the backend fixes the one before it.
+     */
+    fun inside(slot: Variance): Position = when {
+        this == INVARIANT || slot == Variance.INVARIANT -> INVARIANT
+        slot == Variance.OUT -> this
+        slot == Variance.IN && this == OUT -> IN
+        else -> OUT
+    }
+
+    /** Whether a type parameter of variance [variance] may be used here. */
+    fun allows(variance: Variance): Boolean = when (variance) {
+        Variance.INVARIANT -> true
+        Variance.OUT -> this == OUT
+        Variance.IN -> this == IN
+    }
+}

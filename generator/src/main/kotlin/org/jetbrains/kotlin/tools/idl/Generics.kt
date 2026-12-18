@@ -149,8 +149,8 @@ fun sequence(of: CuratedType): CuratedType.IdlGeneric = CuratedType.IdlGeneric("
 /** `Promise<T>` of a curated type: `Promise<ReadableStreamReadResult<R>>`. */
 fun promise(of: CuratedType): CuratedType.IdlGeneric = CuratedType.IdlGeneric("Promise", listOf(of))
 
-/** [sign]: `1` where a type parameter may only be produced, `-1` where only taken, `0` where both. */
-enum class Variance(val keyword: String, val sign: Int) { INVARIANT("", 0), OUT("out ", 1), IN("in ", -1) }
+/** Where a type parameter may be used: [OUT] only where a value is produced, [IN] only where one is taken. */
+enum class Variance(val keyword: String) { INVARIANT(""), OUT("out "), IN("in ") }
 
 /**
  * A type parameter, bounded by the IDL definition [bound] (`NodeList<out T : Node>`), or by `JsAny?` if it is `null`.
