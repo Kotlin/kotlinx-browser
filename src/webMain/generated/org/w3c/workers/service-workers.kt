@@ -1215,7 +1215,7 @@ public abstract external class Cache : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun matchAll(): Promise<JsArray<Response>>
+    public open fun matchAll(request: JsAny /* Request | String */ = definedExternally, options: CacheQueryOptions = definedExternally): Promise<JsArray<Response>>
 
     /**
      * The add() method of the Cache interface takes a URL, retrieves it, and adds the resulting response object to the
@@ -1314,7 +1314,7 @@ public abstract external class Cache : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun keys(): Promise<JsArray<Request>>
+    public open fun keys(request: JsAny /* Request | String */ = definedExternally, options: CacheQueryOptions = definedExternally): Promise<JsArray<Request>>
 }
 
 public external interface CacheQueryOptions : JsAny {

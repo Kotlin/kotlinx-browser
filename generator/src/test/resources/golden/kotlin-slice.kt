@@ -96,7 +96,7 @@ public abstract external class HTMLOptionsCollection : HTMLCollection<HTMLOption
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: HTMLElement?)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: HTMLElement)
 
     /**
      * The add() method of the HTMLOptionsCollection interface adds an HTMLOptionElement or HTMLOptGroupElement to this
@@ -106,7 +106,7 @@ public abstract external class HTMLOptionsCollection : HTMLCollection<HTMLOption
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: Int?)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: Int)
 
     /**
      * The add() method of the HTMLOptionsCollection interface adds an HTMLOptionElement or HTMLOptGroupElement to this
@@ -116,7 +116,7 @@ public abstract external class HTMLOptionsCollection : HTMLCollection<HTMLOption
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: JsAny? /* HTMLElement | Int */ = definedExternally)
 
     /**
      * The remove() method of the HTMLOptionsCollection interface removes the &lt;option&gt; element specified by the

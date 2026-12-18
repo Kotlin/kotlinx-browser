@@ -8861,19 +8861,58 @@ abstract class org.w3c.dom/ElementInternals : org.w3c.dom/ARIAMixin { // org.w3c
 
     open fun checkValidity(): kotlin/Boolean // org.w3c.dom/ElementInternals.checkValidity|checkValidity(){}[0]
     open fun reportValidity(): kotlin/Boolean // org.w3c.dom/ElementInternals.reportValidity|reportValidity(){}[0]
-    open fun setFormValue(kotlin/String?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String?){}[0]
-    open fun setFormValue(kotlin/String?, kotlin/String?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String?;kotlin.String?){}[0]
-    open fun setFormValue(kotlin/String?, org.w3c.files/File?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String?;org.w3c.files.File?){}[0]
-    open fun setFormValue(kotlin/String?, org.w3c.xhr/FormData?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String?;org.w3c.xhr.FormData?){}[0]
-    open fun setFormValue(org.w3c.files/File?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File?){}[0]
-    open fun setFormValue(org.w3c.files/File?, kotlin/String?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File?;kotlin.String?){}[0]
-    open fun setFormValue(org.w3c.files/File?, org.w3c.files/File?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File?;org.w3c.files.File?){}[0]
-    open fun setFormValue(org.w3c.files/File?, org.w3c.xhr/FormData?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File?;org.w3c.xhr.FormData?){}[0]
-    open fun setFormValue(org.w3c.xhr/FormData?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData?){}[0]
-    open fun setFormValue(org.w3c.xhr/FormData?, kotlin/String?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData?;kotlin.String?){}[0]
-    open fun setFormValue(org.w3c.xhr/FormData?, org.w3c.files/File?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData?;org.w3c.files.File?){}[0]
-    open fun setFormValue(org.w3c.xhr/FormData?, org.w3c.xhr/FormData?) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData?;org.w3c.xhr.FormData?){}[0]
+    open fun setFormValue(kotlin/String, kotlin/String) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String;kotlin.String){}[0]
+    open fun setFormValue(kotlin/String, org.w3c.files/File) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String;org.w3c.files.File){}[0]
+    open fun setFormValue(kotlin/String, org.w3c.xhr/FormData) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String;org.w3c.xhr.FormData){}[0]
+    open fun setFormValue(org.w3c.files/File, kotlin/String) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File;kotlin.String){}[0]
+    open fun setFormValue(org.w3c.files/File, org.w3c.files/File) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File;org.w3c.files.File){}[0]
+    open fun setFormValue(org.w3c.files/File, org.w3c.xhr/FormData) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File;org.w3c.xhr.FormData){}[0]
+    open fun setFormValue(org.w3c.xhr/FormData, kotlin/String) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData;kotlin.String){}[0]
+    open fun setFormValue(org.w3c.xhr/FormData, org.w3c.files/File) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData;org.w3c.files.File){}[0]
+    open fun setFormValue(org.w3c.xhr/FormData, org.w3c.xhr/FormData) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData;org.w3c.xhr.FormData){}[0]
     open fun setValidity(org.w3c.dom/ValidityStateFlags = ..., kotlin/String = ..., org.w3c.dom/HTMLElement = ...) // org.w3c.dom/ElementInternals.setValidity|setValidity(org.w3c.dom.ValidityStateFlags;kotlin.String;org.w3c.dom.HTMLElement){}[0]
+
+    // Targets: [js]
+    open fun setFormValue(kotlin/Any?, kotlin/Any? = ...) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.Any?;kotlin.Any?){}[0]
+
+    // Targets: [js]
+    open fun setFormValue(kotlin/Any?, kotlin/String) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.Any?;kotlin.String){}[0]
+
+    // Targets: [js]
+    open fun setFormValue(kotlin/Any?, org.w3c.files/File) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.Any?;org.w3c.files.File){}[0]
+
+    // Targets: [js]
+    open fun setFormValue(kotlin/Any?, org.w3c.xhr/FormData) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.Any?;org.w3c.xhr.FormData){}[0]
+
+    // Targets: [js]
+    open fun setFormValue(kotlin/String, kotlin/Any? = ...) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String;kotlin.Any?){}[0]
+
+    // Targets: [js]
+    open fun setFormValue(org.w3c.files/File, kotlin/Any? = ...) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File;kotlin.Any?){}[0]
+
+    // Targets: [js]
+    open fun setFormValue(org.w3c.xhr/FormData, kotlin/Any? = ...) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData;kotlin.Any?){}[0]
+
+    // Targets: [wasmJs]
+    open fun setFormValue(kotlin.js/JsAny?, kotlin.js/JsAny? = ...) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
+
+    // Targets: [wasmJs]
+    open fun setFormValue(kotlin.js/JsAny?, kotlin/String) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.js.JsAny?;kotlin.String){}[0]
+
+    // Targets: [wasmJs]
+    open fun setFormValue(kotlin.js/JsAny?, org.w3c.files/File) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.js.JsAny?;org.w3c.files.File){}[0]
+
+    // Targets: [wasmJs]
+    open fun setFormValue(kotlin.js/JsAny?, org.w3c.xhr/FormData) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.js.JsAny?;org.w3c.xhr.FormData){}[0]
+
+    // Targets: [wasmJs]
+    open fun setFormValue(kotlin/String, kotlin.js/JsAny? = ...) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(kotlin.String;kotlin.js.JsAny?){}[0]
+
+    // Targets: [wasmJs]
+    open fun setFormValue(org.w3c.files/File, kotlin.js/JsAny? = ...) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.files.File;kotlin.js.JsAny?){}[0]
+
+    // Targets: [wasmJs]
+    open fun setFormValue(org.w3c.xhr/FormData, kotlin.js/JsAny? = ...) // org.w3c.dom/ElementInternals.setFormValue|setFormValue(org.w3c.xhr.FormData;kotlin.js.JsAny?){}[0]
 }
 
 abstract class org.w3c.dom/HTMLAnchorElement : org.w3c.dom/HTMLElement, org.w3c.dom/HTMLHyperlinkElementUtils, org.w3c.dom/HyperlinkElementUtils { // org.w3c.dom/HTMLAnchorElement|null[0]
@@ -11964,10 +12003,15 @@ abstract class org.w3c.dom/HTMLOptionsCollection : org.w3c.dom/HTMLCollection<or
         open fun <get-selectedIndex>(): kotlin/Int // org.w3c.dom/HTMLOptionsCollection.selectedIndex.<get-selectedIndex>|<get-selectedIndex>(){}[0]
         open fun <set-selectedIndex>(kotlin/Int) // org.w3c.dom/HTMLOptionsCollection.selectedIndex.<set-selectedIndex>|<set-selectedIndex>(kotlin.Int){}[0]
 
-    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement) // org.w3c.dom/HTMLOptionsCollection.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement){}[0]
-    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, kotlin/Int?) // org.w3c.dom/HTMLOptionsCollection.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;kotlin.Int?){}[0]
-    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, org.w3c.dom/HTMLElement?) // org.w3c.dom/HTMLOptionsCollection.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;org.w3c.dom.HTMLElement?){}[0]
+    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, kotlin/Int) // org.w3c.dom/HTMLOptionsCollection.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;kotlin.Int){}[0]
+    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, org.w3c.dom/HTMLElement) // org.w3c.dom/HTMLOptionsCollection.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;org.w3c.dom.HTMLElement){}[0]
     open fun remove(kotlin/Int) // org.w3c.dom/HTMLOptionsCollection.remove|remove(kotlin.Int){}[0]
+
+    // Targets: [js]
+    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, kotlin/Any? = ...) // org.w3c.dom/HTMLOptionsCollection.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;kotlin.Any?){}[0]
+
+    // Targets: [wasmJs]
+    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, kotlin.js/JsAny? = ...) // org.w3c.dom/HTMLOptionsCollection.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;kotlin.js.JsAny?){}[0]
 }
 
 abstract class org.w3c.dom/HTMLOutputElement : org.w3c.dom/HTMLElement { // org.w3c.dom/HTMLOutputElement|null[0]
@@ -12479,9 +12523,8 @@ abstract class org.w3c.dom/HTMLSelectElement : org.w3c.dom/HTMLElement, org.w3c.
         open fun <get-value>(): kotlin/String // org.w3c.dom/HTMLSelectElement.value.<get-value>|<get-value>(){}[0]
         open fun <set-value>(kotlin/String) // org.w3c.dom/HTMLSelectElement.value.<set-value>|<set-value>(kotlin.String){}[0]
 
-    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement) // org.w3c.dom/HTMLSelectElement.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement){}[0]
-    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, kotlin/Int?) // org.w3c.dom/HTMLSelectElement.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;kotlin.Int?){}[0]
-    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, org.w3c.dom/HTMLElement?) // org.w3c.dom/HTMLSelectElement.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;org.w3c.dom.HTMLElement?){}[0]
+    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, kotlin/Int) // org.w3c.dom/HTMLSelectElement.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;kotlin.Int){}[0]
+    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, org.w3c.dom/HTMLElement) // org.w3c.dom/HTMLSelectElement.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;org.w3c.dom.HTMLElement){}[0]
     open fun checkValidity(): kotlin/Boolean // org.w3c.dom/HTMLSelectElement.checkValidity|checkValidity(){}[0]
     open fun item(kotlin/Int): org.w3c.dom/HTMLOptionElement? // org.w3c.dom/HTMLSelectElement.item|item(kotlin.Int){}[0]
     open fun namedItem(kotlin/String): org.w3c.dom/HTMLOptionElement? // org.w3c.dom/HTMLSelectElement.namedItem|namedItem(kotlin.String){}[0]
@@ -12529,6 +12572,12 @@ abstract class org.w3c.dom/HTMLSelectElement : org.w3c.dom/HTMLElement, org.w3c.
         final val TEXT_NODE // org.w3c.dom/HTMLSelectElement.Companion.TEXT_NODE|{}TEXT_NODE[0]
             final fun <get-TEXT_NODE>(): kotlin/Short // org.w3c.dom/HTMLSelectElement.Companion.TEXT_NODE.<get-TEXT_NODE>|<get-TEXT_NODE>(){}[0]
     }
+
+    // Targets: [js]
+    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, kotlin/Any? = ...) // org.w3c.dom/HTMLSelectElement.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;kotlin.Any?){}[0]
+
+    // Targets: [wasmJs]
+    open fun add(org.w3c.dom/UnionHTMLOptGroupElementOrHTMLOptionElement, kotlin.js/JsAny? = ...) // org.w3c.dom/HTMLSelectElement.add|add(org.w3c.dom.UnionHTMLOptGroupElementOrHTMLOptionElement;kotlin.js.JsAny?){}[0]
 }
 
 abstract class org.w3c.dom/HTMLSelectedContentElement : org.w3c.dom/HTMLElement { // org.w3c.dom/HTMLSelectedContentElement|null[0]
@@ -20120,12 +20169,11 @@ open class org.w3c.fetch/Request : org.w3c.fetch/Body { // org.w3c.fetch/Request
 }
 
 open class org.w3c.fetch/Response : org.w3c.fetch/Body { // org.w3c.fetch/Response|null[0]
-    constructor <init>() // org.w3c.fetch/Response.<init>|<init>(){}[0]
-    constructor <init>(kotlin/String?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(kotlin.String?;org.w3c.fetch.ResponseInit){}[0]
-    constructor <init>(kotlinx.browser.typedarrays/BufferDataSource?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(kotlinx.browser.typedarrays.BufferDataSource?;org.w3c.fetch.ResponseInit){}[0]
-    constructor <init>(org.w3c.dom.url/URLSearchParams?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.dom.url.URLSearchParams?;org.w3c.fetch.ResponseInit){}[0]
-    constructor <init>(org.w3c.files/Blob?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.files.Blob?;org.w3c.fetch.ResponseInit){}[0]
-    constructor <init>(org.w3c.xhr/FormData?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.xhr.FormData?;org.w3c.fetch.ResponseInit){}[0]
+    constructor <init>(kotlin/String, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(kotlin.String;org.w3c.fetch.ResponseInit){}[0]
+    constructor <init>(kotlinx.browser.typedarrays/BufferDataSource, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(kotlinx.browser.typedarrays.BufferDataSource;org.w3c.fetch.ResponseInit){}[0]
+    constructor <init>(org.w3c.dom.url/URLSearchParams, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.dom.url.URLSearchParams;org.w3c.fetch.ResponseInit){}[0]
+    constructor <init>(org.w3c.files/Blob, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.files.Blob;org.w3c.fetch.ResponseInit){}[0]
+    constructor <init>(org.w3c.xhr/FormData, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.xhr.FormData;org.w3c.fetch.ResponseInit){}[0]
 
     open val body // org.w3c.fetch/Response.body|{}body[0]
         open fun <get-body>(): org.w3c.streams/ReadableStream<kotlinx.browser.typedarrays/Uint8Array>? // org.w3c.fetch/Response.body.<get-body>|<get-body>(){}[0]
@@ -20164,7 +20212,10 @@ open class org.w3c.fetch/Response : org.w3c.fetch/Body { // org.w3c.fetch/Respon
     }
 
     // Targets: [js]
-    constructor <init>(org.w3c.streams/ReadableStream<kotlin/Any?>?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.streams.ReadableStream<kotlin.Any?>?;org.w3c.fetch.ResponseInit){}[0]
+    constructor <init>(kotlin/Any? = ..., org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(kotlin.Any?;org.w3c.fetch.ResponseInit){}[0]
+
+    // Targets: [js]
+    constructor <init>(org.w3c.streams/ReadableStream<kotlin/Any?>, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.streams.ReadableStream<kotlin.Any?>;org.w3c.fetch.ResponseInit){}[0]
 
     // Targets: [js]
     open fun json(): kotlin.js/Promise<kotlin/Any?> // org.w3c.fetch/Response.json|json(){}[0]
@@ -20176,7 +20227,10 @@ open class org.w3c.fetch/Response : org.w3c.fetch/Body { // org.w3c.fetch/Respon
     open fun textStream(): org.w3c.streams/ReadableStream<kotlin/String> // org.w3c.fetch/Response.textStream|textStream(){}[0]
 
     // Targets: [wasmJs]
-    constructor <init>(org.w3c.streams/ReadableStream<kotlin.js/JsAny?>?, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.streams.ReadableStream<kotlin.js.JsAny?>?;org.w3c.fetch.ResponseInit){}[0]
+    constructor <init>(kotlin.js/JsAny? = ..., org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(kotlin.js.JsAny?;org.w3c.fetch.ResponseInit){}[0]
+
+    // Targets: [wasmJs]
+    constructor <init>(org.w3c.streams/ReadableStream<kotlin.js/JsAny?>, org.w3c.fetch/ResponseInit = ...) // org.w3c.fetch/Response.<init>|<init>(org.w3c.streams.ReadableStream<kotlin.js.JsAny?>;org.w3c.fetch.ResponseInit){}[0]
 
     // Targets: [wasmJs]
     open fun json(): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.fetch/Response.json|json(){}[0]
@@ -20993,13 +21047,12 @@ open class org.w3c.xhr/XMLHttpRequest : org.w3c.xhr/XMLHttpRequestEventTarget { 
     open fun open(kotlin/String, kotlin/String) // org.w3c.xhr/XMLHttpRequest.open|open(kotlin.String;kotlin.String){}[0]
     open fun open(kotlin/String, kotlin/String, kotlin/Boolean, kotlin/String? = ..., kotlin/String? = ...) // org.w3c.xhr/XMLHttpRequest.open|open(kotlin.String;kotlin.String;kotlin.Boolean;kotlin.String?;kotlin.String?){}[0]
     open fun overrideMimeType(kotlin/String) // org.w3c.xhr/XMLHttpRequest.overrideMimeType|overrideMimeType(kotlin.String){}[0]
-    open fun send() // org.w3c.xhr/XMLHttpRequest.send|send(){}[0]
-    open fun send(kotlin/String?) // org.w3c.xhr/XMLHttpRequest.send|send(kotlin.String?){}[0]
-    open fun send(kotlinx.browser.typedarrays/BufferDataSource?) // org.w3c.xhr/XMLHttpRequest.send|send(kotlinx.browser.typedarrays.BufferDataSource?){}[0]
-    open fun send(org.w3c.dom.url/URLSearchParams?) // org.w3c.xhr/XMLHttpRequest.send|send(org.w3c.dom.url.URLSearchParams?){}[0]
-    open fun send(org.w3c.dom/Document?) // org.w3c.xhr/XMLHttpRequest.send|send(org.w3c.dom.Document?){}[0]
-    open fun send(org.w3c.files/Blob?) // org.w3c.xhr/XMLHttpRequest.send|send(org.w3c.files.Blob?){}[0]
-    open fun send(org.w3c.xhr/FormData?) // org.w3c.xhr/XMLHttpRequest.send|send(org.w3c.xhr.FormData?){}[0]
+    open fun send(kotlin/String) // org.w3c.xhr/XMLHttpRequest.send|send(kotlin.String){}[0]
+    open fun send(kotlinx.browser.typedarrays/BufferDataSource) // org.w3c.xhr/XMLHttpRequest.send|send(kotlinx.browser.typedarrays.BufferDataSource){}[0]
+    open fun send(org.w3c.dom.url/URLSearchParams) // org.w3c.xhr/XMLHttpRequest.send|send(org.w3c.dom.url.URLSearchParams){}[0]
+    open fun send(org.w3c.dom/Document) // org.w3c.xhr/XMLHttpRequest.send|send(org.w3c.dom.Document){}[0]
+    open fun send(org.w3c.files/Blob) // org.w3c.xhr/XMLHttpRequest.send|send(org.w3c.files.Blob){}[0]
+    open fun send(org.w3c.xhr/FormData) // org.w3c.xhr/XMLHttpRequest.send|send(org.w3c.xhr.FormData){}[0]
     open fun setRequestHeader(kotlin/String, kotlin/String) // org.w3c.xhr/XMLHttpRequest.setRequestHeader|setRequestHeader(kotlin.String;kotlin.String){}[0]
 
     final object Companion { // org.w3c.xhr/XMLHttpRequest.Companion|null[0]
@@ -21014,6 +21067,12 @@ open class org.w3c.xhr/XMLHttpRequest : org.w3c.xhr/XMLHttpRequestEventTarget { 
         final val UNSENT // org.w3c.xhr/XMLHttpRequest.Companion.UNSENT|{}UNSENT[0]
             final fun <get-UNSENT>(): kotlin/Short // org.w3c.xhr/XMLHttpRequest.Companion.UNSENT.<get-UNSENT>|<get-UNSENT>(){}[0]
     }
+
+    // Targets: [js]
+    open fun send(kotlin/Any? = ...) // org.w3c.xhr/XMLHttpRequest.send|send(kotlin.Any?){}[0]
+
+    // Targets: [wasmJs]
+    open fun send(kotlin.js/JsAny? = ...) // org.w3c.xhr/XMLHttpRequest.send|send(kotlin.js.JsAny?){}[0]
 }
 
 final object org.w3c.dom.css/CSS { // org.w3c.dom.css/CSS|null[0]
@@ -29146,12 +29205,12 @@ abstract class org.w3c.workers/Cache { // org.w3c.workers/Cache|null[0]
     open fun addAll(kotlin/Array<kotlin/Any>): kotlin.js/Promise<kotlin/Any?> // org.w3c.workers/Cache.addAll|addAll(kotlin.Array<kotlin.Any>){}[0]
     open fun delete(kotlin/String, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin/Boolean> // org.w3c.workers/Cache.delete|delete(kotlin.String;org.w3c.workers.CacheQueryOptions){}[0]
     open fun delete(org.w3c.fetch/Request, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin/Boolean> // org.w3c.workers/Cache.delete|delete(org.w3c.fetch.Request;org.w3c.workers.CacheQueryOptions){}[0]
-    open fun keys(): kotlin.js/Promise<kotlin/Array<org.w3c.fetch/Request>> // org.w3c.workers/Cache.keys|keys(){}[0]
+    open fun keys(kotlin/Any = ..., org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin/Array<org.w3c.fetch/Request>> // org.w3c.workers/Cache.keys|keys(kotlin.Any;org.w3c.workers.CacheQueryOptions){}[0]
     open fun keys(kotlin/String, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin/Array<org.w3c.fetch/Request>> // org.w3c.workers/Cache.keys|keys(kotlin.String;org.w3c.workers.CacheQueryOptions){}[0]
     open fun keys(org.w3c.fetch/Request, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin/Array<org.w3c.fetch/Request>> // org.w3c.workers/Cache.keys|keys(org.w3c.fetch.Request;org.w3c.workers.CacheQueryOptions){}[0]
     open fun match(kotlin/String, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<org.w3c.fetch/Response?> // org.w3c.workers/Cache.match|match(kotlin.String;org.w3c.workers.CacheQueryOptions){}[0]
     open fun match(org.w3c.fetch/Request, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<org.w3c.fetch/Response?> // org.w3c.workers/Cache.match|match(org.w3c.fetch.Request;org.w3c.workers.CacheQueryOptions){}[0]
-    open fun matchAll(): kotlin.js/Promise<kotlin/Array<org.w3c.fetch/Response>> // org.w3c.workers/Cache.matchAll|matchAll(){}[0]
+    open fun matchAll(kotlin/Any = ..., org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin/Array<org.w3c.fetch/Response>> // org.w3c.workers/Cache.matchAll|matchAll(kotlin.Any;org.w3c.workers.CacheQueryOptions){}[0]
     open fun matchAll(kotlin/String, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin/Array<org.w3c.fetch/Response>> // org.w3c.workers/Cache.matchAll|matchAll(kotlin.String;org.w3c.workers.CacheQueryOptions){}[0]
     open fun matchAll(org.w3c.fetch/Request, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin/Array<org.w3c.fetch/Response>> // org.w3c.workers/Cache.matchAll|matchAll(org.w3c.fetch.Request;org.w3c.workers.CacheQueryOptions){}[0]
     open fun put(kotlin/String, org.w3c.fetch/Response): kotlin.js/Promise<kotlin/Any?> // org.w3c.workers/Cache.put|put(kotlin.String;org.w3c.fetch.Response){}[0]
@@ -36529,12 +36588,12 @@ abstract class org.w3c.workers/Cache : kotlin.js/JsAny { // org.w3c.workers/Cach
     open fun addAll(kotlin.js/JsArray<kotlin.js/JsAny>): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.workers/Cache.addAll|addAll(kotlin.js.JsArray<kotlin.js.JsAny>){}[0]
     open fun delete(kotlin/String, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin.js/JsBoolean> // org.w3c.workers/Cache.delete|delete(kotlin.String;org.w3c.workers.CacheQueryOptions){}[0]
     open fun delete(org.w3c.fetch/Request, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin.js/JsBoolean> // org.w3c.workers/Cache.delete|delete(org.w3c.fetch.Request;org.w3c.workers.CacheQueryOptions){}[0]
-    open fun keys(): kotlin.js/Promise<kotlin.js/JsArray<org.w3c.fetch/Request>> // org.w3c.workers/Cache.keys|keys(){}[0]
+    open fun keys(kotlin.js/JsAny = ..., org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin.js/JsArray<org.w3c.fetch/Request>> // org.w3c.workers/Cache.keys|keys(kotlin.js.JsAny;org.w3c.workers.CacheQueryOptions){}[0]
     open fun keys(kotlin/String, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin.js/JsArray<org.w3c.fetch/Request>> // org.w3c.workers/Cache.keys|keys(kotlin.String;org.w3c.workers.CacheQueryOptions){}[0]
     open fun keys(org.w3c.fetch/Request, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin.js/JsArray<org.w3c.fetch/Request>> // org.w3c.workers/Cache.keys|keys(org.w3c.fetch.Request;org.w3c.workers.CacheQueryOptions){}[0]
     open fun match(kotlin/String, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<org.w3c.fetch/Response?> // org.w3c.workers/Cache.match|match(kotlin.String;org.w3c.workers.CacheQueryOptions){}[0]
     open fun match(org.w3c.fetch/Request, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<org.w3c.fetch/Response?> // org.w3c.workers/Cache.match|match(org.w3c.fetch.Request;org.w3c.workers.CacheQueryOptions){}[0]
-    open fun matchAll(): kotlin.js/Promise<kotlin.js/JsArray<org.w3c.fetch/Response>> // org.w3c.workers/Cache.matchAll|matchAll(){}[0]
+    open fun matchAll(kotlin.js/JsAny = ..., org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin.js/JsArray<org.w3c.fetch/Response>> // org.w3c.workers/Cache.matchAll|matchAll(kotlin.js.JsAny;org.w3c.workers.CacheQueryOptions){}[0]
     open fun matchAll(kotlin/String, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin.js/JsArray<org.w3c.fetch/Response>> // org.w3c.workers/Cache.matchAll|matchAll(kotlin.String;org.w3c.workers.CacheQueryOptions){}[0]
     open fun matchAll(org.w3c.fetch/Request, org.w3c.workers/CacheQueryOptions = ...): kotlin.js/Promise<kotlin.js/JsArray<org.w3c.fetch/Response>> // org.w3c.workers/Cache.matchAll|matchAll(org.w3c.fetch.Request;org.w3c.workers.CacheQueryOptions){}[0]
     open fun put(kotlin/String, org.w3c.fetch/Response): kotlin.js/Promise<kotlin.js/JsAny?> // org.w3c.workers/Cache.put|put(kotlin.String;org.w3c.fetch.Response){}[0]

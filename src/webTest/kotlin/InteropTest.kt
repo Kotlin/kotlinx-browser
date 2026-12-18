@@ -160,6 +160,27 @@ class InteropTest {
         assertEquals(5, host.setTimeout({ calls++ }, 5))
         assertEquals(1, calls)
     }
+
+    /**
+     * A nullable or skippable union argument has a fallback overload taking `JsAny?`: `null` resolves to it rather
+     * than being ambiguous between the alternatives, and a later argument can be passed by name past it. JS gets
+     * `null` for `null` and `undefined` for the skipped argument, which `Response` treats as "no body".
+     */
+    @Test
+    fun nullAndSkippedUnionArgumentsReachJs() {
+        val noContent = Response(null, ResponseInit(status = 204))
+        assertEquals(204, noContent.status.toInt())
+        assertNull(noContent.body)
+
+        val created = Response(init = ResponseInit(status = 201))
+        assertEquals(201, created.status.toInt())
+        assertNull(created.body)
+
+        // A nullable String is not a JsAny on Wasm: it is converted to reach the fallback.
+        val empty: String? = null
+        assertNull(Response(empty?.toJsString()).body)
+        assertNotNull(Response("text").body, "a value of one alternative keeps its own overload")
+    }
 }
 
 // Not inline, so the companion is passed as a value.

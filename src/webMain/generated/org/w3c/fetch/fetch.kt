@@ -655,7 +655,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(body: ReadableStream<JsAny?>?, init: ResponseInit = definedExternally)
+    public constructor(body: ReadableStream<JsAny?>, init: ResponseInit = definedExternally)
 
     /**
      * The Response() constructor creates a new Response object.
@@ -664,7 +664,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(body: Blob?, init: ResponseInit = definedExternally)
+    public constructor(body: Blob, init: ResponseInit = definedExternally)
 
     /**
      * The Response() constructor creates a new Response object.
@@ -673,7 +673,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(body: BufferDataSource?, init: ResponseInit = definedExternally)
+    public constructor(body: BufferDataSource, init: ResponseInit = definedExternally)
 
     /**
      * The Response() constructor creates a new Response object.
@@ -682,7 +682,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(body: FormData?, init: ResponseInit = definedExternally)
+    public constructor(body: FormData, init: ResponseInit = definedExternally)
 
     /**
      * The Response() constructor creates a new Response object.
@@ -691,7 +691,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(body: URLSearchParams?, init: ResponseInit = definedExternally)
+    public constructor(body: URLSearchParams, init: ResponseInit = definedExternally)
 
     /**
      * The Response() constructor creates a new Response object.
@@ -700,7 +700,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(body: String?, init: ResponseInit = definedExternally)
+    public constructor(body: String, init: ResponseInit = definedExternally)
 
     /**
      * The Response() constructor creates a new Response object.
@@ -709,7 +709,7 @@ public open external class Response : Body {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor()
+    public constructor(body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */ = definedExternally, init: ResponseInit = definedExternally)
 
     /**
      * The type read-only property of the Response interface contains the type of the response. The type determines

@@ -10,13 +10,21 @@ import org.jetbrains.kotlin.tools.idl.ir.*
 /**
  * Port of dukat's `addOverloadsForUnions`. An operation or constructor argument whose type is a union without a
  * [UnionMarker] is replaced by one overload per union member: `send(optional (Document or XMLHttpRequestBodyInit)? body)`
- * becomes `send(Document? body)`, `send(Blob? body)`, …, `send()`. Several such arguments give the cartesian product.
+ * becomes `send(Document body)`, `send(Blob body)`, …, and the fallback `send(optional (Document or …)? body)`.
+ * Several such arguments give the cartesian product.
  *
- *  - An expanded argument is no longer optional and loses its default; an optional one also gives an overload that
- *    ends before it, as dukat did. So does a variadic one, unlike dukat: `append(Node... nodes)` and
- *    `append(DOMString... nodes)` alone make `append()` ambiguous in Kotlin (both candidates are `vararg`), so
- *    `append()` is added, and Kotlin prefers it over both (`replaceChildren()` clears the children).
- *  - The union's nullability goes to every member; `undefined` members are dropped and make them nullable instead.
+ *  - An expanded argument is no longer optional and loses its default, and it is not nullable: the union's
+ *    nullability (or an `undefined` member, which is dropped) goes to the fallback alone. With every alternative
+ *    nullable, `send(null)` and `Response(null, init)` would be ambiguous; this way `null`, and a nullable value of any
+ *    alternative, resolve to the fallback, and a value of one alternative to its own overload, the more specific.
+ *  - The fallback keeps the union, which the backend prints as `JsAny? /* Document | Blob | … */`, with its
+ *    optionality. It is added for a nullable union, and for an optional one that more arguments follow: Kotlin can
+ *    only skip it by its default (`Cache.matchAll(options = …)`, `Response(init = …)`). (`Nothing?`, more specific than
+ *    every alternative, would be the precise type for `null`, but Kotlin/Wasm does not allow it in JS interop.)
+ *  - Any other optional union gives an overload that ends before it instead, as dukat did. So does a variadic one,
+ *    unlike dukat: `append(Node... nodes)` and `append(DOMString... nodes)` alone make `append()` ambiguous in Kotlin
+ *    (both candidates are `vararg`), so `append()` is added, and Kotlin prefers it over both (`replaceChildren()`
+ *    clears the children).
  *  - The union's type-level extended attributes go to every member, before the member's own.
  *  - An overload equal to an earlier one of the same member (same name and argument types) is dropped, so a union
  *    member that duplicates a declared overload does not clash.
@@ -27,9 +35,11 @@ import org.jetbrains.kotlin.tools.idl.ir.*
 fun IdlIR.expandUnionOverloads(markers: UnionMarkers): IdlIR {
     fun expandable(type: IdlType) = type is IdlUnionType && markers[type] == null
 
-    fun expand(arguments: List<IdlArgument>): List<List<IdlArgument>> {
+    /** The overloads for [arguments], expanding the unions from index [from] on. */
+    fun expand(arguments: List<IdlArgument>, from: Int = 0): List<List<IdlArgument>> {
         val i = arguments
-            .indexOfFirst { expandable(it.type) }
+            .withIndex()
+            .indexOfFirst { [index, a] -> index >= from && expandable(a.type) }
 
         if (i < 0) {
             return listOf(arguments)
@@ -47,7 +57,6 @@ fun IdlIR.expandUnionOverloads(markers: UnionMarkers): IdlIR {
         val variants = members
             .map { m ->
                 val type = m
-                    .withNullable(m.nullable || nullable)
                     .withExtAttrs(
                         (union.extAttrs + m.extAttrs)
                             .distinct()
@@ -64,13 +73,30 @@ fun IdlIR.expandUnionOverloads(markers: UnionMarkers): IdlIR {
                     }
             }
 
-        val withoutIt = if (argument.optional || argument.variadic) {
-            listOf(arguments.subList(0, i))
-        } else {
-            emptyList()
+        val fallback = when {
+            // Even when nullable: with a `vararg JsAny?` instead of `append()`, Kotlin cannot pick among the varargs
+            // for a call without arguments (there are no parameter types to compare).
+            argument.variadic -> listOf(arguments.subList(0, i))
+
+            nullable || (argument.optional && i < arguments.lastIndex) -> listOf(
+                arguments
+                    .toMutableList()
+                    .also {
+                        // `(DOMString or undefined)` is just a nullable `DOMString`.
+                        val type = members
+                            .singleOrNull()
+                            ?.withNullable(nullable)
+                            ?: union.copy(members = members, nullable = nullable)
+                        it[i] = argument.copy(type = type)
+                    }
+            )
+
+            argument.optional -> listOf(arguments.subList(0, i))
+
+            else -> emptyList()
         }
 
-        return (variants + withoutIt).flatMap(::expand)
+        return (variants + fallback).flatMap { expand(it, from = i + 1) }
     }
 
     fun expandMembers(members: List<IdlMember>): List<IdlMember> = members

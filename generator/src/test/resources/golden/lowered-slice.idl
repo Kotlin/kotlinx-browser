@@ -16,9 +16,9 @@ interface HTMLFormControlsCollection : HTMLCollection {
 interface HTMLOptionsCollection : HTMLCollection {
   [CEReactions] attribute unsigned long length;
   [CEReactions] setter undefined (unsigned long index, HTMLOptionElement? option);
-  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element, HTMLElement? before);
-  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element, long? before);
-  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element);
+  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element, HTMLElement before);
+  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element, long before);
+  [CEReactions] undefined add((HTMLOptionElement or HTMLOptGroupElement) element, optional (HTMLElement or long)? before = null);
   [CEReactions] undefined remove(long index);
   [CEReactions] attribute long selectedIndex;
 };

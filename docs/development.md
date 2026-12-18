@@ -115,8 +115,11 @@ The lowerings, briefly:
 - **`resolveTypedefs`:** replaces every typedef with its type.
 - **`UnionMarkers`:** a union whose members are all interfaces becomes an empty marker interface that every member
   extends. It is named after its typedef (`CanvasImageSource`) or after its members (`UnionElementOrText`).
-- **`expandUnionOverloads`:** any other union in an argument becomes a set of overloads. Elsewhere it becomes
-  `JsAny`, followed by a comment with its alternatives as Kotlin types (`JsAny? /* Double | String */`).
+- **`expandUnionOverloads`:** any other union in an argument becomes a set of overloads, one per alternative, none of
+  them nullable. A nullable union, and an optional one followed by more arguments, also keeps a fallback overload
+  taking the union itself: `null` resolves to it without ambiguity, and named arguments can skip it
+  (`Response(init = …)`). Elsewhere a union becomes `JsAny`, followed by a comment with its alternatives as Kotlin
+  types (`JsAny? /* Double | String */`).
 - **`Shapes`:** decides each Kotlin shape:
   - an interface with its own constructor → `open class`, without one → `abstract class`
   - mixins and callback interfaces → `interface`

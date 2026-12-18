@@ -35,27 +35,60 @@ class ExpandUnionOverloadsTest {
     }
 
     @Test
-    fun anOptionalUnionAlsoGivesAnOverloadEndingBeforeIt() {
+    fun anOptionalUnionAtTheEndGivesAnOverloadEndingBeforeIt() {
+        assertEquals(
+            listOf("undefined f(long a, DOMString x);", "undefined f(long a, boolean x);", "undefined f(long a);"),
+            expand(op("f", t("undefined"), arg("a", t("long")), arg("x", union(t("DOMString"), t("boolean")), optional = true))),
+        )
+    }
+
+    /** `Cache.matchAll(options = …)`: the fallback keeps the union, so the arguments after it can be passed. */
+    @Test
+    fun anOptionalUnionFollowedByArgumentsKeepsAFallback() {
         val options = arg("options", union(t("DOMString"), t("boolean")), optional = true).copy(default = IdlValue.EmptyDictionary)
         assertEquals(
             listOf(
                 "undefined f(long a, DOMString options, optional long after);",
                 "undefined f(long a, boolean options, optional long after);",
-                "undefined f(long a);",
+                "undefined f(long a, optional (DOMString or boolean) options = {}, optional long after);",
             ),
             expand(op("f", t("undefined"), arg("a", t("long")), options, arg("after", t("long"), optional = true))),
         )
     }
 
+    /** `send(null)`, `Response(null, init)`: only the fallback takes `null`, so it is not ambiguous. */
     @Test
-    fun nullabilityAndUndefinedGoToEveryMember() {
+    fun nullabilityAndUndefinedGoToTheFallback() {
         assertEquals(
-            listOf("undefined f(DOMString? x);", "undefined f(long? x);"),
+            listOf("undefined f(DOMString x);", "undefined f(long x);", "undefined f((DOMString or long)? x);"),
             expand(op("f", t("undefined"), arg("x", union(t("DOMString"), t("long"), nullable = true)))),
         )
         assertEquals(
-            listOf("undefined f(DOMString? x);", "undefined f(long? x);"),
+            listOf("undefined f(DOMString x);", "undefined f(long x);", "undefined f((DOMString or long)? x);"),
             expand(op("f", t("undefined"), arg("x", union(t("DOMString"), t("undefined"), t("long"))))),
+        )
+        assertEquals(
+            listOf("undefined f(DOMString x);", "undefined f(optional DOMString? x);"),
+            expand(op("f", t("undefined"), arg("x", union(t("DOMString"), t("undefined")), optional = true))),
+            "a union of one type and undefined is that type, nullable",
+        )
+    }
+
+    /** Each union gets its own fallback, so the product includes them: `setFormValue(null, state)`. */
+    @Test
+    fun fallbacksTakePartInTheProduct() {
+        assertEquals(
+            listOf(
+                "undefined f(DOMString x, Blob y);", "undefined f(DOMString x, optional (Blob or long)? y);",
+                "undefined f((DOMString or long)? x, Blob y);", "undefined f((DOMString or long)? x, optional (Blob or long)? y);",
+            ),
+            expand(
+                op(
+                    "f", t("undefined"),
+                    arg("x", union(t("DOMString"), t("long"), nullable = true)),
+                    arg("y", union(t("Blob"), t("long"), nullable = true), optional = true),
+                ),
+            ).filter { "long x" !in it && "long y" !in it },
         )
     }
 
@@ -90,6 +123,11 @@ class ExpandUnionOverloadsTest {
             listOf("undefined append(A... nodes);", "undefined append(DOMString... nodes);", "undefined append();"),
             expand(op("append", t("undefined"), nodes)),
             "without append(), a call with no arguments is ambiguous between the two varargs",
+        )
+        assertEquals(
+            listOf("undefined append(A... nodes);", "undefined append(DOMString... nodes);", "undefined append();"),
+            expand(op("append", t("undefined"), nodes.copy(type = union(t("A"), t("DOMString"), nullable = true)))),
+            "a nullable variadic union still ends before it: a `vararg JsAny?` would not resolve `append()` either",
         )
     }
 

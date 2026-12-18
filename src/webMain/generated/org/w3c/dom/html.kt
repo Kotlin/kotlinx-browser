@@ -177,7 +177,7 @@ public abstract external class HTMLOptionsCollection : HTMLCollection<HTMLOption
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: HTMLElement?)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: HTMLElement)
 
     /**
      * The add() method of the HTMLOptionsCollection interface adds an HTMLOptionElement or HTMLOptGroupElement to this
@@ -187,7 +187,7 @@ public abstract external class HTMLOptionsCollection : HTMLCollection<HTMLOption
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: Int?)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: Int)
 
     /**
      * The add() method of the HTMLOptionsCollection interface adds an HTMLOptionElement or HTMLOptGroupElement to this
@@ -197,7 +197,7 @@ public abstract external class HTMLOptionsCollection : HTMLCollection<HTMLOption
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: JsAny? /* HTMLElement | Int */ = definedExternally)
 
     /**
      * The remove() method of the HTMLOptionsCollection interface removes the &lt;option&gt; element specified by the
@@ -10314,7 +10314,7 @@ public abstract external class HTMLSelectElement : HTMLElement, ItemArrayLike<HT
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: HTMLElement?)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: HTMLElement)
 
     /**
      * The HTMLSelectElement.add() method adds an element to the collection of option elements for this select element.
@@ -10323,7 +10323,7 @@ public abstract external class HTMLSelectElement : HTMLElement, ItemArrayLike<HT
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: Int?)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: Int)
 
     /**
      * The HTMLSelectElement.add() method adds an element to the collection of option elements for this select element.
@@ -10332,7 +10332,7 @@ public abstract external class HTMLSelectElement : HTMLElement, ItemArrayLike<HT
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement)
+    public open fun add(element: UnionHTMLOptGroupElementOrHTMLOptionElement, before: JsAny? /* HTMLElement | Int */ = definedExternally)
 
     /**
      * The HTMLSelectElement.remove() method removes the element at the specified index from the options collection for
@@ -15999,7 +15999,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: File?, state: File?)
+    public open fun setFormValue(value: File, state: File)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16009,7 +16009,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: File?, state: String?)
+    public open fun setFormValue(value: File, state: String)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16019,7 +16019,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: File?, state: FormData?)
+    public open fun setFormValue(value: File, state: FormData)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16029,7 +16029,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: File?)
+    public open fun setFormValue(value: File, state: JsAny? /* File | String | FormData */ = definedExternally)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16039,7 +16039,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: String?, state: File?)
+    public open fun setFormValue(value: String, state: File)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16049,7 +16049,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: String?, state: String?)
+    public open fun setFormValue(value: String, state: String)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16059,7 +16059,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: String?, state: FormData?)
+    public open fun setFormValue(value: String, state: FormData)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16069,7 +16069,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: String?)
+    public open fun setFormValue(value: String, state: JsAny? /* File | String | FormData */ = definedExternally)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16079,7 +16079,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: FormData?, state: File?)
+    public open fun setFormValue(value: FormData, state: File)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16089,7 +16089,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: FormData?, state: String?)
+    public open fun setFormValue(value: FormData, state: String)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16099,7 +16099,7 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: FormData?, state: FormData?)
+    public open fun setFormValue(value: FormData, state: FormData)
 
     /**
      * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
@@ -16109,7 +16109,47 @@ public abstract external class ElementInternals : ARIAMixin {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setFormValue(value: FormData?)
+    public open fun setFormValue(value: FormData, state: JsAny? /* File | String | FormData */ = definedExternally)
+
+    /**
+     * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
+     * communicating these to the user agent.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/setFormValue)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun setFormValue(value: JsAny? /* File | String | FormData */, state: File)
+
+    /**
+     * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
+     * communicating these to the user agent.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/setFormValue)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun setFormValue(value: JsAny? /* File | String | FormData */, state: String)
+
+    /**
+     * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
+     * communicating these to the user agent.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/setFormValue)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun setFormValue(value: JsAny? /* File | String | FormData */, state: FormData)
+
+    /**
+     * The setFormValue() method of the ElementInternals interface sets the element's submission value and state,
+     * communicating these to the user agent.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ElementInternals/setFormValue)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun setFormValue(value: JsAny? /* File | String | FormData */, state: JsAny? /* File | String | FormData */ = definedExternally)
 
     /**
      * The form read-only property of the ElementInternals interface returns the HTMLFormElement associated with this

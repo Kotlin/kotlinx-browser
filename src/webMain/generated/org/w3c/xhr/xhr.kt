@@ -165,7 +165,7 @@ public open external class XMLHttpRequest : XMLHttpRequestEventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun send(body: Document?)
+    public open fun send(body: Document)
 
     /**
      * The XMLHttpRequest method send() sends the request to the server.
@@ -174,7 +174,7 @@ public open external class XMLHttpRequest : XMLHttpRequestEventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun send(body: Blob?)
+    public open fun send(body: Blob)
 
     /**
      * The XMLHttpRequest method send() sends the request to the server.
@@ -183,7 +183,7 @@ public open external class XMLHttpRequest : XMLHttpRequestEventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun send(body: BufferDataSource?)
+    public open fun send(body: BufferDataSource)
 
     /**
      * The XMLHttpRequest method send() sends the request to the server.
@@ -192,7 +192,7 @@ public open external class XMLHttpRequest : XMLHttpRequestEventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun send(body: FormData?)
+    public open fun send(body: FormData)
 
     /**
      * The XMLHttpRequest method send() sends the request to the server.
@@ -201,7 +201,7 @@ public open external class XMLHttpRequest : XMLHttpRequestEventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun send(body: URLSearchParams?)
+    public open fun send(body: URLSearchParams)
 
     /**
      * The XMLHttpRequest method send() sends the request to the server.
@@ -210,7 +210,7 @@ public open external class XMLHttpRequest : XMLHttpRequestEventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun send(body: String?)
+    public open fun send(body: String)
 
     /**
      * The XMLHttpRequest method send() sends the request to the server.
@@ -219,7 +219,7 @@ public open external class XMLHttpRequest : XMLHttpRequestEventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun send()
+    public open fun send(body: JsAny? /* Document | Blob | BufferDataSource | FormData | URLSearchParams | String */ = definedExternally)
 
     /**
      * The XMLHttpRequest.abort() method aborts the request if it has already been sent. When a request is aborted, its
