@@ -965,16 +965,16 @@ abstract interface org.w3c.webaudio/AudioWorkletNodeOptions : org.w3c.webaudio/A
         abstract fun <set-outputChannelCount>(kotlin.js/JsArray<kotlin.js/JsNumber>?) // org.w3c.webaudio/AudioWorkletNodeOptions.outputChannelCount.<set-outputChannelCount>|<set-outputChannelCount>(kotlin.js.JsArray<kotlin.js.JsNumber>?){}[0]
     abstract var parameterData // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData|{}parameterData[0]
         // Targets: [js]
-        abstract fun <get-parameterData>(): kotlin/Any? // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData.<get-parameterData>|<get-parameterData>(){}[0]
+        abstract fun <get-parameterData>(): org.w3c.dom/JsRecord<kotlin/Double>? // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData.<get-parameterData>|<get-parameterData>(){}[0]
 
         // Targets: [js]
-        abstract fun <set-parameterData>(kotlin/Any?) // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData.<set-parameterData>|<set-parameterData>(kotlin.Any?){}[0]
+        abstract fun <set-parameterData>(org.w3c.dom/JsRecord<kotlin/Double>?) // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData.<set-parameterData>|<set-parameterData>(org.w3c.dom.JsRecord<kotlin.Double>?){}[0]
 
         // Targets: [wasmJs]
-        abstract fun <get-parameterData>(): kotlin.js/JsAny? // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData.<get-parameterData>|<get-parameterData>(){}[0]
+        abstract fun <get-parameterData>(): org.w3c.dom/JsRecord<kotlin.js/JsNumber>? // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData.<get-parameterData>|<get-parameterData>(){}[0]
 
         // Targets: [wasmJs]
-        abstract fun <set-parameterData>(kotlin.js/JsAny?) // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData.<set-parameterData>|<set-parameterData>(kotlin.js.JsAny?){}[0]
+        abstract fun <set-parameterData>(org.w3c.dom/JsRecord<kotlin.js/JsNumber>?) // org.w3c.webaudio/AudioWorkletNodeOptions.parameterData.<set-parameterData>|<set-parameterData>(org.w3c.dom.JsRecord<kotlin.js.JsNumber>?){}[0]
     abstract var processorOptions // org.w3c.webaudio/AudioWorkletNodeOptions.processorOptions|{}processorOptions[0]
         // Targets: [js]
         abstract fun <get-processorOptions>(): kotlin/Any? // org.w3c.webaudio/AudioWorkletNodeOptions.processorOptions.<get-processorOptions>|<get-processorOptions>(){}[0]
@@ -20877,10 +20877,10 @@ open class org.w3c.workers/ExtendableEvent : org.w3c.dom/Event { // org.w3c.work
     }
 
     // Targets: [js]
-    open fun waitUntil(kotlin.js/Promise<kotlin/Any?>) // org.w3c.workers/ExtendableEvent.waitUntil|waitUntil(kotlin.js.Promise<kotlin.Any?>){}[0]
+    open fun waitUntil(kotlin/Any?) // org.w3c.workers/ExtendableEvent.waitUntil|waitUntil(kotlin.Any?){}[0]
 
     // Targets: [wasmJs]
-    open fun waitUntil(kotlin.js/Promise<kotlin.js/JsAny?>) // org.w3c.workers/ExtendableEvent.waitUntil|waitUntil(kotlin.js.Promise<kotlin.js.JsAny?>){}[0]
+    open fun waitUntil(kotlin.js/JsAny?) // org.w3c.workers/ExtendableEvent.waitUntil|waitUntil(kotlin.js.JsAny?){}[0]
 }
 
 open class org.w3c.workers/ExtendableMessageEvent : org.w3c.workers/ExtendableEvent { // org.w3c.workers/ExtendableMessageEvent|null[0]
@@ -20942,6 +20942,7 @@ open class org.w3c.workers/FetchEvent : org.w3c.workers/ExtendableEvent { // org
         open fun <get-resultingClientId>(): kotlin/String // org.w3c.workers/FetchEvent.resultingClientId.<get-resultingClientId>|<get-resultingClientId>(){}[0]
 
     open fun respondWith(kotlin.js/Promise<org.w3c.fetch/Response>) // org.w3c.workers/FetchEvent.respondWith|respondWith(kotlin.js.Promise<org.w3c.fetch.Response>){}[0]
+    open fun respondWith(org.w3c.fetch/Response) // org.w3c.workers/FetchEvent.respondWith|respondWith(org.w3c.fetch.Response){}[0]
 
     final object Companion { // org.w3c.workers/FetchEvent.Companion|null[0]
         final val AT_TARGET // org.w3c.workers/FetchEvent.Companion.AT_TARGET|{}AT_TARGET[0]
@@ -23375,6 +23376,9 @@ abstract interface <#A: out kotlin/Any?> org.w3c.dom/ItemArrayLike { // org.w3c.
 
     abstract fun item(kotlin/Int): #A? // org.w3c.dom/ItemArrayLike.item|item(kotlin.Int){}[0]
 }
+
+// Targets: [js]
+abstract interface <#A: out kotlin/Any?> org.w3c.dom/JsRecord // org.w3c.dom/JsRecord|null[0]
 
 // Targets: [js]
 abstract interface kotlinx.browser.typedarrays/ArrayBufferView : kotlinx.browser.typedarrays/BufferDataSource { // kotlinx.browser.typedarrays/ArrayBufferView|null[0]
@@ -29710,7 +29714,7 @@ open class org.w3c.css.fonts/FontFace { // org.w3c.css.fonts/FontFace|null[0]
 
 // Targets: [js]
 open class org.w3c.dom.clipboard/ClipboardItem { // org.w3c.dom.clipboard/ClipboardItem|null[0]
-    constructor <init>(kotlin/Any, org.w3c.dom.clipboard/ClipboardItemOptions = ...) // org.w3c.dom.clipboard/ClipboardItem.<init>|<init>(kotlin.Any;org.w3c.dom.clipboard.ClipboardItemOptions){}[0]
+    constructor <init>(org.w3c.dom/JsRecord<kotlin/Any>, org.w3c.dom.clipboard/ClipboardItemOptions = ...) // org.w3c.dom.clipboard/ClipboardItem.<init>|<init>(org.w3c.dom.JsRecord<kotlin.Any>;org.w3c.dom.clipboard.ClipboardItemOptions){}[0]
 
     open val presentationStyle // org.w3c.dom.clipboard/ClipboardItem.presentationStyle|{}presentationStyle[0]
         open fun <get-presentationStyle>(): org.w3c.dom.clipboard/PresentationStyle // org.w3c.dom.clipboard/ClipboardItem.presentationStyle.<get-presentationStyle>|<get-presentationStyle>(){}[0]
@@ -29777,9 +29781,9 @@ open class org.w3c.dom.url/URL { // org.w3c.dom.url/URL|null[0]
 // Targets: [js]
 open class org.w3c.dom.url/URLSearchParams { // org.w3c.dom.url/URLSearchParams|null[0]
     constructor <init>() // org.w3c.dom.url/URLSearchParams.<init>|<init>(){}[0]
-    constructor <init>(kotlin/Any) // org.w3c.dom.url/URLSearchParams.<init>|<init>(kotlin.Any){}[0]
     constructor <init>(kotlin/Array<kotlin/Array<kotlin/String>>) // org.w3c.dom.url/URLSearchParams.<init>|<init>(kotlin.Array<kotlin.Array<kotlin.String>>){}[0]
     constructor <init>(kotlin/String) // org.w3c.dom.url/URLSearchParams.<init>|<init>(kotlin.String){}[0]
+    constructor <init>(org.w3c.dom/JsRecord<kotlin/String>) // org.w3c.dom.url/URLSearchParams.<init>|<init>(org.w3c.dom.JsRecord<kotlin.String>){}[0]
 
     open val size // org.w3c.dom.url/URLSearchParams.size|{}size[0]
         open fun <get-size>(): kotlin/Int // org.w3c.dom.url/URLSearchParams.size.<get-size>|<get-size>(){}[0]
@@ -30279,8 +30283,8 @@ open class org.w3c.encoding/TextEncoderStream : org.w3c.encoding/TextEncoderComm
 // Targets: [js]
 open class org.w3c.fetch/Headers { // org.w3c.fetch/Headers|null[0]
     constructor <init>() // org.w3c.fetch/Headers.<init>|<init>(){}[0]
-    constructor <init>(kotlin/Any) // org.w3c.fetch/Headers.<init>|<init>(kotlin.Any){}[0]
     constructor <init>(kotlin/Array<kotlin/Array<kotlin/String>>) // org.w3c.fetch/Headers.<init>|<init>(kotlin.Array<kotlin.Array<kotlin.String>>){}[0]
+    constructor <init>(org.w3c.dom/JsRecord<kotlin/String>) // org.w3c.fetch/Headers.<init>|<init>(org.w3c.dom.JsRecord<kotlin.String>){}[0]
 
     open fun append(kotlin/String, kotlin/String) // org.w3c.fetch/Headers.append|append(kotlin.String;kotlin.String){}[0]
     open fun delete(kotlin/String) // org.w3c.fetch/Headers.delete|delete(kotlin.String){}[0]
@@ -30408,6 +30412,9 @@ final fun <#A: kotlin/Any?> org.w3c.dom/CustomEventInit(kotlin/Boolean? = ..., k
 
 // Targets: [js]
 final fun <#A: kotlin/Any?> org.w3c.dom/MessageEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., #A? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.dom/MessageEventSource? = ..., kotlin/Array<org.w3c.dom/MessagePort>? = ...): org.w3c.dom/MessageEventInit<#A> // org.w3c.dom/MessageEventInit|MessageEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;0:0?;kotlin.String?;kotlin.String?;org.w3c.dom.MessageEventSource?;kotlin.Array<org.w3c.dom.MessagePort>?){0§<kotlin.Any?>}[0]
+
+// Targets: [js]
+final fun <#A: kotlin/Any?> org.w3c.dom/jsRecordOf(kotlin/Array<out kotlin/Pair<kotlin/String, #A>>...): org.w3c.dom/JsRecord<#A> // org.w3c.dom/jsRecordOf|jsRecordOf(kotlin.Array<out|kotlin.Pair<kotlin.String,0:0>>...){0§<kotlin.Any?>}[0]
 
 // Targets: [js]
 final fun <#A: kotlin/Any?> org.w3c.streams/ReadableStreamReadResult(#A? = ..., kotlin/Boolean? = ...): org.w3c.streams/ReadableStreamReadResult<#A> // org.w3c.streams/ReadableStreamReadResult|ReadableStreamReadResult(0:0?;kotlin.Boolean?){0§<kotlin.Any?>}[0]
@@ -30581,7 +30588,7 @@ final fun org.w3c.streams/UnderlyingSource(kotlin/Function1<org.w3c.streams/Read
 final fun org.w3c.webaudio/AudioContextOptions(kotlin/Any? = ..., kotlin/Float? = ..., kotlin/Any? = ..., kotlin/Any? = ...): org.w3c.webaudio/AudioContextOptions // org.w3c.webaudio/AudioContextOptions|AudioContextOptions(kotlin.Any?;kotlin.Float?;kotlin.Any?;kotlin.Any?){}[0]
 
 // Targets: [js]
-final fun org.w3c.webaudio/AudioWorkletNodeOptions(kotlin/Int? = ..., org.w3c.webaudio/ChannelCountMode? = ..., org.w3c.webaudio/ChannelInterpretation? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/Array<kotlin/Double>? = ..., kotlin/Any? = ..., kotlin/Any? = ...): org.w3c.webaudio/AudioWorkletNodeOptions // org.w3c.webaudio/AudioWorkletNodeOptions|AudioWorkletNodeOptions(kotlin.Int?;org.w3c.webaudio.ChannelCountMode?;org.w3c.webaudio.ChannelInterpretation?;kotlin.Int?;kotlin.Int?;kotlin.Array<kotlin.Double>?;kotlin.Any?;kotlin.Any?){}[0]
+final fun org.w3c.webaudio/AudioWorkletNodeOptions(kotlin/Int? = ..., org.w3c.webaudio/ChannelCountMode? = ..., org.w3c.webaudio/ChannelInterpretation? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/Array<kotlin/Double>? = ..., org.w3c.dom/JsRecord<kotlin/Double>? = ..., kotlin/Any? = ...): org.w3c.webaudio/AudioWorkletNodeOptions // org.w3c.webaudio/AudioWorkletNodeOptions|AudioWorkletNodeOptions(kotlin.Int?;org.w3c.webaudio.ChannelCountMode?;org.w3c.webaudio.ChannelInterpretation?;kotlin.Int?;kotlin.Int?;kotlin.Array<kotlin.Double>?;org.w3c.dom.JsRecord<kotlin.Double>?;kotlin.Any?){}[0]
 
 // Targets: [js]
 final fun org.w3c.webaudio/IIRFilterOptions(kotlin/Array<kotlin/Double>, kotlin/Array<kotlin/Double>, kotlin/Int? = ..., org.w3c.webaudio/ChannelCountMode? = ..., org.w3c.webaudio/ChannelInterpretation? = ...): org.w3c.webaudio/IIRFilterOptions // org.w3c.webaudio/IIRFilterOptions|IIRFilterOptions(kotlin.Array<kotlin.Double>;kotlin.Array<kotlin.Double>;kotlin.Int?;org.w3c.webaudio.ChannelCountMode?;org.w3c.webaudio.ChannelInterpretation?){}[0]
@@ -30756,6 +30763,9 @@ abstract interface <#A: out kotlin.js/JsAny?> org.w3c.dom/ItemArrayLike : kotlin
 
     abstract fun item(kotlin/Int): #A? // org.w3c.dom/ItemArrayLike.item|item(kotlin.Int){}[0]
 }
+
+// Targets: [wasmJs]
+abstract interface <#A: out kotlin.js/JsAny?> org.w3c.dom/JsRecord : kotlin.js/JsAny // org.w3c.dom/JsRecord|null[0]
 
 // Targets: [wasmJs]
 abstract interface kotlinx.browser.typedarrays/ArrayBufferView : kotlin.js/JsAny, kotlinx.browser.typedarrays/BufferDataSource { // kotlinx.browser.typedarrays/ArrayBufferView|null[0]
@@ -37091,7 +37101,7 @@ open class org.w3c.css.fonts/FontFace : kotlin.js/JsAny { // org.w3c.css.fonts/F
 
 // Targets: [wasmJs]
 open class org.w3c.dom.clipboard/ClipboardItem : kotlin.js/JsAny { // org.w3c.dom.clipboard/ClipboardItem|null[0]
-    constructor <init>(kotlin.js/JsAny, org.w3c.dom.clipboard/ClipboardItemOptions = ...) // org.w3c.dom.clipboard/ClipboardItem.<init>|<init>(kotlin.js.JsAny;org.w3c.dom.clipboard.ClipboardItemOptions){}[0]
+    constructor <init>(org.w3c.dom/JsRecord<kotlin.js/JsAny>, org.w3c.dom.clipboard/ClipboardItemOptions = ...) // org.w3c.dom.clipboard/ClipboardItem.<init>|<init>(org.w3c.dom.JsRecord<kotlin.js.JsAny>;org.w3c.dom.clipboard.ClipboardItemOptions){}[0]
 
     open val presentationStyle // org.w3c.dom.clipboard/ClipboardItem.presentationStyle|{}presentationStyle[0]
         open fun <get-presentationStyle>(): org.w3c.dom.clipboard/PresentationStyle // org.w3c.dom.clipboard/ClipboardItem.presentationStyle.<get-presentationStyle>|<get-presentationStyle>(){}[0]
@@ -37158,9 +37168,9 @@ open class org.w3c.dom.url/URL : kotlin.js/JsAny { // org.w3c.dom.url/URL|null[0
 // Targets: [wasmJs]
 open class org.w3c.dom.url/URLSearchParams : kotlin.js/JsAny { // org.w3c.dom.url/URLSearchParams|null[0]
     constructor <init>() // org.w3c.dom.url/URLSearchParams.<init>|<init>(){}[0]
-    constructor <init>(kotlin.js/JsAny) // org.w3c.dom.url/URLSearchParams.<init>|<init>(kotlin.js.JsAny){}[0]
     constructor <init>(kotlin.js/JsArray<kotlin.js/JsArray<kotlin.js/JsString>>) // org.w3c.dom.url/URLSearchParams.<init>|<init>(kotlin.js.JsArray<kotlin.js.JsArray<kotlin.js.JsString>>){}[0]
     constructor <init>(kotlin/String) // org.w3c.dom.url/URLSearchParams.<init>|<init>(kotlin.String){}[0]
+    constructor <init>(org.w3c.dom/JsRecord<kotlin.js/JsString>) // org.w3c.dom.url/URLSearchParams.<init>|<init>(org.w3c.dom.JsRecord<kotlin.js.JsString>){}[0]
 
     open val size // org.w3c.dom.url/URLSearchParams.size|{}size[0]
         open fun <get-size>(): kotlin/Int // org.w3c.dom.url/URLSearchParams.size.<get-size>|<get-size>(){}[0]
@@ -37660,8 +37670,8 @@ open class org.w3c.encoding/TextEncoderStream : org.w3c.encoding/TextEncoderComm
 // Targets: [wasmJs]
 open class org.w3c.fetch/Headers : kotlin.js/JsAny { // org.w3c.fetch/Headers|null[0]
     constructor <init>() // org.w3c.fetch/Headers.<init>|<init>(){}[0]
-    constructor <init>(kotlin.js/JsAny) // org.w3c.fetch/Headers.<init>|<init>(kotlin.js.JsAny){}[0]
     constructor <init>(kotlin.js/JsArray<kotlin.js/JsArray<kotlin.js/JsString>>) // org.w3c.fetch/Headers.<init>|<init>(kotlin.js.JsArray<kotlin.js.JsArray<kotlin.js.JsString>>){}[0]
+    constructor <init>(org.w3c.dom/JsRecord<kotlin.js/JsString>) // org.w3c.fetch/Headers.<init>|<init>(org.w3c.dom.JsRecord<kotlin.js.JsString>){}[0]
 
     open fun append(kotlin/String, kotlin/String) // org.w3c.fetch/Headers.append|append(kotlin.String;kotlin.String){}[0]
     open fun delete(kotlin/String) // org.w3c.fetch/Headers.delete|delete(kotlin.String){}[0]
@@ -37833,6 +37843,9 @@ final fun <#A: kotlin.js/JsAny?> org.w3c.dom/CustomEventInit(kotlin/Boolean? = .
 final fun <#A: kotlin.js/JsAny?> org.w3c.dom/MessageEventInit(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., #A? = ..., kotlin/String? = ..., kotlin/String? = ..., org.w3c.dom/MessageEventSource? = ..., kotlin.js/JsArray<org.w3c.dom/MessagePort>? = ...): org.w3c.dom/MessageEventInit<#A> // org.w3c.dom/MessageEventInit|MessageEventInit(kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;0:0?;kotlin.String?;kotlin.String?;org.w3c.dom.MessageEventSource?;kotlin.js.JsArray<org.w3c.dom.MessagePort>?){0§<kotlin.js.JsAny?>}[0]
 
 // Targets: [wasmJs]
+final fun <#A: kotlin.js/JsAny?> org.w3c.dom/jsRecordOf(kotlin/Array<out kotlin/Pair<kotlin/String, #A>>...): org.w3c.dom/JsRecord<#A> // org.w3c.dom/jsRecordOf|jsRecordOf(kotlin.Array<out|kotlin.Pair<kotlin.String,0:0>>...){0§<kotlin.js.JsAny?>}[0]
+
+// Targets: [wasmJs]
 final fun <#A: kotlin.js/JsAny?> org.w3c.streams/ReadableStreamReadResult(#A? = ..., kotlin/Boolean? = ...): org.w3c.streams/ReadableStreamReadResult<#A> // org.w3c.streams/ReadableStreamReadResult|ReadableStreamReadResult(0:0?;kotlin.Boolean?){0§<kotlin.js.JsAny?>}[0]
 
 // Targets: [wasmJs]
@@ -37992,7 +38005,7 @@ final fun org.w3c.streams/UnderlyingSource(kotlin/Function1<org.w3c.streams/Read
 final fun org.w3c.webaudio/AudioContextOptions(kotlin.js/JsAny? = ..., kotlin/Float? = ..., kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ...): org.w3c.webaudio/AudioContextOptions // org.w3c.webaudio/AudioContextOptions|AudioContextOptions(kotlin.js.JsAny?;kotlin.Float?;kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
 
 // Targets: [wasmJs]
-final fun org.w3c.webaudio/AudioWorkletNodeOptions(kotlin/Int? = ..., org.w3c.webaudio/ChannelCountMode? = ..., org.w3c.webaudio/ChannelInterpretation? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.js/JsArray<kotlin.js/JsNumber>? = ..., kotlin.js/JsAny? = ..., kotlin.js/JsAny? = ...): org.w3c.webaudio/AudioWorkletNodeOptions // org.w3c.webaudio/AudioWorkletNodeOptions|AudioWorkletNodeOptions(kotlin.Int?;org.w3c.webaudio.ChannelCountMode?;org.w3c.webaudio.ChannelInterpretation?;kotlin.Int?;kotlin.Int?;kotlin.js.JsArray<kotlin.js.JsNumber>?;kotlin.js.JsAny?;kotlin.js.JsAny?){}[0]
+final fun org.w3c.webaudio/AudioWorkletNodeOptions(kotlin/Int? = ..., org.w3c.webaudio/ChannelCountMode? = ..., org.w3c.webaudio/ChannelInterpretation? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.js/JsArray<kotlin.js/JsNumber>? = ..., org.w3c.dom/JsRecord<kotlin.js/JsNumber>? = ..., kotlin.js/JsAny? = ...): org.w3c.webaudio/AudioWorkletNodeOptions // org.w3c.webaudio/AudioWorkletNodeOptions|AudioWorkletNodeOptions(kotlin.Int?;org.w3c.webaudio.ChannelCountMode?;org.w3c.webaudio.ChannelInterpretation?;kotlin.Int?;kotlin.Int?;kotlin.js.JsArray<kotlin.js.JsNumber>?;org.w3c.dom.JsRecord<kotlin.js.JsNumber>?;kotlin.js.JsAny?){}[0]
 
 // Targets: [wasmJs]
 final fun org.w3c.webaudio/IIRFilterOptions(kotlin.js/JsArray<kotlin.js/JsNumber>, kotlin.js/JsArray<kotlin.js/JsNumber>, kotlin/Int? = ..., org.w3c.webaudio/ChannelCountMode? = ..., org.w3c.webaudio/ChannelInterpretation? = ...): org.w3c.webaudio/IIRFilterOptions // org.w3c.webaudio/IIRFilterOptions|IIRFilterOptions(kotlin.js.JsArray<kotlin.js.JsNumber>;kotlin.js.JsArray<kotlin.js.JsNumber>;kotlin.Int?;org.w3c.webaudio.ChannelCountMode?;org.w3c.webaudio.ChannelInterpretation?){}[0]

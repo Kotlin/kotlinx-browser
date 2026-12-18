@@ -8506,7 +8506,7 @@ public open external class Headers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(init: JsAny)
+    public constructor(init: JsRecord<JsString>)
 
     /**
      * The Headers() constructor creates a new Headers object.
@@ -8581,7 +8581,7 @@ public open external class Headers : JsAny {
 
 public external interface RequestInit : JsAny {
     public var method: String?
-    public var headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */
+    public var headers: JsAny? /* JsArray<JsArray<JsString>> | JsRecord<JsString> */
     public var body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */
     public var referrer: String?
     public var referrerPolicy: ReferrerPolicy?
@@ -8597,7 +8597,7 @@ public external interface RequestInit : JsAny {
     public var window: JsAny?
 }
 
-public fun RequestInit(method: String? = null, headers: JsAny? /* JsArray<JsArray<JsString>> | JsAny */ = null, body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */ = null, referrer: String? = null, referrerPolicy: ReferrerPolicy? = null, mode: RequestMode? = null, credentials: RequestCredentials? = null, cache: RequestCache? = null, redirect: RequestRedirect? = null, integrity: String? = null, keepalive: Boolean? = null, signal: AbortSignal? = null, duplex: RequestDuplex? = null, priority: RequestPriority? = null, window: JsAny? = null): RequestInit {
+public fun RequestInit(method: String? = null, headers: JsAny? /* JsArray<JsArray<JsString>> | JsRecord<JsString> */ = null, body: JsAny? /* ReadableStream | Blob | BufferDataSource | FormData | URLSearchParams | String */ = null, referrer: String? = null, referrerPolicy: ReferrerPolicy? = null, mode: RequestMode? = null, credentials: RequestCredentials? = null, cache: RequestCache? = null, redirect: RequestRedirect? = null, integrity: String? = null, keepalive: Boolean? = null, signal: AbortSignal? = null, duplex: RequestDuplex? = null, priority: RequestPriority? = null, window: JsAny? = null): RequestInit {
     val dictionary = newJsObject<RequestInit>()
     if (method != null) dictionary.method = method
     if (headers != null) dictionary.headers = headers

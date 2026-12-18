@@ -801,7 +801,7 @@ public open external class ExtendableEvent : Event {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun waitUntil(f: Promise<JsAny?>)
+    public open fun waitUntil(f: JsAny?)
 
     public companion object {
         public val NONE: Short
@@ -1013,6 +1013,16 @@ public open external class FetchEvent : ExtendableEvent {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val handled: Promise<JsAny?>
+
+    /**
+     * The respondWith() method of FetchEvent prevents the browser's default fetch handling, and allows you to provide a
+     * promise for a Response yourself.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/FetchEvent/respondWith)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun respondWith(r: Response)
 
     /**
      * The respondWith() method of FetchEvent prevents the browser's default fetch handling, and allows you to provide a

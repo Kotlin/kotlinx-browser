@@ -3122,11 +3122,11 @@ public external interface AudioWorkletNodeOptions : AudioNodeOptions {
     public var numberOfInputs: Int?
     public var numberOfOutputs: Int?
     public var outputChannelCount: JsArray<JsNumber>?
-    public var parameterData: JsAny?
+    public var parameterData: JsRecord<JsNumber>?
     public var processorOptions: JsAny?
 }
 
-public fun AudioWorkletNodeOptions(channelCount: Int? = null, channelCountMode: ChannelCountMode? = null, channelInterpretation: ChannelInterpretation? = null, numberOfInputs: Int? = null, numberOfOutputs: Int? = null, outputChannelCount: JsArray<JsNumber>? = null, parameterData: JsAny? = null, processorOptions: JsAny? = null): AudioWorkletNodeOptions {
+public fun AudioWorkletNodeOptions(channelCount: Int? = null, channelCountMode: ChannelCountMode? = null, channelInterpretation: ChannelInterpretation? = null, numberOfInputs: Int? = null, numberOfOutputs: Int? = null, outputChannelCount: JsArray<JsNumber>? = null, parameterData: JsRecord<JsNumber>? = null, processorOptions: JsAny? = null): AudioWorkletNodeOptions {
     val dictionary = newJsObject<AudioWorkletNodeOptions>()
     if (channelCount != null) dictionary.channelCount = channelCount
     if (channelCountMode != null) dictionary.channelCountMode = channelCountMode

@@ -69,7 +69,20 @@ class WasmTypeMappingTest {
         assertEquals(named("kotlin.js.JsAny"), value(t("object")))
         assertEquals(named("kotlin.js.JsAny", nullable = true), value(t("object", nullable = true)))
         assertEquals(named("kotlin.js.JsAny"), value(t("DOMError")))
-        assertEquals(named("kotlin.js.JsAny"), value(IdlGenericType("record", listOf(t("DOMString"), t("DOMString")))))
+    }
+
+    /** `Headers(init)`, `ClipboardItem(items)`: the value type becomes the type argument, the string key is implied. */
+    @Test
+    fun recordsAreJsRecords() {
+        assertEquals(
+            named("org.w3c.dom.JsRecord", false, named("kotlin.js.JsString")),
+            value(IdlGenericType("record", listOf(t("ByteString"), t("ByteString")))),
+        )
+        assertEquals(
+            named("org.w3c.dom.JsRecord", true, named("kotlin.js.JsNumber")),
+            value(IdlGenericType("record", listOf(t("DOMString"), t("double")), nullable = true)),
+        )
+        assertFailsWith<UnmappableTypeException> { value(IdlGenericType("record", listOf(t("long"), t("DOMString")))) }
     }
 
     @Test

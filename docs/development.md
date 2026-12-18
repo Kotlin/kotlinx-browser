@@ -16,7 +16,7 @@ declarations are generated from the specifications' Web IDL. There is one copy i
 |---|---|---|
 | `src/webMain/generated/` | Generated declarations, one file per spec, at `<package path>/<spec>.kt` | **No.** Regenerate |
 | `src/webMain/kotlin/kotlinx/browser/declarations.kt` | `window`, `document`, `localStorage`, `sessionStorage` | Yes |
-| `src/webMain/kotlin/org/w3c/dom/` | `ItemArrayLike` and `asList()`, `JsObjects.kt` (internal helpers the generated code calls) | Yes |
+| `src/webMain/kotlin/org/w3c/dom/` | `ItemArrayLike` and `asList()`, `JsRecord` and `jsRecordOf` (Web IDL `record<K, V>`), `JsObjects.kt` (internal helpers the generated code calls) | Yes |
 | `src/webMain/kotlin/kotlinx/browser/typedarrays/TypedArrays.kt` | ECMAScript built-ins Web IDL refers to (`ArrayBuffer`, typed arrays, `DataView`), external declarations for both targets | Yes |
 | `src/jsMain/kotlin/kotlinx/browser/typedarrays/TypedArrays.js.kt` | JS-only factories and `set` overloads taking a Kotlin array (`Int8Array(arrayOf<Byte>(1))`), kept from the Kotlin/JS declarations | Yes |
 | `src/{web,js,wasmJs}Main/kotlin/kotlinx/browser/typedarrays/arrayCopy*.kt`, `src/webTest/kotlin/arrayCopyTest.kt` | Typed-array ↔ Kotlin-array conversions and their test | **No.** `./gradlew :generator:generateUtils` |
@@ -102,7 +102,7 @@ All generator code is under `generator/src/main/kotlin/org/jetbrains/kotlin/tool
 | | `frontend/WebDocs.kt` | The KDoc inputs: MDN page, deprecation and supporting browsers per declaration (BCD), MDN summaries |
 | | `frontend/WebrefCss.kt` | Adds the CSS property attributes of `CSSStyleProperties`, which CSSOM defines in prose rather than IDL, as a partial interface |
 | Surface | `surface/Surface.kt`, `surface/Builtins.kt` | Starts from the whole corpus. Keeps the allowlisted specs and prunes references into excluded specs and types (recorded in `surface-report.txt`). Any reference left unresolved fails generation |
-| Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `UnionMarkers`, `expandUnionOverloads`, `GenericTypes`, `Shapes`, `EventHandlerTypes`, `Overrides` |
+| Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `acceptValuesForPromises`, `UnionMarkers`, `expandUnionOverloads`, `GenericTypes`, `Shapes`, `EventHandlerTypes`, `Overrides` |
 | Type mapping | `mapping/WasmTypeMapping.kt` | IDL type → Kotlin type, depending on position (`String` in a signature, `JsString` as a type argument) |
 | Backend | `backend/KotlinBackend.kt` | Prints one Kotlin file per spec |
 
@@ -114,6 +114,10 @@ The lowerings, briefly:
   of UI Events' `long`.
 - **`simplifyTimerHandlers`:** `setTimeout`/`setInterval` take a `() -> Unit` handler and no `arguments` (KT-60392).
 - **`resolveTypedefs`:** replaces every typedef with its type.
+- **`acceptValuesForPromises`:** a `Promise<T>` argument becomes `(T or Promise<T>)`, also inside the sequences and
+  records an argument holds, because Web IDL resolves a promise with any value it is given (`respondWith(response)`,
+  `ClipboardItem(jsRecordOf("text/plain" to text))`). `Promise<any>` becomes `any`. Callback arguments and
+  dictionary members keep the promise: the browser passes those, or may return the dictionary.
 - **`UnionMarkers`:** a union whose members are all interfaces becomes an empty marker interface that every member
   extends. It is named after its typedef (`CanvasImageSource`) or after its members (`UnionElementOrText`).
 - **`expandUnionOverloads`:** any other union in an argument becomes a set of overloads, one per alternative, none of
@@ -153,6 +157,7 @@ The lowerings, briefly:
 | special getter/setter | `operator fun X.get/set` extension over the helpers in `JsObjects.kt` |
 | operation taking a callback interface | An extra overload taking a Kotlin function. `addEventListener` and `MediaQueryList.addListener` are instead extensions that return `() -> Unit`, which removes the listener |
 | namespace | `external object` |
+| `record<K, V>` | `JsRecord<V>`, hand-written: an object used as a map, with string keys. `out`, because the browser only reads it; nothing in the specs returns one, so it has no `get` |
 
 Not printed yet: `iterable`/`maplike`/`setlike` declarations and deleters. Each leaves a `// not printed yet:` line in
 the golden file.

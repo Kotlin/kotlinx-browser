@@ -67,7 +67,8 @@ class UnmappableTypeException(message: String) : IllegalArgumentException(messag
  * |-------------------------------------------|---------------------|----------------------|
  * | `undefined`                               | `Unit` (RETURN only)| `JsAny?`             |
  * | `any`                                     | `JsAny?`            | `JsAny?`             |
- * | `object`, `record<K, V>`, `DOMError`      | `JsAny`             | `JsAny`              |
+ * | `object`, `DOMError`                      | `JsAny`             | `JsAny`              |
+ * | `record<K, V>` (`K` is a string type)     | `JsRecord<V>` (`org.w3c.dom`, hand-written) | same |
  * | `boolean`                                 | `Boolean`           | `JsBoolean`          |
  * | `byte`, `octet`                           | `Byte`              | `JsNumber`           |
  * | `short`, `unsigned short`                 | `Short`             | `JsNumber`           |
@@ -186,7 +187,15 @@ object WasmTypeMapping {
                 KotlinType.Named("kotlin.js.JsArray", listOf(arg(0)), type.nullable)
 
             "Promise" -> KotlinType.Named("kotlin.js.Promise", listOf(arg(0)), type.nullable)
-            "record", "async_sequence" -> KotlinType.Named(JS_ANY, nullable = type.nullable)
+            "record" -> {
+                val key = type.arguments[0]
+                if (key !is IdlNamedType || key.name !in STRING_TYPES) {
+                    throw UnmappableTypeException("record keys are strings in Web IDL, not '$key'")
+                }
+                KotlinType.Named(JS_RECORD, listOf(arg(1)), type.nullable)
+            }
+
+            "async_sequence" -> KotlinType.Named(JS_ANY, nullable = type.nullable)
             in GENERIC_TYPE_PARAMETERS -> {
                 val expected = GENERIC_TYPE_PARAMETERS.getValue(type.generic).size
                 if (type.arguments.size != expected) {
@@ -199,6 +208,9 @@ object WasmTypeMapping {
     }
 
     private const val JS_ANY = "kotlin.js.JsAny"
+
+    /** Hand-written next to `JsObjects.kt`: an object literal used as a map, built with `jsRecordOf`. */
+    const val JS_RECORD = "org.w3c.dom.JsRecord"
 
     val STRING_TYPES: Set<String> = setOf("DOMString", "USVString", "ByteString", "CSSOMString")
 

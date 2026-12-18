@@ -8,6 +8,7 @@ import org.khronos.webgl.*
 import org.w3c.dom.*
 import org.w3c.dom.css.*
 import org.w3c.dom.svg.*
+import org.w3c.dom.url.*
 import org.w3c.encoding.*
 import org.w3c.fetch.*
 import org.w3c.streams.*
@@ -195,6 +196,17 @@ class InteropTest {
         assertEquals(2, segment.values.length)
         segment.type = "L"
         assertEquals("L", segment.type)
+    }
+
+    /** A `record<K, V>` argument is a plain object; `jsRecordOf` sets one property per entry, the last one winning. */
+    @Test
+    fun recordsArePlainObjects() {
+        val headers = Headers(jsRecordOf("Content-Type" to "text/plain".toJsString(), "X-Id" to "1".toJsString()))
+        assertEquals("text/plain", headers.get("content-type"))
+        assertEquals("1", headers.get("x-id"))
+
+        val params = URLSearchParams(jsRecordOf("a" to "1".toJsString(), "b" to "2".toJsString(), "a" to "3".toJsString()))
+        assertEquals("a=3&b=2", params.toString())
     }
 }
 

@@ -189,7 +189,7 @@ private const val JS_ANY = "kotlin.js.JsAny"
 private val JS_ANY_NULLABLE = KotlinType.Named(JS_ANY, nullable = true)
 
 /** The Kotlin types of the type mapping whose type parameter is `out`; any other is invariant (`JsArray`). */
-private val COVARIANT_TYPES = setOf("kotlin.js.Promise")
+private val COVARIANT_TYPES = setOf("kotlin.js.Promise", WasmTypeMapping.JS_RECORD)
 private const val UNIT = "kotlin.Unit"
 private const val STRING = "kotlin.String"
 private val INDEXER_KEY_TYPES = setOf("kotlin.Int", STRING)

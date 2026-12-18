@@ -11,11 +11,15 @@ import kotlinx.browser.typedarrays.get
 import org.w3c.dom.*
 import org.w3c.animations.*
 import org.w3c.css.fonts.*
+import org.w3c.dom.clipboard.ClipboardItem
 import org.w3c.dom.pointerevents.PointerEvent
 import org.w3c.dom.pointerevents.PointerEventInit
 import org.w3c.encoding.TextDecoder
 import org.w3c.encoding.TextEncoder
+import org.w3c.files.Blob
+import org.w3c.files.BlobPropertyBag
 import org.w3c.webaudio.OfflineAudioContext
+import kotlin.js.Promise
 import kotlin.test.*
 
 private fun isBrowser(): Boolean = js("typeof document !== 'undefined'")
@@ -327,5 +331,25 @@ class DomTest {
         context.fillRect(0.0, 0.0, 1.0, 1.0)
         val data = context.getImageData(0, 0, 1, 1).data
         assertEquals(listOf<UByte>(255u, 128u, 0u, 255u), List(4) { data[it] })
+    }
+
+    /**
+     * `ClipboardItemData` is a promise, but Web IDL resolves a promise with any value it is given, so a record value can
+     * be a string, a `Blob` or a promise of one.
+     */
+    @Test
+    fun clipboardItemFromARecord(): Promise<JsAny?> {
+        if (!isBrowser()) return Promise.resolve(null)
+        val html = Blob(listOf<JsAny>("<b>hello</b>".toJsString()).toJsArray(), BlobPropertyBag(type = "text/html"))
+        val png: Promise<Blob> = Promise.resolve(Blob(listOf<JsAny>("png".toJsString()).toJsArray(), BlobPropertyBag(type = "image/png")))
+        val item = ClipboardItem(jsRecordOf("text/plain" to "hello".toJsString(), "text/html" to html, "image/png" to png))
+        assertEquals(listOf("text/plain", "text/html", "image/png"), item.types.toList().map(::str))
+        // Nested: JS flattens a promise returned from `then`, which the Kotlin type of a chained `then` would not show.
+        return item.getType("text/plain").then { blob ->
+            blob.text().then { text ->
+                assertEquals("hello", str(text))
+                null
+            }
+        }
     }
 }

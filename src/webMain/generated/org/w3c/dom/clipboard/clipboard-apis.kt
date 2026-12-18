@@ -149,7 +149,7 @@ public open external class ClipboardItem : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(items: JsAny, options: ClipboardItemOptions = definedExternally)
+    public constructor(items: JsRecord<JsAny>, options: ClipboardItemOptions = definedExternally)
 
     /**
      * The read-only presentationStyle property of the ClipboardItem interface returns a string indicating how an item
