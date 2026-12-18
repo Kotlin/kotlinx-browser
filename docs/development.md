@@ -70,6 +70,7 @@ of them reruns the tests instead of being skipped as up to date.
 
 ```shell
 ./gradlew :generator:generateWebApi
+./gradlew :generator:generateUtils
 ./gradlew :generator:test -PupdateGolden=true
 ./gradlew updateKotlinAbi
 ./gradlew check
@@ -122,7 +123,8 @@ The lowerings, briefly:
   types (`JsAny? /* Double | String */`).
 - **`Shapes`:** decides each Kotlin shape:
   - an interface with its own constructor → `open class`, without one → `abstract class`
-  - mixins and callback interfaces → `interface`
+  - mixins, callback interfaces and `[LegacyNoInterfaceObject]` interfaces (`SVGPathSegment`, no JS global) →
+    `interface`
   - namespaces → `object`
   - `[LegacyFactoryFunction]` → its own `open class` (`Image`, `Audio`, `Option`)
 
@@ -143,8 +145,8 @@ The lowerings, briefly:
 
 | IDL | Kotlin |
 |---|---|
-| interface | `external open/abstract class`, or `external interface` for mixins and callback interfaces |
-| dictionary | `external interface X : Parent` with a `var` per field, plus a factory `fun X(...)`. Inherited fields come first, least derived first; required fields have no default. The factory only sets the arguments that are not `null`, so absent members stay absent |
+| interface | `external open/abstract class`, or `external interface` for mixins, callback interfaces and `[LegacyNoInterfaceObject]` interfaces |
+| dictionary | `external interface X : Parent` with a `var` per field, plus a factory `fun X(...)`. Required fields come first and have no default, then the optional ones; within each group, inherited fields come first, least derived first. The factory only sets the arguments that are not `null`, so absent members stay absent |
 | enum | `@JsName("Object") external interface X : JsAny` with an empty companion; each value is `inline val X.Companion.V: X` (`RequestMode.CORS`). The `@JsName` points the companion at the JS global `Object`, because enums have no global of their own |
 | constant on a class | `val` in the class companion, read from the JS class |
 | constant on an interface | `inline val X.Companion.NAME: T get() = <IDL value>`, because an external interface's companion is not usable on Wasm |

@@ -19,9 +19,9 @@ import org.w3c.dom.*
  * Experimental: browser-compat-data has no support data for it.
  */
 @ExperimentalWebApi(noSupportData = true)
-public abstract external class SVGPathSegment : JsAny {
-    public open var type: String
-    public open var values: JsArray<JsNumber>
+public external interface SVGPathSegment : JsAny {
+    public var type: String
+    public var values: JsArray<JsNumber>
 }
 
 public external interface SVGPathDataSettings : JsAny {

@@ -66,6 +66,13 @@ class ShapesTest {
         assertEquals(listOf("GlobalEventHandlers"), s["HTMLElement"].supertypes.names)
     }
 
+    /** `SVGPathSegment`: no JS global, so a class would fail `is`/`as` on Wasm. */
+    @Test
+    fun legacyNoInterfaceObjectIsAnInterface() {
+        val s = shapes(iface("SVGPathSegment", extAttrs = listOf(ext("LegacyNoInterfaceObject"))))
+        assertEquals(ShapeKind.INTERFACE, s["SVGPathSegment"].kind)
+    }
+
     @Test
     fun constantsAreCopiedFromAncestorsAndMixins() {
         val s = shapes(

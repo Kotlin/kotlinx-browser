@@ -9,7 +9,10 @@ import org.jetbrains.kotlin.tools.idl.ir.*
 
 /** The Kotlin declaration kind an IDL interface-like definition becomes. Target-independent. */
 enum class ShapeKind {
-    /** `external interface`: mixins and callback interfaces. */
+    /**
+     * `external interface`: mixins, callback interfaces and `[LegacyNoInterfaceObject]` interfaces. They have no JS
+     * global, so a class would make `is`/`as` fail on Wasm (an `instanceof` check against the global).
+     */
     INTERFACE,
 
     /** `abstract external class`: an interface without its own constructor ("Illegal constructor" in JS). */
@@ -154,6 +157,8 @@ class Shapes private constructor(
 
             fun kindOf(i: IdlInterface) = when {
                 i.kind != IdlInterfaceKind.INTERFACE -> ShapeKind.INTERFACE
+
+                i.extAttrs.has("LegacyNoInterfaceObject") -> ShapeKind.INTERFACE
 
                 i.members
                     .any {

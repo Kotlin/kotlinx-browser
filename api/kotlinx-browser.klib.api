@@ -24467,6 +24467,16 @@ abstract interface org.w3c.dom.svg/SVGPathDataSettings { // org.w3c.dom.svg/SVGP
 }
 
 // Targets: [js]
+abstract interface org.w3c.dom.svg/SVGPathSegment { // org.w3c.dom.svg/SVGPathSegment|null[0]
+    abstract var type // org.w3c.dom.svg/SVGPathSegment.type|{}type[0]
+        abstract fun <get-type>(): kotlin/String // org.w3c.dom.svg/SVGPathSegment.type.<get-type>|<get-type>(){}[0]
+        abstract fun <set-type>(kotlin/String) // org.w3c.dom.svg/SVGPathSegment.type.<set-type>|<set-type>(kotlin.String){}[0]
+    abstract var values // org.w3c.dom.svg/SVGPathSegment.values|{}values[0]
+        abstract fun <get-values>(): kotlin/Array<kotlin/Double> // org.w3c.dom.svg/SVGPathSegment.values.<get-values>|<get-values>(){}[0]
+        abstract fun <set-values>(kotlin/Array<kotlin/Double>) // org.w3c.dom.svg/SVGPathSegment.values.<set-values>|<set-values>(kotlin.Array<kotlin.Double>){}[0]
+}
+
+// Targets: [js]
 abstract interface org.w3c.dom.svg/SVGTests { // org.w3c.dom.svg/SVGTests|null[0]
     abstract val requiredExtensions // org.w3c.dom.svg/SVGTests.requiredExtensions|{}requiredExtensions[0]
         abstract fun <get-requiredExtensions>(): org.w3c.dom.svg/SVGStringList // org.w3c.dom.svg/SVGTests.requiredExtensions.<get-requiredExtensions>|<get-requiredExtensions>(){}[0]
@@ -28014,18 +28024,6 @@ abstract class org.w3c.dom.svg/SVGNumberList { // org.w3c.dom.svg/SVGNumberList|
     open fun insertItemBefore(org.w3c.dom.svg/SVGNumber, kotlin/Int): org.w3c.dom.svg/SVGNumber // org.w3c.dom.svg/SVGNumberList.insertItemBefore|insertItemBefore(org.w3c.dom.svg.SVGNumber;kotlin.Int){}[0]
     open fun removeItem(kotlin/Int): org.w3c.dom.svg/SVGNumber // org.w3c.dom.svg/SVGNumberList.removeItem|removeItem(kotlin.Int){}[0]
     open fun replaceItem(org.w3c.dom.svg/SVGNumber, kotlin/Int): org.w3c.dom.svg/SVGNumber // org.w3c.dom.svg/SVGNumberList.replaceItem|replaceItem(org.w3c.dom.svg.SVGNumber;kotlin.Int){}[0]
-}
-
-// Targets: [js]
-abstract class org.w3c.dom.svg/SVGPathSegment { // org.w3c.dom.svg/SVGPathSegment|null[0]
-    constructor <init>() // org.w3c.dom.svg/SVGPathSegment.<init>|<init>(){}[0]
-
-    open var type // org.w3c.dom.svg/SVGPathSegment.type|{}type[0]
-        open fun <get-type>(): kotlin/String // org.w3c.dom.svg/SVGPathSegment.type.<get-type>|<get-type>(){}[0]
-        open fun <set-type>(kotlin/String) // org.w3c.dom.svg/SVGPathSegment.type.<set-type>|<set-type>(kotlin.String){}[0]
-    open var values // org.w3c.dom.svg/SVGPathSegment.values|{}values[0]
-        open fun <get-values>(): kotlin/Array<kotlin/Double> // org.w3c.dom.svg/SVGPathSegment.values.<get-values>|<get-values>(){}[0]
-        open fun <set-values>(kotlin/Array<kotlin/Double>) // org.w3c.dom.svg/SVGPathSegment.values.<set-values>|<set-values>(kotlin.Array<kotlin.Double>){}[0]
 }
 
 // Targets: [js]
@@ -31850,6 +31848,16 @@ abstract interface org.w3c.dom.svg/SVGPathDataSettings : kotlin.js/JsAny { // or
 }
 
 // Targets: [wasmJs]
+abstract interface org.w3c.dom.svg/SVGPathSegment : kotlin.js/JsAny { // org.w3c.dom.svg/SVGPathSegment|null[0]
+    abstract var type // org.w3c.dom.svg/SVGPathSegment.type|{}type[0]
+        abstract fun <get-type>(): kotlin/String // org.w3c.dom.svg/SVGPathSegment.type.<get-type>|<get-type>(){}[0]
+        abstract fun <set-type>(kotlin/String) // org.w3c.dom.svg/SVGPathSegment.type.<set-type>|<set-type>(kotlin.String){}[0]
+    abstract var values // org.w3c.dom.svg/SVGPathSegment.values|{}values[0]
+        abstract fun <get-values>(): kotlin.js/JsArray<kotlin.js/JsNumber> // org.w3c.dom.svg/SVGPathSegment.values.<get-values>|<get-values>(){}[0]
+        abstract fun <set-values>(kotlin.js/JsArray<kotlin.js/JsNumber>) // org.w3c.dom.svg/SVGPathSegment.values.<set-values>|<set-values>(kotlin.js.JsArray<kotlin.js.JsNumber>){}[0]
+}
+
+// Targets: [wasmJs]
 abstract interface org.w3c.dom.svg/SVGTests : kotlin.js/JsAny { // org.w3c.dom.svg/SVGTests|null[0]
     abstract val requiredExtensions // org.w3c.dom.svg/SVGTests.requiredExtensions|{}requiredExtensions[0]
         abstract fun <get-requiredExtensions>(): org.w3c.dom.svg/SVGStringList // org.w3c.dom.svg/SVGTests.requiredExtensions.<get-requiredExtensions>|<get-requiredExtensions>(){}[0]
@@ -35397,18 +35405,6 @@ abstract class org.w3c.dom.svg/SVGNumberList : kotlin.js/JsAny { // org.w3c.dom.
     open fun insertItemBefore(org.w3c.dom.svg/SVGNumber, kotlin/Int): org.w3c.dom.svg/SVGNumber // org.w3c.dom.svg/SVGNumberList.insertItemBefore|insertItemBefore(org.w3c.dom.svg.SVGNumber;kotlin.Int){}[0]
     open fun removeItem(kotlin/Int): org.w3c.dom.svg/SVGNumber // org.w3c.dom.svg/SVGNumberList.removeItem|removeItem(kotlin.Int){}[0]
     open fun replaceItem(org.w3c.dom.svg/SVGNumber, kotlin/Int): org.w3c.dom.svg/SVGNumber // org.w3c.dom.svg/SVGNumberList.replaceItem|replaceItem(org.w3c.dom.svg.SVGNumber;kotlin.Int){}[0]
-}
-
-// Targets: [wasmJs]
-abstract class org.w3c.dom.svg/SVGPathSegment : kotlin.js/JsAny { // org.w3c.dom.svg/SVGPathSegment|null[0]
-    constructor <init>() // org.w3c.dom.svg/SVGPathSegment.<init>|<init>(){}[0]
-
-    open var type // org.w3c.dom.svg/SVGPathSegment.type|{}type[0]
-        open fun <get-type>(): kotlin/String // org.w3c.dom.svg/SVGPathSegment.type.<get-type>|<get-type>(){}[0]
-        open fun <set-type>(kotlin/String) // org.w3c.dom.svg/SVGPathSegment.type.<set-type>|<set-type>(kotlin.String){}[0]
-    open var values // org.w3c.dom.svg/SVGPathSegment.values|{}values[0]
-        open fun <get-values>(): kotlin.js/JsArray<kotlin.js/JsNumber> // org.w3c.dom.svg/SVGPathSegment.values.<get-values>|<get-values>(){}[0]
-        open fun <set-values>(kotlin.js/JsArray<kotlin.js/JsNumber>) // org.w3c.dom.svg/SVGPathSegment.values.<set-values>|<set-values>(kotlin.js.JsArray<kotlin.js.JsNumber>){}[0]
 }
 
 // Targets: [wasmJs]

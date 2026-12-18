@@ -7,6 +7,7 @@ import kotlinx.browser.typedarrays.*
 import org.khronos.webgl.*
 import org.w3c.dom.*
 import org.w3c.dom.css.*
+import org.w3c.dom.svg.*
 import org.w3c.encoding.*
 import org.w3c.fetch.*
 import org.w3c.streams.*
@@ -181,7 +182,23 @@ class InteropTest {
         assertNull(Response(empty?.toJsString()).body)
         assertNotNull(Response("text").body, "a value of one alternative keeps its own overload")
     }
+
+    /**
+     * `[LegacyNoInterfaceObject]` interfaces have no JS global (`SVGPathSegment`), so they are external interfaces:
+     * a class would make `as` an `instanceof` check against a missing global on Wasm. Browsers take a plain object as
+     * a path segment, which is how it is built.
+     */
+    @Test
+    fun interfacesWithoutAGlobalArePlainObjects() {
+        val segment = pathSegment()
+        assertEquals("M", segment.type)
+        assertEquals(2, segment.values.length)
+        segment.type = "L"
+        assertEquals("L", segment.type)
+    }
 }
+
+private fun pathSegment(): SVGPathSegment = js("({ type: 'M', values: [0, 0] })")
 
 // Not inline, so the companion is passed as a value.
 private fun RequestMode.Companion.describe(mode: RequestMode): String = mode.toString()

@@ -27,6 +27,7 @@ built-ins (`kotlinx.browser.typedarrays`), `ItemArrayLike` and `JsObjects.kt`.
 2. **Every generator change is followed by the full regeneration sequence** and a review of the resulting diffs:
    ```shell
    ./gradlew :generator:generateWebApi
+   ./gradlew :generator:generateUtils
    ./gradlew :generator:test -PupdateGolden=true
    ./gradlew updateKotlinAbi
    ./gradlew check

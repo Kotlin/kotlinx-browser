@@ -74,9 +74,10 @@ The extension is in `org.w3c.dom`, next to `EventTarget`. Passing the same Kotli
 
 ## Dictionaries: factory parameters and absent members
 
-Dictionary factories (`EventInit(...)`, `RequestInit(...)`, `AddEventListenerOptions(...)`, …) take the inherited
-fields first, least derived first, then the dictionary's own. The old order was the reverse, and a positional call can
-compile with a different meaning:
+Dictionary factories (`EventInit(...)`, `RequestInit(...)`, `AddEventListenerOptions(...)`, …) take the required
+fields first (`FetchEventInit(request, …)`), then the optional ones; within each group the inherited fields come
+first, least derived first, then the dictionary's own. The old order put the dictionary's own fields first, and a
+positional call can compile with a different meaning:
 
 ```kotlin
 AddEventListenerOptions(true)           // was passive = true, is now capture = true
@@ -116,12 +117,21 @@ declared; use the standard name. `wordWrap`, `fontStretch` and `gridGap` are kep
 | `append(vararg nodes: dynamic)` (also `prepend`, `before`, `after`, `replaceWith`, `replaceChildren`) | `append(vararg nodes: Node)`, `append(vararg nodes: String)` and `append()` | Mixing nodes and strings in one call needs two calls |
 | `setTimeout(handler: dynamic, timeout, vararg arguments)` (also `setInterval`) | `setTimeout(handler: () -> Unit, timeout)` and `setTimeout(handler: String, timeout)` | The return value is ignored; capture values in the lambda instead of passing `arguments` |
 | `Promise<Unit>` (JS), `Promise<Nothing?>` (Wasm) for `Promise<undefined>` | `Promise<JsAny?>` | One declaration for both targets |
-| `Int` for IDL `long long` (`Blob.slice`, the offset of `drawElements`, `vertexAttribPointer`) | `Double` | A JS number; exact up to 2^53 |
+| `Int` for IDL `long long` (`Blob.slice`, the offset of `drawElements`, `vertexAttribPointer`, `bufferSubData`, the size of `bufferData`) | `Double` | A JS number; exact up to 2^53 |
 | `MouseEvent.clientX`, `clientY`, `screenX`, `screenY`: `Int` (also in `MouseEventInit` and the inits extending it) | `Double` | Pointer events report sub-pixel positions; use `.toInt()` where an integer is needed |
+| `Touch.clientX`, `clientY`, `pageX`, `pageY`, `screenX`, `screenY`: `Int` | `Double` | As specified (Touch Events) |
+| `ProgressEventInit(loaded, total)`: `Number` (JS), `JsNumber` (Wasm) | `Double` | One type for both targets: `ProgressEventInit(loaded = 5.0)` |
+| `HTMLElement.hidden: Boolean` | `JsAny? /* Boolean \| Double \| String */` | HTML added `hidden = "until-found"`. Write `el.hidden = true.toJsBoolean()` (on JS `true` compiles too); to read it as a flag, use `el.hasAttribute("hidden")` |
+| `Window.top`, `Window.parent`: `Window` | `Window?` | `null` for the window of a detached document |
+| `onprogress`, `onloadstart` on elements, `window` and `document` (`GlobalEventHandlers`): `(ProgressEvent) -> Unit` | `(Event) -> Unit` | Media elements fire them as plain `Event`s. `XMLHttpRequest` and `FileReader` keep `ProgressEvent`; elsewhere use `event.unsafeCast<ProgressEvent>()` where you know the type |
+| `Notification.onclick: (MouseEvent) -> Unit` | `(Event) -> Unit` | A notification click is a plain `Event` |
+| `DOMParser.parseFromString(string, type: dynamic)` (Wasm: `JsAny?`) | `parseFromString(string, type: DOMParserSupportedType)` | `parseFromString(html, DOMParserSupportedType.TEXT_HTML)` |
+| `HTMLLinkElement.as: RequestDestination` | `String` | As specified |
+| `Clipboard.read(): Promise<DataTransfer>`, `write(data: DataTransfer)` | `read(): Promise<JsArray<ClipboardItem>>`, `write(data: JsArray<ClipboardItem>)` | Async Clipboard API change; `readText()`/`writeText()` are unchanged |
 | `svg.className` (`SVGElement`), `BeforeUnloadEvent.returnValue`, `HTMLFormControlsCollection.namedItem`, `VisibilityStateEntry.duration`: the inherited member | Deprecated with level `ERROR` on these types | The specs give these members another type than the inherited one (`className` is an `SVGAnimatedString`), so the inherited type was wrong at runtime and reading it could fail on Wasm. Use `classList` or `getAttribute("class")`, `preventDefault()`, and the indexer `elements[name]` |
 | `onerror: ((dynamic, String, Int, Int, Any?) -> dynamic)?` (`window`, elements, workers; Wasm: `JsAny?` instead of `dynamic`) | `((JsAny, String?, Int?, Int?, JsAny?) -> Unit)?` | The location arguments are optional: an element's `error` event passes only the event. On Kotlin/Wasm an absent `lineno`/`colno` reads as `0`, not `null` ([KT-92646](https://youtrack.jetbrains.com/issue/KT-92646)). The handler returns `Unit` like every event handler, so instead of returning `true` to suppress the error report, use `addEventListener("error") { it.preventDefault() }` on `window` |
 | `getClientRects(): Array<DOMRect>` | `getClientRects(): DOMRectList` | As specified; `asList()` gives a `List` |
-| `WebGLRenderingContextBase.createBuffer(): WebGLBuffer?` and the other `create*` | Not nullable | WebGL spec change |
+| `WebGLRenderingContextBase.createBuffer(): WebGLBuffer?` and the other `create*` except `createShader` | Not nullable | WebGL spec change |
 | `Element.scroll*`, `Window.scroll*` returning `Unit` | Return `Promise<ScrollResult>` | CSSOM View change; ignoring the result is fine |
 | `ImageOrientation.FLIPY` | `ImageOrientation.FLIP_Y` | Enum names now split camel case |
 | `IDBRequest`, `CustomEvent`, `MessageEvent`, `CustomEventInit`, `MessageEventInit` | Generic: `IDBRequest<out T>` (`store.count(): IDBRequest<JsNumber>`, `result: T`), `CustomEvent<out T>` (`detail: T`), `MessageEvent<out T>` (`data: T`) | Typed results and payloads. Write `IDBRequest<*>` or `MessageEvent<*>` in your own signatures; `on…` handlers take `MessageEvent<JsAny?>`. A constructor call without an init needs the type argument: `CustomEvent<JsAny?>("x")`. The type argument is not checked at runtime, like a cast |
@@ -177,6 +187,15 @@ declared; use the standard name. `wordWrap`, `fontStretch` and `gridGap` are kep
   `uniformMatrix*fv` moved from `WebGLRenderingContextBase` to `WebGLRenderingContextOverloads`, because WebGL 2 has
   different overloads for them. They are still members of `WebGLRenderingContext`. Code typed against
   `WebGLRenderingContextBase` to share WebGL 1 and 2 needs the concrete type for these calls.
+- Kotlin/JS: the `uniform*fv` and `uniformMatrix*fv` overloads taking `Array<Float>`, and the `uniform*iv` ones taking
+  `Array<Int>`, are gone; the array overloads take `Array<Double>` now, as on Wasm (`JsArray<JsNumber>`). Prefer
+  typed arrays: `gl.uniform3fv(location, floatArrayOf(1f, 0f, 0f).toFloat32Array())`.
+- `canvas` is `UnionHTMLCanvasElementOrOffscreenCanvas`: a context can belong to an `OffscreenCanvas`. Where it is an
+  element, use `gl.canvas.unsafeCast<HTMLCanvasElement>()`.
+- The shader and program parameters are not nullable (`shaderSource`, `compileShader`, `attachShader`,
+  `linkProgram`, `getUniformLocation`, `getShaderParameter`, …, 18 functions). `createShader` still returns
+  `WebGLShader?` (`null` for an invalid type or a lost context), so `gl.shaderSource(gl.createShader(type), source)` needs a
+  null check. The `bind*` functions still take `null`, which unbinds.
 
 ## Members that moved to a mixin or base type
 
@@ -210,6 +229,15 @@ Declarations that are no longer in any spec are not generated. The most likely t
 | SVG 2 mesh, hatch and solid-color elements, `SVGZoomAndPan`, `SVGUnknownElement` | — |
 | `ondragexit`, `onshow`, `onloadend` on `GlobalEventHandlers` | — |
 | `ImageOrientation.NONE`, `RequestDestination.MEDIA`, `RequestDestination.SERVICEWORKER` | — |
+| `ServiceWorkerMessageEvent` | `MessageEvent` (`navigator.serviceWorker.onmessage`) |
+| `GlobalPerformance` | `WindowOrWorkerGlobalScope.performance`; `window.performance` is unchanged |
+| `DOMMatrix(Float32Array)`, `DOMMatrix(Float64Array)`, `DOMMatrix(DOMMatrixReadOnly)` | `DOMMatrix.fromFloat32Array(...)`, `fromFloat64Array(...)`, `fromMatrix(...)` |
+| `DOMMatrix.scaleNonUniformSelf` | `scaleSelf(scaleX, scaleY)` |
+| `Document.origin` | `window.origin`, `location.origin` |
+| `HTMLDialogElement.show(anchor)`, `showModal(anchor)` | `show()`, `showModal()` |
+| The mediacapture `Constraints`, `ConstraintSet`, `ConstrainablePattern` | `MediaTrackConstraints` |
+| `OverconstrainedErrorEvent` | `OverconstrainedError` (the rejection of `getUserMedia`, `applyConstraints`) |
+| `Notification.vibrate`, `MouseEvent.region`, `SVGCursorElement`, `SVGElementInstance`, the 7-argument `arcTo` (elliptical) | — |
 
 `SVGNameList` (and its indexer) and the foreign-fetch service-worker API are gone too.
 
@@ -221,11 +249,15 @@ The `kotlinx.dom` extensions are gone. They predate APIs every browser now has; 
 |---|---|
 | `element.addClass("a", "b")`, `removeClass(...)` | `element.classList.add("a", "b")`, `classList.remove(...)` |
 | `element.hasClass("a")` | `element.classList.contains("a")` |
-| `document.createElement("div") { ... }` | `(document.createElement("div") as HTMLDivElement).apply { ... }` |
-| `element.appendElement("p") { ... }` | `element.append(document.createElement("p").apply { ... })` |
+| `document.createElement("div") { ... }` | `val div = document.createElement("div").unsafeCast<HTMLDivElement>()`, then `div. ...` |
+| `element.appendElement("p") { ... }` | `val p = document.createElement("p")`, then `p. ...` and `element.append(p)` |
 | `element.appendText("x")` | `element.append("x")` |
 | `node.clear()` | `element.replaceChildren()`, or `node.textContent = ""` |
 | `node.isElement`, `node.isText` | `node is Element`, `node is Text`, or `node.nodeType == Node.ELEMENT_NODE` |
+
+Use a local variable rather than `apply`/`also` on Kotlin/Wasm: an external value passed through an inlined scope
+function is converted to `Any` and back (KT-90953). `unsafeCast` avoids the `instanceof` check that `as` does on Wasm
+(see "Kotlin/Wasm: casts to external classes").
 
 `kotlinx.browser` (`window`, `document`, `localStorage`, `sessionStorage`) stays.
 
