@@ -340,8 +340,8 @@ class DomTest {
     @Test
     fun clipboardItemFromARecord(): Promise<JsAny?> {
         if (!isBrowser()) return Promise.resolve(null)
-        val html = Blob(listOf<JsAny>("<b>hello</b>".toJsString()).toJsArray(), BlobPropertyBag(type = "text/html"))
-        val png: Promise<Blob> = Promise.resolve(Blob(listOf<JsAny>("png".toJsString()).toJsArray(), BlobPropertyBag(type = "image/png")))
+        val html = Blob(listOf("<b>hello</b>".toJsString()).toJsArray(), BlobPropertyBag(type = "text/html"))
+        val png: Promise<Blob> = Promise.resolve(Blob(listOf("png".toJsString()).toJsArray(), BlobPropertyBag(type = "image/png")))
         val item = ClipboardItem(jsRecordOf("text/plain" to "hello".toJsString(), "text/html" to html, "image/png" to png))
         assertEquals(listOf("text/plain", "text/html", "image/png"), item.types.toList().map(::str))
         // Nested: JS flattens a promise returned from `then`, which the Kotlin type of a chained `then` would not show.

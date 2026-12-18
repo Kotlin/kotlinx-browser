@@ -255,7 +255,7 @@ public abstract external class BaseAudioContext : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun createIIRFilter(feedforward: JsArray<JsNumber>, feedback: JsArray<JsNumber>): IIRFilterNode
+    public open fun createIIRFilter(feedforward: JsArray<out JsNumber>, feedback: JsArray<out JsNumber>): IIRFilterNode
 
     /**
      * The createOscillator() method of the BaseAudioContext interface creates an OscillatorNode, a source representing
@@ -285,7 +285,7 @@ public abstract external class BaseAudioContext : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun createPeriodicWave(real: JsArray<JsNumber>, imag: JsArray<JsNumber>, constraints: PeriodicWaveConstraints = definedExternally): PeriodicWave
+    public open fun createPeriodicWave(real: JsArray<out JsNumber>, imag: JsArray<out JsNumber>, constraints: PeriodicWaveConstraints = definedExternally): PeriodicWave
 
     /**
      * The createScriptProcessor() method of the BaseAudioContext interface creates a ScriptProcessorNode used for
@@ -1191,7 +1191,7 @@ public abstract external class AudioParam : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun setValueCurveAtTime(values: JsArray<JsNumber>, startTime: Double, duration: Double): AudioParam
+    public open fun setValueCurveAtTime(values: JsArray<out JsNumber>, startTime: Double, duration: Double): AudioParam
 
     /**
      * The cancelScheduledValues() method of the AudioParam Interface cancels all scheduled future changes to the

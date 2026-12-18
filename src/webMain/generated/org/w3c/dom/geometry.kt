@@ -571,7 +571,7 @@ public open external class DOMMatrixReadOnly : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(init: JsArray<JsNumber>)
+    public constructor(init: JsArray<out JsNumber>)
 
     /**
      * The DOMMatrixReadOnly() constructor creates a new DOMMatrixReadOnly object which represents a 4x4 matrix,
@@ -1083,7 +1083,7 @@ public open external class DOMMatrix : DOMMatrixReadOnly {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(init: JsArray<JsNumber>)
+    public constructor(init: JsArray<out JsNumber>)
 
     /**
      * The DOMMatrix() constructor creates a new DOMMatrix object which represents a 4x4 matrix, suitable for 2D and 3D

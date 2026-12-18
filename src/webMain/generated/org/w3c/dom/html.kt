@@ -15032,7 +15032,7 @@ public external interface CanvasPathDrawingStyles : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun setLineDash(segments: JsArray<JsNumber>)
+    public fun setLineDash(segments: JsArray<out JsNumber>)
 
     /**
      * The getLineDash() method of the Canvas 2D API's CanvasRenderingContext2D interface gets the current line dash
@@ -15285,7 +15285,7 @@ public external interface CanvasPath : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<JsAny /* JsNumber | DOMPointInit */>)
+    public fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<out JsAny /* JsNumber | DOMPointInit */>)
 
     /**
      * The CanvasRenderingContext2D.roundRect() method of the Canvas 2D API adds a rounded rectangle to the current
@@ -15658,7 +15658,7 @@ public open external class Path2D : CanvasPath {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<JsAny /* JsNumber | DOMPointInit */>)
+    override fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<out JsAny /* JsNumber | DOMPointInit */>)
 
     /**
      * The CanvasRenderingContext2D.roundRect() method of the Canvas 2D API adds a rounded rectangle to the current
@@ -17298,7 +17298,7 @@ public abstract external class Window : EventTarget, GlobalEventHandlers, Window
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun postMessage(message: JsAny?, targetOrigin: String, transfer: JsArray<JsAny> = definedExternally)
+    public open fun postMessage(message: JsAny?, targetOrigin: String, transfer: JsArray<out JsAny> = definedExternally)
 
     /**
      * The window.postMessage() method safely enables cross-origin communication between Window objects; e.g., between a
@@ -20633,7 +20633,7 @@ public abstract external class Navigator : NavigatorID, NavigatorLanguage, Navig
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     @ExperimentalWebApi(missingIn = [Browser.SAFARI])
-    public open fun vibrate(pattern: JsArray<JsNumber>): Boolean
+    public open fun vibrate(pattern: JsArray<out JsNumber>): Boolean
 
     /**
      * The serviceWorker read-only property of the Navigator interface returns the ServiceWorkerContainer object for the
@@ -20659,7 +20659,7 @@ public abstract external class Navigator : NavigatorID, NavigatorLanguage, Navig
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun requestMediaKeySystemAccess(keySystem: String, supportedConfigurations: JsArray<MediaKeySystemConfiguration>): Promise<MediaKeySystemAccess>
+    public open fun requestMediaKeySystemAccess(keySystem: String, supportedConfigurations: JsArray<out MediaKeySystemConfiguration>): Promise<MediaKeySystemAccess>
 
     /**
      * The Navigator.getGamepads() method returns an array of Gamepad objects, one for each gamepad connected to the
@@ -21279,7 +21279,7 @@ public open external class MessageEvent<out T : JsAny?> : Event {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open val ports: JsArray<MessagePort>
-    public open fun initMessageEvent(type: String, bubbles: Boolean = definedExternally, cancelable: Boolean = definedExternally, data: JsAny? = definedExternally, origin: String = definedExternally, lastEventId: String = definedExternally, source: MessageEventSource? = definedExternally, ports: JsArray<MessagePort> = definedExternally)
+    public open fun initMessageEvent(type: String, bubbles: Boolean = definedExternally, cancelable: Boolean = definedExternally, data: JsAny? = definedExternally, origin: String = definedExternally, lastEventId: String = definedExternally, source: MessageEventSource? = definedExternally, ports: JsArray<out MessagePort> = definedExternally)
 
     public companion object {
         public val NONE: Short
@@ -21487,7 +21487,7 @@ public abstract external class MessagePort : EventTarget, MessageEventTarget, Me
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun postMessage(message: JsAny?, transfer: JsArray<JsAny>)
+    public open fun postMessage(message: JsAny?, transfer: JsArray<out JsAny>)
 
     /**
      * The postMessage() method of the MessagePort interface sends a message from the port, and optionally, transfers
@@ -21752,7 +21752,7 @@ public abstract external class DedicatedWorkerGlobalScope : WorkerGlobalScope, A
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun postMessage(message: JsAny?, transfer: JsArray<JsAny>)
+    public open fun postMessage(message: JsAny?, transfer: JsArray<out JsAny>)
 
     /**
      * The postMessage() method of the DedicatedWorkerGlobalScope interface sends a message to the main thread that
@@ -21865,7 +21865,7 @@ public open external class Worker : EventTarget, AbstractWorker, MessageEventTar
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun postMessage(message: JsAny?, transfer: JsArray<JsAny>)
+    public open fun postMessage(message: JsAny?, transfer: JsArray<out JsAny>)
 
     /**
      * The postMessage() method of the Worker interface sends a message to the worker. The first parameter is the data

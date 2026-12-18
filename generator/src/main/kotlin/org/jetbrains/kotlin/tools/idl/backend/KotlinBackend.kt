@@ -190,6 +190,14 @@ private val JS_ANY_NULLABLE = KotlinType.Named(JS_ANY, nullable = true)
 
 /** The Kotlin types of the type mapping whose type parameter is `out`; any other is invariant (`JsArray`). */
 private val COVARIANT_TYPES = setOf("kotlin.js.Promise", WasmTypeMapping.JS_RECORD)
+
+/**
+ * The Kotlin types whose contents Web IDL only reads when it converts an argument (`sequence`, `FrozenArray`,
+ * `record`): it reads the elements into a new list, converting each, so a callee never writes into the caller's
+ * array. An argument's `JsArray` is therefore `out` (`Blob(blobParts: JsArray<out JsAny>)` takes a
+ * `JsArray<JsString>`). A `Promise` is not here: Web IDL does not read its value when it converts the argument.
+ */
+private val READ_ONLY_TYPES = setOf("kotlin.js.JsArray", WasmTypeMapping.JS_RECORD)
 private const val UNIT = "kotlin.Unit"
 private const val STRING = "kotlin.String"
 private val INDEXER_KEY_TYPES = setOf("kotlin.Int", STRING)
@@ -794,12 +802,12 @@ private class SpecFile(
                     return@buildString
                 }
                 append(name(a.name)).append(": ").append(
-                    if (types == null) type(map(a.type, TypePosition.VALUE)) else types.type(
+                    types?.type(
                         map(
                             a.type,
                             TypePosition.VALUE
-                        ), position = Position.IN
-                    )
+                        ), position = Position.IN, readOnly = true
+                    ) ?: type(map(a.type, TypePosition.VALUE), readOnly = true)
                 )
                 if (a.optional && !a.variadic && defaults) {
                     append(" = definedExternally")
@@ -889,7 +897,8 @@ private class SpecFile(
     /** Types outside the members of a generic class: there is no variance to keep. */
     private val unchecked = TypesIn(null)
 
-    private fun type(t: KotlinType, typeArgument: Boolean = false): String = unchecked.type(t, typeArgument)
+    private fun type(t: KotlinType, typeArgument: Boolean = false, readOnly: Boolean = false): String =
+        unchecked.type(t, typeArgument, readOnly = readOnly)
 
     /**
      * Prints the types used in the members of [owner] (`null`: outside any) so that they keep its type parameters'
@@ -907,9 +916,15 @@ private class SpecFile(
         /**
          * [typeArgument]: [t] is a type argument, bounded by `JsAny?`. A function type is not a `JsAny`, so a
          * callback there is a `JsAny` (`Promise<CustomElementConstructor>` → `Promise<JsAny>`). [position]: where [t]
-         * is used; `null` where Kotlin does not check variance (a constructor).
+         * is used; `null` where Kotlin does not check variance (a constructor). [readOnly]: [t] is an argument Web IDL
+         * converts, so its arrays are only read (see [READ_ONLY_TYPES]).
          */
-        fun type(t: KotlinType, typeArgument: Boolean = false, position: Position? = null): String = when (t) {
+        fun type(
+            t: KotlinType,
+            typeArgument: Boolean = false,
+            position: Position? = null,
+            readOnly: Boolean = false,
+        ): String = when (t) {
             is KotlinType.Named -> {
                 val packageName = t.fqName.substringBeforeLast('.')
                 if (packageName != "kotlin") use(packageName)
@@ -917,7 +932,8 @@ private class SpecFile(
                     ""
                 } else {
                     val slot = if (t.fqName in COVARIANT_TYPES) Variance.OUT else Variance.INVARIANT
-                    t.typeArguments.joinToString(", ", "<", ">") { argument(it, slot, position) }
+                    val readOnlyArguments = readOnly && t.fqName in READ_ONLY_TYPES
+                    t.typeArguments.joinToString(", ", "<", ">") { argument(it, slot, position, readOnlyArguments) }
                 }
                 t.fqName.substringAfterLast('.') + arguments + nullability(t)
             }
@@ -950,12 +966,20 @@ private class SpecFile(
                 .joinToString(", ", "<", ">") { [a, p] -> argument(a, p.variance, position) }
         }
 
-        /** The type argument [t] for a type parameter of variance [slot], at [position]; projected if it must be. */
-        private fun argument(t: KotlinType, slot: Variance, position: Position?): String {
-            if (position == null) return type(t, typeArgument = true)
-            if (slot != Variance.INVARIANT) return type(t, typeArgument = true, position = position.inside(slot))
-            val projection = projection(t, position) ?: return type(t, typeArgument = true)
-            return projection.keyword + type(t, typeArgument = true, position = position.inside(projection))
+        /**
+         * The type argument [t] for a type parameter of variance [slot], at [position]; projected if it must be, or
+         * `out` if it is [readOnly] and nothing else is needed (an `out R` of the owner in an argument still needs
+         * `in`).
+         */
+        private fun argument(t: KotlinType, slot: Variance, position: Position?, readOnly: Boolean = false): String {
+            if (slot != Variance.INVARIANT) {
+                return type(t, typeArgument = true, position = position?.inside(slot), readOnly = readOnly)
+            }
+            val projection = position?.let { projection(t, it) }
+                ?: Variance.OUT.takeIf { readOnly }
+                ?: return type(t, typeArgument = true)
+            return projection.keyword +
+                type(t, typeArgument = true, position = position?.inside(projection), readOnly = readOnly)
         }
 
         /**

@@ -1429,7 +1429,7 @@ public external interface WebGLRenderingContextBase : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun vertexAttrib1fv(index: Int, values: JsArray<JsNumber>)
+    public fun vertexAttrib1fv(index: Int, values: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.vertexAttrib\[1234\]f\[v\]() methods of the WebGL API specify constant values for
@@ -1449,7 +1449,7 @@ public external interface WebGLRenderingContextBase : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun vertexAttrib2fv(index: Int, values: JsArray<JsNumber>)
+    public fun vertexAttrib2fv(index: Int, values: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.vertexAttrib\[1234\]f\[v\]() methods of the WebGL API specify constant values for
@@ -1469,7 +1469,7 @@ public external interface WebGLRenderingContextBase : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun vertexAttrib3fv(index: Int, values: JsArray<JsNumber>)
+    public fun vertexAttrib3fv(index: Int, values: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.vertexAttrib\[1234\]f\[v\]() methods of the WebGL API specify constant values for
@@ -1489,7 +1489,7 @@ public external interface WebGLRenderingContextBase : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun vertexAttrib4fv(index: Int, values: JsArray<JsNumber>)
+    public fun vertexAttrib4fv(index: Int, values: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.vertexAttribPointer() method of the WebGL API binds the buffer currently bound to
@@ -1936,7 +1936,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform1fv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform1fv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -1960,7 +1960,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform2fv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform2fv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -1984,7 +1984,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform3fv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform3fv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -2008,7 +2008,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform4fv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform4fv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -2032,7 +2032,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform1iv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform1iv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -2056,7 +2056,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform2iv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform2iv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -2080,7 +2080,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform3iv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform3iv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -2104,7 +2104,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform4iv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform4iv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniformMatrix\[234\]fv() methods of the WebGL API specify matrix values for uniform
@@ -2124,7 +2124,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniformMatrix2fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<JsNumber>)
+    public fun uniformMatrix2fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniformMatrix\[234\]fv() methods of the WebGL API specify matrix values for uniform
@@ -2144,7 +2144,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniformMatrix3fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<JsNumber>)
+    public fun uniformMatrix3fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniformMatrix\[234\]fv() methods of the WebGL API specify matrix values for uniform
@@ -2164,7 +2164,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniformMatrix4fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<JsNumber>)
+    public fun uniformMatrix4fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<out JsNumber>)
 }
 
 /**

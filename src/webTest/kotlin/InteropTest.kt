@@ -11,6 +11,7 @@ import org.w3c.dom.svg.*
 import org.w3c.dom.url.*
 import org.w3c.encoding.*
 import org.w3c.fetch.*
+import org.w3c.files.*
 import org.w3c.streams.*
 import kotlin.js.Promise
 import kotlin.test.*
@@ -207,6 +208,21 @@ class InteropTest {
 
         val params = URLSearchParams(jsRecordOf("a" to "1".toJsString(), "b" to "2".toJsString(), "a" to "3".toJsString()))
         assertEquals("a=3&b=2", params.toString())
+    }
+
+    /**
+     * Web IDL copies a `sequence` argument into a new list, so an argument's `JsArray` is `out`: an array of a narrower
+     * type is accepted, and changing it after the call changes nothing.
+     */
+    @Test
+    fun sequenceArgumentsAreCopied() {
+        val parts: JsArray<JsString> = listOf("ab".toJsString(), "c".toJsString()).toJsArray()
+        assertEquals(3.0, Blob(parts).size)
+
+        val pair: JsArray<JsString> = listOf("X-Id".toJsString(), "1".toJsString()).toJsArray()
+        val headers = Headers(listOf(pair).toJsArray())
+        pair[1] = "2".toJsString()
+        assertEquals("1", headers.get("x-id"))
     }
 }
 

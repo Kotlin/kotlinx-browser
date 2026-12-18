@@ -36,7 +36,7 @@ public open external class Blob : ImageBitmapSource, UnionBlobOrMediaSource {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(blobParts: JsArray<JsAny /* BufferDataSource | Blob | JsString */> = definedExternally, options: BlobPropertyBag = definedExternally)
+    public constructor(blobParts: JsArray<out JsAny /* BufferDataSource | Blob | JsString */> = definedExternally, options: BlobPropertyBag = definedExternally)
 
     /**
      * The size read-only property of the Blob interface returns the size of the Blob or File in bytes.
@@ -156,7 +156,7 @@ public open external class File : Blob {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(fileBits: JsArray<JsAny /* BufferDataSource | Blob | JsString */>, fileName: String, options: FilePropertyBag = definedExternally)
+    public constructor(fileBits: JsArray<out JsAny /* BufferDataSource | Blob | JsString */>, fileName: String, options: FilePropertyBag = definedExternally)
 
     /**
      * The name read-only property of the File interface returns the name of the file represented by a File object. For

@@ -58,7 +58,7 @@ public external interface SVGPathData : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     @ExperimentalWebApi(missingIn = [Browser.CHROME, Browser.SAFARI])
-    public fun setPathData(pathData: JsArray<SVGPathSegment>)
+    public fun setPathData(pathData: JsArray<out SVGPathSegment>)
 }
 
 /**

@@ -258,7 +258,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun generateKey(algorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<JsAny /* CryptoKey | CryptoKeyPair */>
+    public open fun generateKey(algorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<JsAny /* CryptoKey | CryptoKeyPair */>
 
     /**
      * The generateKey() method of the SubtleCrypto interface is used to generate a new key (for symmetric algorithms)
@@ -268,7 +268,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun generateKey(algorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<JsAny /* CryptoKey | CryptoKeyPair */>
+    public open fun generateKey(algorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<JsAny /* CryptoKey | CryptoKeyPair */>
 
     /**
      * The deriveKey() method of the SubtleCrypto interface can be used to derive a secret key from a master key.
@@ -277,7 +277,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun deriveKey(algorithm: JsAny, baseKey: CryptoKey, derivedKeyType: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun deriveKey(algorithm: JsAny, baseKey: CryptoKey, derivedKeyType: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The deriveKey() method of the SubtleCrypto interface can be used to derive a secret key from a master key.
@@ -286,7 +286,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun deriveKey(algorithm: JsAny, baseKey: CryptoKey, derivedKeyType: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun deriveKey(algorithm: JsAny, baseKey: CryptoKey, derivedKeyType: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The deriveKey() method of the SubtleCrypto interface can be used to derive a secret key from a master key.
@@ -295,7 +295,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun deriveKey(algorithm: String, baseKey: CryptoKey, derivedKeyType: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun deriveKey(algorithm: String, baseKey: CryptoKey, derivedKeyType: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The deriveKey() method of the SubtleCrypto interface can be used to derive a secret key from a master key.
@@ -304,7 +304,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun deriveKey(algorithm: String, baseKey: CryptoKey, derivedKeyType: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun deriveKey(algorithm: String, baseKey: CryptoKey, derivedKeyType: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The deriveBits() method of the SubtleCrypto interface can be used to derive an array of bits from a base key.
@@ -332,7 +332,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun importKey(format: KeyFormat, keyData: BufferDataSource, algorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun importKey(format: KeyFormat, keyData: BufferDataSource, algorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The importKey() method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an
@@ -342,7 +342,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun importKey(format: KeyFormat, keyData: BufferDataSource, algorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun importKey(format: KeyFormat, keyData: BufferDataSource, algorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The importKey() method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an
@@ -352,7 +352,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun importKey(format: KeyFormat, keyData: JsonWebKey, algorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun importKey(format: KeyFormat, keyData: JsonWebKey, algorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The importKey() method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an
@@ -362,7 +362,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun importKey(format: KeyFormat, keyData: JsonWebKey, algorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun importKey(format: KeyFormat, keyData: JsonWebKey, algorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The exportKey() method of the SubtleCrypto interface exports a key: that is, it takes as input a CryptoKey object
@@ -405,7 +405,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: JsAny, unwrappedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: JsAny, unwrappedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The unwrapKey() method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key
@@ -416,7 +416,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: JsAny, unwrappedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: JsAny, unwrappedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The unwrapKey() method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key
@@ -427,7 +427,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: String, unwrappedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: String, unwrappedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * The unwrapKey() method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key
@@ -438,7 +438,7 @@ public abstract external class SubtleCrypto : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: String, unwrappedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun unwrapKey(format: KeyFormat, wrappedKey: BufferDataSource, unwrappingKey: CryptoKey, unwrapAlgorithm: String, unwrappedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -446,7 +446,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun encapsulateKey(encapsulationAlgorithm: JsAny, encapsulationKey: CryptoKey, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<EncapsulatedKey>
+    public open fun encapsulateKey(encapsulationAlgorithm: JsAny, encapsulationKey: CryptoKey, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<EncapsulatedKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -454,7 +454,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun encapsulateKey(encapsulationAlgorithm: JsAny, encapsulationKey: CryptoKey, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<EncapsulatedKey>
+    public open fun encapsulateKey(encapsulationAlgorithm: JsAny, encapsulationKey: CryptoKey, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<EncapsulatedKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -462,7 +462,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun encapsulateKey(encapsulationAlgorithm: String, encapsulationKey: CryptoKey, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<EncapsulatedKey>
+    public open fun encapsulateKey(encapsulationAlgorithm: String, encapsulationKey: CryptoKey, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<EncapsulatedKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -470,7 +470,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun encapsulateKey(encapsulationAlgorithm: String, encapsulationKey: CryptoKey, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<EncapsulatedKey>
+    public open fun encapsulateKey(encapsulationAlgorithm: String, encapsulationKey: CryptoKey, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<EncapsulatedKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -494,7 +494,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun decapsulateKey(decapsulationAlgorithm: JsAny, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun decapsulateKey(decapsulationAlgorithm: JsAny, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -502,7 +502,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun decapsulateKey(decapsulationAlgorithm: JsAny, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun decapsulateKey(decapsulationAlgorithm: JsAny, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -510,7 +510,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun decapsulateKey(decapsulationAlgorithm: String, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun decapsulateKey(decapsulationAlgorithm: String, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: JsAny, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -518,7 +518,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun decapsulateKey(decapsulationAlgorithm: String, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun decapsulateKey(decapsulationAlgorithm: String, decapsulationKey: CryptoKey, ciphertext: BufferDataSource, sharedKeyAlgorithm: String, extractable: Boolean, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     /**
      * Experimental: not available in Firefox and Safari, according to browser-compat-data.
@@ -542,7 +542,7 @@ public abstract external class SubtleCrypto : JsAny {
      * Available only in secure contexts.
      */
     @ExperimentalWebApi(missingIn = [Browser.FIREFOX, Browser.SAFARI])
-    public open fun getPublicKey(key: CryptoKey, keyUsages: JsArray<KeyUsage>): Promise<CryptoKey>
+    public open fun getPublicKey(key: CryptoKey, keyUsages: JsArray<out KeyUsage>): Promise<CryptoKey>
 
     public companion object {
         /**

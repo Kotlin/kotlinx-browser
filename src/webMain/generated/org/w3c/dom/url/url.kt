@@ -225,7 +225,7 @@ public open external class URLSearchParams : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(init: JsArray<JsArray<JsString>>)
+    public constructor(init: JsArray<out JsArray<out JsString>>)
 
     /**
      * The URLSearchParams() constructor creates and returns a new URLSearchParams object.

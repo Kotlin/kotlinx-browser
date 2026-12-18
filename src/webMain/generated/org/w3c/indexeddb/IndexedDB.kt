@@ -317,7 +317,7 @@ public abstract external class IDBDatabase : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun transaction(storeNames: JsArray<JsString>, mode: IDBTransactionMode = definedExternally, options: IDBTransactionOptions = definedExternally): IDBTransaction
+    public open fun transaction(storeNames: JsArray<out JsString>, mode: IDBTransactionMode = definedExternally, options: IDBTransactionOptions = definedExternally): IDBTransaction
 
     /**
      * The close() method of the IDBDatabase interface returns immediately and closes the connection in a separate
@@ -622,7 +622,7 @@ public abstract external class IDBObjectStore : UnionIDBIndexOrIDBObjectStore {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun createIndex(name: String, keyPath: JsArray<JsString>, options: IDBIndexParameters = definedExternally): IDBIndex
+    public open fun createIndex(name: String, keyPath: JsArray<out JsString>, options: IDBIndexParameters = definedExternally): IDBIndex
 
     /**
      * The deleteIndex() method of the IDBObjectStore interface destroys the index with the specified name in the

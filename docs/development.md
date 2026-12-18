@@ -157,6 +157,7 @@ The lowerings, briefly:
 | special getter/setter | `operator fun X.get/set` extension over the helpers in `JsObjects.kt` |
 | operation taking a callback interface | An extra overload taking a Kotlin function. `addEventListener` and `MediaQueryList.addListener` are instead extensions that return `() -> Unit`, which removes the listener |
 | namespace | `external object` |
+| `sequence<T>`, `FrozenArray<T>` argument | `JsArray<out T>`, nested arrays too (`Headers(init: JsArray<out JsArray<out JsString>>)`): Web IDL copies an argument's array into a new list, so the callee only reads it, and an array of a narrower type is accepted (`Blob(parts)` with a `JsArray<JsString>`). Elsewhere `JsArray<T>` stays invariant: a result or a dictionary field is the caller's to change. In a generic class an `out R` still projects it with `in` (see `GENERICS` below) |
 | `record<K, V>` | `JsRecord<V>`, hand-written: an object used as a map, with string keys. `out`, because the browser only reads it; nothing in the specs returns one, so it has no `get` |
 
 Not printed yet: `iterable`/`maplike`/`setlike` declarations and deleters. Each leaves a `// not printed yet:` line in

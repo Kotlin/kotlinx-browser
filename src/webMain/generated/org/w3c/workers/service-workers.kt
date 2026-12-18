@@ -62,7 +62,7 @@ public abstract external class ServiceWorker : EventTarget, AbstractWorker, Mess
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun postMessage(message: JsAny?, transfer: JsArray<JsAny>)
+    public open fun postMessage(message: JsAny?, transfer: JsArray<out JsAny>)
 
     /**
      * The postMessage() method of the ServiceWorker interface sends a message to the worker. The first parameter is the
@@ -610,7 +610,7 @@ public abstract external class Client : UnionClientOrMessagePortOrServiceWorker 
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun postMessage(message: JsAny?, transfer: JsArray<JsAny>)
+    public open fun postMessage(message: JsAny?, transfer: JsArray<out JsAny>)
 
     /**
      * The postMessage() method of the Client interface allows a service worker to send a message to a client (a Window,
@@ -865,7 +865,7 @@ public open external class InstallEvent : ExtendableEvent {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun addRoutes(rules: JsArray<RouterRule>): Promise<JsAny?>
+    public open fun addRoutes(rules: JsArray<out RouterRule>): Promise<JsAny?>
 
     public companion object {
         public val NONE: Short
@@ -1256,7 +1256,7 @@ public abstract external class Cache : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun addAll(requests: JsArray<JsAny /* Request | JsString */>): Promise<JsAny?>
+    public open fun addAll(requests: JsArray<out JsAny /* Request | JsString */>): Promise<JsAny?>
 
     /**
      * The put() method of the Cache interface allows key/value pairs to be added to the current Cache object.

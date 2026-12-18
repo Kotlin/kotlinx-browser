@@ -53,7 +53,7 @@ public open external class MediaStream : EventTarget, MediaProvider {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(tracks: JsArray<MediaStreamTrack>)
+    public constructor(tracks: JsArray<out MediaStreamTrack>)
 
     /**
      * The id read-only property of the MediaStream interface is a string containing 36 characters denoting a unique

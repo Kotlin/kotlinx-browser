@@ -51,7 +51,7 @@ public open external class WebSocket : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(url: String, protocols: JsArray<JsString>)
+    public constructor(url: String, protocols: JsArray<out JsString>)
 
     /**
      * The WebSocket() constructor returns a new WebSocket object and immediately attempts to establish a connection to

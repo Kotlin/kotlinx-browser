@@ -4118,7 +4118,7 @@ public abstract external class AbortSignal : EventTarget {
          *
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
-        public fun any(signals: JsArray<AbortSignal>): AbortSignal
+        public fun any(signals: JsArray<out AbortSignal>): AbortSignal
     }
 }
 
@@ -7805,7 +7805,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform1fv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform1fv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -7829,7 +7829,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform2fv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform2fv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -7853,7 +7853,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform3fv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform3fv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -7877,7 +7877,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform4fv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform4fv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -7901,7 +7901,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform1iv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform1iv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -7925,7 +7925,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform2iv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform2iv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -7949,7 +7949,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform3iv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform3iv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniform\[1234\]\[fi\]\[v\]() methods of the WebGL API specify values of uniform
@@ -7973,7 +7973,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniform4iv(location: WebGLUniformLocation?, v: JsArray<JsNumber>)
+    public fun uniform4iv(location: WebGLUniformLocation?, v: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniformMatrix\[234\]fv() methods of the WebGL API specify matrix values for uniform
@@ -7993,7 +7993,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniformMatrix2fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<JsNumber>)
+    public fun uniformMatrix2fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniformMatrix\[234\]fv() methods of the WebGL API specify matrix values for uniform
@@ -8013,7 +8013,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniformMatrix3fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<JsNumber>)
+    public fun uniformMatrix3fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<out JsNumber>)
 
     /**
      * The WebGLRenderingContext.uniformMatrix\[234\]fv() methods of the WebGL API specify matrix values for uniform
@@ -8033,7 +8033,7 @@ public external interface WebGLRenderingContextOverloads : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun uniformMatrix4fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<JsNumber>)
+    public fun uniformMatrix4fv(location: WebGLUniformLocation?, transpose: Boolean, value: JsArray<out JsNumber>)
 }
 
 /**
@@ -8497,7 +8497,7 @@ public open external class Headers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(init: JsArray<JsArray<JsString>>)
+    public constructor(init: JsArray<out JsArray<out JsString>>)
 
     /**
      * The Headers() constructor creates a new Headers object.

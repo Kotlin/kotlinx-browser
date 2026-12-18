@@ -36,7 +36,7 @@ public open external class Headers : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public constructor(init: JsArray<JsArray<JsString>>)
+    public constructor(init: JsArray<out JsArray<out JsString>>)
 
     /**
      * The Headers() constructor creates a new Headers object.

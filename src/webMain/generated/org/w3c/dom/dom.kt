@@ -641,7 +641,7 @@ public abstract external class AbortSignal : EventTarget {
          *
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
-        public fun any(signals: JsArray<AbortSignal>): AbortSignal
+        public fun any(signals: JsArray<out AbortSignal>): AbortSignal
     }
 }
 

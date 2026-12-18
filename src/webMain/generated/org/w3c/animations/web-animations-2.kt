@@ -20,9 +20,9 @@ import org.w3c.dom.*
  */
 @ExperimentalWebApi(noSupportData = true)
 public open external class GroupEffect : JsAny {
-    public constructor(children: JsArray<AnimationEffect>?, timing: Double)
-    public constructor(children: JsArray<AnimationEffect>?, timing: EffectTiming)
-    public constructor(children: JsArray<AnimationEffect>?)
+    public constructor(children: JsArray<out AnimationEffect>?, timing: Double)
+    public constructor(children: JsArray<out AnimationEffect>?, timing: EffectTiming)
+    public constructor(children: JsArray<out AnimationEffect>?)
     public open val children: AnimationNodeList
     public open val firstChild: AnimationEffect?
     public open val lastChild: AnimationEffect?
@@ -47,9 +47,9 @@ public operator fun AnimationNodeList.get(index: Int): AnimationEffect? = getPro
  */
 @ExperimentalWebApi(noSupportData = true)
 public open external class SequenceEffect : GroupEffect {
-    public constructor(children: JsArray<AnimationEffect>?, timing: Double)
-    public constructor(children: JsArray<AnimationEffect>?, timing: EffectTiming)
-    public constructor(children: JsArray<AnimationEffect>?)
+    public constructor(children: JsArray<out AnimationEffect>?, timing: Double)
+    public constructor(children: JsArray<out AnimationEffect>?, timing: EffectTiming)
+    public constructor(children: JsArray<out AnimationEffect>?)
     override fun clone(): SequenceEffect
 }
 

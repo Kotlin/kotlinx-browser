@@ -256,7 +256,7 @@ public abstract external class Clipboard : EventTarget {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public open fun write(data: JsArray<ClipboardItem>): Promise<JsAny?>
+    public open fun write(data: JsArray<out ClipboardItem>): Promise<JsAny?>
 
     /**
      * The writeText() method of the Clipboard interface writes the specified text to the system clipboard, returning a
