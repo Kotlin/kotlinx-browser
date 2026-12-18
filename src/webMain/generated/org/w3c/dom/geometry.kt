@@ -83,6 +83,17 @@ public open external class DOMPointReadOnly : JsAny {
     public open fun matrixTransform(matrix: DOMMatrixInit = definedExternally): DOMPoint
 
     /**
+     * The matrixTransform() method of the DOMPointReadOnly interface applies a matrix transform specified as an object
+     * to the DOMPointReadOnly object, creating and returning a new DOMPointReadOnly object. Neither the matrix nor the
+     * point are altered.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/matrixTransform)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun matrixTransform(matrix: DOMMatrixReadOnly): DOMPoint
+
+    /**
      * The toJSON() method of the DOMPointReadOnly interface returns a JSON-serializable plain object representing the
      * DOMPointReadOnly object.
      *
@@ -102,6 +113,16 @@ public open external class DOMPointReadOnly : JsAny {
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
         public fun fromPoint(other: DOMPointInit = definedExternally): DOMPointReadOnly
+
+        /**
+         * The static DOMPointReadOnly method fromPoint() creates and returns a new DOMPointReadOnly object given a
+         * source point.
+         *
+         * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/fromPoint_static)
+         *
+         * © Mozilla Contributors, licensed under CC BY-SA 2.5
+         */
+        public fun fromPoint(other: DOMPointReadOnly): DOMPointReadOnly
     }
 }
 
@@ -171,6 +192,16 @@ public open external class DOMPoint : DOMPointReadOnly {
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
         public fun fromPoint(other: DOMPointInit = definedExternally): DOMPoint
+
+        /**
+         * The fromPoint() static method of the DOMPoint interface creates and returns a new mutable DOMPoint object
+         * given a source point.
+         *
+         * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/fromPoint_static)
+         *
+         * © Mozilla Contributors, licensed under CC BY-SA 2.5
+         */
+        public fun fromPoint(other: DOMPointReadOnly): DOMPoint
     }
 }
 
@@ -304,6 +335,16 @@ public open external class DOMRectReadOnly : JsAny {
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
         public fun fromRect(other: DOMRectInit = definedExternally): DOMRectReadOnly
+
+        /**
+         * The fromRect() static method of the DOMRectReadOnly object creates a new DOMRectReadOnly object with a given
+         * location and dimensions.
+         *
+         * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/fromRect_static)
+         *
+         * © Mozilla Contributors, licensed under CC BY-SA 2.5
+         */
+        public fun fromRect(other: DOMRectReadOnly): DOMRectReadOnly
     }
 }
 
@@ -372,6 +413,16 @@ public open external class DOMRect : DOMRectReadOnly {
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
         public fun fromRect(other: DOMRectInit = definedExternally): DOMRect
+
+        /**
+         * The fromRect() static method of the DOMRect object creates a new DOMRect object with a given location and
+         * dimensions.
+         *
+         * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/fromRect_static)
+         *
+         * © Mozilla Contributors, licensed under CC BY-SA 2.5
+         */
+        public fun fromRect(other: DOMRectReadOnly): DOMRect
     }
 }
 
@@ -445,6 +496,16 @@ public open external class DOMQuad : JsAny {
     public constructor(p1: DOMPointInit = definedExternally, p2: DOMPointInit = definedExternally, p3: DOMPointInit = definedExternally, p4: DOMPointInit = definedExternally)
 
     /**
+     * The DOMQuad() constructor creates and returns a new DOMQuad object, given the values for some or all of its
+     * properties.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/DOMQuad)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public constructor(p1: DOMPointReadOnly, p2: DOMPointReadOnly, p3: DOMPointReadOnly, p4: DOMPointReadOnly)
+
+    /**
      * The DOMQuad interface's p1 property holds the DOMPoint object that represents one of the four corners of the
      * DOMQuad. When created from DOMQuad.fromRect(), it is the point (x, y).
      *
@@ -516,6 +577,16 @@ public open external class DOMQuad : JsAny {
         public fun fromRect(other: DOMRectInit = definedExternally): DOMQuad
 
         /**
+         * The fromRect() static method of the DOMQuad interface returns a new DOMQuad object based on the provided set
+         * of coordinates in the shape of a DOMRect object.
+         *
+         * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/fromRect_static)
+         *
+         * © Mozilla Contributors, licensed under CC BY-SA 2.5
+         */
+        public fun fromRect(other: DOMRectReadOnly): DOMQuad
+
+        /**
          * The fromQuad() static method of the DOMQuad interface returns a new DOMQuad object based on the provided set
          * of coordinates in the shape of another DOMQuad object.
          *
@@ -524,6 +595,16 @@ public open external class DOMQuad : JsAny {
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
         public fun fromQuad(other: DOMQuadInit = definedExternally): DOMQuad
+
+        /**
+         * The fromQuad() static method of the DOMQuad interface returns a new DOMQuad object based on the provided set
+         * of coordinates in the shape of another DOMQuad object.
+         *
+         * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/fromQuad_static)
+         *
+         * © Mozilla Contributors, licensed under CC BY-SA 2.5
+         */
+        public fun fromQuad(other: DOMQuad): DOMQuad
     }
 }
 
@@ -944,6 +1025,18 @@ public open external class DOMMatrixReadOnly : JsAny {
     public open fun multiply(other: DOMMatrixInit = definedExternally): DOMMatrix
 
     /**
+     * The multiply() method of the DOMMatrixReadOnly interface creates and returns a new matrix which is the dot
+     * product of the matrix and the otherMatrix parameter. If otherMatrix is omitted, the matrix is multiplied by a
+     * matrix in which every element is 0 except the bottom-right corner and the element immediately above and to its
+     * left: m33 and m34. These have the default value of 1. The original matrix is not modified.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/multiply)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun multiply(other: DOMMatrixReadOnly): DOMMatrix
+
+    /**
      * The flipX() method of the DOMMatrixReadOnly interface creates a new matrix being the result of the original
      * matrix flipped about the x-axis. This is equivalent to multiplying the matrix by DOMMatrix(-1, 0, 0, 1, 0, 0).
      * The original matrix is not modified.
@@ -985,6 +1078,16 @@ public open external class DOMMatrixReadOnly : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun transformPoint(point: DOMPointInit = definedExternally): DOMPoint
+
+    /**
+     * The transformPoint method of the DOMMatrixReadOnly interface creates a new DOMPoint object, transforming a
+     * specified point by the matrix. Neither the matrix nor the original point are altered.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/transformPoint)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun transformPoint(point: DOMPointReadOnly): DOMPoint
 
     /**
      * The toFloat32Array() method of the DOMMatrixReadOnly interface returns a new Float32Array containing all 16
@@ -1032,6 +1135,16 @@ public open external class DOMMatrixReadOnly : JsAny {
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
         public fun fromMatrix(other: DOMMatrixInit = definedExternally): DOMMatrixReadOnly
+
+        /**
+         * The fromMatrix() static method of the DOMMatrixReadOnly interface creates a new DOMMatrixReadOnly object
+         * given an existing matrix or an object which provides the values for its properties.
+         *
+         * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/fromMatrix_static)
+         *
+         * © Mozilla Contributors, licensed under CC BY-SA 2.5
+         */
+        public fun fromMatrix(other: DOMMatrixReadOnly): DOMMatrixReadOnly
 
         /**
          * The fromFloat32Array() static method of the DOMMatrixReadOnly interface creates a new DOMMatrixReadOnly
@@ -1350,6 +1463,18 @@ public open external class DOMMatrix : DOMMatrixReadOnly {
     public open fun multiplySelf(other: DOMMatrixInit = definedExternally): DOMMatrix
 
     /**
+     * The multiplySelf() method of the DOMMatrix interface multiplies a matrix by the otherMatrix parameter, computing
+     * the dot product of the original matrix and the specified matrix: A⋅B. If no matrix is specified as the
+     * multiplier, the matrix is multiplied by a matrix in which every element is 0 except the bottom-right corner and
+     * the element immediately above and to its left: m33 and m34. These have the default value of 1.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/multiplySelf)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun multiplySelf(other: DOMMatrixReadOnly): DOMMatrix
+
+    /**
      * The preMultiplySelf() method of the DOMMatrix interface modifies the matrix by pre-multiplying it with the
      * specified DOMMatrix. This is equivalent to the dot product B⋅A, where matrix A is the source matrix and B is the
      * matrix given as an input to the method. If no matrix is specified as the multiplier, the matrix is multiplied by
@@ -1361,6 +1486,19 @@ public open external class DOMMatrix : DOMMatrixReadOnly {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun preMultiplySelf(other: DOMMatrixInit = definedExternally): DOMMatrix
+
+    /**
+     * The preMultiplySelf() method of the DOMMatrix interface modifies the matrix by pre-multiplying it with the
+     * specified DOMMatrix. This is equivalent to the dot product B⋅A, where matrix A is the source matrix and B is the
+     * matrix given as an input to the method. If no matrix is specified as the multiplier, the matrix is multiplied by
+     * a matrix in which every element is 0 except the bottom-right corner and the element immediately above and to its
+     * left: m33 and m34. These have the default value of 1.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/preMultiplySelf)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun preMultiplySelf(other: DOMMatrixReadOnly): DOMMatrix
 
     /**
      * The translateSelf() method of the DOMMatrix interface is a mutable transformation method that modifies a matrix.
@@ -1479,6 +1617,16 @@ public open external class DOMMatrix : DOMMatrixReadOnly {
          * © Mozilla Contributors, licensed under CC BY-SA 2.5
          */
         public fun fromMatrix(other: DOMMatrixInit = definedExternally): DOMMatrix
+
+        /**
+         * The fromMatrix() static method of the DOMMatrix interface creates a new DOMMatrix object given an existing
+         * matrix or an object which provides the values for its properties.
+         *
+         * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/fromMatrix_static)
+         *
+         * © Mozilla Contributors, licensed under CC BY-SA 2.5
+         */
+        public fun fromMatrix(other: DOMMatrixReadOnly): DOMMatrix
 
         /**
          * The fromFloat32Array() static method of the DOMMatrix interface creates a new DOMMatrix object given an array

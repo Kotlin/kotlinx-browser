@@ -194,6 +194,17 @@ public abstract external class SVGGeometryElement : SVGGraphicsElement {
     public open fun isPointInFill(point: DOMPointInit = definedExternally): Boolean
 
     /**
+     * The isPointInFill() method of the SVGGeometryElement interface determines whether a given point is within the
+     * fill shape of an element. The point argument is interpreted as a point in the local coordinate system of the
+     * element.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGGeometryElement/isPointInFill)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun isPointInFill(point: DOMPointReadOnly): Boolean
+
+    /**
      * The isPointInStroke() method of the SVGGeometryElement interface determines whether a given point is within the
      * stroke shape of an element. The point argument is interpreted as a point in the local coordinate system of the
      * element.
@@ -203,6 +214,17 @@ public abstract external class SVGGeometryElement : SVGGraphicsElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun isPointInStroke(point: DOMPointInit = definedExternally): Boolean
+
+    /**
+     * The isPointInStroke() method of the SVGGeometryElement interface determines whether a given point is within the
+     * stroke shape of an element. The point argument is interpreted as a point in the local coordinate system of the
+     * element.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGGeometryElement/isPointInStroke)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun isPointInStroke(point: DOMPointReadOnly): Boolean
 
     /**
      * The SVGGeometryElement.getTotalLength() method returns the user agent's computed value for the total length of
@@ -1317,6 +1339,16 @@ public abstract external class SVGSVGElement : SVGGraphicsElement, SVGFitToViewB
     public open fun createSVGTransformFromMatrix(matrix: DOMMatrix2DInit = definedExternally): SVGTransform
 
     /**
+     * The createSVGTransformFromMatrix() method of the SVGSVGElement interface creates an SVGTransform object outside
+     * of any document trees, based on the given DOMMatrix object.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGSVGElement/createSVGTransformFromMatrix)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun createSVGTransformFromMatrix(matrix: DOMMatrixReadOnly): SVGTransform
+
+    /**
      * The getElementById() method of the SVGSVGElement interface searches the SVG document fragment (i.e., the search
      * is restricted to a subset of the document tree) for an Element whose id property matches the specified string.
      *
@@ -1779,6 +1811,16 @@ public abstract external class SVGTransform : JsAny {
     public open fun setMatrix(matrix: DOMMatrix2DInit = definedExternally)
 
     /**
+     * The setMatrix() method of the SVGTransform interface sets the transform type to SVG_TRANSFORM_MATRIX, with
+     * parameter matrix defining the new transformation.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTransform/setMatrix)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun setMatrix(matrix: DOMMatrixReadOnly)
+
+    /**
      * The setTranslate() method of the SVGTransform interface sets the transform type to SVG_TRANSFORM_TRANSLATE, with
      * parameters tx and ty defining the translation amounts.
      *
@@ -1941,6 +1983,16 @@ public abstract external class SVGTransformList : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun createSVGTransformFromMatrix(matrix: DOMMatrix2DInit = definedExternally): SVGTransform
+
+    /**
+     * The createSVGTransformFromMatrix() method of the SVGTransformList interface creates an SVGTransform object which
+     * is initialized to a transform of type SVG_TRANSFORM_MATRIX and whose values are the given matrix.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTransformList/createSVGTransformFromMatrix)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun createSVGTransformFromMatrix(matrix: DOMMatrixReadOnly): SVGTransform
 
     /**
      * The consolidate() method of the SVGTransformList interface consolidates the list of separate SVGTransform objects
@@ -2658,6 +2710,18 @@ public abstract external class SVGTextContentElement : SVGGraphicsElement {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun getCharNumAtPosition(point: DOMPointInit = definedExternally): Int
+
+    /**
+     * The getCharNumAtPosition() method of the SVGTextContentElement interface represents the character which caused a
+     * text glyph to be rendered at a given position in the coordinate system. Because the relationship between
+     * characters and glyphs is not one-to-one, only the first character of the relevant typographic character is
+     * returned.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getCharNumAtPosition)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun getCharNumAtPosition(point: DOMPointReadOnly): Int
     public open fun selectSubString(charnum: Int, nchars: Int)
 
     public companion object {

@@ -126,11 +126,11 @@ class DocCommentsTest {
     @Test
     fun pinnedCoverage() {
         val kdocs = generateWebApi().values.flatMap { file -> Regex("/\\*\\*\n(.*?)\\*/", RegexOption.DOT_MATCHES_ALL).findAll(file).map { it.groupValues[1] } }
-        assertEquals(5180, kdocs.size)
-        assertEquals(4692, kdocs.count { "[MDN Reference]" in it })
-        assertEquals(4681, kdocs.count { "[MDN Reference]" in it && !it.trimStart().startsWith("* [MDN Reference]") })
+        assertEquals(5217, kdocs.size)
+        assertEquals(4717, kdocs.count { "[MDN Reference]" in it })
+        assertEquals(4706, kdocs.count { "[MDN Reference]" in it && !it.trimStart().startsWith("* [MDN Reference]") })
         assertEquals(175, kdocs.count { "Deprecated:" in it })
-        assertEquals(660, kdocs.count { "Experimental:" in it })
+        assertEquals(672, kdocs.count { "Experimental:" in it })
     }
 
     private fun IdlOperation.static() = copy(special = IdlOperationSpecial.STATIC)

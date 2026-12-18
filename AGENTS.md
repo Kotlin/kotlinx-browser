@@ -59,11 +59,11 @@ built-ins (`kotlinx.browser.typedarrays`), `ItemArrayLike`, `JsRecord` and `JsOb
 
 | To change | Edit |
 |---|---|
-| Which specs are generated, their packages, exclusions, type corrections (`TYPE_CORRECTIONS`), type parameters (`GENERICS`) | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/Specs.kt` |
+| Which specs are generated, their packages, exclusions, type corrections (`TYPE_CORRECTIONS`), interfaces passed for dictionaries (`DICTIONARY_SOURCES`), type parameters (`GENERICS`) | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/Specs.kt` |
 | How IDL types map to Kotlin types | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/mapping/WasmTypeMapping.kt` |
 | Class/interface/object shape, copied constants and statics, supertypes | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/lowering/Shapes.kt` |
 | `override`/`open`, members inherited through several paths, dropped clashes | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/lowering/Overrides.kt` |
-| Union handling, promise arguments that also take their value | `lowering/UnionMarkers.kt`, `lowering/ExpandUnionOverloads.kt`, `lowering/PromiseArguments.kt` |
+| Union handling, promise arguments that also take their value | `lowering/UnionMarkers.kt`, `lowering/ExpandUnionOverloads.kt`, `lowering/PromiseArguments.kt`; interfaces passed for dictionaries: `lowering/DictionarySources.kt` |
 | Event handler types (`onclick: (PointerEvent) -> Unit`) | `lowering/EventHandlerTypes.kt` |
 | How anything is printed | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/backend/KotlinBackend.kt` |
 | Inputs outside Web IDL (CSS properties, events) | `generator/src/main/kotlin/org/jetbrains/kotlin/tools/idl/frontend/WebrefCss.kt`, `WebrefEvents.kt` |

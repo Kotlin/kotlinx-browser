@@ -495,7 +495,7 @@ interface Node : EventTarget {
 };
 // shape: open class : Node, GlobalEventHandlers, NonElementParentNode, DocumentOrShadowRoot, ParentNode, XPathEvaluatorBase, GeometryUtils, ARIANotifyMixin, FontFaceSource, GeometryNode
 //   copied constants: Node(18)
-//   adds: GlobalEventHandlers(91); NonElementParentNode(1); DocumentOrShadowRoot(6); ParentNode(16); XPathEvaluatorBase(3); GeometryUtils(4); ARIANotifyMixin(1); FontFaceSource(1)
+//   adds: GlobalEventHandlers(91); NonElementParentNode(1); DocumentOrShadowRoot(6); ParentNode(16); XPathEvaluatorBase(3); GeometryUtils(6); ARIANotifyMixin(1); FontFaceSource(1)
 //   generic getElementsByName: NodeList<HTMLElement>
 //   generic anchors: HTMLCollection<HTMLAnchorElement>
 //   generic embeds: HTMLCollection<HTMLEmbedElement>

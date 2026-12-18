@@ -146,6 +146,32 @@ val TYPE_CORRECTIONS: List<TypeCorrection> = listOf("screenX", "screenY", "clien
     }
 
 /**
+ * An interface [source] whose instances an argument of the dictionary [dictionary] also takes, as an overload:
+ * `multiply(other: DOMMatrixReadOnly)` next to `multiply(other: DOMMatrixInit)`. Web IDL converts a dictionary argument
+ * by reading its fields from whatever object it is given, and [source] has an attribute for every field, so JS passes
+ * a `DOMMatrix` where a `DOMMatrixInit` is expected. Kotlin cannot make [source] implement the dictionary: its
+ * attributes are `val`s of non-null types, the dictionary's fields `var`s of nullable ones. Each entry must name a
+ * dictionary and an interface with an attribute for each field, and must be used, or the build fails.
+ */
+data class DictionarySource(
+    val dictionary: String,
+    val source: String,
+    val reason: String,
+)
+
+private const val GEOMETRY =
+    "Geometry Interfaces takes its dictionaries (DOMMatrixInit) where scripts pass its objects (a DOMMatrix)."
+
+/** See [DictionarySource]. Applied by `acceptSourcesForDictionaries`. */
+val DICTIONARY_SOURCES: List<DictionarySource> = listOf(
+    DictionarySource("DOMPointInit", "DOMPointReadOnly", GEOMETRY),
+    DictionarySource("DOMRectInit", "DOMRectReadOnly", GEOMETRY),
+    DictionarySource("DOMQuadInit", "DOMQuad", GEOMETRY),
+    DictionarySource("DOMMatrix2DInit", "DOMMatrixReadOnly", GEOMETRY),
+    DictionarySource("DOMMatrixInit", "DOMMatrixReadOnly", GEOMETRY),
+)
+
+/**
  * An interface or namespace [name] (`CSSStyleProperties`) that browser-compat-data does not list as shipped by all of
  * Chrome, Firefox and Safari, generated without `@ExperimentalWebApi` anyway. Each entry must keep it from being
  * marked, or the build fails.

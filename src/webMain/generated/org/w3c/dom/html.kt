@@ -3061,6 +3061,12 @@ public open external class Image : HTMLImageElement {
      * Experimental: browser-compat-data has no support data for it.
      */
     @ExperimentalWebApi(noSupportData = true)
+    override fun convertQuadFromNode(quad: DOMQuad, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
 
     /**
@@ -3068,6 +3074,12 @@ public open external class Image : HTMLImageElement {
      */
     @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
+    override fun convertPointFromNode(point: DOMPointReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
      * The role property of the ElementInternals interface returns the WAI-ARIA role for the element. For example, a
@@ -5370,6 +5382,12 @@ public open external class Audio : HTMLAudioElement {
      * Experimental: browser-compat-data has no support data for it.
      */
     @ExperimentalWebApi(noSupportData = true)
+    override fun convertQuadFromNode(quad: DOMQuad, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
 
     /**
@@ -5377,6 +5395,12 @@ public open external class Audio : HTMLAudioElement {
      */
     @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
+    override fun convertPointFromNode(point: DOMPointReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
      * The role property of the ElementInternals interface returns the WAI-ARIA role for the element. For example, a
@@ -11067,6 +11091,12 @@ public open external class Option : HTMLOptionElement {
      * Experimental: browser-compat-data has no support data for it.
      */
     @ExperimentalWebApi(noSupportData = true)
+    override fun convertQuadFromNode(quad: DOMQuad, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
 
     /**
@@ -11074,6 +11104,12 @@ public open external class Option : HTMLOptionElement {
      */
     @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
+    override fun convertPointFromNode(point: DOMPointReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
      * The role property of the ElementInternals interface returns the WAI-ARIA role for the element. For example, a
@@ -14412,6 +14448,17 @@ public external interface CanvasTransform : JsAny {
     public fun setTransform(transform: DOMMatrix2DInit = definedExternally)
 
     /**
+     * The CanvasRenderingContext2D.setTransform() method of the Canvas 2D API resets (overrides) the current
+     * transformation to the identity matrix, and then invokes a transformation described by the arguments of this
+     * method. This lets you scale, rotate, translate (move), and skew the context.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/setTransform)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public fun setTransform(transform: DOMMatrixReadOnly)
+
+    /**
      * The CanvasRenderingContext2D.resetTransform() method of the Canvas 2D API resets the current transform to the
      * identity matrix.
      *
@@ -15285,7 +15332,17 @@ public external interface CanvasPath : JsAny {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    public fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<out JsAny /* JsNumber | DOMPointInit */>)
+    public fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: DOMPointReadOnly)
+
+    /**
+     * The CanvasRenderingContext2D.roundRect() method of the Canvas 2D API adds a rounded rectangle to the current
+     * path.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/roundRect)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<out JsAny /* JsNumber | DOMPointInit | DOMPointReadOnly */>)
 
     /**
      * The CanvasRenderingContext2D.roundRect() method of the Canvas 2D API adds a rounded rectangle to the current
@@ -15356,6 +15413,16 @@ public abstract external class CanvasPattern : JsAny {
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
     public open fun setTransform(transform: DOMMatrix2DInit = definedExternally)
+
+    /**
+     * The CanvasPattern.setTransform() method uses a DOMMatrix object as the pattern's transformation matrix and
+     * invokes it on the pattern.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasPattern/setTransform)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun setTransform(transform: DOMMatrixReadOnly)
 }
 
 /**
@@ -15556,6 +15623,15 @@ public open external class Path2D : CanvasPath {
     public open fun addPath(path: Path2D, transform: DOMMatrix2DInit = definedExternally)
 
     /**
+     * The Path2D.addPath() method of the Canvas 2D API adds one Path2D object to another Path2D object.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Path2D/addPath)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    public open fun addPath(path: Path2D, transform: DOMMatrixReadOnly)
+
+    /**
      * The CanvasRenderingContext2D.closePath() method of the Canvas 2D API attempts to add a straight line from the
      * current point to the start of the current sub-path. If the shape has already been closed or has only one point,
      * this function does nothing.
@@ -15658,7 +15734,17 @@ public open external class Path2D : CanvasPath {
      *
      * © Mozilla Contributors, licensed under CC BY-SA 2.5
      */
-    override fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<out JsAny /* JsNumber | DOMPointInit */>)
+    override fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: DOMPointReadOnly)
+
+    /**
+     * The CanvasRenderingContext2D.roundRect() method of the Canvas 2D API adds a rounded rectangle to the current
+     * path.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/roundRect)
+     *
+     * © Mozilla Contributors, licensed under CC BY-SA 2.5
+     */
+    override fun roundRect(x: Double, y: Double, w: Double, h: Double, radii: JsArray<out JsAny /* JsNumber | DOMPointInit | DOMPointReadOnly */>)
 
     /**
      * The CanvasRenderingContext2D.roundRect() method of the Canvas 2D API adds a rounded rectangle to the current

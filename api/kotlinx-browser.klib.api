@@ -6828,7 +6828,9 @@ abstract class org.w3c.dom.svg/SVGGeometryElement : org.w3c.dom.svg/SVGGraphicsE
     open fun getPointAtLength(kotlin/Float): org.w3c.dom/DOMPoint // org.w3c.dom.svg/SVGGeometryElement.getPointAtLength|getPointAtLength(kotlin.Float){}[0]
     open fun getTotalLength(): kotlin/Float // org.w3c.dom.svg/SVGGeometryElement.getTotalLength|getTotalLength(){}[0]
     open fun isPointInFill(org.w3c.dom/DOMPointInit = ...): kotlin/Boolean // org.w3c.dom.svg/SVGGeometryElement.isPointInFill|isPointInFill(org.w3c.dom.DOMPointInit){}[0]
+    open fun isPointInFill(org.w3c.dom/DOMPointReadOnly): kotlin/Boolean // org.w3c.dom.svg/SVGGeometryElement.isPointInFill|isPointInFill(org.w3c.dom.DOMPointReadOnly){}[0]
     open fun isPointInStroke(org.w3c.dom/DOMPointInit = ...): kotlin/Boolean // org.w3c.dom.svg/SVGGeometryElement.isPointInStroke|isPointInStroke(org.w3c.dom.DOMPointInit){}[0]
+    open fun isPointInStroke(org.w3c.dom/DOMPointReadOnly): kotlin/Boolean // org.w3c.dom.svg/SVGGeometryElement.isPointInStroke|isPointInStroke(org.w3c.dom.DOMPointReadOnly){}[0]
 
     final object Companion { // org.w3c.dom.svg/SVGGeometryElement.Companion|null[0]
         final val ATTRIBUTE_NODE // org.w3c.dom.svg/SVGGeometryElement.Companion.ATTRIBUTE_NODE|{}ATTRIBUTE_NODE[0]
@@ -7615,6 +7617,7 @@ abstract class org.w3c.dom.svg/SVGSVGElement : org.w3c.dom.svg/SVGFitToViewBox, 
     open fun createSVGRect(): org.w3c.dom/DOMRect // org.w3c.dom.svg/SVGSVGElement.createSVGRect|createSVGRect(){}[0]
     open fun createSVGTransform(): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGSVGElement.createSVGTransform|createSVGTransform(){}[0]
     open fun createSVGTransformFromMatrix(org.w3c.dom/DOMMatrix2DInit = ...): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGSVGElement.createSVGTransformFromMatrix|createSVGTransformFromMatrix(org.w3c.dom.DOMMatrix2DInit){}[0]
+    open fun createSVGTransformFromMatrix(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGSVGElement.createSVGTransformFromMatrix|createSVGTransformFromMatrix(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun deselectAll() // org.w3c.dom.svg/SVGSVGElement.deselectAll|deselectAll(){}[0]
     open fun forceRedraw() // org.w3c.dom.svg/SVGSVGElement.forceRedraw|forceRedraw(){}[0]
     open fun getElementById(kotlin/String): org.w3c.dom/Element? // org.w3c.dom.svg/SVGSVGElement.getElementById|getElementById(kotlin.String){}[0]
@@ -7963,6 +7966,7 @@ abstract class org.w3c.dom.svg/SVGTextContentElement : org.w3c.dom.svg/SVGGraphi
         open fun <get-textLength>(): org.w3c.dom.svg/SVGAnimatedLength // org.w3c.dom.svg/SVGTextContentElement.textLength.<get-textLength>|<get-textLength>(){}[0]
 
     open fun getCharNumAtPosition(org.w3c.dom/DOMPointInit = ...): kotlin/Int // org.w3c.dom.svg/SVGTextContentElement.getCharNumAtPosition|getCharNumAtPosition(org.w3c.dom.DOMPointInit){}[0]
+    open fun getCharNumAtPosition(org.w3c.dom/DOMPointReadOnly): kotlin/Int // org.w3c.dom.svg/SVGTextContentElement.getCharNumAtPosition|getCharNumAtPosition(org.w3c.dom.DOMPointReadOnly){}[0]
     open fun getComputedTextLength(): kotlin/Float // org.w3c.dom.svg/SVGTextContentElement.getComputedTextLength|getComputedTextLength(){}[0]
     open fun getEndPositionOfChar(kotlin/Int): org.w3c.dom/DOMPoint // org.w3c.dom.svg/SVGTextContentElement.getEndPositionOfChar|getEndPositionOfChar(kotlin.Int){}[0]
     open fun getExtentOfChar(kotlin/Int): org.w3c.dom/DOMRect // org.w3c.dom.svg/SVGTextContentElement.getExtentOfChar|getExtentOfChar(kotlin.Int){}[0]
@@ -16844,6 +16848,8 @@ open class org.w3c.dom/Audio : org.w3c.dom/HTMLAudioElement { // org.w3c.dom/Aud
     open fun beforeHTMLUnsafe(kotlin/String, org.w3c.dom/SetHTMLUnsafeOptions) // org.w3c.dom/Audio.beforeHTMLUnsafe|beforeHTMLUnsafe(kotlin.String;org.w3c.dom.SetHTMLUnsafeOptions){}[0]
     open fun blur() // org.w3c.dom/Audio.blur|blur(){}[0]
     open fun convertPointFromNode(org.w3c.dom/DOMPointInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Audio.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertPointFromNode(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Audio.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertQuadFromNode(org.w3c.dom/DOMQuad, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Audio.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuad;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertQuadFromNode(org.w3c.dom/DOMQuadInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Audio.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuadInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertRectFromNode(org.w3c.dom/DOMRectReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Audio.convertRectFromNode|convertRectFromNode(org.w3c.dom.DOMRectReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun focus(org.w3c.dom/FocusOptions) // org.w3c.dom/Audio.focus|focus(org.w3c.dom.FocusOptions){}[0]
@@ -17186,7 +17192,9 @@ open class org.w3c.dom/DOMMatrix : org.w3c.dom/DOMMatrixReadOnly { // org.w3c.do
 
     open fun invertSelf(): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.invertSelf|invertSelf(){}[0]
     open fun multiplySelf(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.multiplySelf|multiplySelf(org.w3c.dom.DOMMatrixInit){}[0]
+    open fun multiplySelf(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.multiplySelf|multiplySelf(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun preMultiplySelf(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.preMultiplySelf|preMultiplySelf(org.w3c.dom.DOMMatrixInit){}[0]
+    open fun preMultiplySelf(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.preMultiplySelf|preMultiplySelf(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun rotateAxisAngleSelf(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.rotateAxisAngleSelf|rotateAxisAngleSelf(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     open fun rotateFromVectorSelf(kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.rotateFromVectorSelf|rotateFromVectorSelf(kotlin.Double;kotlin.Double){}[0]
     open fun rotateSelf(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.rotateSelf|rotateSelf(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
@@ -17201,6 +17209,7 @@ open class org.w3c.dom/DOMMatrix : org.w3c.dom/DOMMatrixReadOnly { // org.w3c.do
         final fun fromFloat32Array(kotlinx.browser.typedarrays/Float32Array): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.Companion.fromFloat32Array|fromFloat32Array(kotlinx.browser.typedarrays.Float32Array){}[0]
         final fun fromFloat64Array(kotlinx.browser.typedarrays/Float64Array): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.Companion.fromFloat64Array|fromFloat64Array(kotlinx.browser.typedarrays.Float64Array){}[0]
         final fun fromMatrix(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.Companion.fromMatrix|fromMatrix(org.w3c.dom.DOMMatrixInit){}[0]
+        final fun fromMatrix(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrix.Companion.fromMatrix|fromMatrix(org.w3c.dom.DOMMatrixReadOnly){}[0]
     }
 
     // Targets: [js]
@@ -17228,6 +17237,7 @@ open class org.w3c.dom/DOMPoint : org.w3c.dom/DOMPointReadOnly { // org.w3c.dom/
 
     final object Companion { // org.w3c.dom/DOMPoint.Companion|null[0]
         final fun fromPoint(org.w3c.dom/DOMPointInit = ...): org.w3c.dom/DOMPoint // org.w3c.dom/DOMPoint.Companion.fromPoint|fromPoint(org.w3c.dom.DOMPointInit){}[0]
+        final fun fromPoint(org.w3c.dom/DOMPointReadOnly): org.w3c.dom/DOMPoint // org.w3c.dom/DOMPoint.Companion.fromPoint|fromPoint(org.w3c.dom.DOMPointReadOnly){}[0]
     }
 }
 
@@ -17249,6 +17259,7 @@ open class org.w3c.dom/DOMRect : org.w3c.dom/DOMRectReadOnly { // org.w3c.dom/DO
 
     final object Companion { // org.w3c.dom/DOMRect.Companion|null[0]
         final fun fromRect(org.w3c.dom/DOMRectInit = ...): org.w3c.dom/DOMRect // org.w3c.dom/DOMRect.Companion.fromRect|fromRect(org.w3c.dom.DOMRectInit){}[0]
+        final fun fromRect(org.w3c.dom/DOMRectReadOnly): org.w3c.dom/DOMRect // org.w3c.dom/DOMRect.Companion.fromRect|fromRect(org.w3c.dom.DOMRectReadOnly){}[0]
     }
 }
 
@@ -17690,6 +17701,8 @@ open class org.w3c.dom/Document : org.w3c.css.fonts/FontFaceSource, org.w3c.dom/
     open fun clear() // org.w3c.dom/Document.clear|clear(){}[0]
     open fun close() // org.w3c.dom/Document.close|close(){}[0]
     open fun convertPointFromNode(org.w3c.dom/DOMPointInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Document.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertPointFromNode(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Document.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertQuadFromNode(org.w3c.dom/DOMQuad, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Document.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuad;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertQuadFromNode(org.w3c.dom/DOMQuadInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Document.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuadInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertRectFromNode(org.w3c.dom/DOMRectReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Document.convertRectFromNode|convertRectFromNode(org.w3c.dom.DOMRectReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun createAttribute(kotlin/String): org.w3c.dom/Attr // org.w3c.dom/Document.createAttribute|createAttribute(kotlin.String){}[0]
@@ -18567,6 +18580,8 @@ open class org.w3c.dom/Image : org.w3c.dom/HTMLImageElement { // org.w3c.dom/Ima
     open fun beforeHTMLUnsafe(kotlin/String, org.w3c.dom/SetHTMLUnsafeOptions) // org.w3c.dom/Image.beforeHTMLUnsafe|beforeHTMLUnsafe(kotlin.String;org.w3c.dom.SetHTMLUnsafeOptions){}[0]
     open fun blur() // org.w3c.dom/Image.blur|blur(){}[0]
     open fun convertPointFromNode(org.w3c.dom/DOMPointInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Image.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertPointFromNode(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Image.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertQuadFromNode(org.w3c.dom/DOMQuad, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Image.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuad;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertQuadFromNode(org.w3c.dom/DOMQuadInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Image.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuadInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertRectFromNode(org.w3c.dom/DOMRectReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Image.convertRectFromNode|convertRectFromNode(org.w3c.dom.DOMRectReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun focus(org.w3c.dom/FocusOptions) // org.w3c.dom/Image.focus|focus(org.w3c.dom.FocusOptions){}[0]
@@ -19343,6 +19358,8 @@ open class org.w3c.dom/Option : org.w3c.dom/HTMLOptionElement { // org.w3c.dom/O
     open fun beforeHTMLUnsafe(kotlin/String, org.w3c.dom/SetHTMLUnsafeOptions) // org.w3c.dom/Option.beforeHTMLUnsafe|beforeHTMLUnsafe(kotlin.String;org.w3c.dom.SetHTMLUnsafeOptions){}[0]
     open fun blur() // org.w3c.dom/Option.blur|blur(){}[0]
     open fun convertPointFromNode(org.w3c.dom/DOMPointInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Option.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertPointFromNode(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Option.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertQuadFromNode(org.w3c.dom/DOMQuad, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Option.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuad;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertQuadFromNode(org.w3c.dom/DOMQuadInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Option.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuadInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertRectFromNode(org.w3c.dom/DOMRectReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Option.convertRectFromNode|convertRectFromNode(org.w3c.dom.DOMRectReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun focus(org.w3c.dom/FocusOptions) // org.w3c.dom/Option.focus|focus(org.w3c.dom.FocusOptions){}[0]
@@ -19489,6 +19506,7 @@ open class org.w3c.dom/Path2D : org.w3c.dom/CanvasPath { // org.w3c.dom/Path2D|n
     constructor <init>(org.w3c.dom/Path2D) // org.w3c.dom/Path2D.<init>|<init>(org.w3c.dom.Path2D){}[0]
 
     open fun addPath(org.w3c.dom/Path2D, org.w3c.dom/DOMMatrix2DInit = ...) // org.w3c.dom/Path2D.addPath|addPath(org.w3c.dom.Path2D;org.w3c.dom.DOMMatrix2DInit){}[0]
+    open fun addPath(org.w3c.dom/Path2D, org.w3c.dom/DOMMatrixReadOnly) // org.w3c.dom/Path2D.addPath|addPath(org.w3c.dom.Path2D;org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun arc(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Boolean) // org.w3c.dom/Path2D.arc|arc(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Boolean){}[0]
     open fun arcTo(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/Path2D.arcTo|arcTo(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     open fun bezierCurveTo(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/Path2D.bezierCurveTo|bezierCurveTo(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
@@ -19501,6 +19519,7 @@ open class org.w3c.dom/Path2D : org.w3c.dom/CanvasPath { // org.w3c.dom/Path2D|n
     open fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/Path2D.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     open fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/Path2D.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     open fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, org.w3c.dom/DOMPointInit) // org.w3c.dom/Path2D.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;org.w3c.dom.DOMPointInit){}[0]
+    open fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, org.w3c.dom/DOMPointReadOnly) // org.w3c.dom/Path2D.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;org.w3c.dom.DOMPointReadOnly){}[0]
 
     // Targets: [js]
     open fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Array<out kotlin/Any>) // org.w3c.dom/Path2D.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Array<out|kotlin.Any>){}[0]
@@ -19832,6 +19851,8 @@ open class org.w3c.dom/Text : org.w3c.dom/CharacterData, org.w3c.dom/GeometryUti
     open fun beforeHTML(kotlin/String, org.w3c.dom/SetHTMLOptions) // org.w3c.dom/Text.beforeHTML|beforeHTML(kotlin.String;org.w3c.dom.SetHTMLOptions){}[0]
     open fun beforeHTMLUnsafe(kotlin/String, org.w3c.dom/SetHTMLUnsafeOptions) // org.w3c.dom/Text.beforeHTMLUnsafe|beforeHTMLUnsafe(kotlin.String;org.w3c.dom.SetHTMLUnsafeOptions){}[0]
     open fun convertPointFromNode(org.w3c.dom/DOMPointInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Text.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertPointFromNode(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMPoint // org.w3c.dom/Text.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    open fun convertQuadFromNode(org.w3c.dom/DOMQuad, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Text.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuad;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertQuadFromNode(org.w3c.dom/DOMQuadInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Text.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuadInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun convertRectFromNode(org.w3c.dom/DOMRectReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions): org.w3c.dom/DOMQuad // org.w3c.dom/Text.convertRectFromNode|convertRectFromNode(org.w3c.dom.DOMRectReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     open fun remove() // org.w3c.dom/Text.remove|remove(){}[0]
@@ -24844,6 +24865,7 @@ abstract interface org.w3c.dom/CanvasPath { // org.w3c.dom/CanvasPath|null[0]
     abstract fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Array<out kotlin/Any>) // org.w3c.dom/CanvasPath.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Array<out|kotlin.Any>){}[0]
     abstract fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasPath.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     abstract fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, org.w3c.dom/DOMPointInit) // org.w3c.dom/CanvasPath.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;org.w3c.dom.DOMPointInit){}[0]
+    abstract fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, org.w3c.dom/DOMPointReadOnly) // org.w3c.dom/CanvasPath.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;org.w3c.dom.DOMPointReadOnly){}[0]
 }
 
 // Targets: [js]
@@ -24990,6 +25012,7 @@ abstract interface org.w3c.dom/CanvasTransform { // org.w3c.dom/CanvasTransform|
     abstract fun scale(kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasTransform.scale|scale(kotlin.Double;kotlin.Double){}[0]
     abstract fun setTransform(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasTransform.setTransform|setTransform(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     abstract fun setTransform(org.w3c.dom/DOMMatrix2DInit = ...) // org.w3c.dom/CanvasTransform.setTransform|setTransform(org.w3c.dom.DOMMatrix2DInit){}[0]
+    abstract fun setTransform(org.w3c.dom/DOMMatrixReadOnly) // org.w3c.dom/CanvasTransform.setTransform|setTransform(org.w3c.dom.DOMMatrixReadOnly){}[0]
     abstract fun transform(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasTransform.transform|transform(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     abstract fun translate(kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasTransform.translate|translate(kotlin.Double;kotlin.Double){}[0]
 }
@@ -25264,6 +25287,8 @@ abstract interface org.w3c.dom/GeometryNode // org.w3c.dom/GeometryNode|null[0]
 // Targets: [js]
 abstract interface org.w3c.dom/GeometryUtils { // org.w3c.dom/GeometryUtils|null[0]
     abstract fun convertPointFromNode(org.w3c.dom/DOMPointInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMPoint // org.w3c.dom/GeometryUtils.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    abstract fun convertPointFromNode(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMPoint // org.w3c.dom/GeometryUtils.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    abstract fun convertQuadFromNode(org.w3c.dom/DOMQuad, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMQuad // org.w3c.dom/GeometryUtils.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuad;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     abstract fun convertQuadFromNode(org.w3c.dom/DOMQuadInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMQuad // org.w3c.dom/GeometryUtils.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuadInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     abstract fun convertRectFromNode(org.w3c.dom/DOMRectReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMQuad // org.w3c.dom/GeometryUtils.convertRectFromNode|convertRectFromNode(org.w3c.dom.DOMRectReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     abstract fun getBoxQuads(org.w3c.dom/BoxQuadOptions = ...): kotlin/Array<org.w3c.dom/DOMQuad> // org.w3c.dom/GeometryUtils.getBoxQuads|getBoxQuads(org.w3c.dom.BoxQuadOptions){}[0]
@@ -28121,6 +28146,7 @@ abstract class org.w3c.dom.svg/SVGTransform { // org.w3c.dom.svg/SVGTransform|nu
         open fun <get-type>(): kotlin/Short // org.w3c.dom.svg/SVGTransform.type.<get-type>|<get-type>(){}[0]
 
     open fun setMatrix(org.w3c.dom/DOMMatrix2DInit = ...) // org.w3c.dom.svg/SVGTransform.setMatrix|setMatrix(org.w3c.dom.DOMMatrix2DInit){}[0]
+    open fun setMatrix(org.w3c.dom/DOMMatrixReadOnly) // org.w3c.dom.svg/SVGTransform.setMatrix|setMatrix(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun setRotate(kotlin/Float, kotlin/Float, kotlin/Float) // org.w3c.dom.svg/SVGTransform.setRotate|setRotate(kotlin.Float;kotlin.Float;kotlin.Float){}[0]
     open fun setScale(kotlin/Float, kotlin/Float) // org.w3c.dom.svg/SVGTransform.setScale|setScale(kotlin.Float;kotlin.Float){}[0]
     open fun setSkewX(kotlin/Float) // org.w3c.dom.svg/SVGTransform.setSkewX|setSkewX(kotlin.Float){}[0]
@@ -28158,6 +28184,7 @@ abstract class org.w3c.dom.svg/SVGTransformList { // org.w3c.dom.svg/SVGTransfor
     open fun clear() // org.w3c.dom.svg/SVGTransformList.clear|clear(){}[0]
     open fun consolidate(): org.w3c.dom.svg/SVGTransform? // org.w3c.dom.svg/SVGTransformList.consolidate|consolidate(){}[0]
     open fun createSVGTransformFromMatrix(org.w3c.dom/DOMMatrix2DInit = ...): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.createSVGTransformFromMatrix|createSVGTransformFromMatrix(org.w3c.dom.DOMMatrix2DInit){}[0]
+    open fun createSVGTransformFromMatrix(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.createSVGTransformFromMatrix|createSVGTransformFromMatrix(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun getItem(kotlin/Int): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.getItem|getItem(kotlin.Int){}[0]
     open fun initialize(org.w3c.dom.svg/SVGTransform): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.initialize|initialize(org.w3c.dom.svg.SVGTransform){}[0]
     open fun insertItemBefore(org.w3c.dom.svg/SVGTransform, kotlin/Int): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.insertItemBefore|insertItemBefore(org.w3c.dom.svg.SVGTransform;kotlin.Int){}[0]
@@ -28215,6 +28242,7 @@ abstract class org.w3c.dom/CanvasPattern { // org.w3c.dom/CanvasPattern|null[0]
     constructor <init>() // org.w3c.dom/CanvasPattern.<init>|<init>(){}[0]
 
     open fun setTransform(org.w3c.dom/DOMMatrix2DInit = ...) // org.w3c.dom/CanvasPattern.setTransform|setTransform(org.w3c.dom.DOMMatrix2DInit){}[0]
+    open fun setTransform(org.w3c.dom/DOMMatrixReadOnly) // org.w3c.dom/CanvasPattern.setTransform|setTransform(org.w3c.dom.DOMMatrixReadOnly){}[0]
 }
 
 // Targets: [js]
@@ -29943,6 +29971,7 @@ open class org.w3c.dom/DOMMatrixReadOnly { // org.w3c.dom/DOMMatrixReadOnly|null
     open fun flipY(): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.flipY|flipY(){}[0]
     open fun inverse(): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.inverse|inverse(){}[0]
     open fun multiply(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.multiply|multiply(org.w3c.dom.DOMMatrixInit){}[0]
+    open fun multiply(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.multiply|multiply(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun rotate(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.rotate|rotate(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     open fun rotateAxisAngle(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.rotateAxisAngle|rotateAxisAngle(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     open fun rotateFromVector(kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.rotateFromVector|rotateFromVector(kotlin.Double;kotlin.Double){}[0]
@@ -29955,12 +29984,14 @@ open class org.w3c.dom/DOMMatrixReadOnly { // org.w3c.dom/DOMMatrixReadOnly|null
     open fun toFloat64Array(): kotlinx.browser.typedarrays/Float64Array // org.w3c.dom/DOMMatrixReadOnly.toFloat64Array|toFloat64Array(){}[0]
     open fun toJSON(): kotlin/Any // org.w3c.dom/DOMMatrixReadOnly.toJSON|toJSON(){}[0]
     open fun transformPoint(org.w3c.dom/DOMPointInit = ...): org.w3c.dom/DOMPoint // org.w3c.dom/DOMMatrixReadOnly.transformPoint|transformPoint(org.w3c.dom.DOMPointInit){}[0]
+    open fun transformPoint(org.w3c.dom/DOMPointReadOnly): org.w3c.dom/DOMPoint // org.w3c.dom/DOMMatrixReadOnly.transformPoint|transformPoint(org.w3c.dom.DOMPointReadOnly){}[0]
     open fun translate(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.translate|translate(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
 
     final object Companion { // org.w3c.dom/DOMMatrixReadOnly.Companion|null[0]
         final fun fromFloat32Array(kotlinx.browser.typedarrays/Float32Array): org.w3c.dom/DOMMatrixReadOnly // org.w3c.dom/DOMMatrixReadOnly.Companion.fromFloat32Array|fromFloat32Array(kotlinx.browser.typedarrays.Float32Array){}[0]
         final fun fromFloat64Array(kotlinx.browser.typedarrays/Float64Array): org.w3c.dom/DOMMatrixReadOnly // org.w3c.dom/DOMMatrixReadOnly.Companion.fromFloat64Array|fromFloat64Array(kotlinx.browser.typedarrays.Float64Array){}[0]
         final fun fromMatrix(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMMatrixReadOnly // org.w3c.dom/DOMMatrixReadOnly.Companion.fromMatrix|fromMatrix(org.w3c.dom.DOMMatrixInit){}[0]
+        final fun fromMatrix(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMMatrixReadOnly // org.w3c.dom/DOMMatrixReadOnly.Companion.fromMatrix|fromMatrix(org.w3c.dom.DOMMatrixReadOnly){}[0]
     }
 }
 
@@ -29985,16 +30016,19 @@ open class org.w3c.dom/DOMPointReadOnly { // org.w3c.dom/DOMPointReadOnly|null[0
         open fun <get-z>(): kotlin/Double // org.w3c.dom/DOMPointReadOnly.z.<get-z>|<get-z>(){}[0]
 
     open fun matrixTransform(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMPoint // org.w3c.dom/DOMPointReadOnly.matrixTransform|matrixTransform(org.w3c.dom.DOMMatrixInit){}[0]
+    open fun matrixTransform(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMPoint // org.w3c.dom/DOMPointReadOnly.matrixTransform|matrixTransform(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun toJSON(): kotlin/Any // org.w3c.dom/DOMPointReadOnly.toJSON|toJSON(){}[0]
 
     final object Companion { // org.w3c.dom/DOMPointReadOnly.Companion|null[0]
         final fun fromPoint(org.w3c.dom/DOMPointInit = ...): org.w3c.dom/DOMPointReadOnly // org.w3c.dom/DOMPointReadOnly.Companion.fromPoint|fromPoint(org.w3c.dom.DOMPointInit){}[0]
+        final fun fromPoint(org.w3c.dom/DOMPointReadOnly): org.w3c.dom/DOMPointReadOnly // org.w3c.dom/DOMPointReadOnly.Companion.fromPoint|fromPoint(org.w3c.dom.DOMPointReadOnly){}[0]
     }
 }
 
 // Targets: [js]
 open class org.w3c.dom/DOMQuad { // org.w3c.dom/DOMQuad|null[0]
     constructor <init>(org.w3c.dom/DOMPointInit = ..., org.w3c.dom/DOMPointInit = ..., org.w3c.dom/DOMPointInit = ..., org.w3c.dom/DOMPointInit = ...) // org.w3c.dom/DOMQuad.<init>|<init>(org.w3c.dom.DOMPointInit;org.w3c.dom.DOMPointInit;org.w3c.dom.DOMPointInit;org.w3c.dom.DOMPointInit){}[0]
+    constructor <init>(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/DOMPointReadOnly, org.w3c.dom/DOMPointReadOnly, org.w3c.dom/DOMPointReadOnly) // org.w3c.dom/DOMQuad.<init>|<init>(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.DOMPointReadOnly;org.w3c.dom.DOMPointReadOnly;org.w3c.dom.DOMPointReadOnly){}[0]
 
     open val p1 // org.w3c.dom/DOMQuad.p1|{}p1[0]
         open fun <get-p1>(): org.w3c.dom/DOMPoint // org.w3c.dom/DOMQuad.p1.<get-p1>|<get-p1>(){}[0]
@@ -30009,8 +30043,10 @@ open class org.w3c.dom/DOMQuad { // org.w3c.dom/DOMQuad|null[0]
     open fun toJSON(): kotlin/Any // org.w3c.dom/DOMQuad.toJSON|toJSON(){}[0]
 
     final object Companion { // org.w3c.dom/DOMQuad.Companion|null[0]
+        final fun fromQuad(org.w3c.dom/DOMQuad): org.w3c.dom/DOMQuad // org.w3c.dom/DOMQuad.Companion.fromQuad|fromQuad(org.w3c.dom.DOMQuad){}[0]
         final fun fromQuad(org.w3c.dom/DOMQuadInit = ...): org.w3c.dom/DOMQuad // org.w3c.dom/DOMQuad.Companion.fromQuad|fromQuad(org.w3c.dom.DOMQuadInit){}[0]
         final fun fromRect(org.w3c.dom/DOMRectInit = ...): org.w3c.dom/DOMQuad // org.w3c.dom/DOMQuad.Companion.fromRect|fromRect(org.w3c.dom.DOMRectInit){}[0]
+        final fun fromRect(org.w3c.dom/DOMRectReadOnly): org.w3c.dom/DOMQuad // org.w3c.dom/DOMQuad.Companion.fromRect|fromRect(org.w3c.dom.DOMRectReadOnly){}[0]
     }
 }
 
@@ -30039,6 +30075,7 @@ open class org.w3c.dom/DOMRectReadOnly { // org.w3c.dom/DOMRectReadOnly|null[0]
 
     final object Companion { // org.w3c.dom/DOMRectReadOnly.Companion|null[0]
         final fun fromRect(org.w3c.dom/DOMRectInit = ...): org.w3c.dom/DOMRectReadOnly // org.w3c.dom/DOMRectReadOnly.Companion.fromRect|fromRect(org.w3c.dom.DOMRectInit){}[0]
+        final fun fromRect(org.w3c.dom/DOMRectReadOnly): org.w3c.dom/DOMRectReadOnly // org.w3c.dom/DOMRectReadOnly.Companion.fromRect|fromRect(org.w3c.dom.DOMRectReadOnly){}[0]
     }
 }
 
@@ -32231,6 +32268,7 @@ abstract interface org.w3c.dom/CanvasPath : kotlin.js/JsAny { // org.w3c.dom/Can
     abstract fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin.js/JsArray<out kotlin.js/JsAny>) // org.w3c.dom/CanvasPath.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.js.JsArray<out|kotlin.js.JsAny>){}[0]
     abstract fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasPath.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     abstract fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, org.w3c.dom/DOMPointInit) // org.w3c.dom/CanvasPath.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;org.w3c.dom.DOMPointInit){}[0]
+    abstract fun roundRect(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, org.w3c.dom/DOMPointReadOnly) // org.w3c.dom/CanvasPath.roundRect|roundRect(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;org.w3c.dom.DOMPointReadOnly){}[0]
 }
 
 // Targets: [wasmJs]
@@ -32377,6 +32415,7 @@ abstract interface org.w3c.dom/CanvasTransform : kotlin.js/JsAny { // org.w3c.do
     abstract fun scale(kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasTransform.scale|scale(kotlin.Double;kotlin.Double){}[0]
     abstract fun setTransform(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasTransform.setTransform|setTransform(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     abstract fun setTransform(org.w3c.dom/DOMMatrix2DInit = ...) // org.w3c.dom/CanvasTransform.setTransform|setTransform(org.w3c.dom.DOMMatrix2DInit){}[0]
+    abstract fun setTransform(org.w3c.dom/DOMMatrixReadOnly) // org.w3c.dom/CanvasTransform.setTransform|setTransform(org.w3c.dom.DOMMatrixReadOnly){}[0]
     abstract fun transform(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasTransform.transform|transform(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     abstract fun translate(kotlin/Double, kotlin/Double) // org.w3c.dom/CanvasTransform.translate|translate(kotlin.Double;kotlin.Double){}[0]
 }
@@ -32651,6 +32690,8 @@ abstract interface org.w3c.dom/GeometryNode : kotlin.js/JsAny // org.w3c.dom/Geo
 // Targets: [wasmJs]
 abstract interface org.w3c.dom/GeometryUtils : kotlin.js/JsAny { // org.w3c.dom/GeometryUtils|null[0]
     abstract fun convertPointFromNode(org.w3c.dom/DOMPointInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMPoint // org.w3c.dom/GeometryUtils.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    abstract fun convertPointFromNode(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMPoint // org.w3c.dom/GeometryUtils.convertPointFromNode|convertPointFromNode(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
+    abstract fun convertQuadFromNode(org.w3c.dom/DOMQuad, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMQuad // org.w3c.dom/GeometryUtils.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuad;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     abstract fun convertQuadFromNode(org.w3c.dom/DOMQuadInit, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMQuad // org.w3c.dom/GeometryUtils.convertQuadFromNode|convertQuadFromNode(org.w3c.dom.DOMQuadInit;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     abstract fun convertRectFromNode(org.w3c.dom/DOMRectReadOnly, org.w3c.dom/GeometryNode, org.w3c.dom/ConvertCoordinateOptions = ...): org.w3c.dom/DOMQuad // org.w3c.dom/GeometryUtils.convertRectFromNode|convertRectFromNode(org.w3c.dom.DOMRectReadOnly;org.w3c.dom.GeometryNode;org.w3c.dom.ConvertCoordinateOptions){}[0]
     abstract fun getBoxQuads(org.w3c.dom/BoxQuadOptions = ...): kotlin.js/JsArray<org.w3c.dom/DOMQuad> // org.w3c.dom/GeometryUtils.getBoxQuads|getBoxQuads(org.w3c.dom.BoxQuadOptions){}[0]
@@ -35508,6 +35549,7 @@ abstract class org.w3c.dom.svg/SVGTransform : kotlin.js/JsAny { // org.w3c.dom.s
         open fun <get-type>(): kotlin/Short // org.w3c.dom.svg/SVGTransform.type.<get-type>|<get-type>(){}[0]
 
     open fun setMatrix(org.w3c.dom/DOMMatrix2DInit = ...) // org.w3c.dom.svg/SVGTransform.setMatrix|setMatrix(org.w3c.dom.DOMMatrix2DInit){}[0]
+    open fun setMatrix(org.w3c.dom/DOMMatrixReadOnly) // org.w3c.dom.svg/SVGTransform.setMatrix|setMatrix(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun setRotate(kotlin/Float, kotlin/Float, kotlin/Float) // org.w3c.dom.svg/SVGTransform.setRotate|setRotate(kotlin.Float;kotlin.Float;kotlin.Float){}[0]
     open fun setScale(kotlin/Float, kotlin/Float) // org.w3c.dom.svg/SVGTransform.setScale|setScale(kotlin.Float;kotlin.Float){}[0]
     open fun setSkewX(kotlin/Float) // org.w3c.dom.svg/SVGTransform.setSkewX|setSkewX(kotlin.Float){}[0]
@@ -35545,6 +35587,7 @@ abstract class org.w3c.dom.svg/SVGTransformList : kotlin.js/JsAny { // org.w3c.d
     open fun clear() // org.w3c.dom.svg/SVGTransformList.clear|clear(){}[0]
     open fun consolidate(): org.w3c.dom.svg/SVGTransform? // org.w3c.dom.svg/SVGTransformList.consolidate|consolidate(){}[0]
     open fun createSVGTransformFromMatrix(org.w3c.dom/DOMMatrix2DInit = ...): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.createSVGTransformFromMatrix|createSVGTransformFromMatrix(org.w3c.dom.DOMMatrix2DInit){}[0]
+    open fun createSVGTransformFromMatrix(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.createSVGTransformFromMatrix|createSVGTransformFromMatrix(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun getItem(kotlin/Int): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.getItem|getItem(kotlin.Int){}[0]
     open fun initialize(org.w3c.dom.svg/SVGTransform): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.initialize|initialize(org.w3c.dom.svg.SVGTransform){}[0]
     open fun insertItemBefore(org.w3c.dom.svg/SVGTransform, kotlin/Int): org.w3c.dom.svg/SVGTransform // org.w3c.dom.svg/SVGTransformList.insertItemBefore|insertItemBefore(org.w3c.dom.svg.SVGTransform;kotlin.Int){}[0]
@@ -35602,6 +35645,7 @@ abstract class org.w3c.dom/CanvasPattern : kotlin.js/JsAny { // org.w3c.dom/Canv
     constructor <init>() // org.w3c.dom/CanvasPattern.<init>|<init>(){}[0]
 
     open fun setTransform(org.w3c.dom/DOMMatrix2DInit = ...) // org.w3c.dom/CanvasPattern.setTransform|setTransform(org.w3c.dom.DOMMatrix2DInit){}[0]
+    open fun setTransform(org.w3c.dom/DOMMatrixReadOnly) // org.w3c.dom/CanvasPattern.setTransform|setTransform(org.w3c.dom.DOMMatrixReadOnly){}[0]
 }
 
 // Targets: [wasmJs]
@@ -37330,6 +37374,7 @@ open class org.w3c.dom/DOMMatrixReadOnly : kotlin.js/JsAny { // org.w3c.dom/DOMM
     open fun flipY(): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.flipY|flipY(){}[0]
     open fun inverse(): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.inverse|inverse(){}[0]
     open fun multiply(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.multiply|multiply(org.w3c.dom.DOMMatrixInit){}[0]
+    open fun multiply(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.multiply|multiply(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun rotate(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.rotate|rotate(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     open fun rotateAxisAngle(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.rotateAxisAngle|rotateAxisAngle(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     open fun rotateFromVector(kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.rotateFromVector|rotateFromVector(kotlin.Double;kotlin.Double){}[0]
@@ -37342,12 +37387,14 @@ open class org.w3c.dom/DOMMatrixReadOnly : kotlin.js/JsAny { // org.w3c.dom/DOMM
     open fun toFloat64Array(): kotlinx.browser.typedarrays/Float64Array // org.w3c.dom/DOMMatrixReadOnly.toFloat64Array|toFloat64Array(){}[0]
     open fun toJSON(): kotlin.js/JsAny // org.w3c.dom/DOMMatrixReadOnly.toJSON|toJSON(){}[0]
     open fun transformPoint(org.w3c.dom/DOMPointInit = ...): org.w3c.dom/DOMPoint // org.w3c.dom/DOMMatrixReadOnly.transformPoint|transformPoint(org.w3c.dom.DOMPointInit){}[0]
+    open fun transformPoint(org.w3c.dom/DOMPointReadOnly): org.w3c.dom/DOMPoint // org.w3c.dom/DOMMatrixReadOnly.transformPoint|transformPoint(org.w3c.dom.DOMPointReadOnly){}[0]
     open fun translate(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): org.w3c.dom/DOMMatrix // org.w3c.dom/DOMMatrixReadOnly.translate|translate(kotlin.Double;kotlin.Double;kotlin.Double){}[0]
 
     final object Companion { // org.w3c.dom/DOMMatrixReadOnly.Companion|null[0]
         final fun fromFloat32Array(kotlinx.browser.typedarrays/Float32Array): org.w3c.dom/DOMMatrixReadOnly // org.w3c.dom/DOMMatrixReadOnly.Companion.fromFloat32Array|fromFloat32Array(kotlinx.browser.typedarrays.Float32Array){}[0]
         final fun fromFloat64Array(kotlinx.browser.typedarrays/Float64Array): org.w3c.dom/DOMMatrixReadOnly // org.w3c.dom/DOMMatrixReadOnly.Companion.fromFloat64Array|fromFloat64Array(kotlinx.browser.typedarrays.Float64Array){}[0]
         final fun fromMatrix(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMMatrixReadOnly // org.w3c.dom/DOMMatrixReadOnly.Companion.fromMatrix|fromMatrix(org.w3c.dom.DOMMatrixInit){}[0]
+        final fun fromMatrix(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMMatrixReadOnly // org.w3c.dom/DOMMatrixReadOnly.Companion.fromMatrix|fromMatrix(org.w3c.dom.DOMMatrixReadOnly){}[0]
     }
 }
 
@@ -37372,16 +37419,19 @@ open class org.w3c.dom/DOMPointReadOnly : kotlin.js/JsAny { // org.w3c.dom/DOMPo
         open fun <get-z>(): kotlin/Double // org.w3c.dom/DOMPointReadOnly.z.<get-z>|<get-z>(){}[0]
 
     open fun matrixTransform(org.w3c.dom/DOMMatrixInit = ...): org.w3c.dom/DOMPoint // org.w3c.dom/DOMPointReadOnly.matrixTransform|matrixTransform(org.w3c.dom.DOMMatrixInit){}[0]
+    open fun matrixTransform(org.w3c.dom/DOMMatrixReadOnly): org.w3c.dom/DOMPoint // org.w3c.dom/DOMPointReadOnly.matrixTransform|matrixTransform(org.w3c.dom.DOMMatrixReadOnly){}[0]
     open fun toJSON(): kotlin.js/JsAny // org.w3c.dom/DOMPointReadOnly.toJSON|toJSON(){}[0]
 
     final object Companion { // org.w3c.dom/DOMPointReadOnly.Companion|null[0]
         final fun fromPoint(org.w3c.dom/DOMPointInit = ...): org.w3c.dom/DOMPointReadOnly // org.w3c.dom/DOMPointReadOnly.Companion.fromPoint|fromPoint(org.w3c.dom.DOMPointInit){}[0]
+        final fun fromPoint(org.w3c.dom/DOMPointReadOnly): org.w3c.dom/DOMPointReadOnly // org.w3c.dom/DOMPointReadOnly.Companion.fromPoint|fromPoint(org.w3c.dom.DOMPointReadOnly){}[0]
     }
 }
 
 // Targets: [wasmJs]
 open class org.w3c.dom/DOMQuad : kotlin.js/JsAny { // org.w3c.dom/DOMQuad|null[0]
     constructor <init>(org.w3c.dom/DOMPointInit = ..., org.w3c.dom/DOMPointInit = ..., org.w3c.dom/DOMPointInit = ..., org.w3c.dom/DOMPointInit = ...) // org.w3c.dom/DOMQuad.<init>|<init>(org.w3c.dom.DOMPointInit;org.w3c.dom.DOMPointInit;org.w3c.dom.DOMPointInit;org.w3c.dom.DOMPointInit){}[0]
+    constructor <init>(org.w3c.dom/DOMPointReadOnly, org.w3c.dom/DOMPointReadOnly, org.w3c.dom/DOMPointReadOnly, org.w3c.dom/DOMPointReadOnly) // org.w3c.dom/DOMQuad.<init>|<init>(org.w3c.dom.DOMPointReadOnly;org.w3c.dom.DOMPointReadOnly;org.w3c.dom.DOMPointReadOnly;org.w3c.dom.DOMPointReadOnly){}[0]
 
     open val p1 // org.w3c.dom/DOMQuad.p1|{}p1[0]
         open fun <get-p1>(): org.w3c.dom/DOMPoint // org.w3c.dom/DOMQuad.p1.<get-p1>|<get-p1>(){}[0]
@@ -37396,8 +37446,10 @@ open class org.w3c.dom/DOMQuad : kotlin.js/JsAny { // org.w3c.dom/DOMQuad|null[0
     open fun toJSON(): kotlin.js/JsAny // org.w3c.dom/DOMQuad.toJSON|toJSON(){}[0]
 
     final object Companion { // org.w3c.dom/DOMQuad.Companion|null[0]
+        final fun fromQuad(org.w3c.dom/DOMQuad): org.w3c.dom/DOMQuad // org.w3c.dom/DOMQuad.Companion.fromQuad|fromQuad(org.w3c.dom.DOMQuad){}[0]
         final fun fromQuad(org.w3c.dom/DOMQuadInit = ...): org.w3c.dom/DOMQuad // org.w3c.dom/DOMQuad.Companion.fromQuad|fromQuad(org.w3c.dom.DOMQuadInit){}[0]
         final fun fromRect(org.w3c.dom/DOMRectInit = ...): org.w3c.dom/DOMQuad // org.w3c.dom/DOMQuad.Companion.fromRect|fromRect(org.w3c.dom.DOMRectInit){}[0]
+        final fun fromRect(org.w3c.dom/DOMRectReadOnly): org.w3c.dom/DOMQuad // org.w3c.dom/DOMQuad.Companion.fromRect|fromRect(org.w3c.dom.DOMRectReadOnly){}[0]
     }
 }
 
@@ -37426,6 +37478,7 @@ open class org.w3c.dom/DOMRectReadOnly : kotlin.js/JsAny { // org.w3c.dom/DOMRec
 
     final object Companion { // org.w3c.dom/DOMRectReadOnly.Companion|null[0]
         final fun fromRect(org.w3c.dom/DOMRectInit = ...): org.w3c.dom/DOMRectReadOnly // org.w3c.dom/DOMRectReadOnly.Companion.fromRect|fromRect(org.w3c.dom.DOMRectInit){}[0]
+        final fun fromRect(org.w3c.dom/DOMRectReadOnly): org.w3c.dom/DOMRectReadOnly // org.w3c.dom/DOMRectReadOnly.Companion.fromRect|fromRect(org.w3c.dom.DOMRectReadOnly){}[0]
     }
 }
 

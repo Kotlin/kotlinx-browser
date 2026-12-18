@@ -3494,6 +3494,12 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      * Experimental: browser-compat-data has no support data for it.
      */
     @ExperimentalWebApi(noSupportData = true)
+    override fun convertQuadFromNode(quad: DOMQuad, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
 
     /**
@@ -3501,6 +3507,12 @@ public open external class Document : Node, GlobalEventHandlers, NonElementParen
      */
     @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
+    override fun convertPointFromNode(point: DOMPointReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     /**
      * The ariaNotify() method of the Document interface queues a string of text to be announced by a screen reader.
@@ -5426,6 +5438,12 @@ public open external class Text : CharacterData, Slottable, GeometryUtils, Union
      * Experimental: browser-compat-data has no support data for it.
      */
     @ExperimentalWebApi(noSupportData = true)
+    override fun convertQuadFromNode(quad: DOMQuad, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     override fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMQuad
 
     /**
@@ -5433,6 +5451,12 @@ public open external class Text : CharacterData, Slottable, GeometryUtils, Union
      */
     @ExperimentalWebApi(noSupportData = true)
     override fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
+    override fun convertPointFromNode(point: DOMPointReadOnly, from: GeometryNode, options: ConvertCoordinateOptions): DOMPoint
 
     public companion object {
         public val ELEMENT_NODE: Short

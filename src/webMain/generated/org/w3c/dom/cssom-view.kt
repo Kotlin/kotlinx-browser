@@ -434,6 +434,12 @@ public external interface GeometryUtils : JsAny {
      * Experimental: browser-compat-data has no support data for it.
      */
     @ExperimentalWebApi(noSupportData = true)
+    public fun convertQuadFromNode(quad: DOMQuad, from: GeometryNode, options: ConvertCoordinateOptions = definedExternally): DOMQuad
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
     public fun convertRectFromNode(rect: DOMRectReadOnly, from: GeometryNode, options: ConvertCoordinateOptions = definedExternally): DOMQuad
 
     /**
@@ -441,6 +447,12 @@ public external interface GeometryUtils : JsAny {
      */
     @ExperimentalWebApi(noSupportData = true)
     public fun convertPointFromNode(point: DOMPointInit, from: GeometryNode, options: ConvertCoordinateOptions = definedExternally): DOMPoint
+
+    /**
+     * Experimental: browser-compat-data has no support data for it.
+     */
+    @ExperimentalWebApi(noSupportData = true)
+    public fun convertPointFromNode(point: DOMPointReadOnly, from: GeometryNode, options: ConvertCoordinateOptions = definedExternally): DOMPoint
 }
 
 /**

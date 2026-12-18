@@ -96,13 +96,13 @@ All generator code is under `generator/src/main/kotlin/org/jetbrains/kotlin/tool
 
 | Stage | Code | What it does |
 |---|---|---|
-| Inputs | `IdlInput.kt`, `Specs.kt` | `GeneratorPaths` (locations from system properties); `SPEC_ALLOWLIST` (spec → Kotlin package), `EXCLUDED_SPECS`, `EXCLUDED_TYPES`, `TYPE_CORRECTIONS`, `SUPPORTED_DESPITE_BCD` |
+| Inputs | `IdlInput.kt`, `Specs.kt` | `GeneratorPaths` (locations from system properties); `SPEC_ALLOWLIST` (spec → Kotlin package), `EXCLUDED_SPECS`, `EXCLUDED_TYPES`, `TYPE_CORRECTIONS`, `DICTIONARY_SOURCES`, `SUPPORTED_DESPITE_BCD` |
 | Front-end | `frontend/WebIdl2JsonFrontend.kt` | Reads `webref-idl.json` into the IR (`ir/IdlIR.kt`). The IR is lossless: `checkIrRoundTrip` prints it back and compares |
 | | `frontend/WebrefEvents.kt` | Which event each `on…` handler receives |
 | | `frontend/WebDocs.kt` | The KDoc inputs: MDN page, deprecation and supporting browsers per declaration (BCD), MDN summaries |
 | | `frontend/WebrefCss.kt` | Adds the CSS property attributes of `CSSStyleProperties`, which CSSOM defines in prose rather than IDL, as a partial interface |
 | Surface | `surface/Surface.kt`, `surface/Builtins.kt` | Starts from the whole corpus. Keeps the allowlisted specs and prunes references into excluded specs and types (recorded in `surface-report.txt`). Any reference left unresolved fails generation |
-| Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `acceptValuesForPromises`, `UnionMarkers`, `expandUnionOverloads`, `GenericTypes`, `Shapes`, `EventHandlerTypes`, `Overrides` |
+| Lowering | `lowering/Lowering.kt` | In order: `mergePartials`, `correctTypes`, `simplifyTimerHandlers`, `resolveTypedefs`, `acceptValuesForPromises`, `acceptSourcesForDictionaries`, `UnionMarkers`, `expandUnionOverloads`, `GenericTypes`, `Shapes`, `EventHandlerTypes`, `Overrides` |
 | Type mapping | `mapping/WasmTypeMapping.kt` | IDL type → Kotlin type, depending on position (`String` in a signature, `JsString` as a type argument) |
 | Backend | `backend/KotlinBackend.kt` | Prints one Kotlin file per spec |
 
@@ -118,6 +118,13 @@ The lowerings, briefly:
   records an argument holds, because Web IDL resolves a promise with any value it is given (`respondWith(response)`,
   `ClipboardItem(jsRecordOf("text/plain" to text))`). `Promise<any>` becomes `any`. Callback arguments and
   dictionary members keep the promise: the browser passes those, or may return the dictionary.
+- **`acceptSourcesForDictionaries`:** an operation or constructor taking a dictionary of `DICTIONARY_SOURCES` gets
+  one more overload where each such argument is the interface listed for it, required: `multiply(other:
+  DOMMatrixReadOnly)` next to `multiply(other: DOMMatrixInit = definedExternally)`. Web IDL reads a dictionary
+  argument's fields from any object, and a `DOMMatrix` has them all, but Kotlin cannot make the class implement the
+  dictionary (`val a: Double` against `var a: Double?`). One overload per operation, not per argument (`DOMQuad`'s four
+  points would make 81); in a union, also one a sequence holds, the interface is one more member. A sequence or
+  record of the dictionary itself keeps it, rather than becoming `JsArray<out JsAny /* … */>`.
 - **`UnionMarkers`:** a union whose members are all interfaces becomes an empty marker interface that every member
   extends. It is named after its typedef (`CanvasImageSource`) or after its members (`UnionElementOrText`).
 - **`expandUnionOverloads`:** any other union in an argument becomes a set of overloads, one per alternative, none of
@@ -174,6 +181,9 @@ the golden file.
   `double`. An entry that no longer prunes anything fails generation, so the lists can only shrink.
 - **A member whose IDL type browsers don't follow:** add a `TypeCorrection` to `TYPE_CORRECTIONS` with the reason,
   and a `DomTest` showing the runtime value. An entry that no longer changes anything fails generation.
+- **An interface that scripts pass for a dictionary** (`DOMMatrix` for `DOMMatrixInit`): add a `DictionarySource` to
+  `DICTIONARY_SOURCES`. The interface must have an attribute for every field, and some argument must take the
+  dictionary, or generation fails.
 - **Type parameters:** add a `GenericDefinition` to `GENERICS` in `Specs.kt` (model in `Generics.kt`), with the
   members that use its type parameters; a definition that only uses those of others is `members(name) { … }`:
   ```kotlin

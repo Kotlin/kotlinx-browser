@@ -352,4 +352,26 @@ class DomTest {
             }
         }
     }
+
+    /**
+     * Web IDL reads a dictionary argument's fields from any object, so a geometry object stands for its dictionary
+     * (`DICTIONARY_SOURCES`): the overloads taking `DOMMatrixReadOnly`, `DOMPointReadOnly` and `DOMQuad` pass it as is.
+     */
+    @Test
+    fun geometryObjectsStandForTheirDictionaries() {
+        if (!isBrowser()) return
+        val translate = DOMMatrix().translate(10.0, 0.0)
+        val product = translate.multiply(DOMMatrix().scale(2.0))
+        assertEquals(listOf(2.0, 10.0), listOf(product.a, product.e))
+        assertEquals(11.0, DOMPoint(1.0, 2.0).matrixTransform(translate).x)
+        assertEquals(10.0, DOMMatrix.fromMatrix(translate).e)
+
+        val p = List(4) { DOMPoint(it.toDouble(), 0.0) }
+        assertEquals(3.0, DOMQuad.fromQuad(DOMQuad(p[0], p[1], p[2], p[3])).p4.x)
+
+        val context = (document.createElement("canvas") as HTMLCanvasElement).getContext("2d") as CanvasRenderingContext2D
+        context.setTransform(translate)
+        context.setTransform(context.getTransform().multiply(translate))
+        assertEquals(20.0, context.getTransform().e)
+    }
 }

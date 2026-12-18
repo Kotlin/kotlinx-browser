@@ -34,6 +34,7 @@ fun IdlIR.lower(events: List<WebrefEvent>): LoweredIR {
         .simplifyTimerHandlers()
         .resolveTypedefs()
         .acceptValuesForPromises()
+        .acceptSourcesForDictionaries()
 
     val markers = UnionMarkers.of(resolved)
 
